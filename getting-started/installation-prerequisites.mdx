@@ -1,0 +1,88 @@
+---
+title: "PADS4 installation prerequisites"
+description: "See which components the PADS4 Foundation installer adds to your server, and which optional components you need for your modules."
+---
+
+The PADS4 Foundation installer installs or updates the components that PADS4 needs. You don't need to install them yourself.
+
+<Warning>
+  Do not install these components on a server or workstation before you run the installer, even for allowlisting or other project requirements. Components that are installed in advance can disrupt PADS4 Foundation.
+</Warning>
+
+## Components that the installer adds
+
+| Package | Description |
+| --- | --- |
+| PADS4 Reverse Proxy | Reverse proxy and load balancer, based on YARP. |
+| PADS4 Message Broker | Default messaging system. It handles the internal communication between PADS4 microservices. |
+| PADS4 Package Manager | Tool that installs, updates, and removes PADS4. If you uninstall it separately, you can't remove PADS4. |
+| Microsoft ASP.NET 10 | .NET framework for PADS4 middleware. |
+| Microsoft .NET Runtime 10 | .NET runtime for PADS4 middleware. |
+| Microsoft Edge WebView2 Runtime | Engine that renders web elements. |
+| Microsoft Visual C++ 2015-2022 Redistributable (x64 and x86), 14.32.31332 | Runtime components for C++ applications. |
+| Dokan 1.5.1.1000 bundle | Virtual drive library for the Content Library. |
+| NGINX Reverse Proxy (optional) | Load balancer that you can use instead of the PADS4 Reverse Proxy. |
+
+## Components that the installer downloads
+
+If these components are missing, the installer can download and install them.
+
+<table>
+  <colgroup>
+    <col width="260" />
+    <col width="383" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Package</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Microsoft .NET Framework 4.7.2</td>
+      <td>Common framework.</td>
+    </tr>
+    <tr>
+      <td>Microsoft .NET Framework 4.6.2</td>
+      <td>Common framework.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Optional components
+
+You need these components only for specific modules or configurations.
+
+<table>
+  <colgroup>
+    <col width="185" />
+    <col width="455" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Component</th>
+      <th>When you need it</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Microsoft IIS</td>
+      <td>For PADS4 Digital Signage CMS 1.0 and PADS4 Workspace.</td>
+    </tr>
+    <tr>
+      <td>Microsoft SQL Server</td>
+      <td>For PADS4 Workspace, PADS4 CMS 1.0 and PADS4 FIDS, if you want to use it. <br /><br />PADS4 Workspace and PADS4 CMS use SQLite by default, which needs no installation. <br />For PADS4 FIDS, SQL Server is required.</td>
+    </tr>
+    <tr>
+      <td>Microsoft PowerPoint</td>
+      <td>On PADS4 Server, to convert PowerPoint files to the HTML5 Viewer format.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Next steps
+
+- [System requirements](/system-requirements)
+- [Network and firewall requirements](/network-requirements)
+- [Install PADS4 Server](/install-pads4/install-pads4-server/Install-the-PADS4-server)
