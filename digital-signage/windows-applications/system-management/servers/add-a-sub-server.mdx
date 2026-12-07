@@ -1,0 +1,44 @@
+---
+title: "Add a Sub Server"
+description: "Add a Sub Server to your PADS4 installation in PADS4 System Management and assign a server license."
+---
+
+A Sub Server serves a part of your Viewers, usually the Viewers on one location. Add the Sub Server to your installation in PADS4 System Management on the Main Server. Then install PADS4 Server on the server PC and connect it to the Main Server. For the installation, see [Install a PADS4 Sub Server](/install-pads4/install-pads4-server/How-to-install-PADS4-Sub-Server).
+
+Before you start, make sure that you have a free server license.
+
+## Add a Sub Server
+
+<Steps>
+  <Step title="Open the Servers window">
+    In the navigation pane, select **Servers**.
+  </Step>
+  <Step title="Start a new Sub Server">
+    On the **Home** tab, select **New Sub Server**. The **New Sub Server** window opens.
+  </Step>
+  <Step title="Enter the general settings">
+    On the **General** tab, enter a **Name** and, optionally, a **Description**. If you want extra security, set a password. See [General settings](#general-settings).
+  </Step>
+  <Step title="Assign a license">
+    On the **License** tab, select **Assign**. In the **Assign License** window, select a license and then select **Assign**.
+
+    You can only assign a license when its **Left** value is higher than 0.
+  </Step>
+  <Step title="Set up alert logging (optional)">
+    On the **Alert** tab, select **Write alerts to the system Event Log** and enter the name of the event log. You only need this setting if PADS4 Agent writes alerts to the Windows event log.
+
+    If no event log with this name exists, PADS4 creates a custom event log.
+  </Step>
+  <Step title="Set the permissions">
+    On the **Permissions** tab, select the permissions for this Sub Server. You can only assign content permissions to a server.
+  </Step>
+  <Step title="Save the Sub Server">
+    Select **OK**.
+  </Step>
+</Steps>
+
+{/* SCREENSHOT: New Sub Server window, General tab */}
+
+<Tip>
+  To add a server that takes over when a server fails, see [Add a Backup Server](/digital-signage/windows-applications/system-management/servers/add-a-backup-server).
+</Tip>

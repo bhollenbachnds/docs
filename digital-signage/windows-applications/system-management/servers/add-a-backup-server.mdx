@@ -1,0 +1,45 @@
+---
+title: "Add a Backup Server"
+description: "Add a Backup Server to your PADS4 installation in PADS4 System Management, so your Viewers keep running when a server fails."
+---
+
+A Backup Server replicates from a parent server: the Main Server or a Sub Server. If the parent server fails, the Backup Server takes over its role for the Viewers. Add the Backup Server to your installation in PADS4 System Management on the Main Server. Then install PADS4 Server on the server PC and connect it to the Main Server. For the installation, see [Install a PADS4 Sub Server](/install-pads4/install-pads4-server/How-to-install-PADS4-Sub-Server).
+
+Before you start, make sure that you have a free server license.
+
+<Warning>
+  While the parent server is down, you can't make updates. The Backup Server only keeps the Viewers running.
+</Warning>
+
+## Add a Backup Server
+
+<Steps>
+  <Step title="Open the Servers window">
+    In the navigation pane, select **Servers**.
+  </Step>
+  <Step title="Start a new Backup Server">
+    On the **Home** tab, in the **Manage Servers** group, select **New Backup Server**.
+  </Step>
+  <Step title="Enter the general settings">
+    On the **General** tab, enter a **Name** and, optionally, a **Description**. If you want extra security, set a password. For a description of each setting, see [General settings](/digital-signage/windows-applications/system-management/servers/add-a-sub-server#general-settings).
+  </Step>
+  <Step title="Assign a license">
+    On the **License** tab, select **Assign**. In the **Assign License** window, select a license and then select **Assign**.
+
+    You can only assign a license when its **Left** value is higher than 0.
+  </Step>
+  <Step title="Set up alert logging (optional)">
+    On the **Alert** tab, select **Write alerts to the system Event Log** and enter the name of the event log. You only need this setting if PADS4 Agent writes alerts to the Windows event log.
+
+    If no event log with this name exists, PADS4 creates a custom event log.
+  </Step>
+  <Step title="Save the Backup Server">
+    Select **OK**.
+  </Step>
+</Steps>
+
+{/* SCREENSHOT: New Backup Server window, General tab */}
+
+<Note>
+  You can't set permissions for a Backup Server. A Backup Server uses the permissions of its parent server.
+</Note>
