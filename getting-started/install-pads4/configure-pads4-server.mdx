@@ -1,0 +1,63 @@
+---
+title: "Configure PADS4 Server for the first time"
+description: "Set the hosting ports, HTTPS security, and root password in PADS4 Configuration, and check that the PADS4 sign-in page opens."
+---
+
+When the PADS4 installation finishes, the PADS4 Configuration application opens automatically. Use it to set the ports, the security settings, and the password of the root user. The defaults suit most installations.
+
+This page covers the settings that you set during the first installation. For a description of all settings, see [PADS4 Configuration](/install-pads4/install-pads4-server/PADS4-Configuration).
+
+## Before you begin
+
+- Install PADS4 Server. See [Install PADS4 Server](/install-pads4/install-pads4-server/Install-the-PADS4-server).
+- Decide on a strong password for the `su/root` user. You need this user to sign in for the first time.
+
+## Set the hosting, security, and root user
+
+<img
+  src="/images/getting-started/install-pads4/configure-pads4.png"
+  alt="Configure PADS4"
+  title="Configure PADS4"
+  style={{ width:"64%" }}
+/>
+
+<Steps>
+  <Step title="Set the ports">
+    In PADS4 Configuration, enter the **HTTP Port** and the **HTTPS Port (SSL)** that users use to open PADS4. The defaults are 80 and 443.
+  </Step>
+  <Step title="Redirect HTTP to HTTPS">
+    (Optional) Turn on **Enable HSTS**. PADS4 then redirects all HTTP traffic to HTTPS.
+  </Step>
+  <Step title="Set the minimum TLS version">
+    In **TLS Version**, select the minimum TLS version for SSL encryption. TLS 1.3 is recommended.
+  </Step>
+  <Step title="Check the message broker and reverse proxy">
+    (Optional) Keep **PADS4 Message Broker** and **PADS4 Reverse Proxy**. Change them only if your installation needs other components.
+  </Step>
+  <Step title="Enter the root password">
+    Under **Root user**, enter a strong password for the `su/root` user. You need this user to sign in to PADS4 for the first time. See [Create an account](/ctrl-centre/account-creation).
+  </Step>
+  <Step title="Save the settings">
+    Select **Apply**. PADS4 saves the settings and restarts its services. This takes about 30 seconds.
+  </Step>
+</Steps>
+
+## Verify the installation
+
+On the server, open `http://localhost` or `https://localhost` in a browser. The PADS4 sign-in page opens.
+
+<Check>
+  The sign-in page shows that PADS4 Server runs.
+</Check>
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Activate PADS4 with a license key" icon="key" href="/install-pads4/install-pads4-server/How-to-enter-the-PADS4-Product-Key">
+    Activate your installation with a license key.
+  </Card>
+
+  <Card title="PADS4 Configuration" icon="sliders" href="/install-pads4/install-pads4-server/PADS4-Configuration">
+    Read about all settings, such as the database and the storage location.
+  </Card>
+</CardGroup>

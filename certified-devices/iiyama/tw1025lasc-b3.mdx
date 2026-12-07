@@ -1,0 +1,104 @@
+---
+title: "Iiyama TW1025LASC-B3PRN (Android 16)"
+sidebarTitle: "TW1025LASC-B3PRN (A16)"
+description: "Set up the Iiyama TW1025LASC-B3PRN Android 16 touchscreen, install PADS4 Viewer, connect it to your PADS4 Server, and start it automatically."
+---
+
+The Iiyama TW1025LASC-B3PRN is a 10.1-inch Android touchscreen that shows PADS4 presentations with the PADS4 Viewer app. This page explains how to set up the display, install the app, and connect it to your PADS4 Server.
+
+## Before you begin
+
+### Supported devices
+
+- TW1025LASC-B3PRN (Android 16)
+
+### Minimum requirements
+
+| Requirement | Minimum |
+| --- | --- |
+| PADS4 Server | PADS4 2025.1 or later |
+| Android version | 16 |
+
+### Other prerequisites
+
+- A PADS4 Server that is installed and running.
+- A network cable.
+- The supplied AC adapter, or a network port that supplies Power over Ethernet (PoE).
+- A USB flash drive. You use it to install the app.
+
+## Connect the display
+
+1. Connect the network cable to the LAN port of the display.
+2. If your network port does not supply PoE, connect the AC adapter to the display, and then to a power outlet.
+3. Turn on the display.
+
+## Prepare the device
+
+A new display starts with the Android setup screens. Continue with [Complete the first-time setup](#complete-the-first-time-setup).
+
+If someone used the display before, reset it first.
+
+### Reset the device
+
+<Warning>
+  A factory reset removes all data and settings from the display.
+</Warning>
+
+1. Open **Settings**.
+2. Go to **System** > **Reset options**.
+3. Select **Erase all data (factory reset)**.
+4. Confirm the reset.
+
+When the reset is complete, the setup screens appear.
+
+### Complete the first-time setup
+
+The first setup can take 5 to 10 minutes.
+
+1. On the **Hi there** screen, select **Start**.
+2. On the **Copy apps & data** screen, select **Don't copy**.
+3. On the sign-in screen, select **Skip**.
+4. In the confirmation message, select **Skip** again.
+5. On the **Google services** screen, turn off all options, and then select **Next**.
+6. On the **Import settings** screen, select **Skip**.
+
+When the setup is complete, the Android home screen appears.
+
+## Install PADS4 Viewer
+
+Get `PADS4IiyamaTouch.apk` from the Apps folder of your PADS4 Server. You find the Apps folder at `http(s)://<server>/<domain>/apps`. Use the file from your own server so that the app version matches the server.
+
+1. Copy `PADS4IiyamaTouch.apk` to a USB flash drive.
+2. Insert the USB flash drive into the display.
+3. Open the **File Manager** app.
+4. Go to the USB flash drive, and then select `PADS4IiyamaTouch.apk`.
+5. If Android blocks the installation, select **Settings** in the message, turn on **Allow from this source** for File Manager, and then go back.
+6. Select **Install**, and then open the **PADS4 IIyama Touch** app.
+
+### Start the Viewer automatically
+
+Set **PADS4 IIyama Touch** as the Home app. The display then opens PADS4 Viewer as its home screen.
+
+1. Touch and hold the **PADS4 IIyama Touch** app icon.
+2. Select **App info**.
+3. Scroll down, and then select **Home app**.
+4. Select **PADS4 IIyama Touch**.
+5. Select the **Home** button.
+
+<Check>
+  PADS4 Viewer starts.
+</Check>
+
+### Connect the Viewer to the PADS4 Server
+
+The server location has this format: `http(s)://<server>/<domain>`. Replace `<server>` with the IP address or host name of your PADS4 Server. Replace `<domain>` with your PADS4 domain. The default domain is `PADS4`.
+
+1. Enter the PADS4 Server location.
+2. (Optional) Enter a name for the Viewer. If you leave the field empty, the PADS4 Server generates a name.
+3. Select **Start**.
+
+<Check>
+  The Viewer shows a green LED and the name of the Viewer. This means that the connection works.
+</Check>
+
+To change the screen orientation and other options, open **Viewer Settings**.

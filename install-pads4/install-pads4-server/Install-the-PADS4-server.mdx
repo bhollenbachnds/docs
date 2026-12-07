@@ -1,48 +1,58 @@
 ---
-title: "Install the PADS4 Server"
-description: "Install the PADS4 Server on Windows: run the installer as administrator, set hosting ports, TLS, message broker, and the root account password."
+title: "Install PADS4 Server"
+description: "Run the PADS4 installer as administrator on a Windows server, and find out what to do if the installation fails."
 ---
 
-## Download the PADS4 installer
-
-Download the PADS4 Installer Setup from [here](/install-pads4/Downloads).​
-
-**Pre-installation checks**
-
-- Before installing the PADS4 product, verify prerequisites based on your setup. If you use Workspace and/or CMS, ensure Internet Information Services (IIS) is installed on the server.
-- For storing Workspace and/or CMS data in a SQL Server database, confirm SQL Server is installed on the server.
-
-<Note>
-  Please disable virus scanners before starting the installation or update process. A virus scanner can cause a "could not lock file" message during the update.
-</Note>
-
-## Installation process
-
-Install PADS4 by following these numbered steps, ensuring you run as Administrator.​
-
-1. Right-click the installer file and select "Run as administrator."
-2. Change the installation root folder if needed (default: C:\\Program Files\\PADS4).​
-3. Read the installation document and license agreement, then check the boxes.​
-4. Check boxes to confirm and click **Install** to begin.​
-
-Upon completing the PADS4 installation, the PADS4 Configuration application automatically opens. Use it to set hosting ports, server settings, and database options.
-
-1. Set HTTP and HTTPS Ports: Enter the HTTP port and/or HTTPS port for PADS4 access.
-2. Enable HSTS (Optional): Toggle on to redirect all HTTP to HTTPS, enforcing secure transport.
-3. Set Minimum TLS Version: Select TLS 1.2 or 1.3 (recommended) from the dropdown for SSL encryption.
-4. Message Broker and Reverse Proxy (Optional): Use defaults (NDS Message Broker, PADS4 Reverse Proxy) unless custom needs apply.
-5. Root Account Password: Enter a strong password for the su\\root user; [required for system login](https://docs.pads4.com/ctrl-centre/account-creation).
-
-Click **Apply** to save settings and automatically restart services (takes about 30 seconds).
-
-For more details on PADS4 Configuration, see the [PADS4 Configuration page](/install-pads4/install-pads4-server/PADS4-Configuration) in the documentation.
-
-You can now log in to PADS4 at `http(s)://localhost`, which loads the login page.
-
-### Error during installation
-
-If an error occurs during PADS4 installation, a pop-up window appears with a "click HERE" link to the generated log file. This log records every step of the process and helps you diagnose problems. Share it with support if issues persist.
+This page describes how to run the PADS4 installer on a server. When the installation finishes, the PADS4 Configuration application opens automatically. Continue with [Configure PADS4 Server for the first time](/install-pads4/install-pads4-server/first-time-configuration).
 
 <Warning>
-  Never install PADS4 Foundation on a workstation or Viewer PC intended only for client apps like Designer, Scheduler, or Messenger. Doing so adds server functionality and reconfigures it as a server machine. This can disrupt client operations. After Foundation installation, you can add PADS4 client software on that server-classified PC.
+  Never install PADS4 Foundation on a workstation or Viewer PC that you use only for client applications such as Designer, Scheduler, or Messenger. The installation adds server functionality and reconfigures the computer as a server. This can disrupt the client applications.
+
+  After you install PADS4 Foundation on a server, you can add the PADS4 client software on that server.
 </Warning>
+
+## Before you begin
+
+- Check that the server meets the [system requirements](/system-requirements) and that the [network ports](/network-requirements) are open.
+- Read the [installation prerequisites](/prerequisites). The installer adds most of the components that PADS4 needs.
+- Download the PADS4 Server installer from the [Downloads](/install-pads4/Downloads) page.
+- If you use PADS4 Workspace or PADS4 CMS 1.0, install Internet Information Services (IIS) on the server.
+- If you want to store Workspace or CMS 1.0 data in a SQL Server database, install SQL Server on the server. 
+- Turn off virus scanners on the server. A virus scanner can cause a "could not lock file" message during the installation or an update.
+
+## Run the installer
+
+<Steps>
+  <Step title="Start the installer as administrator">
+    Right-click the installer file and select **Run as administrator**.
+  </Step>
+  <Step title="Choose the installation folder">
+    (Optional) Change the installation root folder. The default folder is `C:\Program Files\PADS4`.
+  </Step>
+  <Step title="Accept the license agreement">
+    Read the installation document and the license agreement. Then select the check boxes to accept them.
+  </Step>
+  <Step title="Install">
+    Select **Install**.<br />
+
+    ![Install PADS4](/images/getting-started/install-pads4/install-pads4.png "Install PADS4")
+  </Step>
+</Steps>
+
+When the installation finishes, the PADS4 Configuration application opens. Go to [Configure PADS4 Server for the first time](/install-pads4/install-pads4-server/first-time-configuration).
+
+## If the installation fails
+
+If an error occurs, a pop-up window appears with a **click HERE** link. The link opens the log file of the installation. The log records every step and helps you find the cause. If the problem continues, send the log file to PADS4 support.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Configure PADS4 Server for the first time" icon="gear" href="/install-pads4/install-pads4-server/first-time-configuration">
+    Set the ports, security, and root password.
+  </Card>
+
+  <Card title="Activate PADS4 with a license key" icon="key" href="/install-pads4/install-pads4-server/How-to-enter-the-PADS4-Product-Key">
+    Activate your installation after the configuration.
+  </Card>
+</CardGroup>
