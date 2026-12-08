@@ -1,0 +1,29 @@
+---
+title: "PADS4 FIDS settings"
+description: "Set the SQL Server database for PADS4 FIDS and choose when the PADS4 Server removes and archives old flights."
+---
+
+The PADS4 FIDS settings set the database that PADS4 FIDS uses and how the server removes old flights.
+
+<Note>
+  You only see these settings when your installation has a valid PADS4 FIDS license.
+</Note>
+
+## Microsoft SQL Server
+
+<Warning>
+  If you select a database that is not a PADS4 FIDS database, PADS4 changes its structure and removes the original database, including all its data. Always check that you select the correct database.
+</Warning>
+
+| Setting | Description |
+|---|---|
+| **Server Name** | The SQL Server. It can take a few seconds before the list shows the available servers. |
+| **Authentication** | The authentication method. If you select SQL Server Authentication, enter a **User Name** and **Password**. |
+| **Database Name** | The database for PADS4 FIDS. If the database doesn't exist, the PADS4 Server tries to create it after you save. |
+
+## Flight remover settings
+
+| Setting | Description |
+|---|---|
+| **Remove flights after x days** | The number of days after which PADS4 removes operational flights from the operational database. |
+| **Archive flights on removal** | Optional. The name of an archive database. PADS4 moves removed flights to this database. If you don't enter an archive database, removed flights are no longer available. |
