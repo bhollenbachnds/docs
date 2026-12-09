@@ -1,0 +1,54 @@
+---
+- title: Exigences matérielles de PADS4
+- description: Dimensionnez le matériel pour les PADS4 Platform Servers et les
+    Viewers en fonction du nombre de Viewers, et appliquez des conseils pour
+    maintenir une synchronisation rapide du contenu.
+---
+
+Utilisez cette page pour choisir le matériel pour un PADS4 Platform Server et pour les Viewers. Pour les exigences minimales d'installation du PADS4 Server, voir [Configuration système requise pour PADS4 Server](/system-requirements).
+
+Le matériel dont vous avez besoin dépend de l'objectif de votre système. Le contenu statique nécessite moins de ressources que les déploiements multimédias complets.
+
+<Note>
+  PADS4 fournit ces informations « en l'état ». Il ne garantit pas que les informations sont complètes, exactes, utiles ou à jour, et n'accepte aucune responsabilité pour les erreurs ou omissions.
+</Note>
+
+## Exigences du Platform Server
+
+Les exigences augmentent avec le nombre de Viewers.
+
+<Info>
+  Pour les systèmes avec plus de 500 Viewers, un Sub Server peut être nécessaire. Pour les systèmes avec plus de 1000 Viewers, utilisez des Backup Servers et des Sub Servers. Contactez [support@pads4.com](mailto:support@pads4.com) pour obtenir des conseils.
+</Info>
+
+| Viewers     | CPU      | Mémoire | Stockage de l'application | Stockage du contenu | Système d'exploitation                             | Nombre maximum de Data Servers |
+| ----------- | -------- | ------- | ------------------------- | ------------------- | -------------------------------------------------- | ------------------------------ |
+| 1 - 100     | 4 cœurs  | 16 Go   | 2 Go                      | 16 Go               | Windows Server 2019 ou version ultérieure, 64 bits | 25                             |
+| 100 - 500   | 8 cœurs  | 16 Go   | 2 Go                      | 64 Go               | Windows Server 2019 ou version ultérieure, 64 bits | 25                             |
+| 500 - 1000  | 8 cœurs  | 24 Go   | 2 Go                      | 64 Go               | Windows Server 2019 ou version ultérieure, 64 bits | 100                            |
+| 1000 - 1500 | 16 cœurs | 32 Go   | 2 Go                      | 256 Go              | Windows Server 2019 ou version ultérieure, 64 bits | 200                            |
+
+## Exigences des Viewers
+
+| Type de Viewer             | CPU           | RAM  | Stockage de l'application | Stockage du contenu | Système d'exploitation           | Fournisseurs de données |
+| -------------------------- | ------------- | ---- | ------------------------- | ------------------- | -------------------------------- | ----------------------- |
+| Windows Viewer, minimum    | 2 cœurs (x64) | 2 Go | 2 Go                      | 16 Go               | Windows 11, 64 bits              | 25                      |
+| Windows Viewer, recommandé | 4 cœurs (x64) | 4 Go | 2 Go                      | 128 Go              | Windows 11, 64 bits              | 50                      |
+| Android Viewer, recommandé | Non spécifié  | 4 Go | 1 Go                      | 4 Go                | Android 8.1, WebView version 100 | Non spécifié            |
+
+## Conseils pour de meilleures performances
+
+| Domaine                  | Conseil                                                                                                                                                                                                                                               |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Disque                   | Utilisez des SSD. La synchronisation du contenu a un effet important sur les performances du serveur, et les SSD la rendent plus rapide.                                                                                                              |
+| Antivirus                | Excluez les dossiers PADS4 de l'analyse. L'analyse ralentit la synchronisation du contenu et d'autres processus.                                                                                                                                      |
+| Serveurs virtuels        | Attribuez une adresse MAC statique. Une adresse MAC dynamique perturbe la gestion des licences lors du redémarrage du serveur.                                                                                                                        |
+| Réseau                   | Utilisez une connexion stable d'au moins 100 Mbps. 1 Gbps est préférable.                                                                                                                                                                             |
+| Stockage du contenu      | Choisissez une taille adaptée à votre contenu. Les SSD rendent le serveur et les Viewers plus rapides. Pour les écrans HD, redimensionnez les médias 4K en Full HD pour réduire la bande passante et la charge de lecture.                            |
+| Autorisations de contenu | Synchronisez le contenu uniquement vers les groupes de Viewers et les groupes d'utilisateurs qui en ont besoin. Cela réduit les transferts inutiles.                                                                                                  |
+| Data Server              | Récupérez uniquement les données dont vous avez besoin, et limitez le nombre de lignes et de colonnes. Utilisez des intervalles de lecture courts uniquement pour les données qui changent en temps réel. Cela économise le CPU et la bande passante. |
+
+## Associé
+
+* [Configuration système requise pour PADS4 Server](/system-requirements)
+* [Exigences réseau et pare-feu de PADS4](/network-requirements)

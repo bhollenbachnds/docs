@@ -1,0 +1,41 @@
+---
+- title: File d'attente de synchronisation
+- description: "Vérifiez l'état de la synchronisation du contenu sur votre PADS4
+    Server : quels clients téléversent ou téléchargent des fichiers en ce
+    moment, et lesquels sont en attente."
+---
+
+PADS4 synchronise les fichiers de contenu entre votre PADS4 Server et ses clients Windows. Dans la file d'attente de synchronisation, vous voyez l'état actuel de ce processus sur votre PADS4 Server : les clients qui téléversent ou téléchargent des fichiers en ce moment, et les clients qui attendent.
+
+## Fenêtre de la file d'attente de synchronisation
+
+La fenêtre affiche l'état actuel de la synchronisation du contenu. Si la fenêtre est vide, les bibliothèques de contenu sur tous les ordinateurs sont à jour, ou la synchronisation du contenu n'est pas activée.
+
+![Synchronization queue window with clients that are synchronizing](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-SynchronizationQueue.png)
+
+La fenêtre affiche uniquement les clients qui sont en cours de synchronisation ou en attente. Lorsqu'un client est entièrement synchronisé, il disparaît de la liste.
+
+| Colonne                    | Description                                                                                                                                                        |
+| :------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Application**            | Le client qui est en cours de synchronisation ou en attente : Viewer, Designer, Scheduler, Content Library ou Sub Server.                                          |
+| **Identification**         | Le nom unique du client : le nom du Viewer pour un Viewer, le nom du serveur pour un Sub Server, et le nom de l'utilisateur connecté pour les autres applications. |
+| **Statut**                 | Indique si le client est en cours de synchronisation ou en attente.                                                                                                |
+| **Statut depuis**          | Depuis quand le client a ce statut. Cela indique les performances de la synchronisation pour ce client.                                                            |
+| **Progression totale**     | La progression de la synchronisation pour ce client, en pourcentage des fichiers synchronisés.                                                                     |
+| **Modifications totales**  | Le nombre d'éléments à synchroniser. Une modification est un nouveau fichier, un fichier renommé ou un fichier remplacé.                                           |
+| **Direction**              | Indique si le fichier actuel est un téléversement vers le PADS4 Server ou un téléchargement depuis celui-ci.                                                       |
+| **Fichier**                | Le fichier de la bibliothèque de contenu en cours de synchronisation.                                                                                              |
+| **Progression du fichier** | La progression de la synchronisation pour le fichier actuel.                                                                                                       |
+
+## Actualiser les informations
+
+Par défaut, la fenêtre ne s'actualise pas automatiquement. Pour obtenir les dernières informations, dans l'onglet **Accueil**, sélectionnez **Actualiser**, ou appuyez sur **F5**.
+
+Pour actualiser automatiquement :
+
+<Warning>
+  L'actualisation automatique génère beaucoup de trafic réseau supplémentaire, ce qui peut ralentir la synchronisation elle-même. Ne l'utilisez que pendant une courte durée.
+</Warning>
+
+1. Dans l'onglet **Accueil**, sélectionnez **Actualisation automatique**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-SynchronizationQueue.png" alt="Automatic Refresh option on the Home tab" />
+2. Sélectionnez la fréquence d'actualisation.
