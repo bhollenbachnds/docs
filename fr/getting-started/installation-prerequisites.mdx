@@ -1,0 +1,99 @@
+---
+- title: Prérequis d'installation de PADS4
+- description: Découvrez quels composants l'installateur PADS4 Foundation ajoute à
+    votre serveur, et quels composants optionnels vous sont nécessaires pour vos
+    modules.
+---
+
+Le programme d'installation de PADS4 Foundation installe ou met à jour les composants dont PADS4 a besoin. Vous n'avez pas besoin de les installer vous-même.
+
+<Warning>
+  N'installez pas ces composants sur un serveur ou un poste de travail avant d'exécuter le programme d'installation, même pour des besoins de liste d'autorisation ou d'autres exigences de projet. Les composants installés à l'avance peuvent perturber PADS4 Foundation.
+</Warning>
+
+## Composants ajoutés par le programme d'installation
+
+| Package                                                                   | Description                                                                                                                |
+| ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| PADS4 Reverse Proxy                                                       | Proxy inverse et équilibreur de charge, basé sur YARP.                                                                     |
+| PADS4 Message Broker                                                      | Système de messagerie par défaut. Il gère la communication interne entre les microservices PADS4.                          |
+| PADS4 Package Manager                                                     | Outil qui installe, met à jour et supprime PADS4. Si vous le désinstallez séparément, vous ne pourrez pas supprimer PADS4. |
+| Microsoft ASP.NET 10                                                      | Framework .NET pour le middleware PADS4.                                                                                   |
+| Microsoft .NET Runtime 10                                                 | Runtime .NET pour le middleware PADS4.                                                                                     |
+| Microsoft Edge WebView2 Runtime                                           | Moteur qui restitue les éléments web.                                                                                      |
+| Microsoft Visual C++ 2015-2022 Redistributable (x64 and x86), 14.32.31332 | Composants d'exécution pour les applications C++.                                                                          |
+| Dokan 1.5.1.1000 bundle                                                   | Bibliothèque de lecteur virtuel pour la bibliothèque de contenu.                                                           |
+| NGINX Reverse Proxy (optionnel)                                           | Équilibreur de charge que vous pouvez utiliser à la place du PADS4 Reverse Proxy.                                          |
+
+## Composants téléchargés par le programme d'installation
+
+Si ces composants sont manquants, le programme d'installation peut les télécharger et les installer.
+
+<table>
+  <colgroup>
+    <col width="260" />
+
+    <col width="383" />
+  </colgroup>
+
+  <thead>
+    <tr>
+      <th>Package</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>Microsoft .NET Framework 4.7.2</td>
+      <td>Framework commun.</td>
+    </tr>
+
+    <tr>
+      <td>Microsoft .NET Framework 4.6.2</td>
+      <td>Framework commun.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Composants optionnels
+
+Vous n'avez besoin de ces composants que pour des modules ou configurations spécifiques.
+
+<table>
+  <colgroup>
+    <col width="185" />
+
+    <col width="455" />
+  </colgroup>
+
+  <thead>
+    <tr>
+      <th>Composant</th>
+      <th>Quand vous en avez besoin</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>Microsoft IIS</td>
+      <td>Pour PADS4 Digital Signage CMS 1.0 et PADS4 Workspace.</td>
+    </tr>
+
+    <tr>
+      <td>Microsoft SQL Server</td>
+      <td>Pour PADS4 PADS4 Workspace, PADS4 CMS 1.0 et PADS4 FIDS, si vous souhaitez l'utiliser. <br /><br />PADS4 Workspace et PADS4 CMS utilisent SQLite par défaut, ce qui ne nécessite aucune installation. <br />Pour PADS4 FIDS, SQL Server est requis.</td>
+    </tr>
+
+    <tr>
+      <td>Microsoft PowerPoint</td>
+      <td>Sur PADS4 Server, pour convertir les fichiers PowerPoint au format HTML5 Viewer.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Étapes suivantes
+
+* [Configuration système requise](/system-requirements)
+* [Exigences réseau et pare-feu](/network-requirements)
+* [Installer PADS4 Server](/fr/install-pads4/install-pads4-server/Install-the-PADS4-server)

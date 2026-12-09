@@ -1,0 +1,37 @@
+---
+- title: Data Server
+- description: "Vérifiez les fournisseurs de données et les Data Vault Providers
+    utilisés sur votre PADS4 Server ou Sub Server : leurs paramètres, leurs
+    performances et leurs données en direct."
+---
+
+Avec la fonction Data Server, vous vérifiez les fournisseurs de données pour lesquels votre PADS4 Server ou Sub Server fournit des données. Vous voyez les paramètres, les performances et les données en direct de chaque fournisseur de données.
+
+## Ouvrir le Data Server
+
+1. Dans le volet de navigation, sélectionnez l'onglet **Server**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Servertab.png" alt="Server tab in the navigation pane of PADS4 Agent" />
+2. Si votre installation comporte des Sub Servers, sélectionnez le serveur.
+3. Sélectionnez **Data Server**.
+
+PADS4 Agent obtient les informations du PADS4 Server et affiche la fenêtre Data Server.
+
+## Fenêtre Data Server
+
+![Data Server window with a list of data providers, details, and results](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Dataserver_1196x712.png)
+
+| Zone                            | Description                                                                                                                                                                                                                                                                                                                                                                    |
+| :------------------------------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Data Providers**              | Tous les fournisseurs de données qu'un ou plusieurs Viewers utilisent actuellement, ainsi que tous les Data Vault Providers actifs sur le serveur sélectionné. Une icône de cadenas devant l'icône de type indique un Data Vault Provider. Pointez sur un élément pour afficher une info-bulle avec des détails. Sélectionnez un élément pour voir ses détails et ses données. |
+| **Data Provider** (droite)      | Les temps de lecture, les performances et les paramètres du fournisseur de données sélectionné. Les paramètres sont en lecture seule. Pour les modifier, éditez le fournisseur de données dans la présentation dans PADS4 Designer. Pour un Data Vault Provider, utilisez PADS4 System Management.                                                                             |
+| **Data Provider Results** (bas) | Les données en direct du fournisseur de données sélectionné. Ce sont les données que le Data Server envoie à tous les Viewers connectés.                                                                                                                                                                                                                                       |
+
+*Data Vault Providers* sont des fournisseurs de données définis par le système. Les utilisateurs de Designer ne peuvent pas les modifier, et leurs données sont chiffrées. Voir [À propos des Data Vault Providers](/fr/digital-signage/windows-applications/system-management/data-vault-providers/about-data-vault-providers).
+
+<Tip>
+  Si un fournisseur de données utilise le PADS4 Data Server, utilisez cette fenêtre conjointement avec la [fenêtre Data Providers](/fr/digital-signage/windows-applications/agent/remote-management-and-monitoring/data-providers) d'un Viewer. Dans la fenêtre Data Server, vérifiez que le Data Server collecte correctement les données. Dans la fenêtre Data Providers, vérifiez que le Viewer reçoit correctement les données.
+</Tip>
+
+<Note>
+  * PADS4 Agent ne peut pas afficher quels Viewers utilisent un Data Vault Provider. Il affiche uniquement les Viewers qui sont connectés à un Data Server via un fournisseur de données.
+  * Si vous vous connectez à un PADS4 Server version 4.7 ou antérieure, PADS4 Agent affiche l'ancienne disposition de cette fenêtre.
+</Note>

@@ -1,0 +1,40 @@
+Permissions control what users and Viewers can access in PADS4. You create permissions in System Management, and then assign them to user groups or Viewer groups. A permission has no effect until you assign it.
+
+## Permission types
+
+| Type        | What it gives access to                                                                                                     | Assign to     |
+| :---------- | :-------------------------------------------------------------------------------------------------------------------------- | :------------ |
+| **Content** | Parts of the PADS4 content library, set with content categories. Use it to give Viewers limited access to content.          | Viewer groups |
+| **FIDS**    | Check-in and Gate in PADS4 FIDS, for selected airline codes only. Use it to limit user roles to the airlines they work for. | User roles    |
+
+{/* TODO: Access, Data and LDAP access permissions are not documented yet. Confirm that the FIDS permission is a separate type in the Permissions window. */}
+
+## How permissions work
+
+* Content permissions apply to Viewers only. In the content permission, you select the destinations it applies to. It filters the content that those Viewers download.
+* If a group has more than one permission, its members get the combined permissions: the most access that any of them gives.
+* PADS4 has two system-defined permissions that you can't change or remove: **Administrator Access**, which gives access to all applications, and **Users**, which gives access to applications for users, such as Designer and Scheduler.
+
+<Warning>
+  Viewers don't inherit permissions from higher-level Viewer groups. A Viewer can be a member of several groups, which could give conflicting permissions. Assign the permission to the group that the Viewer is a direct member of.
+</Warning>
+
+## Manage permissions
+
+<CardGroup cols={2}>
+  <Card title="Permissions window" href="/fr/digital-signage/windows-applications/system-management/permissions/permissions-window">
+    See all permissions of your installation.
+  </Card>
+
+  <Card title="Add a content permission" href="/fr/digital-signage/windows-applications/system-management/permissions/add-a-content-permission">
+    Limit access to parts of the content library.
+  </Card>
+
+  <Card title="Add a FIDS permission" href="/fr/digital-signage/windows-applications/system-management/permissions/add-a-fids-permission">
+    Limit user roles to selected airline codes.
+  </Card>
+
+  <Card title="Edit or remove a permission" href="/fr/digital-signage/windows-applications/system-management/permissions/edit-a-permission">
+    Change or delete a permission.
+  </Card>
+</CardGroup>

@@ -1,0 +1,46 @@
+---
+- title: Connexions serveur
+- description: Vérifiez l'état de connexion du serveur principal, des Sub Servers
+    et des Backup Servers dans votre installation PADS4 depuis PADS4 Agent.
+---
+
+Si votre installation comprend des Sub Servers ou des Backup Servers en plus du serveur principal, vous pouvez vérifier l'état de connexion de tous les PADS4 Servers. Si votre installation ne comporte qu'un seul serveur, cette fonction n'est pas disponible.
+
+## Ouvrir les connexions serveur
+
+1. Dans le volet de navigation, sélectionnez l'onglet **Server**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Servertab.png" alt="Server tab in the navigation pane of PADS4 Agent" />
+2. Sélectionnez un serveur dans la liste. Les connexions serveur sont identiques pour toute l'installation, vous pouvez donc sélectionner n'importe quel serveur.
+3. Sélectionnez **Server Connections**.
+
+PADS4 Agent obtient les informations du PADS4 Server et affiche la fenêtre des connexions serveur.
+
+## Fenêtre des connexions serveur
+
+La fenêtre des connexions serveur indique quels PADS4 Servers fonctionnent correctement et lesquels ont perdu la connexion avec le serveur principal.
+
+![Server connections window with the main server and Sub Servers](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-ServerConnections.png)
+
+L'icône devant chaque serveur indique son état de connexion.
+
+<Note>
+  Si vous êtes connecté à un Sub Server qui ne peut pas atteindre le serveur principal, ce Sub Server affiche une icône d'avertissement. Les autres serveurs affichent une icône d'erreur. Cela ne signifie pas toujours qu'ils ne fonctionnent pas : votre Sub Server ne peut pas déterminer leur statut.
+</Note>
+
+| Colonne               | Description                                                                                                                                                                        |
+| :-------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Serveur**           | Le nom unique du PADS4 Server dans le système PADS4.                                                                                                                               |
+| **Rôle**              | Le rôle du serveur : **Main Server**, **Sub Server**, ou **Backup Server**. Chaque installation possède exactement un serveur principal.                                           |
+| **Statut**            | Le statut du serveur. Voir [Serveurs déconnectés](#disconnected-servers).                                                                                                          |
+| **Connecté depuis**   | Depuis quand le serveur dispose d'une connexion fonctionnelle avec le serveur principal.                                                                                           |
+| **Déconnecté depuis** | Depuis quand le serveur n'a plus de connexion avec le serveur principal. Si cette colonne est vide, le serveur ne s'est jamais connecté au serveur principal depuis son démarrage. |
+| **Licence**           | La licence attribuée au serveur. Un serveur ne peut se connecter au serveur principal qu'avec une licence valide. Vous attribuez les licences dans PADS4 System Management.        |
+
+Lorsque vous sélectionnez un serveur, le bas de la fenêtre affiche plus de détails, par exemple l'**adresse IP** du serveur.
+
+## Serveurs déconnectés
+
+Lorsque le statut est déconnecté, le serveur n'a très probablement aucune connexion réseau avec son serveur parent. Il ne reçoit pas les mises à jour des présentations planifiées ou du contenu. Le serveur conserve les informations reçues précédemment, il peut donc continuer à fonctionner correctement.
+
+<Warning>
+  Un PADS4 Server peut fonctionner hors ligne pendant une semaine maximum. Durant cette semaine, il doit se reconnecter au serveur principal, directement ou via un autre serveur.
+</Warning>

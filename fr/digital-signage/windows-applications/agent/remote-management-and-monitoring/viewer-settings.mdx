@@ -1,0 +1,60 @@
+---
+- title: Paramètres du Viewer
+- description: Consultez les paramètres du programme d'un Viewer dans PADS4 Agent,
+    comparez-les entre plusieurs Viewers et modifiez les paramètres d'un ou
+    plusieurs Viewers à distance.
+---
+
+Avec les paramètres du Viewer, vous pouvez consulter les paramètres du programme d'un Viewer et vérifier à distance qu'ils sont corrects. Vous pouvez également comparer les paramètres entre plusieurs Viewers et modifier les paramètres d'un ou plusieurs Viewers.
+
+## Ouvrir les paramètres du Viewer
+
+1. Dans le volet de navigation, sélectionnez l'onglet **Viewer**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Viewertab.png" alt="Viewer tab in the navigation pane of PADS4 Agent" />
+2. Sélectionnez un Viewer dans la liste.
+3. Sélectionnez **Paramètres du Viewer**.
+
+PADS4 Agent récupère les paramètres du Viewer via le PADS4 Server. Il ne récupère les paramètres qu'après que vous ayez sélectionné à la fois un Viewer et une catégorie.
+
+![Viewer settings window with the program settings of one Viewer](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-ViewerSettings.png)
+
+## Basculer entre un seul Viewer et plusieurs Viewers
+
+Dans l'onglet **Accueil** de la barre de ruban, sélectionnez l'un de ces boutons :
+
+| Bouton                                                                                                                                                                                               | Affiche                                                                                                         |
+| :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------- |
+| <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-ViewerSettings-OneViewer.png" alt="One Viewer button" />                               | Les paramètres du Viewer que vous avez sélectionné dans le volet de navigation. Il s'agit de la vue par défaut. |
+| <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-ViewerSettings-MultiViewer.png" alt="Multiple Viewers button" /> **Plusieurs Viewers** | Les paramètres de tous les Viewers dans un seul tableau, pour les comparer.                                     |
+
+Dans la vue **Plusieurs Viewers**, le Viewer que vous avez sélectionné dans le volet de navigation est la référence. Ses paramètres sont affichés en vert. Les paramètres des autres Viewers qui diffèrent de la référence sont affichés en rouge.
+
+<Note>
+  La vue **Plusieurs Viewers** n'inclut que les Viewers connectés. Vous ne pouvez pas voir les paramètres d'un Viewer qui n'est pas connecté à votre PADS4 Server.
+</Note>
+
+## Modifier les paramètres d'un seul Viewer
+
+<Warning>
+  Si vous modifiez les paramètres de connexion au serveur, le Viewer peut perdre sa connexion avec le PADS4 Server. Vous ne pourrez alors plus accéder au Viewer via PADS4 Agent.
+</Warning>
+
+1. Dans l'onglet **Accueil**, sélectionnez **Modifier**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-EditSettings.png" alt="Edit button on the Home tab" />
+2. Modifiez un ou plusieurs paramètres.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-ViewerSettings-MultiViewersettings.png" alt="Viewer settings dialog" />
+3. Sélectionnez **OK**.
+
+Si vous modifiez les paramètres d'identification, PADS4 renomme le Viewer. Le Viewer conserve tous ses autres paramètres, par exemple ses appartenances aux groupes de Viewers, sa licence et ses présentations planifiées.
+
+## Modifier les paramètres de plusieurs Viewers
+
+1. Ouvrez les paramètres du Viewer que vous souhaitez utiliser comme référence. Voir [Ouvrir les paramètres du Viewer](#open-the-viewer-settings).
+2. Dans l'onglet **Accueil**, sélectionnez **Plusieurs Viewers**.
+3. Cochez les cases des Viewers que vous souhaitez modifier.
+4. Dans l'onglet **Accueil**, sélectionnez **Modifier**.
+5. Cochez la case de chaque section que vous souhaitez appliquer à tous les Viewers sélectionnés. (Facultatif) Modifiez les paramètres de cette section.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-ViewerSettings.png" alt="Settings dialog for multiple Viewers with a checkbox per section" />
+6. Sélectionnez **OK**.
+
+PADS4 Agent applique les paramètres des sections sélectionnées à tous les Viewers sélectionnés.
+
+<Note>
+  Certaines sections n'ont pas de case à cocher, par exemple **Identification**. Vous ne pouvez pas modifier ces paramètres pour plusieurs Viewers à la fois. Modifiez-les pour chaque Viewer séparément.
+</Note>

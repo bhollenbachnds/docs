@@ -1,0 +1,107 @@
+---
+- title: Gérer les connexions PADS4 Agent
+- sidebarTitle: Gérer les connexions
+- description: Configurez les connexions au PADS4 Server utilisées par PADS4
+    Agent, consultez leur statut, connectez ou déconnectez, et ajoutez, modifiez
+    ou supprimez des connexions.
+---
+
+Une connexion indique à PADS4 Agent comment se connecter et se connecter à votre PADS4 Server. Vous devez configurer une connexion avant de pouvoir vous connecter. Vous gérez les connexions dans la **PADS4 Server Connections** fenêtre.
+
+La plupart des installations disposent d'un seul PADS4 Server. Vous pouvez également [vous connecter à plusieurs PADS4 Servers](/fr/digital-signage/windows-applications/agent/advanced-features/connecting-to-multiple-servers).
+
+<Note>
+  Les connexions dans la **PADS4 Server Connections** fenêtre sont partagées par toutes les applications PADS4 sur votre ordinateur. Une modification d'une connexion s'applique à toutes.
+</Note>
+
+## Ouvrir la fenêtre PADS4 Server Connections
+
+Dans l'onglet **Home** de la barre de ruban, dans la section **Connections**, sélectionnez **Manage**.
+
+![Manage button in the Connections section of the Home tab](/images/digital-signage/windows-applications/agent/starting-PADS4-Agent/EN-Agent-Manageconnections-01.png)
+
+La fenêtre répertorie toutes les connexions sur votre ordinateur et leur statut.
+
+![PADS4 Server Connections window with a list of connections](/images/digital-signage/windows-applications/agent/starting-PADS4-Agent/EN-Agent-Manageconnections-02.png)
+
+Pour vous connecter manuellement, sélectionnez une connexion et sélectionnez **Connect**. Pour vous déconnecter, sélectionnez **Disconnect**.
+
+<Tip>
+  Avoir plusieurs connexions et se connecter et se déconnecter manuellement est utile lorsque vous gérez plusieurs installations PADS4. Par exemple, une agence de création qui produit du contenu pour plusieurs clients utilisant PADS4.
+</Tip>
+
+## Ajouter une connexion
+
+1. Dans la **PADS4 Server Connections** fenêtre, sélectionnez **Add...**<br /> <img src="/images/digital-signage/windows-applications/agent/starting-PADS4-Agent/EN-Agent-Manageconnections-add.png" alt="Add button in the PADS4 Server Connections window" />
+2. Dans l'onglet **Connection**, entrez les paramètres de connexion. Voir [Onglet Connection](#connection-tab).
+3. Dans l'onglet **Credentials**, entrez les paramètres de connexion. Voir [Onglet Credentials](#credentials-tab).
+4. (Facultatif) Dans l'onglet **Synchronization**, modifiez les paramètres de synchronisation. Voir [Onglet Synchronization](#synchronization-tab).
+5. Sélectionnez **OK**.
+
+## Modifier une connexion
+
+Vous ne pouvez modifier qu'une connexion déconnectée.
+
+1. Dans la **PADS4 Server Connections** fenêtre, sélectionnez la connexion.
+2. Sélectionnez **Edit...**.<br /> <img src="/images/digital-signage/windows-applications/agent/starting-PADS4-Agent/EN-Agent-Manageconnections-edit.png" alt="Edit button in the PADS4 Server Connections window" />
+3. Modifiez les paramètres. Voir [Paramètres de connexion](#connection-settings).
+4. Sélectionnez **OK**.
+
+## Supprimer une connexion
+
+<Warning>
+  La suppression d'une connexion la retire pour toutes les applications PADS4 sur votre ordinateur. Cette action est irréversible.
+</Warning>
+
+1. Dans la **PADS4 Server Connections** fenêtre, sélectionnez la connexion.
+2. Sélectionnez **Remove**.
+
+## Paramètres de connexion
+
+### Onglet Connection
+
+![Connection tab of the connection properties](/images/digital-signage/windows-applications/agent/starting-PADS4-Agent/EN-Agent-Manageconnections-details.png)
+
+| Paramètre               | Description                                                                                                                                                                                           |
+| :---------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Connection Name**     | Un nom unique pour la connexion. Les applications PADS4 affichent ce nom partout où elles font référence à la connexion.                                                                              |
+| **Application Startup** | Sélectionnez si l'application se connecte automatiquement à votre PADS4 Server au démarrage.                                                                                                          |
+| **Server Connection**   | L'emplacement de votre PADS4 Server. Choisissez **Automatic**, **This Computer**, ou **Other**. Voir le tableau ci-dessous.                                                                           |
+| **Paramètres Http**     | Sélectionnez **Automatic** pour laisser PADS4 définir les paramètres HTTP à partir des paramètres de connexion par défaut. Sélectionnez **Manual** pour entrer un **Host Path** et un port vous-même. |
+
+**Options de Server Connection**
+
+| Option            | Quand l'utiliser                                                                                                                                                                                                                                                                                                                                                                   |
+| :---------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Automatic**     | PADS4 trouve le PADS4 Server dans votre réseau. Utilisez cette option lorsque vous n'avez qu'un seul PADS4 Server. Si le serveur est déplacé ou obtient une adresse réseau différente, PADS4 s'ajuste automatiquement. Ne l'utilisez pas lorsque plusieurs PADS4 Servers fonctionnent dans votre réseau, par exemple un Backup Server : PADS4 pourrait trouver le mauvais serveur. |
+| **This Computer** | Le PADS4 Server s'exécute sur le même ordinateur que l'application. C'est l'option préférée dans ce cas. Elle continue de fonctionner lorsque le nom de l'ordinateur change, la communication reste locale et rapide, et un pare-feu ne peut pas la bloquer.                                                                                                                       |
+| **Other**         | Entrez vous-même le nom de l'ordinateur, l'adresse IP ou le nom DNS du **PADS4 Server**. Pour trouver des serveurs dans votre réseau, sélectionnez **Search...**. Pour utiliser un autre port, sélectionnez **Show Advanced Options** et entrez le **Port number**. Ce port doit correspondre au port dans les paramètres du serveur dans System Management.                       |
+
+<Note>
+  La détection automatique ne fonctionne que dans un réseau local. Le processus PADS4 Server doit être en cours d'exécution, et le port UDP `3702` ne doit pas être bloqué par un pare-feu sur le serveur ou dans le réseau.
+</Note>
+
+**À propos des paramètres HTTP** : PADS4 utilise deux protocoles réseau. PADS4 Agent utilise des connexions web pour le Proof of Play et le journal d'audit. Si la connexion au serveur passe par un routeur ou un proxy avec redirection de port, vous devrez peut-être entrer un chemin d'hôte ou un port différent.
+
+### Onglet Credentials
+
+![Credentials tab of the connection properties](/images/digital-signage/windows-applications/agent/starting-PADS4-Agent/EN-Agent-LogonProperties-creds.png)
+
+| Paramètre                     | Description                                                                                                                                                                                                                         |
+| :---------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **User Name** et **Password** | Le compte qui se connecte au PADS4 Server au démarrage de la connexion. Si vous entrez uniquement un nom d'utilisateur, PADS4 demande le mot de passe lors de la connexion.                                                         |
+| **Automatic Login**           | PADS4 tente de se connecter automatiquement lorsque vous vous connectez. En cas d'échec, PADS4 demande le nom d'utilisateur et le mot de passe corrects.                                                                            |
+| **Domain**                    | Sélectionnez **Automatic** dans la plupart des cas. Entrez un domaine manuellement si l'ordinateur serveur héberge plusieurs PADS4 Servers, ou pour garder les connexions à différents PADS4 Servers séparées sur votre ordinateur. |
+
+<Tip>
+  Combinez **Automatic Login** avec l'option de l'onglet **Connection** pour démarrer la connexion automatiquement. PADS4 Agent se connecte et s'authentifie alors sans aucune action au démarrage.
+</Tip>
+
+### Onglet Synchronization
+
+![Synchronization tab of the connection properties](/images/digital-signage/windows-applications/agent/starting-PADS4-Agent/Agent-manageconnection-sync.png)
+
+| Paramètre                                                   | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| :---------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Content Library Synchronization Activation**              | Comment le contenu est synchronisé. **Automatique** se synchronise lorsque PADS4 détecte des modifications. **Manuel** attend que vous sélectionniez le bouton de synchronisation. **Jamais** ne se synchronise pas. Lorsque les trois options sont indisponibles, la synchronisation n'est pas autorisée pour cette connexion. Par exemple, lorsque le serveur et Designer se trouvent sur le même ordinateur, ils utilisent le même contenu et n'ont pas besoin de synchronisation. |
+| **Dossier de stockage de la bibliothèque de contenu PADS4** | Emplacement où le contenu est stocké, si l'emplacement généré automatiquement par PADS4 ne peut pas être utilisé.                                                                                                                                                                                                                                                                                                                                                                     |

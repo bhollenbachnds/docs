@@ -1,0 +1,62 @@
+---
+- title: Fenêtre Surveillance & alertes
+- description: Voyez quels éléments PADS4 surveille sur votre serveur PADS4 ou un
+    Viewer, vérifiez les alertes qu'ils ont déclenchées et voyez qui est
+    notifié.
+---
+
+Dans la fenêtre de surveillance et d'alertes, vous voyez les définitions d'alertes de votre PADS4 Server ou d'un Viewer. Une définition d'alerte définit quel élément PADS4 surveille et qui reçoit une notification en cas de problème. Vous voyez également les alertes déclenchées par PADS4.
+
+Sur le PADS4 Server, vous pouvez également ajouter, modifier et supprimer des définitions d'alertes. Vous choisissez comment les utilisateurs reçoivent une notification, par exemple via une notification Windows, un son d'alarme ou un e-mail.
+
+## Ouvrir la fenêtre de surveillance et d'alertes
+
+<Tabs>
+  <Tab title="Depuis le PADS4 Server">
+    1. Dans le volet de navigation, sélectionnez l'onglet **Server**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Servertab.png" alt="Server tab in the navigation pane of PADS4 Agent" />
+    2. Sélectionnez **Monitoring & alerts**.
+
+    Si votre installation comporte des Sub Servers, la fenêtre affiche toujours les résultats pour l'ensemble de l'installation, quel que soit le serveur sélectionné.
+  </Tab>
+
+  <Tab title="Depuis un Viewer">
+    1. Dans le volet de navigation, sélectionnez l'onglet **Viewer**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Viewertab.png" alt="Viewer tab in the navigation pane of PADS4 Agent" />
+    2. Sélectionnez un Viewer dans la liste.
+    3. Sélectionnez **Monitoring & alerts**.
+
+    PADS4 Agent n'obtient les informations qu'après avoir sélectionné à la fois un Viewer et une catégorie.
+  </Tab>
+</Tabs>
+
+## Fenêtre de surveillance et d'alertes
+
+* Sur le PADS4 Server, la fenêtre affiche toutes les définitions d'alertes du serveur et de tous ses Viewers.
+* Sur un Viewer, la fenêtre affiche uniquement les définitions d'alertes pour ce Viewer.
+
+![Monitoring & alerts window with alert definitions and alerts](/images/digital-signage/windows-applications/agent/monitoring-and-alerts/EN-Agent-Alerts.png)
+
+| Colonne                       | Description                                                                                                                            |
+| :---------------------------- | :------------------------------------------------------------------------------------------------------------------------------------- |
+| **Nom**                       | Le nom que vous avez saisi lors de la création de la définition d'alerte.                                                              |
+| **Description**               | Une description de la définition d'alerte. PADS4 crée cette description.                                                               |
+| **Activé**                    | Indique si PADS4 surveille l'élément actuellement (activé), ou si la surveillance est désactivée pendant un certain temps (désactivé). |
+| **Notifier les utilisateurs** | Les utilisateurs qui reçoivent une notification lorsque PADS4 déclenche une alerte.                                                    |
+| **Alertes**                   | Indique si l'élément surveillé a des alertes non résolues.                                                                             |
+| **Destinations**              | Les destinations que la définition d'alerte surveille.                                                                                 |
+
+### Alertes
+
+Lorsque vous sélectionnez une définition d'alerte qui a déclenché une ou plusieurs alertes, **Alertes** affiche les détails de chaque alerte.
+
+| Colonne         | Description                                                                                                                                                                                                                                               |
+| :-------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Horodatage**  | Quand PADS4 a déclenché l'alerte.                                                                                                                                                                                                                         |
+| **Destination** | Où PADS4 a déclenché l'alerte : le serveur PADS4 ou un Viewer.                                                                                                                                                                                            |
+| **Statut**      | **En attente** si le problème n'est pas encore résolu, ou **Résolu**. Si le système résout le problème lui-même, toutes les alertes pour ce problème obtiennent le statut **Résolu**. Vous pouvez également modifier le statut d'une alerte manuellement. |
+| **Message**     | Informations sur l'alerte. Si le message est **Voir les détails**, sélectionnez **Détails** pour voir l'alerte complète. L'apparence des détails dépend du type d'alerte.                                                                                 |
+
+Pour voir comment l'e-mail d'alerte est structuré, voir [Structure de l'e-mail d'alerte](/digital-signage/windows-applications/agent/monitoring-and-alerts/email-alert-structure).
+
+<Tip>
+  Par défaut, PADS4 supprime les alertes après 4 semaines. Vous pouvez modifier cela dans les paramètres du serveur dans PADS4 System Management.
+</Tip>
