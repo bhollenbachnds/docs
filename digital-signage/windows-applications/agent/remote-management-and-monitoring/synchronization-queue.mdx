@@ -1,79 +1,47 @@
 ---
 title: "Synchronization queue"
-description: "Check the content synchronization status on your PADS4 Server, including clients currently uploading or downloading files and clients waiting in the queue."
+description: "Check the status of content synchronization on your PADS4 Server: which clients are uploading or downloading files now, and which are waiting."
 ---
 
-PADS has built-in features to automatically synchronize content files between your PADS4 Server and all its connected clients. With the synchronization queue functions you can remotely check the actual status of the content synchronization process on your PADS4 Server. You can see progress details of the clients that are currently uploading/downloading content files as well as the clients that are waiting for synchronization.
+PADS4 synchronizes content files between your PADS4 Server and its clients. In the synchronization queue, you see the current status of this process on your PADS4 Server: the clients that are uploading or downloading files now, and the clients that are waiting.
 
- 
+## Open the synchronization queue
 
-#### **To check the synchronization queue of your PADS4 Server**
+1. In the navigation pane, select the **Server** tab.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Servertab.png" alt="Server tab in the navigation pane of PADS4 Agent" />
+2. If your installation has Sub Servers, select the server.
+3. Select **Synchronization Queue**.
 
-1. Click on the **Server** tab in the navigation pane.
+PADS4 Agent gets the information from the PADS4 Server and shows the synchronization queue window.
 
-   ![EN Agent Navigationpane Servertab Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Servertab.png)
-2. Click **Synchronization Queue** in the list of available server information categories.
+## Synchronization queue window
 
-After this the system will automatically retrieve the requested information from the connected PADS4 Server and display the results in the synchronization queue window. If your PADS4 installation includes sub servers then you must first select a server before selecting the information category.
+The window shows the current status of content synchronization. If the window is empty, the content libraries on all computers are up to date, or content synchronization is not turned on.
 
- 
+![Synchronization queue window with clients that are synchronizing](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-SynchronizationQueue.png)
 
-#### **Synchronization queue window**
+The window only shows clients that are synchronizing or waiting. When a client is fully synchronized, it disappears from the list.
 
-If you have enabled content synchronization for your PADS4 installation, then the synchronization queue window shows at a glance what the actual status of the content synchronization process is. If there is no information displayed in the synchronization queue window, this means that the content libraries on all PCs of your installation are up-to-date or that content synchronization has not been enabled.
+| Column | Description |
+| :-- | :-- |
+| **Application** | The client that is synchronizing or waiting: Viewer, Designer, Scheduler, Content Library, or Sub Server. |
+| **Identification** | The unique name of the client: the Viewer name for a Viewer, the server name for a Sub Server, and the name of the signed-in user for other applications. |
+| **Status** | Whether the client is synchronizing or waiting. |
+| **Status Since** | Since when the client has this status. This shows how well synchronization performs for this client. |
+| **Total Progress** | The progress of synchronization for this client, as a percentage of the files that are synchronized. |
+| **Total Changes** | The number of items that must be synchronized. A change is a new file, a renamed file, or a replaced file. |
+| **Direction** | Whether the current file is an upload to the PADS4 Server or a download from it. |
+| **File** | The file in the content library that is synchronizing now. |
+| **File progress** | The progress of synchronization for the current file. |
 
-![EN Agent Synchronization Queue Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-SynchronizationQueue.png)
+## Refresh the information
 
-<Tip>
-  Only clients that are currently synchronizing or waiting for synchronization are included in the overview. As soon as a client has been fully synchronized, it will be removed from the list.
-</Tip>
+By default, the window doesn't refresh automatically. To get the latest information, on the **Home** tab, select **Refresh**, or press **F5**.
 
-**Application**\
-\
-The client application that is synchronizing or waiting to be synchronized. Possible clients are: PADS4 Viewer, PADS4 Designer, PADS4 Scheduler, PADS4 Content Library and PADS4 Sub server.
-
-**Identification**\
-\
-The unique name to identify the client application within the PADS4 system. For PADS4 Viewers this is the Viewer name, for sub servers the Server name and for other applications the user name of the logged on user is displayed.
-
-**Status**\
-The status shows if the client application is currently synchronizing or waiting for synchronization.
-
-**Status Since**\
-\
-The timestamp of the moment since when the client application reached the current status. This gives a good indication about the performance of the synchronization process for this client.
-
-**Total Progress**\
-Shows the progress of the content synchronization for this client as a percentage. This percentage value is based on the number of files that have been synchronized compared to the total number of files that need to be synchronized.
-
-**Total Changes**\
-\
-The total number of items that need to be synchronized. A change can be the addition of a new file, a file rename or the replacement of a file.
-
-**Direction**\
-Indicates whether the file that is currently being synchronized concerns an upload to the PADS4 Server or a download from the PADS4 Server.
-
-**File**\
-The file in the content library that is currently being synchronized.
-
-**File progress**\
-The progress of the synchronization process for the current file.
-
- 
-
-#### **Refreshing**
-
-By default, the information in the synchronization queue window is not automatically refreshed. To get the latest information you need to click **Refresh** on the **Home** menu or press the F5 function key.
-
-Optionally, you can have the information automatically refreshed:
-
-1. Check **Automatic Refresh** on the **Home** menu.
-
-   ![EN Agent Ribbon Synchronization Queue Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-SynchronizationQueue.png)
-2. Select the frequency for refreshing the information.
-
-After this the information in the synchronization queue window will automatically be refreshed with the specified frequency.
+To refresh automatically:
 
 <Warning>
-  When you switch on automatic refreshing you must be aware that this will generate a significant amount of additional network traffic. As a result this may slow down the content synchronization process itself. Therefore it's recommended to only use the automatic refresh functions for a small period of time.
+  Automatic refresh creates a lot of extra network traffic, which can slow down synchronization itself. Only use it for a short time.
 </Warning>
+
+1. On the **Home** tab, select **Automatic Refresh**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-SynchronizationQueue.png" alt="Automatic Refresh option on the Home tab" />
+2. Select how often to refresh.

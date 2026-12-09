@@ -1,57 +1,35 @@
 ---
 title: "Data Server"
-description: "Inspect the Data Providers and Data Vault Providers in use on your PADS4 (Sub) Server, including their settings, performance, and real-time data results."
+description: "Check the data providers and Data Vault Providers in use on your PADS4 Server or Sub Server: their settings, performance, and live data."
 ---
 
-With the Data Server functions, you can inspect the Data Provider settings and real-time data that is delivered by your PADS4 (Sub)Server.
+With the Data Server function, you check the data providers that your PADS4 Server or Sub Server delivers data for. You see the settings, the performance, and the live data of each data provider.
 
- 
+## Open the Data Server
 
-#### **To retrieve Data Server information of your PADS4 (Sub) Server**
+1. In the navigation pane, select the **Server** tab.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Servertab.png" alt="Server tab in the navigation pane of PADS4 Agent" />
+2. If your installation has Sub Servers, select the server.
+3. Select **Data Server**.
 
-1. Click on the **Server** tab in the navigation pane.
+PADS4 Agent gets the information from the PADS4 Server and shows the Data Server window.
 
-   ![EN Agent Navigationpane Servertab Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Servertab.png)
-2. Click **Data Server** in the list of available server information categories.
+## Data Server window
 
-After this, the system will automatically retrieve the requested information from the connected PADS4 Server and display the results in the Data Server window. If your PADS4 installation includes sub-servers, then you must first select a server before selecting the information category.
+![Data Server window with a list of data providers, details, and results](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Dataserver_1196x712.png)
 
- 
+| Area | Description |
+| :-- | :-- |
+| **Data Providers** | All data providers that one or more Viewers use now, and all Data Vault Providers that are active on the selected server. A lock icon in front of the type icon shows a Data Vault Provider. Point to an item to see a tooltip with details. Select an item to see its details and data. |
+| **Data Provider** (right) | The read times, the performance, and the settings of the selected data provider. The settings are read-only. To change them, edit the data provider in the presentation in PADS4 Designer. For a Data Vault Provider, use PADS4 System Management. |
+| **Data Provider Results** (bottom) | The live data of the selected data provider. This is the data that the Data Server sends to all connected Viewers. |
 
-#### **Data Server window**
-
-The Data Server window shows the Data Providers & Data Vault Providers that are in use. This enables you to check the settings, performance, and delivered real-time data of each individual Data Provider.
-
-![EN Agent Dataserver 1196x712 Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Dataserver_1196x712.png)
-
-**Data Providers**
-
-- All defined Data Providers currently used by one or more PADS4 Viewers.
-- All defined Data Vault Providers currently active on the selected PADS4 (Sub) Server. The lock icon in front of the Data Provider type icon indicates that this is a Data Vault Provider.
-
-#### **Data Vault Providers**
-
-You can find more information about using Data Vault Providers in the PADS4 System Management documentation.\
-Data Vault Providers will allow you to specify system-defined Data Providers, which are not editable by Designer Users, and encrypt the data.
-
-If you hover above the item in the list, a tooltip with detailed information appears.
-
-When you select one of the listed Providers, PADS4 shows detailed information in the right area (Data Provider) and the actual data at the bottom.
-
-**Data Provider (right)**\
-Read timestamps, performance details, and configuration settings of the selected Provider. The configuration settings are read-only. To change the configuration settings of a Data Provider, you must adjust the Data Provider in your presentation with the PADS4 Designer application. When the Provider is a Data Vault Provider, use the System Management application instead.
-
-**Data Provider Results (bottom)**\
-The real-time data is delivered by the selected Data Provider. This is the data that PADS4 Data Server distributes to all connected PADS4 Viewers.
-
- 
+_Data Vault Providers_ are system-defined data providers. Designer users can't edit them, and their data is encrypted. See [About Data Vault Providers](/digital-signage/windows-applications/system-management/data-vault-providers/about-data-vault-providers).
 
 <Tip>
-  If your Data Provider uses PADS4 Data Server to collect and deliver real-time data, you can check the delivery of real-time data. To do so, use a combination of the [Data Providers](https://pads4documentation.blob.core.windows.net/agent/Content/Remote%20management%20and%20monitoring/Data%20Providers.htm) window and the Data Server window. In the Data Server window you can check if the real-time data is collected correctly by PADS4 Data Server. In the Data Providers window you can check if the collected data is delivered correctly to your PADS4 Viewer by the Data Server.
+  If a data provider uses the PADS4 Data Server, use this window together with the [Data Providers window](/digital-signage/windows-applications/agent/remote-management-and-monitoring/data-providers) of a Viewer. In the Data Server window, check that the Data Server collects the data correctly. In the Data Providers window, check that the Viewer receives the data correctly.
 </Tip>
 
-<Info>
-  The information of which Viewers are connected to a Data Vault Provider is not available. Only Viewers who have a Data Provider connection to a Data Server are visible.\
-  \
-  If you connect to a PADS4 Server version 4.7 or lower, the GUI will show the older window layout.
-</Info>
+<Note>
+  - PADS4 Agent can't show which Viewers use a Data Vault Provider. It only shows Viewers that are connected to a Data Server through a data provider.
+  - If you connect to a PADS4 Server version 4.7 or earlier, PADS4 Agent shows the older layout of this window.
+</Note>

@@ -1,136 +1,106 @@
 ---
 title: "Viewer connections"
-description: "Check the connection status of your PADS4 Viewers, filter the list, restart, reboot, shut down, or wake viewers via wake-on-LAN, and save their black box."
+description: "Check the connection status of your Viewers, filter the list, restart, reboot, shut down, or wake Viewers with Wake-on-LAN, and save their black box."
 ---
 
-With the viewer connection functions you can remotely check the connection status of your PADS4 Viewers. You can also restart, reboot, or switch Viewers off or on (wake-on-LAN), or save the black box of a Viewer.
+With Viewer connections, you check the connection status of your Viewers. You can also restart, reboot, shut down, or turn on Viewers, and save the black box of a Viewer.
 
- 
+## Open the Viewer connections
 
-#### **To check the connection status of your PADS4 Viewers**
+1. In the navigation pane, select the **Server** tab.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Servertab.png" alt="Server tab in the navigation pane of PADS4 Agent" />
+2. Select **Viewer Connections**.
 
-1. Click on the **Server** tab in the navigation pane.
+PADS4 Agent gets the information from the PADS4 Server and shows the Viewer connections window.
 
-   ![EN Agent Navigationpane Servertab Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Servertab.png)
-2. Click **Viewer Connections** in the list of available server information categories.
+<Note>
+  If your installation has Sub Servers, the window always shows the results for the whole installation, whichever server you selected.
+</Note>
 
-After this, the system will automatically retrieve the requested information from the connected PADS4 Server and display the results in the viewer connections window. If your PADS4 installation includes sub-servers then the viewer connections window will always show the global results of your entire PADS4 installation, no matter what server you have selected.
+## Viewer connections window
 
- 
+The Viewer connections window shows which Viewers work correctly and which ones have lost their network connection.
 
-#### **Viewer connections window**
+![Viewer connections window with a list of Viewers and their status](/images/digital-signage/windows-applications/agent/main-window/EN-Agent-Viewerconnections.png)
 
-In the viewer connections window you can see at a glance which PADS4 Viewers are running fine and which PADS4 Viewers have lost their network connection.
+The icon in front of each Viewer shows its connection status. PADS4 checks both the Viewer and the PADS4 Controller, the background process that runs tasks on the Viewer. If only the Controller is disconnected, the Viewer shows a warning icon instead of an error icon.
 
-![EN Agent Viewerconnections Pn](/images/digital-signage/windows-applications/agent/main-window/EN-Agent-Viewerconnections.png)
+| Column | Description |
+| :-- | :-- |
+| **Viewer** | The unique name of the Viewer in the PADS4 system. |
+| **Description** | Extra information about the Viewer, if someone entered it. |
+| **Viewer Status** | The status of the Viewer application. See [Disconnected Viewers](#disconnected-viewers). |
+| **IP Address** | The IP address of the Viewer. |
+| **Connected Since** | Since when the Viewer has a working connection with the PADS4 Server. |
+| **Disconnected Since** | Since when the Viewer has no connection with the PADS4 Server. If this column is empty, the Viewer never connected since the server started. |
+| **License** | The license assigned to the Viewer. A Viewer can only connect with a valid license. You assign licenses in PADS4 System Management. |
+| **Controller Status** | The status of the PADS4 Controller process. |
+| **MAC Address** | The unique MAC address of the Viewer. |
+
+When you select a Viewer, the bottom of the window shows more details about it.
+
+### Disconnected Viewers
+
+When the Viewer Status is disconnected, the Viewer has no network connection with the PADS4 Server. It doesn't receive updates of scheduled presentations or content. The Viewer stores scheduled presentations locally, so they may still play correctly. A Viewer can run offline for a maximum of one week.
+
+The Viewer Status and the Controller Status together tell you what still works:
+
+| Viewer Status | Controller Status | Result |
+| :-- | :-- | :-- |
+| Connected | Disconnected | The Viewer may still work correctly, but you can't reach it with PADS4 Agent. |
+| Disconnected | Connected | The Viewer doesn't work correctly, but you can still use most PADS4 Agent functions on it. |
+
+## Show and filter Viewers
+
+Use the filter to show only the Viewers that match a search, to find a Viewer quickly.
+
+1. In the drop-down list (**None** by default), select **Viewer** or **HTML Viewer**.
+2. Enter part of a name or address in the text box. PADS4 searches the **Viewer**, **Description**, **IP Address**, and **MAC Address** columns.
+3. (Optional) Select the case-sensitive option.
+
+PADS4 Agent hides all Viewers that don't match.
+
+## Restart, reboot, shut down, or wake Viewers
+
+| Action | Result |
+| :-- | :-- |
+| **Restart Viewer** | Restarts only the Viewer application on the Viewer computer. |
+| **Reboot** | Restarts the whole Viewer computer. |
+| **Shut down** | Turns off the Viewer computer. |
+| **Wake-on-LAN** | Turns on the Viewer computer. This only works if the computer supports Wake-on-LAN and the feature is turned on. |
 
 <Tip>
-  For each listed PADS4 Viewer the icon in front of the icon reflects its connection status. To determine the connection status of a PADS4 Viewer the system looks at the status of both PADS4 Viewer and PADS4 Controller (=the background process for performing certain tasks). If only PADS4 Controller is disconnected you will get a warning icon instead of an error icon.
+  You can also run these actions as [scheduled tasks](/digital-signage/windows-applications/agent/remote-management-and-monitoring/scheduled-tasks). If you use your displays only during the day, turn the Viewers off at the end of the day and on again in the morning. This saves energy and makes your displays last longer.
 </Tip>
 
-**Viewer**\
-The unique name that identifies the PADS4 Viewer within the PADS4 system.
+### Restart a Viewer
 
-**Description**\
-The descriptive string that may have been specified to give additional information about the viewer.
+1. In the Viewer connections window, select the Viewer. To select more Viewers, hold down **Ctrl** or **Shift** while you select them. You can also right-click a Viewer.
+2. On the **Home** tab, select **Restart Viewer**.
+3. Select **Yes** to confirm.
 
-**Viewer Status**\
-The status of the PADS4 Viewer application. If the status is 'disconnected', then the viewer has no network connection with the PADS4 Server and will not be able to receive any updates about scheduled presentations or content. Previously scheduled presentations have been locally cached by PADS4 Viewer and may still run correctly. PADS4 Viewers can run offline for a maximum period of one week.
+### Reboot or shut down a Viewer
 
-**IP Address**\
-The IP Address of the Viewer.
+1. In the Viewer connections window, select one or more Viewers.
+2. On the **Home** tab, select **Reboot** or **Shut down**.
+3. Select **Yes** to confirm.
 
-**Connected Since**\
-The timestamp of the moment since when the viewer has had a working connection with PADS4 Server.
+If the Viewer receives the command, a message tells you that the Viewer computer shuts down in 10 seconds. You lose the connection with the Viewer until it starts again.
 
-**Disconnected Since**\
-The timestamp of the moment since when the viewer has lost its connection with PADS4 Server. If no timestamp is displayed, this means that the viewer was never connected successfully to PADS4 Server since the server was started.
+### Turn on a Viewer with Wake-on-LAN
 
-**License**\
-The license that has been assigned to this viewer. Viewers can only successfully connect to PADS4 Server when they have a valid license. Licenses can be assigned with the PADS4 System Management application.
+1. In the Viewer connections window, select one or more Viewers.
+2. On the **Home** tab, select **Wake-on-LAN**.
 
-**Controller Status**\
-The status of the PADS4 Controller process.
+The [tasks window](/digital-signage/windows-applications/agent/main-window/tasks) shows whether the PADS4 Server sent the Wake-on-LAN signal. This doesn't mean that the Viewer received it. When the Viewer is on, its **Viewer Status** and **Controller Status** change to connected.
 
-**MAC Address**\
-The unique MAC address of the Viewer.
+## Save the black box of a Viewer
 
-<Tip>
-  If the controller status is 'disconnected' while the viewer status is 'connected', PADS4 Viewer may still work correctly. However, you are unable to access the viewer via PADS4 Agent. Conversely, if the Controller Status is 'connected' while the Viewer Status is 'disconnected', PADS4 Viewer will not work correctly. However, you can still use most PADS4 Agent functions to access the viewer.
-</Tip>
+Save the [black box](/digital-signage/windows-applications/agent/main-window/navigation-pane#black-boxes) of a Viewer to analyze or compare it later, without a connection.
 
-When you select a viewer item in the viewer connections window then additional detailed information about this viewer is displayed at the bottom of the window.
-
- 
-
-#### **View**
-
-Possibility to show Viewers or Desktop Viewers. The filter operates on both views.
-
- 
-
-#### **Filter**
-
-You can filter Viewers to show one or more Viewers based on a search criteria. This could be a fast way to find a certain Viewer.
-
-Use the **dropdown (None)** to select Viewer or HTML Viewer.
-
-Secondly, you can search for a Viewer by **specifying a substring in the textbox** and if needed **case sensitive**.\
-PADS4 will **search in the Viewer, Description, IP Address and MAC Address columns** if this contains the substring. A substring is a sequence of characters that PADS4 searches for in the whole line of text.\
-All items that do not match the criteria will be hidden.
-
- 
-
-#### **Restart Viewer, reboot, shut down and wake-on-LAN**
-
-From the viewer connections window you can remotely restart, reboot or switch on/off a PADS4 Viewer. A Viewer restart only restarts the Viewer process that's running on the Viewer PC. A reboot results in a full restart of the Viewer PC. A shut down completely switches off the Viewer PC. Viewer PCs can only be remotely switched on again when the Viewer PC has built-in support for wake-on-LAN and this feature has been enabled.
+1. In the Viewer connections window, select the Viewer.
+2. On the **Home** tab, select **Save Black Box**.
+3. Enter a **File name**, and select **Save**.
 
 <Tip>
-  Restart, reboot, shut down and wake-on-LAN tasks can also be performed as scheduled tasks. If you only use your displays during daytime, it's recommended to have your Viewers automatically switch off at the end of the day and on again in the morning. This extends the lifetime of your displays and saves energy.
-</Tip>
-
- 
-
-#### **To restart a viewer**
-
-1. Click the viewer item in the viewer connections window to select it. (or right-click the viewer item to use the context menu)\
-   Optionally you can select multiple items by pressing and holding down the [Ctrl] or [Shift] key while clicking viewer items.
-2. Click **Restart Viewer** on the **Home** menu.
-3. Click **Yes** to confirm that you want to restart the viewer process.
-
- 
-
-#### **To reboot or shut down a viewer**
-
-1. Click the viewer item in the viewer connections window to select it.\
-   Optionally you can select multiple items by pressing and holding down the [Ctrl] or [Shift] key while clicking viewer items.
-2. Click **Reboot** or **Shut down** on the **Home** menu.
-3. Click **Yes** to confirm that you want to reboot or shut down the viewer.
-
-If the viewer successfully receives the reboot or shut down command, you are informed that the Viewer PC will shut down in 10 seconds. As a result you will (temporarily) lose the connection.
-
- 
-
-#### **To switch on a viewer via wake-on-LAN**
-
-1. Click the viewer item in the viewer connections window to select it.\
-   Optionally you can select multiple items by pressing and holding down the [Ctrl] or [Shift] key while clicking viewer items.
-2. Click **Wake-on-LAN** on the **Home** menu.
-
-In the tasks window you can see if PADS4 Server successfully sent the wake-on-LAN signal. This does NOT automatically mean that the viewer successfully received it. If the viewer has been successfully switched on you normally will see its Viewer status and Controller status in the viewer connections window being updated to 'connected'.
-
- 
-
-#### **Saving the black box of a viewer**
-
-To save the [black box](https://pads4documentation.blob.core.windows.net/agent/Content/Main%20Window/Navigation%20pane.htm) of your Viewer for analyzing or comparing it offline at a later moment:
-
-1. Click the viewer item in the viewer connections window to select it.
-2. Click **Save Black Box** on the **Home** menu.
-3. Enter a **File name** and click **Save** to save the information.
-
-After this, the black box file will be saved on your computer.
-
-<Tip>
-  Each PADS4 Viewer automatically creates a so-called black box in which valuable information about PADS4 is stored. This includes system information and various logs. When you encounter a problem with a PADS4 Viewer, the black box is the ideal source of information to analyze the situation and trace the problem. So, when you contact support for a problem with a PADS4 Viewer it's suggested always to send the black box file.
+  When you contact support about a problem with a Viewer, always send the black box file.
 </Tip>

@@ -1,30 +1,32 @@
 ---
 title: "User connections"
-description: "See which PADS4 applications each user is logged into and for how long, and force close a connection on one or all applications from PADS4 Agent."
+description: "See which PADS4 applications each user is signed in to and for how long, and close the connection of a user from PADS4 Agent."
 ---
 
-With the User connection functions you can remotely check for all Users in the PADS4 System which applications they are logged into and optionally force a close connection on one or all applications.
+With user connections, you see which PADS4 applications each user is signed in to. You can also close the connection of a user to one application or to all applications.
 
- 
+## Open the user connections
 
-#### **To check the connection status of your PADS4 users**
+1. In the navigation pane, select the **Server** tab.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Servertab.png" alt="Server tab in the navigation pane of PADS4 Agent" />
+2. Select **User Connections**.
 
-1. Click on the **Server** tab in the navigation pane.
+PADS4 Agent gets the information from the PADS4 Server and shows the user connections window.
 
-   ![EN Agent Navigationpane Servertab Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Servertab.png)
-2. Click **User Connections** in the list of available server information categories.
+<Note>
+  If your installation has Sub Servers, the window always shows the results for the whole installation, whichever server you selected.
+</Note>
 
-After this the system will automatically retrieve the requested information from the connected PADS4 Server and display the results in the user connections window. If your PADS4 installation includes sub servers then the user connections window will always show the global results of your entire PADS4 installation, no matter what server you have selected.
+## User connections window
 
- 
+![User connections window with users and the time they are signed in to each application](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Userconnections.png)
 
-#### **User connections window**
+The first column shows the users. The other columns show the PADS4 applications. Each cell shows how long the user is signed in to that application. To see more details, point to the time.
 
-In the user connections window you can see at a glance which User is logged into which PADS4 application and for how long.
+## Close a user connection
 
-![EN Agent Userconnections Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Userconnections.png)
+- **To close one connection**: select the time in the cell of that application. Then, in the **Manage** group of the ribbon bar, select **Close Connection**.
+- **To close all connections of a user**: select the user name in the first column. Then, in the **Manage** group of the ribbon bar, select **Close Connection**.
 
-- The First column shows the Users, the next columns contain the PADS4 Applications. The times displayed show how long the User is logged on for a certain application. If you hover above the time with the mouse cursor, a pop-up with more detailed information is shown.
-- If you want to (force) close a connection, click the time in the cell that you want to close. Then click **Close Connection** in the Manage group of the ribbon bar at the top.
-- If you want to (force) close all connections, click the username in the User cell that you want to close. Then click **Close Connection** in the Manage group of the ribbon bar at the top.
-- If you want to only show the Users that have 1 or more open connections, select the **Connected** option in the ribbon bar Show group.
+## Show only connected users
+
+In the **Show** group of the ribbon bar, select **Connected**. The window then only shows users with one or more open connections.

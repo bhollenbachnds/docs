@@ -1,91 +1,58 @@
 ---
 title: "Viewer settings"
-description: "View the program settings of a PADS4 Viewer in PADS4 Agent, switch between views, and edit the program settings of one or more PADS4 Viewers remotely."
+description: "See the program settings of a Viewer in PADS4 Agent, compare them across Viewers, and change the settings of one or more Viewers remotely."
 ---
 
-With the viewer settings functions you can view or modify the program settings of one or more PADS4 Viewers.
+With Viewer settings, you see the program settings of a Viewer and check remotely that they are correct. You can also compare settings across Viewers, and change the settings of one or more Viewers.
 
- 
+## Open the Viewer settings
 
-#### **To view the program settings of a PADS4 Viewer**
+1. In the navigation pane, select the **Viewer** tab.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Viewertab.png" alt="Viewer tab in the navigation pane of PADS4 Agent" />
+2. Select a Viewer in the list.
+3. Select **Viewer settings**.
 
-1. Click on the **Viewer** tab in the navigation pane.
+PADS4 Agent gets the settings from the Viewer through the PADS4 Server. It only gets the settings after you select both a Viewer and a category.
 
-   ![EN Agent Navigationpane Viewertab Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Viewertab.png)
-2. Select a Viewer from the list of available destinations.
-3. Click **Viewer settings** in the list of available viewer information categories.
+![Viewer settings window with the program settings of one Viewer](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-ViewerSettings.png)
 
-After this, the system will automatically connect to the connected PADS4 Server to retrieve the requested information from the selected Viewer. It then displays the results in the viewer settings window.
+## Switch between one Viewer and multiple Viewers
+
+On the **Home** tab of the ribbon bar, select one of these buttons:
+
+| Button | Shows |
+| :-- | :-- |
+| <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-ViewerSettings-OneViewer.png" alt="One Viewer button" /> | The settings of the Viewer that you selected in the navigation pane. This is the default view. |
+| <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-ViewerSettings-MultiViewer.png" alt="Multiple Viewers button" /> **Multiple Viewers** | The settings of all Viewers in one table, to compare them. |
+
+In the **Multiple Viewers** view, the Viewer that you selected in the navigation pane is the reference. Its settings are green. Settings of other Viewers that are different from the reference are red.
+
+<Note>
+  The **Multiple Viewers** view only includes connected Viewers. You can't see the settings of a Viewer that is not connected to your PADS4 Server.
+</Note>
+
+## Change the settings of one Viewer
 
 <Warning>
-  The PADS4 application will only be able to start retrieving the requested viewer information when you have selected <u>both</u> a Viewer and a Category in the navigation pane.
+  If you change the server connection settings, the Viewer can lose its connection with the PADS4 Server. You then can't reach the Viewer with PADS4 Agent anymore.
 </Warning>
 
- 
+1. On the **Home** tab, select **Edit**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-EditSettings.png" alt="Edit button on the Home tab" />
+2. Change one or more settings.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-ViewerSettings-MultiViewersettings.png" alt="Viewer settings dialog" />
+3. Select **OK**.
 
-#### **Viewer settings window**
+If you change the identification settings, PADS4 renames the Viewer. The Viewer keeps all its other settings, for example its Viewer group memberships, its license, and its scheduled presentations.
 
-The viewer settings window shows the program settings of a PADS4 Viewer. This enables you to check remotely if the settings of a PADS4 Viewer have been set correctly.
+## Change the settings of multiple Viewers
 
-![EN Agent Viewer Settings Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-ViewerSettings.png)
+1. Open the Viewer settings of the Viewer that you want to use as the reference. See [Open the Viewer settings](#open-the-viewer-settings).
+2. On the **Home** tab, select **Multiple Viewers**.
+3. Select the checkboxes of the Viewers that you want to change.
+4. On the **Home** tab, select **Edit**.
+5. Select the checkbox of each section that you want to apply to all selected Viewers. (Optional) Change the settings in that section.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-ViewerSettings.png" alt="Settings dialog for multiple Viewers with a checkbox per section" />
+6. Select **OK**.
 
- 
+PADS4 Agent applies the settings of the selected sections to all selected Viewers.
 
-#### **Views**
-
-To change the view of the viewer settings window, click one of the following buttons on the **Home** menu of the ribbon bar:
-
-
-
-- ![EN Agent Ribbon Viewer Settings One Viewer Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-ViewerSettings-OneViewer.png)
-- (Default view) Shows the program settings of the Viewer that has been selected in the navigation pane.
-
-- ![EN Agent Ribbon Viewer Settings Multi Viewer Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-ViewerSettings-MultiViewer.png)
-- Shows the program settings of all Viewers in your installation in one table view.
-
-  This view is typically used to compare the program settings of multiple viewers. In this comparison, the Viewer that has been selected in the navigation pane is used as a reference point. The settings of this Viewer are marked with a green color. All program settings of other Viewers that differ from the settings of this Viewer are marked with a red color.
-
-  <Note>
-    Only viewers that have the status 'Connected' are included in the view. The program settings of Viewers that are not connected to your PADS4 Server can not be viewed.
-  </Note>
-
-#### **Editing the program settings of a PADS4 Viewer**
-
-To remotely adjust the program settings of a PADS4 Viewer:
-
-1. Click **Edit** on the **Home** menu.
-
-   ![EN Agent Ribbon Edit Settings Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-EditSettings.png)
-2. Change one or more program settings.
-
-   ![EN Agent Viewer Settings Multi Viewersettings Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-ViewerSettings-MultiViewersettings.png)
-3. Click **OK** to save the adjusted settings and close the settings window.
-
-When you change the viewer identification settings of a PADS4 Viewer, the viewer will be renamed to the new viewer name. All its existing settings, like viewer group memberships, assigned license, and scheduled presentations, will remain intact.
-
-When you change the server connection settings of a PADS4 Viewer, the viewer may lose its connection with your PADS4 Server. As a result, you might no longer be able to access the viewer via PADS4 Agent.
-
- 
-
-#### **Editing the program settings of multiple PADS4 Viewers**
-
-To remotely adjust the program settings of multiple PADS4 Viewers:
-
-1. Follow the procedure as described above to view the program settings of the PADS4 Viewer you want to take as a reference point.
-2. Click **Multiple Viewers** on the **Home** menu to switch to the view showing the program settings of all your PADS4 Viewers.
-
-   ![EN Agent Ribbon Viewer Settings Multi Viewer Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-ViewerSettings-MultiViewer.png)
-3. Select the Viewers for which you want to change the program settings by clicking the check boxes in front of the listed items.
-4. Click **Edit** on the **Home** menu.
-
-   ![EN Agent Ribbon Edit Settings Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-EditSettings.png)
-5. Select the check box of each section whose program settings you want to update for all selected PADS4 Viewers. Optionally, change the program settings in the section.
-
-   ![EN Agent Ribbon Viewer Settings Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-ViewerSettings.png)
-
-   <Tip>
-     Some sections (like the Identification section) don't have a check box. This means that the program settings in this section cannot be updated for multiple PADS4 Viewers in a single action. If you want to adjust one of these program settings, you have to change it for each viewer individually.
-   </Tip>
-6. Click **OK** to save the adjusted settings and close the settings window.
-
-After this, all adjustments will be updated for all selected PADS4 Viewers.
+<Note>
+  Some sections have no checkbox, for example **Identification**. You can't change these settings for more than one Viewer at a time. Change them for each Viewer separately.
+</Note>

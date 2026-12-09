@@ -1,87 +1,59 @@
 ---
 title: "Monitoring & alerts window"
-description: "View the monitored items and generated alerts of your PADS4 Server or PADS4 Viewer, and choose how you want to be notified when an alert is generated."
+description: "See which items PADS4 monitors on your PADS4 Server or a Viewer, check the alerts they raised, and see who is notified."
 ---
 
-In the monitoring & alerts window you can view your defined alerts of your PADS4 Server or PADS4 Viewer, which determines the items of your system that will be monitored. In addition
+In the monitoring & alerts window, you see the alert definitions of your PADS4 Server or of a Viewer. An alert definition sets which item PADS4 monitors and who gets a notification when there is a problem. You also see the alerts that PADS4 raised.
 
-With the monitoring & alerts functions you can view the defined items to monitor and generated alerts of your PADS4 Server or PADS4 Viewer. On your server alert definitions can be added, edited or removed. You can decide yourself how you like to be notified in case of an alert: via a Windows system tray notification, by an alarm sound, through an E-mail or one of the other possible ways.
+On the PADS4 Server, you can also add, change, and delete alert definitions. You choose how users get a notification, for example with a Windows notification, an alarm sound, or an email.
 
- 
+## Open the monitoring & alerts window
 
-#### **To view the alerts of your PADS4 Server**
+<Tabs>
+  <Tab title="From the PADS4 Server">
+    1. In the navigation pane, select the **Server** tab.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Servertab.png" alt="Server tab in the navigation pane of PADS4 Agent" />
+    2. Select **Monitoring & alerts**.
 
-1. Click the **Server** tab in the navigation pane.
+    If your installation has Sub Servers, the window always shows the results for the whole installation, whichever server you selected.
+  </Tab>
+  <Tab title="From a Viewer">
+    1. In the navigation pane, select the **Viewer** tab.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Viewertab.png" alt="Viewer tab in the navigation pane of PADS4 Agent" />
+    2. Select a Viewer in the list.
+    3. Select **Monitoring & alerts**.
 
-   ![EN Agent Navigationpane Servertab Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Servertab.png)
-2. Click **Monitoring & alerts** in the list of available server information categories.
+    PADS4 Agent only gets the information after you select both a Viewer and a category.
+  </Tab>
+</Tabs>
 
-After this, the application automatically retrieves the requested information from the connected PADS4 Server and displays the results in the monitoring & alerts window. If your PADS4 installation includes sub servers, the monitoring & alerts window always shows the global results of your entire PADS4 installation. This applies no matter what server you have selected.
+## Monitoring & alerts window
 
- 
+- On the PADS4 Server, the window shows all alert definitions of the server and of all its Viewers.
+- On a Viewer, the window only shows the alert definitions for that Viewer.
 
-#### **To view the alerts of a PADS4 Viewer**
+![Monitoring & alerts window with alert definitions and alerts](/images/digital-signage/windows-applications/agent/monitoring-and-alerts/EN-Agent-Alerts.png)
 
-1. Click the **Viewer** tab in the navigation pane.
+| Column | Description |
+| :-- | :-- |
+| **Name** | The name that you entered when you created the alert definition. |
+| **Description** | A description of the alert definition. PADS4 creates this description. |
+| **Enabled** | Whether PADS4 monitors the item now (enabled), or monitoring is turned off for some time (disabled). |
+| **Notify Users** | The users who get a notification when PADS4 raises an alert. |
+| **Alerts** | Whether the monitored item has alerts that are not resolved. |
+| **Destinations** | The destinations that the alert definition monitors. |
 
-   ![EN Agent Navigationpane Viewertab Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Viewertab.png)
-2. Select a Viewer from the list of available destinations.
-3. Click **Monitoring & alerts** in the list of available viewer information categories.
+### Alerts
 
-After this, the application automatically connects to the connected PADS4 Server to retrieve the requested information from the selected Viewer and displays the results in the monitoring & alerts window.
+When you select an alert definition that raised one or more alerts, **Alerts** shows the details of each alert.
 
-<Warning>
-  The PADS4 application will only be able to start retrieving the requested viewer information when you have selected <u>both</u> a Viewer and a Category in the navigation pane.
-</Warning>
+| Column | Description |
+| :-- | :-- |
+| **Time Stamp** | When PADS4 raised the alert. |
+| **Destination** | Where PADS4 raised the alert: the PADS4 Server or a Viewer. |
+| **Status** | **Pending** if the problem is not solved yet, or **Resolved**. If the system solves the problem itself, all alerts for that problem get the status **Resolved**. You can also change the status of an alert manually. |
+| **Message** | Information about the alert. If the message is **See details**, select **Details** to see the full alert. How the details look depends on the kind of alert. |
 
- 
-
-#### **Monitoring & alerts window**
-
-The monitoring & alerts window shows all alert definitions for your PADS4 Server or PADS4 Viewer. This enables you to check which items are monitored and inspect the alerts that have been generated.
-
-![EN Agent Alerts Pn](/images/digital-signage/windows-applications/agent/monitoring-and-alerts/EN-Agent-Alerts.png)
-
-In the monitoring & alerts window of your PADS4 server all alerts of both your server and all its viewers are displayed. In the monitoring & alerts window of a PADS4 Viewer only the alerts that are applicable to this viewer are shown.
-
-**Name**\
-The descriptive name you entered when creating the alert.
-
-**Description**\
-System-defined description of the defined alert.
-
-**Enabled**\
-Shows if the item is currently monitored (enabled) or if the monitoring process has been temporarily switched off (disabled).
-
-**Notify Users**\
-Shows the users that will be notified when an alert is raised.
-
-**Alerts**\
-Shows if there are any unresolved alerts related to the monitored item.
-
-**Destinations**\
-Shows all destinations that are monitored by the defined alert.
-
- 
-
-#### **Alerts**
-
-If you select an alert definition in the top pane of the monitoring & alerts window that has generated at least one alert, then the **Alerts** show details about the generated alert.
-
-**Time Stamp**\
-The date and time of the moment that the alert was generated.
-
-**Destination**\
-The destination where the alert was generated. This can be the server of your system or a viewer.
-
-**Status**\
-Indicates if the alert is pending (which means waiting for a solution) or resolved. If a problem is automatically resolved by the system itself, then all generated alerts for this problem will get the status 'resolved'. It's also possible to manually change the status of a generated alert.
-
-**Message**\
-Shows information about the generated alert.\
-If the message is 'See details' then you can click the Details button to check the details of the generated alert. The way the details are shown depends on the kind of alert.\
-[Click here](https://pads4documentation.blob.core.windows.net/agent/Content/Remote%20management%20and%20monitoring/Monitoring%20&%20alerts/Email%20Alert%20structure.htm) to find out how the Email message sent is structured.
+To see how the alert email is built up, see [Email alert structure](/digital-signage/windows-applications/agent/monitoring-and-alerts/email-alert-structure).
 
 <Tip>
-  By default, generated alerts are automatically removed after 4 weeks. This option can be adjusted by changing the server settings of your PADS4 installation via the PADS4 System Management application.
+  By default, PADS4 removes alerts after 4 weeks. You change this in the server settings in PADS4 System Management.
 </Tip>
