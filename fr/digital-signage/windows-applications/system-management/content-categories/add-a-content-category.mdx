@@ -1,0 +1,63 @@
+---
+- title: Ajouter une catégorie de contenu
+- description: Créez une catégorie de contenu dans PADS4 System Management qui
+    filtre les dossiers et les fichiers téléchargés par les Viewers, avec des
+    chemins de dossiers et des filtres de noms de fichiers.
+---
+
+Une catégorie de contenu sélectionne une partie de la bibliothèque de contenu avec une ou plusieurs *références de bibliothèque de contenu*. Chaque référence filtre un dossier, éventuellement avec ses sous-dossiers, et éventuellement uniquement les fichiers correspondant à un filtre de nom de fichier. Les catégories de contenu fonctionnent uniquement avec les Viewers.
+
+## Ajouter la catégorie de contenu
+
+<Steps>
+  <Step title="Ouvrir la fenêtre des catégories de contenu">
+    Dans le panneau de navigation, sélectionnez **Content Categories**.
+  </Step>
+
+  <Step title="Démarrer une nouvelle catégorie de contenu">
+    Dans l'onglet **Home**, sélectionnez **New Content Category**.
+    La fenêtre **New Content Category** s'ouvre.
+  </Step>
+
+  <Step title="Saisir les paramètres généraux">
+    Dans l'onglet **General**, entrez un **Name** unique et, éventuellement, une **Description**.
+  </Step>
+
+  <Step title="Ajouter une référence de bibliothèque de contenu">
+    Sélectionnez **Add...**.
+    La fenêtre **New Content Library Reference** s'ouvre.
+  </Step>
+
+  <Step title="Définir le filtre">
+    Entrez les paramètres du filtre. Voir [Content library reference settings](#content-library-reference-settings).
+  </Step>
+
+  <Step title="Enregistrer la référence">
+    Sélectionnez **OK**.
+
+    Pour filtrer d'autres dossiers ou fichiers, répétez les trois dernières étapes.
+  </Step>
+
+  <Step title="Enregistrer la catégorie de contenu">
+    Sélectionnez **OK**.
+  </Step>
+</Steps>
+
+## Paramètres de référence de la bibliothèque de contenu
+
+| Paramètre                     | Description                                                                                                                                                                                                                                     |
+| :---------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Dossier**                   | Le chemin du dossier dans la bibliothèque de contenu, relatif au dossier racine. Pour choisir un dossier existant, sélectionnez **Parcourir...**. Si vous laissez ce champ vide, PADS4 utilise le dossier racine de la bibliothèque de contenu. |
+| **Filtre de nom de fichier**  | Un masque de fichier avec des caractères génériques Windows. Séparez plusieurs masques par un point-virgule. Voir les exemples ci-dessous.                                                                                                      |
+| **Inclure les sous-dossiers** | Filtre également tous les sous-dossiers du dossier.                                                                                                                                                                                             |
+
+**Exemples de filtres de nom de fichier**
+
+| Filtre                           | Sélectionne                                                                                                          |
+| :------------------------------- | :------------------------------------------------------------------------------------------------------------------- |
+| `*.avi`                          | Tous les fichiers AVI.                                                                                               |
+| `*office*.padsx;*management.jpg` | Tous les fichiers PADSX avec `office` dans le nom, et tous les fichiers JPG dont le nom se termine par `management`. |
+
+## Étapes suivantes
+
+[Ajouter une autorisation de contenu](/fr/digital-signage/windows-applications/system-management/permissions/add-a-content-permission) qui utilise la catégorie de contenu.

@@ -1,0 +1,39 @@
+---
+- title: Connexions serveur
+- description: Vérifiez l'état de connexion du serveur principal, des
+    sous-serveurs et des serveurs de sauvegarde de votre installation PADS4
+    depuis PADS4 Agent.
+---
+
+Si votre installation comporte des sous-serveurs ou des serveurs de sauvegarde en plus du serveur principal, vous pouvez vérifier l'état de connexion de tous les serveurs PADS4. Si votre installation ne comporte qu'un seul serveur, cette fonction n'est pas disponible.
+
+## Fenêtre des connexions serveur
+
+La fenêtre des connexions serveur indique quels serveurs PADS4 fonctionnent correctement et lesquels ont perdu la connexion avec le serveur principal.
+
+![Server connections window with the main server and Sub Servers](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-ServerConnections.png)
+
+L'icône devant chaque serveur indique son état de connexion.
+
+<Note>
+  Si vous êtes connecté à un sous-serveur qui ne peut pas atteindre le serveur principal, ce sous-serveur affiche une icône d'avertissement. Les autres serveurs affichent une icône d'erreur. Cela ne signifie pas toujours qu'ils ne fonctionnent pas : votre sous-serveur ne peut pas déterminer leur état.
+</Note>
+
+| Colonne               | Description                                                                                                                                                                        |
+| :-------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Serveur**           | Le nom unique du serveur PADS4 dans le système PADS4.                                                                                                                              |
+| **Rôle**              | Le rôle du serveur : **Serveur principal**, **Sous-serveur**, ou **Serveur de sauvegarde**. Chaque installation possède exactement un serveur principal.                           |
+| **Statut**            | Le statut du serveur. Voir [Serveurs déconnectés](#disconnected-servers).                                                                                                          |
+| **Connecté depuis**   | Depuis quand le serveur dispose d'une connexion fonctionnelle avec le serveur principal.                                                                                           |
+| **Déconnecté depuis** | Depuis quand le serveur n'a plus de connexion avec le serveur principal. Si cette colonne est vide, le serveur ne s'est jamais connecté au serveur principal depuis son démarrage. |
+| **Licence**           | La licence attribuée au serveur. Un serveur ne peut se connecter au serveur principal qu'avec une licence valide. Vous attribuez les licences dans PADS4 System Management.        |
+
+Lorsque vous sélectionnez un serveur, le bas de la fenêtre affiche plus de détails, par exemple l' **adresse IP** du serveur.
+
+## Serveurs déconnectés
+
+Lorsque le statut est déconnecté, le serveur n'a très probablement pas de connexion réseau avec son serveur parent. Il ne reçoit pas les mises à jour des présentations planifiées ou du contenu. Le serveur conserve les informations reçues précédemment, il peut donc continuer à fonctionner correctement.
+
+<Warning>
+  Un serveur PADS4 peut fonctionner hors ligne pendant une semaine au maximum. Durant cette semaine, il doit se reconnecter au serveur principal, directement ou via un autre serveur.
+</Warning>

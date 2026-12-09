@@ -1,0 +1,48 @@
+---
+- title: À propos des permissions
+- description: Découvrez comment les permissions dans PADS4 System Management
+    contrôlent ce à quoi les utilisateurs et les Viewers peuvent accéder, et
+    comment vous les attribuez via des groupes d'utilisateurs et des groupes de
+    Viewers.
+---
+
+Les autorisations contrôlent ce à quoi les utilisateurs et les Viewers peuvent accéder dans PADS4. Vous créez des autorisations dans System Management, puis vous les attribuez à des groupes d'utilisateurs ou des groupes de Viewers. Une autorisation n'a aucun effet tant qu'elle n'est pas attribuée.
+
+## Types d'autorisations
+
+| Type        | Ce à quoi il donne accès                                                                                                                                                                                    | Attribuer à        |
+| :---------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------- |
+| **Contenu** | Parties de la bibliothèque de contenu PADS4, définies avec des catégories de contenu. Utilisez-la pour donner aux Viewers un accès limité au contenu.                                                       | Groupes de Viewers |
+| **FIDS**    | Check-in et Gate dans PADS4 FIDS, pour des codes de compagnies aériennes sélectionnés uniquement. Utilisez-le pour limiter les rôles utilisateurs aux compagnies aériennes pour lesquelles ils travaillent. | Rôles utilisateurs |
+
+{/* TODO: Access, Data and LDAP access permissions are not documented yet. Confirm that the FIDS permission is a separate type in the Permissions window. */}
+
+## Fonctionnement des permissions
+
+* Les permissions de contenu s'appliquent uniquement aux Viewers. Dans la permission de contenu, vous sélectionnez les destinations auxquelles elle s'applique. Elle filtre le contenu que ces Viewers téléchargent.
+* Si un groupe possède plusieurs permissions, ses membres obtiennent les permissions combinées : le niveau d'accès le plus élevé que l'une d'elles accorde.
+* PADS4 dispose de deux permissions définies par le système que vous ne pouvez pas modifier ni supprimer : **Administrator Access**, qui donne accès à toutes les applications, et **Users**, qui donne accès aux applications destinées aux utilisateurs, telles que Designer et Scheduler.
+
+<Warning>
+  Les Viewers n'héritent pas des permissions des groupes de Viewers de niveau supérieur. Un Viewer peut être membre de plusieurs groupes, ce qui peut entraîner des permissions conflictuelles. Attribuez la permission au groupe dont le Viewer est directement membre.
+</Warning>
+
+## Gérer les permissions
+
+<CardGroup cols={2}>
+  <Card title="Fenêtre Permissions" href="/fr/digital-signage/windows-applications/system-management/permissions/permissions-window">
+    Consultez toutes les permissions de votre installation.
+  </Card>
+
+  <Card title="Ajouter une permission de contenu" href="/fr/digital-signage/windows-applications/system-management/permissions/add-a-content-permission">
+    Limiter l'accès à des parties de la bibliothèque de contenu.
+  </Card>
+
+  <Card title="Ajouter une permission FIDS" href="/fr/digital-signage/windows-applications/system-management/permissions/add-a-fids-permission">
+    Limiter les rôles utilisateurs à des codes de compagnies aériennes sélectionnés.
+  </Card>
+
+  <Card title="Modifier ou supprimer une permission" href="/fr/digital-signage/windows-applications/system-management/permissions/edit-a-permission">
+    Modifier ou supprimer une permission.
+  </Card>
+</CardGroup>
