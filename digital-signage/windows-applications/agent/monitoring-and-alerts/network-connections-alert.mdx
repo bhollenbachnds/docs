@@ -1,0 +1,39 @@
+---
+title: "Network connections alert"
+description: "Add an alert that notifies users when a Sub Server or a Viewer loses its network connection to your PADS4 Server."
+---
+
+With a network connections alert, you monitor the Sub Servers and Viewers of your PADS4 system. If a Sub Server or Viewer loses its network connection, PADS4 raises an alert.
+
+## Add a network connections alert
+
+1. Start the alert wizard, as described in [Manage alerts](/digital-signage/windows-applications/agent/monitoring-and-alerts/managing-alerts#add-an-alert).
+2. Select **Network connections** as the item to monitor, and select **Next**. 
+3. If your system has more than one PADS4 Server, select the servers that monitor the network connections, and select **Next**.
+4. Select the destinations for which you want to monitor the network connections.
+
+   | Option | Description |
+   | :-- | :-- |
+   | **All destinations** | PADS4 monitors all destinations. If you add destinations later, PADS4 includes them automatically. |
+   | **Manual** | Select the Viewers and HTML Viewers that you want to monitor. If you select a Viewer group, PADS4 monitors all Viewers in that group. |
+   | **None** | PADS4 monitors no destinations. Use this option if you only want to monitor Sub Servers. |
+
+   The PADS4 Servers that you selected in the previous step monitor the network connections of these destinations.
+5. If your system has more than one PADS4 Server, select the Sub Servers for which you want to monitor the network connections. 
+
+   | Option | Description |
+   | :-- | :-- |
+   | **All servers** | PADS4 monitors all Sub Servers. If you add Sub Servers later, PADS4 includes them automatically. |
+   | **Manual** | Select the Sub Servers that you want to monitor. |
+   | **None** | PADS4 monitors no Sub Servers. Use this option if you only want to monitor the destinations from the previous step. |
+6. Set the options for the network connection, and select **Next**. 
+
+   | Option | Description |
+   | :-- | :-- |
+   | **Timeout** | A delay before PADS4 raises the alert. Use it to avoid alerts about short network failures. |
+   | **Select a Period** | The period in which PADS4 raises alerts. Use it, for example, to avoid email alerts outside working hours. |
+
+   <Tip>
+     You can use the timeout to escalate a problem. For example, create one alert that notifies person A after 5 minutes, and a second alert that notifies person B if the problem still exists after 30 minutes.
+   </Tip>
+7. Finish the wizard, as described in [Manage alerts](/digital-signage/windows-applications/agent/monitoring-and-alerts/managing-alerts#add-an-alert).
