@@ -1,0 +1,56 @@
+---
+- title: À propos des paramètres globaux du Viewer
+- description: "Découvrez quels paramètres s'appliquent à tous les Viewers de
+    votre installation PADS4 : le code PIN, le temps d'inactivité de la fenêtre
+    des paramètres, l'intervalle de mise à jour NTP et le serveur proxy."
+---
+
+Les paramètres globaux du Viewer s'appliquent à tous les Viewers de votre installation PADS4. Utilisez-les pour protéger les paramètres du Viewer sur l'appareil contre les modifications par le public, pour définir la fréquence à laquelle les Viewers mettent à jour leur heure, et pour connecter les Viewers via un serveur proxy.
+
+## La fenêtre des paramètres globaux du Viewer
+
+Pour ouvrir la fenêtre **Global Viewer Settings**, sélectionnez **Global Viewer Settings** dans le volet de navigation. PADS4 récupère les paramètres depuis le serveur PADS4 connecté et les affiche dans la fenêtre.
+
+{/* SCREENSHOT: Global Viewer Settings window */}
+
+## Paramètres
+
+### Code PIN
+
+| Paramètre                             | Description                                                                                                                                                                                                      |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Protéger PADS4 Viewer avec un PIN** | Sélectionnez cette option pour demander un code PIN avant l'ouverture des paramètres du Viewer sur l'appareil Viewer. Cela empêche le public de modifier les paramètres du Viewer avec un clavier ou une souris. |
+| **Code PIN**                          | Le code PIN à 4 chiffres qu'un utilisateur doit saisir pour ouvrir les paramètres du Viewer.                                                                                                                     |
+
+### Fermeture automatique de la fenêtre des paramètres du Viewer
+
+| Paramètre                                                     | Description                                                                                                                                                                                                            |
+| ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Fermer automatiquement en l'absence d'interaction pendant** | Sélectionnez cette option pour fermer la fenêtre des paramètres du Viewer lorsque personne ne l'utilise. Cela garantit que la fenêtre des paramètres ne reste pas à l'écran lorsqu'un utilisateur oublie de la fermer. |
+| **Temps d'inactivité**                                        | Le temps sans interaction après lequel la fenêtre se ferme, en heures, minutes et secondes (`hh:mm:ss`). La valeur par défaut est `00:00:30`.                                                                          |
+
+### NTP
+
+| Paramètre                     | Description                                                                                                                                                                      |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Intervalle de mise à jour** | La fréquence à laquelle les Viewers mettent à jour leur heure via NTP (Network Time Protocol), en heures, minutes et secondes (`hh:mm:ss`). La valeur par défaut est `02:00:00`. |
+
+### Serveur proxy
+
+Utilisez ces paramètres lorsque vos Viewers doivent se connecter au réseau via un serveur proxy.
+
+| Paramètre                     | Description                                                                                |
+| ----------------------------- | ------------------------------------------------------------------------------------------ |
+| **Utiliser un serveur proxy** | Sélectionnez cette option pour permettre aux Viewers de se connecter via un serveur proxy. |
+| **Serveur**                   | Le nom ou l'adresse réseau du serveur proxy.                                               |
+| **Numéro de port**            | Le port du serveur proxy. La valeur par défaut est `80`.                                   |
+| **Identifiant utilisateur**   | Le nom d'utilisateur, si le serveur proxy nécessite une connexion.                         |
+| **Mot de passe**              | Le mot de passe de cet utilisateur.                                                        |
+
+Pour vérifier la connexion au serveur proxy, sélectionnez **Test**.
+
+Pour modifier ces paramètres, voir [Edit Global Viewer Settings](/fr/digital-signage/windows-applications/system-management/global-viewer-settings/edit-global-viewer-settings).
+
+<Note>
+  Les paramètres globaux du Viewer s'appliquent à tous les Viewers. Pour modifier les paramètres d'un seul Viewer ou d'une sélection de Viewers, utilisez [Viewer settings](/fr/digital-signage/windows-applications/agent/remote-management-and-monitoring/viewer-settings) dans PADS4 Agent.
+</Note>

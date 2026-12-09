@@ -1,0 +1,59 @@
+---
+- title: Journal de synchronisation
+- description: Consultez le journal de synchronisation du contenu d'un Viewer ou
+    d'un fichier black box dans PADS4 Agent, et effacez ou sauvegardez le
+    journal.
+---
+
+Le journal de synchronisation affiche les messages de synchronisation du contenu sur un Viewer, ou les messages stockés dans un fichier black box. Vous pouvez également effacer le journal d'un Viewer, ou le sauvegarder avec les autres informations de la black box.
+
+## Ouvrir le journal de synchronisation
+
+<Tabs>
+  <Tab title="Depuis un Viewer">
+    1. Dans le volet de navigation, sélectionnez l'onglet **Viewer**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Viewertab.png" alt="Viewer tab in the navigation pane of PADS4 Agent" />
+    2. Sélectionnez un Viewer dans la liste.
+    3. Sélectionnez **Synchronization log**.
+
+    PADS4 Agent obtient le journal du Viewer via le PADS4 Server. Il ne récupère le journal qu'après que vous ayez sélectionné à la fois un Viewer et une catégorie.
+  </Tab>
+
+  <Tab title="Depuis un fichier black box">
+    1. Assurez-vous d'avoir [ajouté le fichier black box](/fr/digital-signage/windows-applications/agent/main-window/navigation-pane#add-a-black-box-file).
+    2. Dans le volet de navigation, sélectionnez l'onglet **Black Box**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Blackboxtab.png" alt="Black Box tab in the navigation pane of PADS4 Agent" />
+    3. Sélectionnez la black box dans la liste.
+    4. Sélectionnez **Synchronization log**.
+  </Tab>
+</Tabs>
+
+## Fenêtre du journal de synchronisation
+
+La fenêtre affiche tous les messages de synchronisation du contenu sur l'ordinateur Viewer. Utilisez-la pour vérifier quand la synchronisation a eu lieu et quels éléments elle a synchronisés.
+
+![Synchronization log window with time stamps, messages, and file sizes](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Synchronizationlog.png)
+
+| Colonne        | Description                                                                                                                                                                    |
+| :------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Horodatage** | La date et l'heure du message.                                                                                                                                                 |
+| **Message**    | Le message enregistré. Une session de synchronisation commence généralement par `Requesting new synchronization session` et se termine par `Synchronization session finished`. |
+| **Taille**     | La taille du fichier, lorsque la synchronisation ajoute un nouveau fichier à la bibliothèque de contenu.                                                                       |
+
+## Effacer le journal de synchronisation
+
+Effacez le journal pour recommencer la journalisation depuis un journal vide.
+
+1. Dans l'onglet **Home**, sélectionnez **Clear Log**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-ClearLog.png" alt="Clear Log button on the Home tab" />
+2. Sélectionnez **Yes** pour confirmer.
+
+PADS4 Agent supprime tous les messages du journal de synchronisation sur l'ordinateur Viewer.
+
+## Sauvegarder le journal de synchronisation
+
+Vous sauvegardez le journal de synchronisation dans le cadre de la [black box](/fr/digital-signage/windows-applications/agent/main-window/navigation-pane#black-boxes) du Viewer.
+
+1. Dans l'onglet **Home**, sélectionnez **Save Black Box**.
+2. Saisissez un **Nom de fichier**, et sélectionnez **Save**.
+
+<Tip>
+  Lorsque vous contactez le support concernant un problème avec un Viewer, envoyez toujours le fichier black box.
+</Tip>

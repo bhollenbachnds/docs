@@ -1,0 +1,80 @@
+---
+- title: À propos des serveurs
+- description: Découvrez le Main Server, les Sub Servers et les Backup Servers
+    dans une installation PADS4, ainsi que la façon de les gérer et de gérer
+    leurs licences dans PADS4 System Management.
+---
+
+Dans la **Servers** fenêtre, vous gérez tous les serveurs de votre installation PADS4. Vous ajoutez des Sub Servers et des Backup Servers, attribuez des licences de serveur et définissez le comportement des e-mails et du journal des événements de chaque serveur.
+
+## Rôles des serveurs
+
+Chaque installation PADS4 possède un PADS4 Server : le Main Server. Pour les installations plus importantes, par exemple avec plusieurs sites, vous pouvez ajouter des Sub Servers et des Backup Servers.
+
+| Rôle              | Description                                                                                                                                                                                                                                                                 |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Main Server**   | Le serveur central de l'installation. Il stocke toutes les informations, gère les licences et distribue les plannings, les fichiers de contenu et les données en temps réel. Chaque installation possède exactement un Main Server.                                         |
+| **Sub Server**    | Se réplique depuis le Main Server ou depuis un autre Sub Server. Un Sub Server dessert une partie des Viewers, généralement les Viewers d'un même emplacement. Cela réduit la charge sur le Main Server et le trafic réseau. Vous pouvez imbriquer des Sub Servers.         |
+| **Backup Server** | Se réplique depuis un serveur parent (le Main Server ou un Sub Server). Si le serveur parent tombe en panne, le Backup Server prend en charge son rôle pour les Viewers. Un Backup Server utilise les autorisations de son serveur parent. Vous ne pouvez pas les modifier. |
+
+<Warning>
+  Pendant que le serveur parent est hors ligne, vous ne pouvez pas effectuer de mises à jour. Un Backup Server maintient uniquement le fonctionnement des Viewers.
+</Warning>
+
+Pour plus d'informations sur la façon dont les données se répliquent entre les serveurs, voir [Install a PADS4 Sub Server](/fr/install-pads4/install-pads4-server/How-to-install-PADS4-Sub-Server).
+
+## La fenêtre Servers
+
+Pour ouvrir la **Servers** fenêtre, sélectionnez **Servers** dans le volet de navigation.
+
+La fenêtre affiche toujours tous les serveurs de l'installation. Peu importe le serveur auquel vous êtes connecté.
+
+| Colonne                  | Description                                                                                |
+| ------------------------ | ------------------------------------------------------------------------------------------ |
+| **Nom**                  | Le nom unique du serveur. Un nouveau serveur reçoit par défaut le nom de l'ordinateur.     |
+| **Description**          | Une description facultative du serveur.                                                    |
+| **Rôle**                 | Le rôle du serveur : **Main Server**, **Sub Server** ou **Backup Server**.                 |
+| **Licence**              | La licence attribuée au serveur. PADS4 attribue automatiquement la licence du Main Server. |
+| **Statut de la licence** | Le statut de la licence. Voir [Statut de la licence](#license-status).                     |
+
+{/* SCREENSHOT: Servers window with a Main Server, a Sub Server and a Backup Server */}
+
+<Warning>
+  Chaque serveur de votre installation doit figurer dans cette liste et disposer d'une licence valide. Un Sub Server ou un Backup Server sans licence ne fonctionne pas. Si un serveur est manquant, ajoutez-le vous-même.
+</Warning>
+
+<Note>
+  La **Servers** fenêtre n'est pas la même que la fenêtre des paramètres du serveur. La **Servers** fenêtre affiche tous les serveurs et vous l'utilisez principalement pour attribuer des licences. La fenêtre des paramètres du serveur affiche les paramètres détaillés du serveur auquel vous êtes connecté.
+</Note>
+
+## Statut de la licence
+
+| Statut                | Description                                                                                                                                       |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Aucune licence**    | Le serveur n'a pas de licence. Il ne fonctionne pas correctement.                                                                                 |
+| **Licence attribuée** | Le serveur dispose d'une licence, mais celle-ci n'est pas encore active. La licence devient active lorsque le serveur se connecte au Main Server. |
+| **Licence activée**   | La licence est attribuée et active. Elle reste active tant que le matériel du PC serveur ne change pas.                                           |
+
+<Note>
+  Si le matériel du PC serveur change, vous devez attribuer à nouveau la licence.
+</Note>
+
+## Gérer les serveurs
+
+<CardGroup cols={2}>
+  <Card title="Ajouter un Sub Server" icon="plus" href="/fr/digital-signage/windows-applications/system-management/servers/add-a-sub-server">
+    Ajoutez un Sub Server pour un emplacement et attribuez une licence.
+  </Card>
+
+  <Card title="Ajouter un Backup Server" icon="server" href="/fr/digital-signage/windows-applications/system-management/servers/add-a-backup-server">
+    Ajoutez un Backup Server qui prend le relais lorsque son serveur parent tombe en panne.
+  </Card>
+
+  <Card title="Modifier un serveur" icon="pen" href="/fr/digital-signage/windows-applications/system-management/servers/edit-a-server">
+    Modifiez le nom, la licence, les paramètres d'e-mail, d'alerte et de journal d'un serveur.
+  </Card>
+
+  <Card title="Supprimer un serveur" icon="trash" href="/fr/digital-signage/windows-applications/system-management/servers/remove-a-server">
+    Supprimez un Sub Server ou un Backup Server.
+  </Card>
+</CardGroup>

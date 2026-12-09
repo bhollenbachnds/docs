@@ -1,0 +1,108 @@
+---
+- title: Connexions Viewer
+- description: Vérifiez l'état de connexion de vos Viewers, filtrez la liste,
+    redémarrez, redémarrez le système, éteignez ou réveillez les Viewers avec
+    Wake-on-LAN, et enregistrez leur boîte noire.
+---
+
+Avec les connexions Viewer, vous vérifiez l'état de connexion de vos Viewers. Vous pouvez également redémarrer, relancer, éteindre ou allumer des Viewers, et sauvegarder la boîte noire d'un Viewer.
+
+## Ouvrir les connexions Viewer
+
+1. Dans le volet de navigation, sélectionnez l'onglet **Server**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Servertab.png" alt="Server tab in the navigation pane of PADS4 Agent" />
+2. Sélectionnez **Viewer Connections**.
+
+PADS4 Agent obtient les informations du PADS4 Server et affiche la fenêtre des connexions Viewer.
+
+<Note>
+  Si votre installation dispose de Sub Servers, la fenêtre affiche toujours les résultats pour l'ensemble de l'installation, quel que soit le serveur que vous avez sélectionné.
+</Note>
+
+## Fenêtre des connexions Viewer
+
+La fenêtre des connexions Viewer indique quels Viewers fonctionnent correctement et lesquels ont perdu leur connexion réseau.
+
+![Viewer connections window with a list of Viewers and their status](/images/digital-signage/windows-applications/agent/main-window/EN-Agent-Viewerconnections.png)
+
+L'icône devant chaque Viewer indique son état de connexion. PADS4 vérifie à la fois le Viewer et le PADS4 Controller, le processus en arrière-plan qui exécute des tâches sur le Viewer. Si seul le Controller est déconnecté, le Viewer affiche une icône d'avertissement au lieu d'une icône d'erreur.
+
+| Colonne                | Description                                                                                                                                                      |
+| :--------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Viewer**             | Le nom unique du Viewer dans le système PADS4.                                                                                                                   |
+| **Description**        | Informations supplémentaires sur le Viewer, si quelqu'un les a saisies.                                                                                          |
+| **Viewer Status**      | Le statut de l'application Viewer. Voir [Disconnected Viewers](#disconnected-viewers).                                                                           |
+| **Adresse IP**         | L'adresse IP du Viewer.                                                                                                                                          |
+| **Connected Since**    | Depuis quand le Viewer dispose d'une connexion fonctionnelle avec le PADS4 Server.                                                                               |
+| **Disconnected Since** | Depuis quand le Viewer n'a plus de connexion avec le PADS4 Server. Si cette colonne est vide, le Viewer ne s'est jamais connecté depuis le démarrage du serveur. |
+| **Licence**            | La licence attribuée au Viewer. Un Viewer ne peut se connecter qu'avec une licence valide. Vous attribuez les licences dans PADS4 System Management.             |
+| **Controller Status**  | Le statut du processus PADS4 Controller.                                                                                                                         |
+| **Adresse MAC**        | L'adresse MAC unique du Viewer.                                                                                                                                  |
+
+Lorsque vous sélectionnez un Viewer, le bas de la fenêtre affiche plus de détails à son sujet.
+
+### Disconnected Viewers
+
+Lorsque le Viewer Status est déconnecté, le Viewer n'a pas de connexion réseau avec le PADS4 Server. Il ne reçoit pas les mises à jour des présentations planifiées ni du contenu. Le Viewer stocke les présentations planifiées localement, elles peuvent donc encore être lues correctement. Un Viewer peut fonctionner hors ligne pendant une semaine maximum.
+
+Le Viewer Status et le Controller Status indiquent ensemble ce qui fonctionne encore :
+
+| Viewer Status | Controller Status | Résultat                                                                                                                           |
+| :------------ | :---------------- | :--------------------------------------------------------------------------------------------------------------------------------- |
+| Connected     | Disconnected      | Le Viewer peut encore fonctionner correctement, mais vous ne pouvez pas l'atteindre avec PADS4 Agent.                              |
+| Disconnected  | Connected         | Le Viewer ne fonctionne pas correctement, mais vous pouvez toujours utiliser la plupart des fonctions de PADS4 Agent sur celui-ci. |
+
+## Afficher et filtrer les Viewers
+
+Utilisez le filtre pour afficher uniquement les Viewers correspondant à une recherche, afin de trouver rapidement un Viewer.
+
+1. Dans la liste déroulante (**None** par défaut), sélectionnez **Viewer** ou **HTML Viewer**.
+2. Saisissez une partie d'un nom ou d'une adresse dans la zone de texte. PADS4 recherche dans les colonnes **Viewer**, **Description**, **IP Address** et **MAC Address**.
+3. (Facultatif) Sélectionnez l'option sensible à la casse.
+
+PADS4 Agent masque tous les Viewers qui ne correspondent pas.
+
+## Redémarrer, redémarrer le système, éteindre ou réveiller les Viewers
+
+| Action             | Résultat                                                                                                                                |
+| :----------------- | :-------------------------------------------------------------------------------------------------------------------------------------- |
+| **Restart Viewer** | Redémarre uniquement l'application Viewer sur l'ordinateur Viewer.                                                                      |
+| **Reboot**         | Redémarre l'ensemble de l'ordinateur Viewer.                                                                                            |
+| **Shut down**      | Éteint l'ordinateur Viewer.                                                                                                             |
+| **Wake-on-LAN**    | Allume l'ordinateur Viewer. Cela ne fonctionne que si l'ordinateur prend en charge le Wake-on-LAN et que la fonctionnalité est activée. |
+
+<Tip>
+  Vous pouvez également exécuter ces actions en tant que [tâches planifiées](/fr/digital-signage/windows-applications/agent/remote-management-and-monitoring/scheduled-tasks). Si vous utilisez vos écrans uniquement pendant la journée, éteignez les Viewers en fin de journée et rallumez-les le matin. Cela économise de l'énergie et prolonge la durée de vie de vos écrans.
+</Tip>
+
+### Redémarrer un Viewer
+
+1. Dans la fenêtre des connexions Viewer, sélectionnez le Viewer. Pour sélectionner plusieurs Viewers, maintenez la touche **Ctrl** ou **Shift** enfoncée pendant la sélection. Vous pouvez également faire un clic droit sur un Viewer.
+2. Dans l'onglet **Home**, sélectionnez **Restart Viewer**.
+3. Sélectionnez **Yes** pour confirmer.
+
+### Redémarrer le système ou éteindre un Viewer
+
+1. Dans la fenêtre des connexions Viewer, sélectionnez un ou plusieurs Viewers.
+2. Dans l'onglet **Home**, sélectionnez **Reboot** ou **Shut down**.
+3. Sélectionnez **Yes** pour confirmer.
+
+Si le Viewer reçoit la commande, un message vous indique que l'ordinateur Viewer s'éteint dans 10 secondes. Vous perdez la connexion avec le Viewer jusqu'à ce qu'il redémarre.
+
+### Allumer un Viewer avec Wake-on-LAN
+
+1. Dans la fenêtre des connexions Viewer, sélectionnez un ou plusieurs Viewers.
+2. Dans l'onglet **Home**, sélectionnez **Wake-on-LAN**.
+
+La [fenêtre des tâches](/fr/digital-signage/windows-applications/agent/main-window/tasks) indique si le PADS4 Server a envoyé le signal Wake-on-LAN. Cela ne signifie pas que le Viewer l'a reçu. Lorsque le Viewer est allumé, son **Viewer Status** et son **Controller Status** passent à connecté.
+
+## Enregistrer la boîte noire d'un Viewer
+
+Enregistrez la [boîte noire](/fr/digital-signage/windows-applications/agent/main-window/navigation-pane#black-boxes) d'un Viewer pour l'analyser ou la comparer ultérieurement, sans connexion.
+
+1. Dans la fenêtre des connexions Viewer, sélectionnez le Viewer.
+2. Dans l'onglet **Home**, sélectionnez **Save Black Box**.
+3. Saisissez un **Nom de fichier**, puis sélectionnez **Save**.
+
+<Tip>
+  Lorsque vous contactez le support concernant un problème avec un Viewer, envoyez toujours le fichier de boîte noire.
+</Tip>

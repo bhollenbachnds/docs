@@ -1,0 +1,96 @@
+---
+- title: PADS4 software
+- description: Consultez les versions des fichiers PADS4 sur votre PADS4 Server,
+    un Viewer ou un fichier black box, et mettez à jour le PADS4 software à
+    distance.
+---
+
+Avec la fonction logicielle PADS4, vous pouvez voir les versions des fichiers PADS4 sur votre serveur PADS4, sur un Viewer, ou dans un fichier boîte noire. Vous pouvez également mettre à jour le logiciel PADS4 sur votre serveur PADS4 ou sur un Viewer à distance.
+
+## Ouvrir les informations sur le logiciel PADS4
+
+<Tabs>
+  <Tab title="Depuis le serveur PADS4">
+    1. Dans le volet de navigation, sélectionnez l'onglet **Serveur**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Servertab.png" alt="Server tab in the navigation pane of PADS4 Agent" />
+    2. Si votre installation comporte des sous-serveurs, sélectionnez le serveur.
+    3. Sélectionnez **Logiciel PADS**.
+  </Tab>
+
+  <Tab title="Depuis un Viewer">
+    1. Dans le volet de navigation, sélectionnez l'onglet **Viewer**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Viewertab.png" alt="Viewer tab in the navigation pane of PADS4 Agent" />
+    2. Sélectionnez un Viewer dans la liste.
+    3. Sélectionnez **PADS software**.
+
+    PADS4 Agent n'obtient les informations qu'après avoir sélectionné un Viewer et une catégorie.
+  </Tab>
+
+  <Tab title="À partir d'un fichier black box">
+    1. Assurez-vous que vous avez [ajouté le fichier black box](/fr/digital-signage/windows-applications/agent/main-window/navigation-pane#add-a-black-box-file).
+    2. Dans le volet de navigation, sélectionnez l'onglet **Black Box**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Blackboxtab.png" alt="Black Box tab in the navigation pane of PADS4 Agent" />
+    3. Sélectionnez le black box dans la liste.
+    4. Sélectionnez **PADS software**.
+  </Tab>
+</Tabs>
+
+## Fenêtre PADS4 software
+
+La fenêtre affiche les versions du PADS4 software et de tous les fichiers associés. Utilisez-la pour vérifier que la bonne version est installée.
+
+![PADS4 software window with the installed PADS4 files and their versions](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-PADS4Software.png)
+
+Le haut de la fenêtre affiche le **Numéro de version** et la **Date** du PADS4 software installé.
+
+| Colonne                   | Description                                                   |
+| :------------------------ | :------------------------------------------------------------ |
+| **Nom du fichier**        | Le nom du fichier dans le dossier PADS4 dans `Program Files`. |
+| **Version**               | Le numéro de version du fichier.                              |
+| **Taille**                | La taille du fichier.                                         |
+| **Créé**                  | Quand le fichier a été installé pour la première fois.        |
+| **Dernière modification** | Quand le fichier a été mis à jour pour la dernière fois.      |
+
+## Avant la mise à jour
+
+<Warning>
+  La mise à jour fonctionne différemment pour le PADS4 Server et pour un Viewer :
+
+  * **PADS4 Server** : vérifie en ligne s'il existe une nouvelle version du PADS4 software.
+  * **Viewer** : vérifie uniquement auprès du PADS4 Server s'il existe une nouvelle version. Un Viewer ne trouve une nouvelle version qu'après que le PADS4 Server l'a téléchargée.
+</Warning>
+
+* PADS4 ne propose que la dernière version couverte par votre contrat logiciel. Par exemple, si votre contrat couvre les mises à jour jusqu'à une certaine date, PADS4 ignore les versions publiées après cette date. Pour obtenir ces versions, renouvelez votre contrat.
+* Mettez d'abord à jour le PADS4 Server, puis les Viewers. Utilisez la même version du PADS4 software sur tous les ordinateurs de votre installation.
+* Vous pouvez télécharger une mise à jour maintenant et l'installer plus tard, à un moment plus opportun.
+
+<Tip>
+  Vous pouvez également mettre à jour le PADS4 software en tant que [tâche planifiée](/fr/digital-signage/windows-applications/agent/remote-management-and-monitoring/scheduled-tasks). Ainsi, le téléchargement et l'installation des mises à jour sont entièrement automatiques.
+</Tip>
+
+## Mettre à jour le PADS4 software sur le PADS4 Server
+
+1. Assurez-vous que la fenêtre PADS4 software affiche votre PADS4 Server. L'onglet de la fenêtre affiche `PADS Software: Server`.
+2. Dans l'onglet **Home**, sélectionnez **Update**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-Updatesoftware.png" alt="Update button on the Home tab" />
+3. Sélectionnez l'**Action**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Updateserversoftware.png" alt="Update dialog for the PADS4 Server" />
+
+   | Action                          | Ce qui se passe                                                                                                                                                                                                       |
+   | :------------------------------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+   | **Download Update**             | Le PADS4 Server vérifie en ligne s'il existe une nouvelle version. S'il en existe une, le serveur la télécharge et la stocke localement.                                                                              |
+   | **Install Downloaded Update**   | Le PADS4 Server recherche une mise à jour téléchargée précédemment et l'installe. Si nécessaire, le serveur redémarre après l'installation. Vous pouvez perdre la connexion avec le serveur pendant un court instant. |
+   | **Download and Install Update** | Le PADS4 Server effectue les deux actions.                                                                                                                                                                            |
+4. Sélectionnez **Update**.
+
+Pour voir le résultat, consultez la [fenêtre des tâches](/fr/digital-signage/windows-applications/agent/main-window/tasks).
+
+## Mettre à jour le PADS4 software sur un Viewer
+
+1. Assurez-vous que la fenêtre PADS4 software affiche le Viewer. L'onglet de la fenêtre affiche le nom du Viewer.
+2. Dans l'onglet **Home**, sélectionnez **Update**.
+3. Sélectionnez l'**Action**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Updateviewersoftware.png" alt="Update dialog for a Viewer" />
+
+   | Action                          | Ce qui se passe                                                                                                                                                                                                                                       |
+   | :------------------------------ | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+   | **Download Update**             | Le Viewer vérifie auprès du PADS4 Server s'il existe une nouvelle version. S'il en existe une, le Viewer la télécharge et la stocke localement.                                                                                                       |
+   | **Install Downloaded Update**   | Le Viewer recherche une mise à jour téléchargée précédemment et l'installe. Pour redémarrer le Viewer après l'installation, sélectionnez **Reboot after installing update**. Vous pouvez perdre la connexion avec le Viewer pendant un court instant. |
+   | **Download and Install Update** | Le Viewer effectue les deux actions.                                                                                                                                                                                                                  |
+4. Sélectionnez **Update**.
+
+Pour voir le résultat, consultez la [fenêtre des tâches](/fr/digital-signage/windows-applications/agent/main-window/tasks).
