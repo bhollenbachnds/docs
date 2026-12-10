@@ -1,188 +1,173 @@
-Ce guide fournit des instructions étape par étape pour **l'installation et la configuration de PADS4 Viewer** sur les appareils **LG WebOS6**.
+---
+title: "LG WebOS 6"
+description: "Installez et configurez le PADS4 HTML5 Viewer sur les écrans d'affichage LG WebOS 6 : réinitialisation d'usine, configuration de l'URL du SI Server et exigences de firmware."
+---
 
-***
+Ce guide fournit des instructions pas à pas pour **installer et configurer le PADS4 Viewer** sur les appareils **LG WebOS6**.
 
-## **1. Première utilisation**
+## **1. Première utilisation** {#1-first-time-use}
 
-Avant l'installation, assurez-vous que le **PADS4 Server est configuré correctement**.
+Avant l'installation, assurez-vous que le **PADS4 Server est installé et correctement configuré**.
 
-<Note> Ce guide est spécifique à **WebOS6**. Si l'**Assistant de configuration** ne démarre pas automatiquement, réinitialisez l'appareil comme décrit dans **1.2 Réinitialisation de l'appareil**.</Note>
+<Note>
+   Ce guide est spécifique à **WebOS6**. Si l'**assistant de configuration** ne démarre pas automatiquement, réinitialisez l'appareil comme décrit dans **1.2 Réinitialiser l'appareil**.
+</Note>
 
-***
+---
 
-### **1.1 Configuration de l'appareil**
+### **1.1 Configurer l'appareil** {#1-1-configuring-the-device}
 
-Aucune modification n'est nécessaire avant d'installer **PADS4 Viewer**. Passez directement à l'**Installation**.
+Aucune modification n'est nécessaire avant d'installer le **PADS4 Viewer**. Passez directement à l'**installation**.
 
-***
+---
 
-### **1.2 Réinitialisation de l'appareil**
+### **1.2 Réinitialiser l'appareil** {#1-2-resetting-the-device}
 
-Si l'appareil a été utilisé précédemment, effectuez une **réinitialisation d'usine** pour effacer le stockage et éviter les conflits logiciels.
+Si l'appareil a déjà été utilisé, effectuez une **réinitialisation d'usine** pour vider le stockage et éviter les conflits logiciels.
 
 <Steps>
-  <Step title="Première étape">
-    Appuyez sur le **bouton Paramètres** *(icône d'engrenage sur la télécommande)*.
+  <Step title="Étape 1">
+    Appuyez sur le **bouton Settings** _(icône d'engrenage sur la télécommande)_.
   </Step>
-
-  <Step title="Deuxième étape">
+  <Step title="Étape 2">
     Sélectionnez **Admin**.
   </Step>
-
-  <Step title="Troisième étape">
+  <Step title="Étape 3">
     Sélectionnez **Turn On**.
   </Step>
-
-  <Step title="Quatrième étape">
-    Entrez le **code PIN** par défaut : `000000`.
+  <Step title="Étape 4">
+    Saisissez le **code PIN** par défaut : `000000`.
   </Step>
-
-  <Step title="Cinquième étape">
-    Confirmez pour **démarrer la réinitialisation d'usine**.
+  <Step title="Étape 5">
+    Confirmez pour **lancer la réinitialisation d'usine**.
   </Step>
 </Steps>
 
-Après la réinitialisation, l'**écran d'accueil** apparaîtra. Suivez les étapes dans **1.1 Configuration de l'appareil**.
+Après la réinitialisation, l'**écran d'accueil** s'affiche. Suivez les étapes de **1.1 Configurer l'appareil**.
 
-***
+---
 
-## **2. Installation de PADS4 Viewer**
+## **2. Installer le PADS4 Viewer** {#2-installing-pads4-viewer}
 
-Suivez ces étapes pour installer **PADS4 Viewer** sur **LG WebOS6**.
+Suivez ces étapes pour installer le **PADS4 Viewer** sur **LG WebOS6**.
 
-#### **Étapes d'installation**
+#### **Étapes d'installation** {#installation-steps}
 
 <Steps>
-  <Step title="Première étape">
+  <Step title="Étape 1">
     Appuyez sur le bouton **Power On**.
   </Step>
-
-  <Step title="Deuxième étape">
-    Appuyez sur le **bouton Paramètres** *(icône d'engrenage sur la télécommande)*.
+  <Step title="Étape 2">
+    Appuyez sur le **bouton Settings** _(icône d'engrenage sur la télécommande)_.
   </Step>
-
-  <Step title="Troisième étape">
+  <Step title="Étape 3">
     Sélectionnez **EZ Settings**.
   </Step>
-
-  <Step title="Quatrième étape">
+  <Step title="Étape 4">
     Sélectionnez **SI Server Settings** dans le menu de droite et appuyez sur **OK**.
   </Step>
-
-  <Step title="Cinquième étape">
-    Réglez **Fully Qualified Domain Name** sur **ON**.
+  <Step title="Étape 5">
+    Définissez **Fully Qualified Domain Name** sur **ON**.
   </Step>
+  <Step title="Étape 6">
+    Définissez l'**URL** du **PADS4 Server** :
 
-  <Step title="Sixième étape">
-    Définissez l'**URL** pour le **PADS4 Server** :
-
-    * **HTTP:** `http://<server>/pads4/apps/lg.zip`
-    * **HTTPS:** `https://<server>/pads4/apps/lg.zip` *(connexion sécurisée utilisant HTTPS)*
-    * Remplacez `<server>` par l'**adresse IP ou le nom de domaine** du **PADS4 Server**.
+    - L'emplacement du serveur a ce format : `http(s)://<server>/<domain>/apps/lg.zip`. Remplacez `<server>` par l'adresse IP ou le nom d'hôte de votre PADS4 Server. Remplacez `<domain>` par votre domaine PADS4. Le domaine par défaut est `PADS4`.
   </Step>
-
-  <Step title="Septième étape">
-    Réglez **Application Launch Mode** sur **Local**.
+  <Step title="Étape 7">
+    Définissez **Application Launch Mode** sur **Local**.
   </Step>
-
-  <Step title="Huitième étape">
-    Réglez **Installation Type** à **ZIP**.
+  <Step title="Étape 8">
+    Définissez **Installation Type** sur **ZIP**.
   </Step>
-
-  <Step title="Étape Neuf">
+  <Step title="Étape 9">
     Sélectionnez **Local Application Upgrade → Remote**.
   </Step>
-
-  <Step title="Étape Dix">
-    Sélectionnez **Confirm** pour démarrer la mise à niveau.
+  <Step title="Étape 10">
+    Sélectionnez **Confirm** pour lancer la mise à niveau.
   </Step>
-
-  <Step title="Étape Onze">
-    Après le téléchargement, **éteignez/allumez** l'appareil.
+  <Step title="Étape 11">
+    Après le téléchargement, **éteignez puis rallumez** l'appareil.
   </Step>
 </Steps>
 
-Après avoir complété ces étapes, le **PADS4 HTML5 Viewer** se téléchargera et démarrera automatiquement.
+Une fois ces étapes terminées, le **PADS4 HTML5 Viewer** se télécharge et démarre automatiquement.
 
-* Une **icône d'indicateur de connexion** apparaîtra en bas à gauche de l'écran :
-  * **Vert** = Connexion réussie
-  * **Rouge** = Problème de connexion
+- Une **icône d'indicateur de connexion** s'affiche en bas à gauche de l'écran :
+  - **Vert** = connexion réussie
+  - **Rouge** = problème de connexion
 
-Pour résoudre les problèmes, vérifiez les **Viewer Settings** et les **fichiers journaux** pour les erreurs.
+Pour le dépannage, recherchez les erreurs dans les **Viewer Settings** et les **fichiers journaux**.
 
-***
+---
 
-### **2.1 Vérification du firmware de l'appareil**
+### **2.1 Vérifier le firmware de l'appareil** {#2-1-checking-device-firmware}
 
-Assurez-vous que la **version correcte du firmware** est installée pour une fonctionnalité complète du **PADS4 Viewer**.
+Assurez-vous que la **bonne version du firmware** est installée pour bénéficier de toutes les fonctionnalités du **PADS4 Viewer**.
 
 <Steps>
-  <Step title="Étape Un">
+  <Step title="Étape 1">
     Appuyez sur le **bouton Home** de la télécommande.
   </Step>
-
-  <Step title="Étape Deux">
+  <Step title="Étape 2">
     Ouvrez le **SI App (ZIP) Dashboard** et vérifiez la **version du firmware**.
   </Step>
-
-  <Step title="Étape Trois">
-    Assurez-vous que la **version du firmware** est **03.08.80** *(requise pour PADS4)*.
+  <Step title="Étape 3">
+    Vérifiez que la **version du firmware** est **03.08.80** _(requise pour PADS4)_.
   </Step>
 </Steps>
 
-***
+---
 
-### **2.2 Mise à jour du firmware**
+### **2.2 Mettre à jour le firmware** {#2-2-updating-firmware}
 
 <Steps>
-  <Step title="Étape Un">
-    Copiez le **firmware `.epk` fichier** dans le dossier **LG\_MONITOR** d'une **clé USB**.
+  <Step title="Étape 1">
+    Copiez le **`firmware .epk file`** dans le dossier **LG_MONITOR** d'une **clé USB**.
   </Step>
-
-  <Step title="Étape Deux">
+  <Step title="Étape 2">
     Insérez la **clé USB** dans l'**appareil LG WebOS6**.
   </Step>
-
-  <Step title="Étape Trois">
-    L'**appareil détectera la clé USB** et démarrera la **mise à jour du firmware** automatiquement.
+  <Step title="Étape 3">
+    L'**appareil détecte la clé USB** et lance automatiquement la **mise à jour du firmware**.
   </Step>
 </Steps>
 
-***
+---
 
-### **2.3 Ajustement des paramètres du PADS4 Viewer**
+### **2.3 Ajuster les paramètres du PADS4 Viewer** {#2-3-adjusting-pads4-viewer-settings}
 
-* **Appuyez et maintenez le bouton gauche de la souris** ou **touchez l'écran pendant 3 secondes** pour accéder aux **Viewer Settings**.
+- **Maintenez le bouton gauche de la souris enfoncé** ou **touchez l'écran pendant 3 secondes** pour accéder aux **Viewer Settings**.
 
-***
+---
 
-## **3. Fonctionnalités prises en charge et limitations**
+## **3. Fonctionnalités prises en charge et limitations** {#3-supported-features-&-limitations}
 
-| Fonctionnalité | Description                                                                                                 |
-| :------------: | ----------------------------------------------------------------------------------------------------------- |
-|        ✅       | **Automatic Software Updates** – Le HTML5 Viewer se met à jour automatiquement.                             |
-|        ✅       | **Offline Mode** – L'appareil continue d'exécuter les présentations pendant **7 jours** en mode hors ligne. |
-|        ✅       | **Supports HTTP & HTTPS**                                                                                   |
-|        ✅       | **Maximum 2 Full HD Videos**                                                                                |
-|        ✅       | **Streaming Support** – HTTP, HTTPS, HLS V3, UDP, RTP, RTPS multicast.                                      |
-|        ✅       | **Cluster Viewer Mode** – Pris en charge.                                                                   |
-|        ✅       | **Interactive Button, Text, Scrolling Text, Image, Table**                                                  |
-|        ✅       | **PowerPoint & PDF Elements** – *(PowerPoint requires installation on PADS4 Server)*.                       |
-|        ✅       | **Remote Device Management** – Contrôlé via **PADS4 CTRL Center & PADS4 Agent**.                            |
-|        ✅       | **Wake-on-LAN** – Pris en charge.                                                                           |
-|        ✅       | **Proof of Play Tracking** – Surveille l'historique de lecture du contenu.                                  |
-|        ❌       | **Turn Off Display** – Non pris en charge.                                                                  |
-|        ❌       | **Video Rotation, Reflection, Skew, Flip** – Non pris en charge.                                            |
-|        ❌       | **Playback Speed Adjustment** – Non pris en charge.                                                         |
+| Fonctionnalité | Description |
+| :-----: | --------------------------------------------------------------------------------------- |
+| ✅ | **Mises à jour logicielles automatiques** : le HTML5 Viewer se met à jour automatiquement. |
+| ✅ | **Mode hors ligne** : l'appareil continue de diffuser les présentations pendant **7 jours** lorsqu'il est hors ligne. |
+| ✅ | **Prise en charge de HTTP et HTTPS** |
+| ✅ | **2 vidéos Full HD au maximum** |
+| ✅ | **Prise en charge du streaming** : HTTP, HTTPS, HLS V3, UDP, RTP, RTPS multicast. |
+| ✅ | **Mode Cluster Viewer** : pris en charge. |
+| ✅ | **Bouton interactif, texte, texte défilant, image, tableau** |
+| ✅ | **Éléments PowerPoint et PDF** : _(PowerPoint doit être installé sur le PADS4 Server)_. |
+| ✅ | **Gestion à distance de l'appareil** : contrôlée via **PADS4 CTRL Center et PADS4 Agent**. |
+| ✅ | **Wake-on-LAN** : pris en charge. |
+| ✅ | **Suivi de la preuve de diffusion** : surveille l'historique de lecture du contenu. |
+| ❌ | **Éteindre l'écran** : non pris en charge. |
+| ❌ | **Rotation, réflexion, inclinaison, retournement de la vidéo** : non pris en charge. |
+| ❌ | **Réglage de la vitesse de lecture** : non pris en charge. |
 
-***
+---
 
-## **4. Dépannage**
+## **4. Dépannage** {#4-troubleshooting}
 
-| **Problème**                                             | **Solution**                                                                                                              |
-| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| **Problèmes de connexion au PADS4 Server**               | Assurez-vous que l'**URL correcte** est configurée dans les **SI Server Settings**.                                       |
-| **Version du firmware incorrecte**                       | Vérifiez et **mettez à jour le firmware** vers **03.08.80** en suivant **2.2 Mise à jour du firmware**.                   |
-| **Les commandes de la télécommande ne fonctionnent pas** | Assurez-vous que **block remote control** est désactivé dans les **Device Settings**.                                     |
-| **L'écran ne s'éteint pas**                              | **Turn Off Display** n'est **pas pris en charge** sur WebOS6.                                                             |
-| **Problèmes de streaming**                               | Vérifiez le **format d'encodeur de flux** (MP4, MPEGTS, MP2T). Utilisez `rtp://239.0.0.1/?encoding=mpegts` si nécessaire. |
+| **Problème** | **Solution** |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| **Problèmes de connexion au PADS4 Server** | Vérifiez que la **bonne URL** est configurée sous **SI Server Settings**. |
+| **Version du firmware incorrecte** | Vérifiez et **mettez à jour le firmware** vers **03.08.80** en suivant **2.2 Mettre à jour le firmware**. |
+| **Les commandes de la télécommande ne fonctionnent pas** | Vérifiez que **block remote control** est désactivé dans **Device Settings**. |
+| **L'écran ne s'éteint pas** | **Turn Off Display** n'est **pas pris en charge** sur WebOS6. |
+| **Problèmes de streaming** | Vérifiez le **format de l'encodeur du flux** (MP4, MPEGTS, MP2T). Utilisez `rtp://239.0.0.1/?encoding=mpegts` si nécessaire. |

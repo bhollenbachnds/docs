@@ -1,161 +1,155 @@
-Ce guide fournit des **instructions étape par étape** pour l'installation et la configuration de **PADS4 Viewer** sur les **appareils Qbic BXP-100** fonctionnant sous **Android 10 et Android 12**.
+---
+title: "Qbic BXP-100"
+description: "Installez le PADS4 Viewer sur les appareils Qbic BXP-100 sous Android 10 ou 12 depuis une clé USB, vérifiez le firmware 1.0.4 ou 2.12, et définissez l'URL du contenu et le serveur."
+---
 
-***
+Ce guide fournit des **instructions pas à pas** pour installer et configurer le **PADS4 Viewer** sur les **appareils Qbic BXP-100** sous **Android 10 et Android 12**.
 
-## **Avant de commencer**
+---
 
-### **Appareils Qbic BXP-100 pris en charge**
+## **Avant de commencer** {#before-you-start}
 
-Les **Qbic BXP-100** suivants sont pris en charge :
+### **Appareils Qbic BXP-100 pris en charge** {#supported-qbic-bxp-100-devices}
 
-* **BXP-100 (Android 10)**
-* **BXP-100 (Android 12)**
+Les appareils **Qbic BXP-100** suivants sont pris en charge :
 
-**Important:** Assurez-vous que votre **serveur PADS4** est installé et configuré avant de configurer votre appareil Qbic.
+- **BXP-100 (Android 10)**
+- **BXP-100 (Android 12)**
 
-***
+**Important :** assurez-vous que votre **PADS4 Server** est installé et configuré avant de configurer votre appareil Qbic.
 
-## **Exigences minimales**
+---
 
-**Version du serveur PADS4 :** **2023.1 ou ultérieure**
+## **Configuration minimale requise** {#minimum-requirements}
+
+**Version du PADS4 Server :** **2023.1 ou ultérieure**
 
 **Version du firmware :**
 
-| Version Android | Version minimale du firmware |
-| :-------------: | :--------------------------: |
-|  **Android 10** |           **1.0.4**          |
-|  **Android 12** |           **2.12**           |
+| Version d'Android | Version minimale du firmware |
+| :-------------: | :----------------------: |
+| **Android 10** | **1.0.4** |
+| **Android 12** | **2.12** |
 
 <Note>
-  Assurez-vous que le **firmware de votre appareil Qbic** répond aux **exigences minimales** avant de procéder à l'installation.
+   Assurez-vous que le **firmware de votre appareil Qbic** répond à la **configuration minimale requise** avant de procéder à l'installation.
 </Note>
 
-***
+---
 
-## **Déploiement en masse des appareils Qbic**
+## **Déploiement en masse d'appareils Qbic** {#bulk-deployment-of-qbic-devices}
 
-Pour déployer **PADS4 Viewer** sur plusieurs **appareils Qbic simultanément**, consultez le guide **Déploiement en masse de PADS4 Viewer pour les appareils Qbic**.
+Pour déployer le **PADS4 Viewer** sur plusieurs **appareils Qbic simultanément**, consultez le guide **Bulk Deployment of PADS4 Viewer for Qbic Devices**.
 
 **Une fois PADS4 installé, passez à la configuration du BXP-100.**
 
-***
+---
 
-## **Installation de PADS4 Viewer via clé USB**
+## **Installer le PADS4 Viewer depuis une clé USB** {#installing-pads4-viewer-via-usb-stick}
 
-Cette méthode permet **l'installation manuelle** de l'application **PADS4 Viewer** à l'aide d'une **clé USB**.
+Cette méthode permet l'**installation manuelle** de l'application **PADS4 Viewer** à l'aide d'une **clé USB**.
 
-### **Étape 1 : Télécharger l'APK PADS4 Viewer**
+### **Étape 1 : télécharger l'APK du PADS4 Viewer** {#step-1-download-the-pads4-viewer-apk}
 
 **Emplacements de téléchargement :**
 
-**Répertoire du serveur PADS4 :**
+**Répertoire du PADS4 Server :**
 
 ```
 https://[YourPADS4Server]/PADS4/apps
 ```
 
 **Lien de téléchargement officiel :**\
-[Télécharger PADS4Qbic APK](https://github.com/PADS4/PADS4-Viewer-Qbic/releases/latest)
+[Télécharger l'APK PADS4Qbic](https://github.com/PADS4/PADS4-Viewer-Qbic/releases/latest)
 
-**Transfert vers une clé USB :**
+**Transfert sur une clé USB :**
 
 <Steps>
-  <Step title="Première étape">
-    Copiez le **PADS4Qbic.apk** fichier sur une **clé USB**.
+  <Step title="Étape 1">
+    Copiez le fichier **PADS4Qbic.apk** sur une **clé USB**.
   </Step>
-
-  <Step title="Deuxième étape">
-    Insérez la **clé USB** dans l'appareil **Qbic BXP-100**.
+  <Step title="Étape 2">
+    Insérez la **clé USB** dans l'**appareil Qbic BXP-100**.
   </Step>
 </Steps>
 
-***
+---
 
-### **Étape 2 : Activer le mode Android natif**
+### **Étape 2 : activer le mode Android natif** {#step-2-enable-native-android-mode}
 
-Pour installer l'application, l'appareil doit être mis en **Native Android Mode**.
+Pour installer l'application, l'appareil doit passer en **mode Android natif**.
 
 <Steps>
-  <Step title="Première étape">
+  <Step title="Étape 1">
     Allumez l'appareil **Qbic BXP-100**.
   </Step>
-
-  <Step title="Deuxième étape">
-    Naviguez vers **Settings → Player Settings**.
+  <Step title="Étape 2">
+    Accédez à **Settings → Player Settings**.
   </Step>
-
-  <Step title="Troisième étape">
+  <Step title="Étape 3">
     Sous **Android System**, activez **Switch to Native Android Mode**.
   </Step>
-
-  <Step title="Quatrième étape">
-    Quittez **Settings**. Vous devriez maintenant voir l'**écran d'accueil Android**.
+  <Step title="Étape 4">
+    Quittez **Settings**. L'**écran d'accueil Android** doit maintenant s'afficher.
   </Step>
 </Steps>
 
-***
+---
 
-### **Étape 3 : Installer l'APK PADS4 Viewer**
+### **Étape 3 : installer l'APK du PADS4 Viewer** {#step-3-install-pads4-viewer-apk}
 
 <Steps>
-  <Step title="Première étape">
-    Ouvrez l'**Files App** sur votre **Qbic BXP-100**.
+  <Step title="Étape 1">
+    Ouvrez l'**application Files** sur votre **Qbic BXP-100**.
   </Step>
-
-  <Step title="Deuxième étape">
-    Naviguez vers l'emplacement **USB Storage**.
+  <Step title="Étape 2">
+    Accédez à l'emplacement **USB Storage**.
   </Step>
-
-  <Step title="Troisième étape">
-    Localisez et **appuyez sur** le fichier **PADS4Qbic.apk**.
+  <Step title="Étape 3">
+    Localisez le fichier **PADS4Qbic.apk** et **appuyez dessus**.
   </Step>
-
-  <Step title="Quatrième étape">
+  <Step title="Étape 4">
     Si vous y êtes invité, **autorisez l'installation depuis des sources inconnues**.
   </Step>
-
-  <Step title="Cinquième étape">
+  <Step title="Étape 5">
     Cliquez sur **Install**, puis sur **Done** une fois l'installation terminée.
   </Step>
 </Steps>
 
-***
+---
 
-### **Étape 4 : Désactiver le mode Android natif**
+### **Étape 4 : désactiver le mode Android natif** {#step-4-disable-native-android-mode}
 
 Une fois l'installation terminée, **revenez au mode de configuration Qbic**.
 
 <Steps>
-  <Step title="Première étape">
+  <Step title="Étape 1">
     Ouvrez **Settings → Player Settings**.
   </Step>
-
-  <Step title="Deuxième étape">
+  <Step title="Étape 2">
     Sous **Android System**, désactivez **Switch to Native Android Mode**.
   </Step>
-
-  <Step title="Troisième étape">
-    Quittez **Settings**. L'écran **Qbic Configuration** devrait apparaître.
+  <Step title="Étape 3">
+    Quittez **Settings**. L'**écran de configuration Qbic** doit s'afficher.
   </Step>
 </Steps>
 
-***
+---
 
-## **Configuration du BXP-100**
+## **Configurer le BXP-100** {#configuring-the-bxp-100}
 
-Cette section vous guide pour **configurer le Qbic BXP-100** afin de **lancer automatiquement PADS4 Viewer** au démarrage.
+Cette section vous guide dans la **configuration du Qbic BXP-100** pour **lancer automatiquement le PADS4 Viewer** au démarrage.
 
-### **Étape 1 : Définir l'URL du contenu (installation USB uniquement)**
+### **Étape 1 : définir l'URL du contenu (installation par clé USB uniquement)** {#step-1-set-content-url-usb-installation-only}
 
-Si PADS4 Viewer a été installé via USB :
+Si le PADS4 Viewer a été installé depuis une clé USB :
 
 <Steps>
-  <Step title="Première étape">
+  <Step title="Étape 1">
     Localisez le champ **Content URL** dans **Settings**.
   </Step>
-
-  <Step title="Deuxième étape">
-    Entrez la valeur suivante :
+  <Step title="Étape 2">
+    Saisissez la valeur suivante :
 
     ```
     com.pads4.viewer.qbic/.MainActivity
@@ -163,77 +157,72 @@ Si PADS4 Viewer a été installé via USB :
   </Step>
 </Steps>
 
-***
+---
 
-### **Étape 2 : Configurer l'affichage du navigateur et les paramètres d'écran**
+### **Étape 2 : configurer l'affichage du navigateur et les paramètres de l'écran** {#step-2-configure-browser-view-and-screen-settings}
 
 <Steps>
-  <Step title="Première étape">
+  <Step title="Étape 1">
     Ouvrez **Settings → Player Settings**.
   </Step>
-
-  <Step title="Deuxième étape">
+  <Step title="Étape 2">
     Ajustez les **Browser Settings** :
 
-    * **Request Desktop Site :** On
-    * **Show Security Warnings :** Off
-    * **Block Pop-ups :** On
-    * **Keep Cookies :** Off
+    - **Request Desktop Site :** On
+    - **Show Security Warnings :** Off
+    - **Block Pop-ups :** On
+    - **Keep Cookies :** Off
   </Step>
-
-  <Step title="Troisième étape">
+  <Step title="Étape 3">
     Ajustez les **Screen Settings** :
 
-    * **Full Screen :** On
-    * **Adjust window for input method :** On
+    - **Full Screen :** On
+    - **Adjust window for input method :** On
   </Step>
 </Steps>
 
-**Le PADS4 Viewer démarrera automatiquement après 20 secondes.**
+**Le PADS4 Viewer démarre automatiquement au bout de 20 secondes.**
 
-***
+---
 
-## **Connexion au serveur PADS4**
+## **Se connecter au PADS4 Server** {#connecting-to-the-pads4-server}
 
-### **Étape 1 : Configurer la connexion au serveur**
+### **Étape 1 : configurer la connexion au serveur** {#step-1-configure-server-connection}
 
-**Format:**
+**Format :**
 
 ```
 https://[YourPADS4Server]/PADS4/
 ```
 
 <Steps>
-  <Step title="Première étape">
+  <Step title="Étape 1">
     Ouvrez l'application **PADS4 Viewer**.
   </Step>
-
-  <Step title="Deuxième étape">
-    Entrez l'**adresse du serveur PADS4**.
+  <Step title="Étape 2">
+    Saisissez l'**adresse du PADS4 Server**.
   </Step>
-
-  <Step title="Troisième étape">
-    (Facultatif) Entrez un **nom de visionneuse personnalisé**, ou laissez vide pour générer automatiquement.
+  <Step title="Étape 3">
+    (Facultatif) Saisissez un **nom de Viewer personnalisé**, ou laissez le champ vide pour qu'il soit généré automatiquement.
   </Step>
-
-  <Step title="Quatrième étape">
+  <Step title="Étape 4">
     Cliquez sur **Start** pour établir la connexion.
   </Step>
 </Steps>
 
-**Si vous y êtes invité, accordez les autorisations pour l'application PADS4 Viewer.**
+**Si vous y êtes invité, accordez les autorisations à l'application PADS4 Viewer.**
 
-**Une fois connecté, l'écran de démarrage PADS4 devrait apparaître.**
+**Une fois la connexion établie, l'écran de démarrage PADS4 doit s'afficher.**
 
-***
+---
 
-## **Dépannage**
+## **Dépannage** {#troubleshooting}
 
-**Issue:** PADS4 Viewer ne se lance pas automatiquement.\
-**Solution:** Assurez-vous que **PADS4 Viewer** est défini comme **Content URL** dans **Settings**.
+**Problème :** le PADS4 Viewer ne se lance pas automatiquement.\
+**Solution :** vérifiez que le **PADS4 Viewer** est défini comme **Content URL** dans **Settings**.
 
-**Issue:** L'appareil ne parvient pas à se connecter au serveur PADS4.\
-**Solution:** Vérifiez l'**URL du serveur** et assurez-vous que le **serveur PADS4 est en cours d'exécution**.
+**Problème :** l'appareil ne parvient pas à se connecter au PADS4 Server.\
+**Solution :** vérifiez l'**URL du serveur** et assurez-vous que le **PADS4 Server est en fonctionnement**.
 
-**Issue:** L'installation de l'application est bloquée.\
-**Solution:** Activez **Install from Unknown Sources** dans **Settings**.
+**Problème :** l'installation de l'application est bloquée.\
+**Solution :** activez **Install from Unknown Sources** dans **Settings**.
