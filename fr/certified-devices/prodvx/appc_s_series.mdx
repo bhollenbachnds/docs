@@ -1,0 +1,83 @@
+---
+title: "APPC S-series (Android 13)"
+description: "Configurez les appareils ProDVX APPC S-series sous Android 13 (APPC-10SFA, 10SFN, 10SF, 10S) et installez l'APK du PADS4 Viewer, avec les instructions de configuration du démarrage automatique."
+---
+
+Ce manuel fournit des instructions pas à pas pour configurer l'appareil ProDVX APPC S-series et installer le PADS4 Viewer. Il couvre la configuration initiale, l'installation de l'APK, la configuration du démarrage automatique et la configuration du Viewer.
+
+**Appareils compatibles**
+
+- **APPC-10SFA**
+- **APPC-10SFN**
+- **APPC-10SF**
+- **APPC-10S**
+
+**Configuration minimale requise**
+
+Version de PADS4 requise : **2024.1**
+
+Firmware ProDVX : **PPC-10N-S-series.R25.ProDVX\_013.A25\_02**
+
+## Configuration initiale de l'appareil {#initial-device-configuration}
+
+Allumez l'appareil ProDVX APPC 10SFA pour commencer la configuration.
+
+- Sur l'écran d'accueil, **acceptez** les conditions générales, puis cliquez sur **Start**.
+- (Facultatif) Activez ou désactivez ProMGR et cliquez sur Continue.
+- **Activez** l'API PRODVX, car PADS4 en a besoin pour fonctionner correctement, puis cliquez sur Continue.
+- **Désactivez** AutoStart et cliquez sur Continue.
+- Définissez la **mise en veille** de l'écran sur Never et cliquez sur Continue.
+- Cliquez sur **Reboot Device** pour appliquer les modifications.
+
+## Installer l'APK du PADS4 Viewer {#installing-pads4-viewer-apk}
+
+Téléchargez le dernier PADS4ProDVXv2.apk depuis votre serveur PADS4 (par exemple https://\[your-server\]/\[domain\]/apps) ou depuis les sources officielles, et copiez-le sur une clé USB.
+
+1. Insérez la clé USB dans l'appareil ProDVX.
+2. Ouvrez l'application Files et sélectionnez la clé USB.
+3. Appuyez sur **PADS4ProDVXv2.apk**.
+4. Cliquez sur **Continue** dans le message d'avertissement.
+5. Cliquez sur **Install** pour continuer.
+6. Une fois l'opération terminée, cliquez sur **Done**.
+
+## Configurer le démarrage automatique {#setting-up-autostart}
+
+Après l'installation, lancez l'**application AutoStart** depuis le tiroir d'applications. Cliquez sur Start App, sélectionnez PADS4ProDVXv2, puis fermez AutoStart et redémarrez l'appareil.
+
+Le PADS4 Viewer se lance ainsi automatiquement au démarrage.
+
+## Configurer le PADS4 Viewer {#configuring-pads4-viewer}
+
+Après le redémarrage, le PADS4 Viewer s'ouvre. Saisissez l'adresse de votre serveur PADS4 au format `https://<host>:<port>/<domain>/`
+
+- Si vous le souhaitez, saisissez un nom de Viewer personnalisé.
+- Cliquez sur **Start** pour vous connecter.
+
+Attendez la connexion. Un voyant vert et le nom du Viewer indiquent qu'elle a réussi.
+
+## Fonctionnalités et possibilités prises en charge {#supported-features-and-possibilities}
+
+### Gestion de l'appareil {#device-management}
+
+| Pris en charge | Fonctionnalité |
+| :-: | :-- |
+| ✅ | Gestion à distance de l'appareil via PADS4 CTRL Center |
+| ✅ | Redémarrage de l'appareil et du Viewer |
+| ❌ | Arrêt et Wake-on-LAN |
+| ✅ | Capture d'écran |
+| ✅ | Mode portrait |
+
+### Prise en charge de la lecture et du contenu {#playback-&-content-support}
+
+| Pris en charge | Fonctionnalité |
+| :-: | --- |
+| ✅ | Jusqu'à 2 vidéos simultanées |
+| ✅ | Streaming vidéo |
+| ✅ | Formats d'image : PNG, JPG, BMP, GIF |
+| ✅ | Formats vidéo : H264, H265 |
+| ✅ | Texte, ligne, forme, texte défilant, texte formaté, tableaux, boutons interactifs |
+| ✅ | Élément web |
+| ✅ | Fournisseurs de données et Data Vault : prend en charge plus de 70 fournisseurs de données PADS4 |
+| ✅ | Viewer Variables : simplifient la gestion du contenu sans modifier les présentations |
+| ✅ | Liaisons de propriétés : permettent des propriétés d'éléments dynamiques à partir de sources de données externes |
+| ✅ | Prise en charge des règles au niveau de la présentation, de la page et de l'élément |
