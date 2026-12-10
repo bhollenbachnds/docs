@@ -1,0 +1,65 @@
+---
+title: "Capteurs dans Workspace"
+description: "Associez les détecteurs de mouvement et les LED Hue de PADS4 aux salles dans Workspace Administration pour automatiser les réservations liées à l'occupation, les libérations et les indicateurs d'état des salles."
+---
+
+<Warning>
+  Cet article nécessite au minimum PADS4 version 2025.2.
+</Warning>
+
+Une fois les passerelles configurées dans PADS4, Workspace les importe automatiquement dans **Workspace Administration -\> Occupancy Sensors**. Une **PADS4 Gateway** apparaît dans la liste des passerelles de **Workspace Administration**. Il s'agit d'une passerelle générique qui importe automatiquement les appareils PADS4 (détecteurs de mouvement et LED) dans Workspace.
+
+![Capteur Workspace 1](/images/ctrl-centre/sensors/workspace/ws-sensor1.png)
+
+- Dans les onglets voisins, vous trouvez les capteurs et les LED utilisables dans Workspace.
+
+## Capteurs {#sensors}
+
+- Les capteurs détectent les mouvements et peuvent être associés à une salle (y compris les espaces modulaires).
+
+![Capteur Workspace 2](/images/ctrl-centre/sensors/workspace/ws-sensor2.png)
+
+- Pour associer un capteur, cliquez sur le bouton d'association (chaîne), sélectionnez la salle, puis cliquez sur le bouton d'enregistrement. Pour annuler la modification, cliquez sur le bouton déroulant à côté du bouton d'enregistrement et sélectionnez **Cancel**.
+
+![Capteur Workspace 3](/images/ctrl-centre/sensors/workspace/ws-sensor3.png)
+
+<Tip>
+  L'association d'un capteur **consomme une licence IoT**. Le nombre de licences s'affiche dans le coin supérieur droit du tableau des capteurs.
+</Tip>
+
+![Licences restantes](/images/ctrl-centre/sensors/workspace/Remaining-licenses.png)
+
+- Des erreurs de licence peuvent survenir. Workspace affiche alors un indicateur d'avertissement sur la ligne de l'appareil. Une erreur peut se produire dans deux cas :
+  - Le capteur est associé à une salle non valide. Cela peut arriver si la salle n'a pas (ou plus) de licence.
+  - Le capteur dépasse le nombre de licences disponibles.
+- Survolez l'avertissement pour afficher une info-bulle qui explique l'erreur.
+
+![Capteur Workspace 4](/images/ctrl-centre/sensors/workspace/ws-sensor4.png)
+
+- Lorsque vous associez un capteur à une salle, le capteur crée automatiquement une réservation pour cette salle. Cela se produit lorsque le capteur détecte un mouvement pendant le nombre de minutes défini dans le profil de la salle. Le capteur nomme la réunion PIR et lui attribue la durée définie dans le profil de la salle.
+- Dans le profil de la salle, vous pouvez aussi définir la pause déjeuner. La pause déjeuner est la plage horaire pendant laquelle le capteur n'agit sur aucune réunion. Pendant cette période, le capteur n'interrompt ni ne libère aucune réservation en cas d'absence, et ne crée aucune nouvelle réservation automatique.
+- Prenons l'exemple de configuration de profil de salle suivant :
+
+![Capteur Workspace 5](/images/ctrl-centre/sensors/workspace/ws-sensor5.png)
+
+Dans ce cas, le capteur :
+
+- Crée une réservation de 15 minutes dès qu'un détecteur de mouvement a détecté un mouvement pendant 2 minutes.
+- Annule ou supprime une réservation (automatique ou non) s'il ne détecte aucun mouvement pendant les 5 premières minutes de la réservation.
+- Interrompt ou libère une réservation (automatique ou non) s'il a détecté un mouvement pendant la réunion mais n'a détecté aucun nouveau mouvement depuis 5 minutes.
+- N'annule, ne libère et ne crée aucune réservation entre 12 h et 13 h.
+
+Le minuteur « **Time without presence before release** » commence à décompter ces 5 minutes **après** l'expiration du délai de mouvement. Par exemple, si le délai de mouvement du capteur est de 120 secondes (2 minutes), le capteur libère ou annule la réservation 7 minutes après le dernier mouvement détecté. Si le capteur détecte un mouvement pendant ces 7 minutes, le processus recommence.
+
+Les réservations automatiques n'écrasent jamais les réservations existantes et ne les chevauchent jamais. Dans l'exemple précédent, supposons que le capteur crée une réservation automatique 9 minutes avant une réservation à venir. La réservation automatique ne dure alors que 9 minutes, même si le profil de la salle prévoit une réservation de 15 minutes.
+
+## LED {#leds}
+
+- Les LED réagissent uniquement à des événements et n'agissent **pas** d'elles-mêmes. Vous devez associer chaque LED à une salle ou à un capteur. Pour cela, vérifiez que la LED a le type d'association souhaité : **Room Link** ou **Sensor Link**.
+- Pour modifier le type d'association, cliquez sur l'icône de crayon à droite de la ligne du capteur pour ouvrir la boîte de dialogue de modification.
+
+![Capteur Workspace 6](/images/ctrl-centre/sensors/workspace/ws-sensor6.png)
+
+- Lorsque vous définissez le type sur **Room Link**, cliquez sur le bouton d'association (chaîne) pour sélectionner une salle pour la LED. La LED indique alors l'état de la salle associée, y compris les espaces modulaires. Le rouge signifie que la salle est occupée ou réservée. Le vert signifie que la salle est libre et sans réservation en cours.
+- Lorsque vous définissez le type sur **Sensor Link**, vous pouvez sélectionner un capteur pour la LED. La LED indique alors l'état du capteur associé. Le rouge signifie que le capteur détecte un mouvement. Le vert signifie que le capteur ne détecte aucun mouvement.
+- Lorsque la LED passe au vert, le délai de mouvement est écoulé. La salle libère ou annule alors la réservation en cours après le nombre de minutes configuré dans le profil de la salle.

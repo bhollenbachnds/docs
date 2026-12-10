@@ -1,0 +1,47 @@
+---
+title: "Autorisations des Viewers"
+description: "Configurez des autorisations détaillées sur les Viewers et les groupes de Viewers dans PADS4 CTRL Center à l'aide des rôles et du menu Access, pour contrôler ce que chaque utilisateur voit et peut piloter."
+---
+
+<Warning>
+  Cet article s'applique à PADS4 version 2025.2 et ultérieures.
+
+  Dans les versions antérieures, l'administration des autorisations des Viewers se fait dans l'application PADS4 System Management.
+</Warning>
+
+Les **autorisations des Viewers** de **PADS4** vous permettent de contrôler finement quels **groupes de Viewers** et quels **Viewers** sont visibles pour chaque utilisateur. Vous pouvez ainsi configurer précisément ce qu'un utilisateur final peut voir et contrôler.
+
+## Autorisations par défaut des Viewers {#default-viewer-permissions}
+
+Les autorisations des Viewers fonctionnent de la même façon que les autorisations sur le contenu dans le portail web PADS4. Faites un clic droit sur un groupe de Viewers ou un Viewer pour ouvrir un menu contextuel avec l'option d'ouverture du menu **« Access »**.
+
+- Dans la vue détaillée des Viewers :
+
+![Autorisations en vue détaillée](/images/ctrl-centre/viewers/detailviewer-perm.png)
+
+- Dans la vue arborescente des Viewers :
+
+![Autorisations en vue arborescente](/images/ctrl-centre/viewers/treeview-perm.png)
+
+Une fois le menu **Access** ouvert, vous obtenez une vue d'ensemble des autorisations actuelles sur ce groupe de Viewers ou ce Viewer.
+
+![Autorisations du Viewer](/images/ctrl-centre/viewers/viewer-pm.png)
+
+## Configurer les autorisations {#how-to-set-up-permissions}
+
+Pour restreindre un groupe de Viewers (ou un Viewer), suivez ces étapes :
+
+Connectez-vous avec votre compte administrateur et accédez à la section **Users**.
+
+- [Créez un nouveau rôle](/fr/ctrl-centre/administration/user-management/Roles)
+- Attribuez le rôle que vous venez de créer à l'utilisateur qui a besoin de restrictions sur les Viewers.
+- Retirez les rôles Viewer par défaut s'ils sont attribués.
+- Accédez ensuite à la vue d'ensemble des Viewers et faites un clic droit sur un groupe de Viewers ou un Viewer que l'utilisateur doit pouvoir voir.
+- Cliquez sur **Access**.
+- Ajoutez le rôle que vous venez de créer à la liste et accordez-lui au moins l'autorisation **read** pour qu'il puisse voir le groupe de Viewers ou le Viewer.
+  - Ajoutez d'autres autorisations si nécessaire.
+- Lorsque l'utilisateur qui dispose du nouveau rôle se connecte, il ne voit que les groupes de Viewers et les Viewers auxquels son rôle est attribué.
+
+<Info>
+  Si plusieurs rôles aux autorisations différentes vous sont attribués, n'oubliez pas que le rôle le plus restrictif prévaut toujours sur les autres rôles attribués.
+</Info>

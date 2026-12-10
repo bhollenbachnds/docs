@@ -1,0 +1,59 @@
+---
+title: "Philips Hue"
+description: "Ajoutez un pont Philips Hue à PADS4 CTRL Center comme passerelle IoT, trouvez son adresse IP et associez automatiquement les détecteurs de mouvement et les rubans LED Hue à Workspace."
+---
+
+<Warning>
+  Cet article nécessite au minimum PADS4 version 2025.2.
+</Warning>
+
+<Tip>
+  Cette implémentation est destinée à être utilisée uniquement avec Workspace.
+</Tip>
+
+## Ajouter le pont Philips Hue à PADS4 {#how-to-add-the-philips-hue-bridge-to-pads4}
+
+Pour ajouter un pont Philips Hue, branchez le câble d'alimentation et le câble Ethernet sur le pont. Au bout de quelques instants, le pont doit être opérationnel et afficher au moins les voyants suivants. Ils indiquent que le pont a démarré et qu'il est connecté à votre réseau local.
+
+![IoT Hue 1](/images/ctrl-centre/sensors/gateway/iot-hue1.png)
+
+Ensuite, pour l'enregistrer dans l'application IoT de votre PADS4 Server, vous devez détecter le pont sur votre réseau afin de récupérer son adresse IP. Plusieurs méthodes sont possibles :
+
+- Utilisez une application de découverte DNS pour trouver le pont Philips sur votre réseau.
+- Utilisez le processus de découverte de Philips en vous rendant sur https://discovery.meethue.com/.
+- Connectez-vous au routeur réseau (sans fil) et recherchez Philips Hue (ou un nom similaire) dans la table DHCP.
+
+Une fois l'adresse IP du pont Philips Hue obtenue, vérifiez que vous pouvez y accéder en ouvrant cette adresse IP sur un appareil connecté au même réseau que le pont. L'affichage peut ressembler à ce qui suit, mais pas nécessairement. Assurez-vous simplement d'obtenir des informations en retour.
+
+![IoT Hue 2](/images/ctrl-centre/sensors/gateway/iot-hue2.png)
+
+- Vous pouvez utiliser l'adresse IP dans l'application IoT de PADS4 pour ajouter la passerelle à votre PADS4 Server et, éventuellement, sélectionner le proxy qui peut se connecter au pont Philips Hue :
+
+![IoT Hue 3](/images/ctrl-centre/sensors/gateway/iot-hue3.png)
+
+- Lorsque vous ajoutez le pont Philips Hue comme passerelle dans PADS4 Ctrl Center, un message d'erreur comme celui ci-dessous peut s'afficher.
+
+![IoT Hue 4](/images/ctrl-centre/sensors/gateway/iot-hue4.png)
+
+- Dans ce cas, appuyez sur le bouton Philips situé sur le dessus du pont avant d'ajouter la passerelle. Le pont passe alors en mode d'association et PADS4 peut s'y connecter.
+- Si des appareils y sont connectés ou s'y connecteront plus tard, ils peuvent apparaître dans la liste des appareils de l'application IoT de PADS4, par exemple ainsi :
+
+![IoT Hue 5](/images/ctrl-centre/sensors/gateway/iot-hue5.png)
+
+## Détection automatique des appareils {#auto-discover-devices}
+
+PADS4 vous permet d'associer automatiquement des appareils Philips (capteurs et LED/lampes) au pont Philips Hue sans utiliser l'application Philips Hue. Mettez d'abord vos capteurs et/ou LED en mode d'association. Cliquez ensuite sur le bouton Discover Devices, juste au-dessus de la liste des passerelles dans PADS4 Ctrl Center.
+
+![IoT Hue 6](/images/ctrl-centre/sensors/gateway/iot-hue6.png)
+
+<Note>
+  Cette étape n'est pas nécessaire pour intégrer les appareils dans PADS4. Vous pouvez toujours associer l'appareil avec l'application Philips Hue, et PADS4 synchronise automatiquement les appareils du pont dans PADS4 Ctrl Center.
+</Note>
+
+### Détecteur de mouvement Philips Hue {#philips-hue-motion-sensor}
+
+Pour mettre le détecteur de mouvement Philips Hue en mode d'association, maintenez le bouton « **setup** » à l'arrière du détecteur enfoncé pendant 3 secondes. Un petit voyant doit clignoter à l'avant du détecteur. Vous pouvez alors cliquer sur « **Discover Devices** » pour l'associer à la passerelle et synchroniser automatiquement les appareils dans PADS4.
+
+### Ruban LED Philips Hue {#philips-hue-led-strip}
+
+Pour ajouter le ruban LED Philips Hue à votre passerelle, branchez le ruban LED sur une prise électrique. Si l'appareil n'a jamais été associé à une autre passerelle, il est déjà (automatiquement) en mode d'association. Vous pouvez alors cliquer sur « **Discover Devices** » pour l'associer à la passerelle. Les appareils se synchronisent automatiquement dans PADS4 au bout d'environ une minute.

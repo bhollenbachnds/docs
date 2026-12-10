@@ -1,68 +1,67 @@
-Ce guide explique comment connecter les **caméras Mobotix** avec **PADS4** pour récupérer des données de mesure d'audience en temps réel. Pour plus d'informations sur les caméras Mobotix, visitez : [www.Mobotix.com](https://www.mobotix.com).
+---
+title: "Intégration des caméras Mobotix"
+description: "Connectez les caméras Mobotix M7 à PADS4 en configurant des profils d'événements de message et l'application AIFacedetect pour détecter les visages masqués, puis en ajoutant la caméra."
+---
 
-***
+Ce guide explique comment connecter des **caméras Mobotix** à **PADS4** pour récupérer des données de mesure d'audience en temps réel. Pour en savoir plus sur les caméras Mobotix, consultez [www.Mobotix.com](https://www.mobotix.com).
 
-## **Étape 1 : Configuration de l'appareil Mobotix M7**
+---
 
-Pour assurer une intégration correcte, les profils d'événements dans la caméra Mobotix doivent être configurés pour correspondre à l'application **AIFacedetect App**.
+## **Étape 1 : configurer l'appareil Mobotix M7** {#step-1-configuring-the-mobotix-m7-device}
+Pour une intégration correcte, configurez les profils d'événements de la caméra Mobotix afin qu'ils correspondent à l'**application AIFacedetect**.
 
-### **Accès aux paramètres de la caméra**
-
+### **Accéder aux paramètres de la caméra** {#accessing-camera-settings}
 1. **Connectez-vous** à la caméra Mobotix.
-2. Naviguez vers **Setup Menu > Event Control > Event Overview > Message Events**.
+2. Accédez à **Setup Menu > Event Control > Event Overview > Message Events**.
 
-### **Vérifiez et appliquez les propriétés d'événement suivantes**
+### **Vérifier et appliquer les propriétés d'événement suivantes** {#check-and-apply-the-following-event-properties}
+| **Propriété** | **Valeur** |
+|--------------------------|--------------------|
+| Type de capteur d'événement | **MxMessageSystem** |
+| Nom du message | **AIFacedetect** |
+| Portée du message | **Local** |
+| Filtrer le contenu du message | **No Filter** |
 
-| **Propriété**          | **Valeur**          |
-| ---------------------- | ------------------- |
-| Event sensor type      | **MxMessageSystem** |
-| Message name           | **AIFacedetect**    |
-| Message range          | **Local**           |
-| Filter message content | **No Filter**       |
+---
 
-***
+## **Étape 2 : configurer l'application AIFacedetect** {#step-2-configuring-the-aifacedetect-app}
+Pour activer la **détection faciale** des visages masqués et non masqués :
 
-## **Étape 2 : Configuration de l'application AIFacedetect**
-
-Pour activer la **détection faciale** pour les visages masqués et non masqués :
-
-1. **Naviguez vers :**\
+1. **Accédez à :**
    **Setup Menu > Certified App Settings > AIFacedetect Settings > Configurator**.
 2. Appliquez les paramètres suivants :
 
-| **Propriété**         | **Valeur**        |
-| --------------------- | ----------------- |
-| Detection algorithm   | **Deep**          |
-| Detect unmasked faces | **Enable**        |
-| Detect masked faces   | **Enable**        |
-| Event management      | **Event on exit** |
+| **Propriété** | **Valeur** |
+|---------------------------|------------|
+| Algorithme de détection | **Deep** |
+| Détecter les visages non masqués | **Enable** |
+| Détecter les visages masqués | **Enable** |
+| Gestion des événements | **Event on exit** |
 
-3. **Cliquez sur "Set"** pour enregistrer les paramètres.
+3. **Cliquez sur « Set »** pour enregistrer les paramètres.
 
-***
+---
 
-## **Étape 3 : Configuration de la connexion Mobotix dans PADS4**
-
+## **Étape 3 : configurer la connexion Mobotix dans PADS4** {#step-3-configuring-the-mobotix-connection-in-pads4}
 1. **Ouvrez PADS4 CTRL Center**.
-2. **Naviguez vers Sensors** (Si la catégorie **Sensors** n'est pas visible, vous pourriez avoir besoin d'une **licence de module IOT**. Contactez votre partenaire PADS4 pour obtenir de l'aide).
+2. **Accédez à Sensors** (si la catégorie **Sensors** n'est pas visible, vous avez peut-être besoin d'une **licence du module IoT**. Contactez votre partenaire PADS4 pour obtenir de l'aide).
 3. Cliquez sur **New Camera Software** et sélectionnez **Mobotix**.
-4. **Saisissez les détails suivants** :
-   * **Name** : Un nom descriptif pour ce capteur.
-   * **Hostname/IP Address** : L'adresse IP de la caméra Mobotix.
-   * **Port** : Le port utilisé par la caméra.
+4. **Saisissez les informations suivantes** :
+   - **Name** : un nom descriptif pour ce capteur.
+   - **Hostname/IP Address** : l'adresse IP de la caméra Mobotix.
+   - **Port** : le port utilisé par la caméra.
 5. **Enregistrez la configuration**.
 
-Une fois terminé, **PADS4 se connectera à la caméra Mobotix** et commencera à **recevoir des données d'audience**.
+Une fois l'opération terminée, **PADS4 se connecte à la caméra Mobotix** et commence à **recevoir les données d'audience**.
 
-***
+---
 
-## **Notes supplémentaires**
+## **Remarques supplémentaires** {#additional-notes}
+- **Capteurs certifiés** : pour le détail des données récupérées depuis Mobotix, consultez la page **Capteurs certifiés** de PADS4.
+- **Gestion des événements** : les événements configurés déclenchent la **création d'incidents en temps réel** dans PADS4.
+- **Utilisations de l'intégration** :
+  - **Reconnaissance faciale pour la mesure d'audience**
+  - **Détection du port du masque**
+  - **Déclenchement de règles et d'automatisations PADS4 à partir des données détectées**
 
-* **Capteurs certifiés** : Pour plus de détails sur les données récupérées de Mobotix, consultez la page **Certified Sensors** dans PADS4.
-* **Gestion des événements** : Les événements configurés déclencheront **la création d'incidents en temps réel** dans PADS4.
-* **Utilisations de l'intégration** :
-  * **Reconnaissance faciale pour la mesure d'audience**
-  * **Détection du port de masque par les individus**
-  * **Déclenchement de règles et d'automatisation PADS4 basé sur les données détectées**
-
-En suivant cette configuration, **les caméras Mobotix s'intégreront parfaitement à PADS4**, améliorant l'analyse d'audience en temps réel et l'automatisation basée sur les événements.
+Avec cette configuration, les **caméras Mobotix s'intègrent parfaitement à PADS4**, ce qui améliore l'analyse d'audience en temps réel et l'automatisation pilotée par les événements.
