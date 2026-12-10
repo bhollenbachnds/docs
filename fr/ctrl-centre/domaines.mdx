@@ -1,90 +1,48 @@
-## **Que sont les domaines dans PADS4 ?**
+---
+title: "Domaines PADS4"
+description: "Configurez des domaines PADS4 multi-tenant sur un seul serveur : noms d'hôte DNS, certificats SSL, clés privées et modification du domaine par défaut."
+---
 
-Les domaines dans PADS4 vous permettent de gérer **plusieurs environnements clients séparés** sur un **seul serveur PADS4**. Cela signifie que différentes organisations ou départements peuvent **fonctionner indépendamment** tout en partageant la même infrastructure.
+Les domaines de PADS4 permettent de gérer plusieurs environnements clients indépendants sur un seul serveur PADS4. Différentes organisations ou différents services peuvent ainsi fonctionner séparément tout en utilisant la même infrastructure.
 
-Avec **la prise en charge des domaines remaniée**, tous les services et applications PADS4 sont désormais compatibles avec les domaines, et les domaines peuvent être **entièrement gérés dans PADS4 CTRL Center**.
+Grâce à la prise en charge étendue des domaines, tous les services et applications PADS4 tiennent compte des domaines, et les domaines peuvent être entièrement configurés et gérés dans PADS4 CTRL Center.
 
-***
+## Prérequis {#prerequisites}
 
-## **Prérequis**
+<Info>
+  Avant de créer un nouveau domaine, assurez-vous que votre **installation PADS4 est en version 2023.1** ou ultérieure, car la fonctionnalité de domaine n'est prise en charge qu'à partir de cette version.
+</Info>
 
-✔ **Demander une licence pour votre domaine**\
-Avant d'ajouter un nouveau domaine, contactez l'**Équipe commerciale PADS4** à [**sales@pads4.com**](mailto:sales@pads4.com) pour demander :
+Chaque domaine nécessite sa propre **licence PADS4**. Vérifiez que vous avez obtenu la licence nécessaire avant de configurer le domaine.
 
-* Une **licence serveur** pour votre domaine
-* Toutes les **licences utilisateur ou Viewer** supplémentaires nécessaires
+## Domaine par défaut {#default-domain}
 
-✔ **Mettre à niveau vers PADS4 2023.1 ou ultérieur**\
-Les domaines nécessitent PADS4 **2023.1 ou supérieur**. Assurez-vous que votre système est **mis à jour avant de continuer**.
+Pendant l'installation de PADS4, un domaine par défaut nommé **PADS** est créé automatiquement. Il sert d'environnement initial.
 
-***
+### Modifier le domaine par défaut {#editing-the-default-domain}
 
-## **Étape 1 : Création d'un utilisateur root**
+Depuis la section Domains de l'interface root :
 
-Avant de configurer un domaine, un **utilisateur root** doit être configuré.
+- Sélectionnez l'entrée du domaine **PADS**.
+- Cliquez sur le menu **à trois points ⁝** pour accéder aux options de modification.
+- Mettez à jour le **DNS Host Name** pour qu'il corresponde à l'adresse de votre serveur.
+- Téléversez votre **certificat SSL** signé par un tiers (_.CRT_) et votre **clé privée** (_.KEY_).
 
-1. **Ouvrez** l'**Outil de configuration PADS4 Foundation**.
-2. **Définissez un mot de passe** pour l'**utilisateur root**.
-3. Cliquez sur **Appliquer** pour créer l'utilisateur root.
-4. **Conservez le mot de passe en lieu sûr**.
+<Frame>
+  ![Modification du domaine par défaut](/images/RootAccess/RootDefaultDomainEdit.png)
+</Frame>
 
-***
+## Créer un nouveau domaine PADS4 {#creating-a-new-pads4-domain}
 
-## **Étape 2 : Connexion à PADS4 CTRL Center en tant que Root**
+Suivez les étapes ci-dessous pour créer un nouveau domaine PADS4.
 
-Maintenant que l'**utilisateur root** est créé, connectez-vous avec :
+1. Cliquez sur **\+ New** dans le tableau de bord Domains.
+1. **Saisissez les informations du domaine** :\
+   Indiquez un **nom** de domaine (par exemple « CompanyA » ou « Branch1 »).
+2. **DNS Host Name** : indiquez le **nom d'hôte DNS** du domaine.
+3. **Certificate File** : téléversez le **certificat SSL signé par un tiers** (`.CRT format`).
+4. **Private Key File** : téléversez la **clé privée signée par un tiers** (`.KEY format`).
 
-* **Username:** `su\root`
-* **Password:** `******` *(Votre mot de passe choisi)*
+Cliquez sur **Create**.
 
-Après vous être connecté, vous verrez un **tableau de bord vide**, similaire à une connexion Administrateur, mais avec un **onglet Domaines supplémentaire**.
-
-***
-
-## **Étape 3 : Configuration des domaines**
-
-Vous pouvez maintenant **ajouter un nouveau domaine** ou **modifier le domaine par défaut existant ("pads")**.
-
-### **Création d'un nouveau domaine**
-
-1. Cliquez sur **+ Nouveau** dans le tableau de bord Domaines.
-2. **Saisissez les détails du domaine** :
-   * **Nom de domaine personnalisé** (par exemple, "CompanyA" ou "Branch1").
-   * **Nom d'hôte DNS** – Spécifiez le **nom d'hôte DNS** du domaine.
-   * **Fichier de certificat** – Téléchargez le **certificat SSL signé par un tiers** (`.CRT format`).
-   * **Fichier de clé privée** – Téléchargez la **clé privée signée par un tiers** (`.KEY format`).
-3. Cliquez sur **Créer**.
-   * Cela va **redémarrer les services PADS4** et appliquer les paramètres du domaine.
-
-***
-
-## **Étape 4 : Connexion au nouveau domaine**
-
-Une fois le domaine créé, vous pouvez vous connecter en utilisant :
-
-* **Username:** `DomainName\user1` (par exemple, `Test123\user1`)
-* **Password:** `*****`
-
-Après vous être connecté, **activez le nouveau domaine** en utilisant le mécanisme **Activer le serveur PADS4** en haut de l'écran.
-
-***
-
-## **Étape 5 : Gestion des utilisateurs et des configurations**
-
-Maintenant que votre **nouveau domaine est actif**, vous pouvez :
-
-* **Vous connecter à PADS4 System Management** avec `user1` les identifiants.
-* **Configurer des utilisateurs et des permissions supplémentaires**.
-* **Attribuer des licences Viewer** pour la gestion de contenu basée sur le domaine.
-
-***
-
-## **Points clés à retenir**
-
-✔ **Exécuter plusieurs clients indépendants** sur un **seul serveur PADS4**.\
-✔ **Gérer les domaines et les certificats** dans **PADS4 CTRL Center**.\
-✔ **Demander une licence de domaine** auprès de **PADS4 Sales**.\
-✔ **Créer et configurer des domaines** avec des certificats SSL personnalisés.\
-✔ **Attribuer des utilisateurs et des licences** au sein de chaque domaine.
-
-Pour une configuration plus détaillée, consultez l'aide de **PADS4 System Management**.
+Cela **redémarre les services PADS4** et applique les paramètres du domaine.

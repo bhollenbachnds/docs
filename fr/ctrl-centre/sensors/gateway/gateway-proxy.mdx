@@ -1,0 +1,48 @@
+---
+title: "Gateway Proxy"
+description: "Installez et configurez le PADS4 Gateway Proxy pour relier des concentrateurs d'appareils locaux comme Philips Hue à un serveur PADS4 distant ou SaaS sur un autre réseau."
+---
+
+<Warning>
+  Cet article nécessite au minimum PADS4 version 2025.2.
+</Warning>
+
+<Tip>
+  Cette implémentation est destinée à être utilisée uniquement avec Workspace.
+</Tip>
+
+## Introduction {#introduction}
+
+Un **PADS4 Gateway Proxy** vous permet de connecter des passerelles de votre serveur local à votre serveur PADS4 situé à un autre emplacement (physique). Certaines passerelles d'appareils ou certains serveurs (PADS4) ne peuvent se connecter à des passerelles tierces que s'ils se trouvent sur le même réseau local, généralement pour des raisons de sécurité. Vous pouvez installer un PADS4 Gateway Proxy sur un serveur ou appareil Windows local et y connecter la passerelle. Connectez ensuite votre serveur PADS4 au proxy pour permettre la communication avec ces appareils via le serveur PADS4 et le proxy.
+
+Un serveur SaaS en est un exemple. Le serveur n'est pas connecté au même réseau local qu'un concentrateur d'appareils (par exemple un Philips Hue Hub), et ce concentrateur n'autorise pas les connexions extérieures au réseau local. Dans ce cas, installez le PADS4 Gateway Proxy sur un serveur ou un ordinateur du même réseau local que le concentrateur pour vous y connecter. Ajoutez ensuite ce proxy comme passerelle dans le domaine du serveur SaaS.
+
+### Configurer un proxy de passerelle {#set-up-a-gateway-proxy}
+
+<Warning>
+  Un proxy de passerelle ne peut pas et ne doit pas être installé sur le même serveur que le serveur PADS4, car cela annulerait tout l'intérêt d'un proxy.
+</Warning>
+
+- Téléchargez la dernière version du Device Gateway ici : [PADS4-Device-Gateway](https://github.com/PADS4/PADS4-Device-Gateway/releases)
+- Exécutez `NDS.PackageManager.Setup.msi` depuis le dossier **Prerequisites**. Vous aurez besoin de ce gestionnaire pour installer le proxy ensuite.
+
+  ![Gateway Proxy 1](/images/ctrl-centre/sensors/gateway/gateway-proxy1.png)
+- Après l'installation, double-cliquez sur (exécutez) `nds.device.gateway.ndspx` pour installer le proxy. `NDS.Web.Launcher.DeviceProxy.ndspx` est installé automatiquement avec le paquet de la passerelle.
+
+![Gateway Proxy 2](/images/ctrl-centre/sensors/gateway/gateway-proxy2.png)
+
+- Ensuite, sur l'appareil où vous avez installé le proxy, ouvrez un navigateur et accédez à http://localhost:8692/launcher. Renseignez les informations du PADS4 Server auquel vous connecter. Dans **Client ID**, saisissez le nom de votre choix, à condition qu'il soit unique parmi vos autres proxys si vous en avez plusieurs.
+
+![Gateway Proxy 3](/images/ctrl-centre/sensors/gateway/gateway-proxy3.png)
+
+- Cliquez sur `Install` pour lancer la configuration du proxy. La capture d'écran suivante indique une configuration réussie.
+
+![Gateway Proxy 4](/images/ctrl-centre/sensors/gateway/gateway-proxy4.png)
+
+- Votre portail web PADS4 affiche maintenant une passerelle portant le nom défini sur le proxy.
+
+![Gateway Proxy 5](/images/ctrl-centre/sensors/gateway/gateway-proxy5.png)
+
+- Vous pouvez désormais utiliser ce proxy si nécessaire lors de l'ajout d'une passerelle :
+
+![IoT Hue 3](/images/ctrl-centre/sensors/gateway/iot-hue3.png)
