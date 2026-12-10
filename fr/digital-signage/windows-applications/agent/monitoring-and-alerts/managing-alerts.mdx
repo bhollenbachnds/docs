@@ -1,0 +1,92 @@
+---
+- title: Gérer les alertes
+- description: Ajoutez, dupliquez, modifiez, désactivez et supprimez des
+    définitions d'alertes sur votre PADS4 Server, et modifiez le statut d'une
+    alerte déclenchée par PADS4.
+---
+
+Avec PADS4 Agent, vous ajoutez, modifiez et supprimez des définitions d'alertes à distance. Vous pouvez créer une définition d'alerte de zéro, ou dupliquer une définition existante et la modifier. Vous pouvez désactiver temporairement une définition d'alerte en la désactivant.
+
+<Warning>
+  Vous pouvez uniquement gérer les définitions d'alertes sur un PADS4 Server. Cela inclut les définitions d'alertes pour les Viewers. Les fonctions de gestion des alertes ne sont pas disponibles dans la [fenêtre de surveillance et d'alertes](/fr/digital-signage/windows-applications/agent/monitoring-and-alerts/monitoring-and-alerts-window) d'un Viewer.
+</Warning>
+
+PADS4 Agent envoie une définition d'alerte pour le PADS4 Server à ce serveur, qui la stocke localement. Pour un Viewer, PADS4 Agent envoie la définition au PADS4 Server. Le PADS4 Server la transmet ensuite au Viewer, qui la stocke localement. Grâce à cela, PADS4 continue de surveiller vos éléments lorsque le système est hors ligne pendant un certain temps.
+
+## Ajouter une alerte
+
+1. Dans la fenêtre de surveillance et d'alertes, sur l'onglet **Accueil**, sélectionnez **Ajouter.**
+2. Sélectionnez l'élément à surveiller, puis sélectionnez **Suivant**.<br /> <img src="/images/digital-signage/agent/monitoring-and-alerts/EN-Agent-Alertwizard-Alerttype.png" alt="Alert type page of the alert wizard" />
+
+   | Élément               | Ce que PADS4 surveille                                                                                                                                                                                                                                                  |
+   | :-------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+   | **Connexions réseau** | Le PADS4 Server surveille ses Sub Servers et Viewers connectés. Si l'un d'eux perd sa connexion réseau, PADS4 déclenche une alerte. Voir [Alerte de connexions réseau](/fr/digital-signage/windows-applications/agent/monitoring-and-alerts/network-connections-alert). |
+   | **Viewers**           | PADS4 surveille les aspects d'un Viewer, par exemple l'espace disque libre et l'utilisation de la mémoire. En cas de problème, PADS4 déclenche une alerte. Voir [Alerte Viewers](/fr/digital-signage/windows-applications/agent/monitoring-and-alerts/viewers-alert).   |
+   | **Licences**          | PADS4 surveille la disponibilité des licences PADS4. Si le système manque de licences, PADS4 déclenche une alerte.                                                                                                                                                      |
+   | **Certificat HTTPS**  | PADS4 déclenche une alerte lorsque le certificat HTTPS expire.                                                                                                                                                                                                          |
+3. Suivez les pages de l'assistant pour l'élément que vous avez sélectionné.
+4. Sur la page des utilisateurs, sélectionnez qui reçoit une notification lorsque PADS4 déclenche une alerte.<br />
+
+   | Option                                                | Description                                                                                                                                                                                                                                   |
+   | :---------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+   | **Utilisateurs à notifier**                           | Sélectionnez un ou plusieurs utilisateurs. Vous pouvez sélectionner tous les utilisateurs que vous avez définis dans PADS4 System Management.                                                                                                 |
+   | **Tous les utilisateurs Agent**                       | Notifier tous les utilisateurs disposant d'une licence PADS4 Agent valide. PADS4 suit automatiquement les modifications apportées à l'attribution des licences dans PADS4 System Management.                                                  |
+   | **Envoyer un e-mail**                                 | Envoyer un e-mail aux utilisateurs sélectionnés. Chaque utilisateur sélectionné doit avoir une adresse e-mail valide.                                                                                                                         |
+   | **Planifier un son d'alarme**                         | Jouer un son sur votre ordinateur si PADS4 Agent est en cours d'exécution lorsque PADS4 déclenche l'alerte. Vous définissez le son dans les [options d'alertes](/fr/digital-signage/windows-applications/agent/tools/options/alerts-options). |
+   | **Afficher la notification dans la barre des tâches** | Afficher un message contextuel dans la zone de notification Windows sur votre ordinateur si PADS4 Agent est en cours d'exécution lorsque PADS4 déclenche l'alerte.                                                                            |
+5. Sur la page des serveurs, sélectionnez les serveurs à notifier.
+
+   | Option                                                      | Description                                                                                                                     |
+   | :---------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------ |
+   | **Serveurs à notifier**                                     | Sélectionnez les PADS4 Servers à notifier. Cette option n'est disponible que si votre système comporte plusieurs PADS4 Servers. |
+   | **Créer un message dans le journal des événements Windows** | Écrire une entrée dans le journal des applications Windows lorsque PADS4 déclenche l'alerte.                                    |
+6. Définissez les autres options, puis sélectionnez **Suivant**.<br />
+
+   | Option              | Description                                                                                     |
+   | :------------------ | :---------------------------------------------------------------------------------------------- |
+   | **Nom de l'alerte** | Un nom qui identifie la définition d'alerte.                                                    |
+   | **Alerte répétée**  | La fréquence à laquelle PADS4 vous notifie du même problème tant que celui-ci n'est pas résolu. |
+7. Sélectionnez **Terminer**.
+
+PADS4 crée la définition d'alerte et l'envoie au PADS4 Server ou au Viewer, qui la stocke localement.
+
+## Dupliquer une alerte
+
+1. Dans la fenêtre de surveillance et d'alertes, sélectionnez la définition d'alerte.
+2. Sur l'onglet **Accueil**, sélectionnez **Dupliquer**.
+
+PADS4 crée une copie exacte de la définition d'alerte et l'envoie au PADS4 Server ou au Viewer.
+
+<Warning>
+  Modifiez toujours le doublon. Si vous ne le faites pas, deux définitions d'alertes identiques déclenchent les mêmes alertes, ce qui n'a aucun sens.
+</Warning>
+
+## Modifier une alerte
+
+1. Dans la fenêtre de surveillance et d'alertes, sélectionnez la définition d'alerte.
+2. Sur l'onglet **Accueil**, sélectionnez **Modifier**.
+3. Suivez les étapes de l'assistant d'alerte, comme dans [Ajouter une alerte](#add-an-alert).
+
+PADS4 envoie la définition d'alerte modifiée au PADS4 Server ou au Viewer.
+
+## Désactiver ou activer une alerte
+
+1. Dans la fenêtre de surveillance et d'alertes, sélectionnez la définition d'alerte. Pour désactiver une alerte, la colonne **Enabled** doit afficher **Yes**.
+2. Dans l'onglet **Home**, sélectionnez **Disable**.
+
+PADS4 arrête la surveillance de l'élément. Pour reprendre la surveillance, sélectionnez la définition d'alerte, puis sélectionnez **Enable** dans l'onglet **Home**.
+
+## Supprimer une alerte
+
+1. Dans la fenêtre de surveillance et d'alertes, sélectionnez la définition d'alerte.
+2. Dans l'onglet **Home**, sélectionnez **Delete**.
+3. Sélectionnez **Yes** pour confirmer.
+
+PADS4 supprime la définition d'alerte et toutes les alertes qu'elle a déclenchées du PADS4 Server ou du Viewer.
+
+## Modifier le statut d'une alerte
+
+1. Dans la partie inférieure de la fenêtre de surveillance et d'alertes, sélectionnez l'alerte déclenchée par PADS4.
+2. Dans l'onglet **Home**, sélectionnez **Pending** ou **Resolved**.
+
+Si vous définissez le statut sur **Resolved**, PADS4 ne déclenche pas de nouvelles alertes pour le même problème.

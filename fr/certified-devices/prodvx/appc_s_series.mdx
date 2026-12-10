@@ -1,83 +1,85 @@
 ---
-title: "APPC S-series (Android 13)"
-description: "Configurez les appareils ProDVX APPC S-series sous Android 13 (APPC-10SFA, 10SFN, 10SF, 10S) et installez l'APK du PADS4 Viewer, avec les instructions de configuration du démarrage automatique."
+- title: APPC S-series (Android 13)
+- description: Configurez les appareils ProDVX APPC S-series Android 13
+    (APPC-10SFA, 10SFN, 10SF, 10S) et installez le PADS4 Viewer APK avec les
+    instructions de configuration du démarrage automatique.
 ---
 
-Ce manuel fournit des instructions pas à pas pour configurer l'appareil ProDVX APPC S-series et installer le PADS4 Viewer. Il couvre la configuration initiale, l'installation de l'APK, la configuration du démarrage automatique et la configuration du Viewer.
+Ce manuel fournit des instructions étape par étape pour configurer l'appareil ProDVX APPC S-series et installer le PADS4 Viewer. Il couvre la configuration initiale, l'installation de l'APK, la configuration du démarrage automatique et la configuration du viewer.
 
 **Appareils compatibles**
 
-- **APPC-10SFA**
-- **APPC-10SFN**
-- **APPC-10SF**
-- **APPC-10S**
+* **APPC-10SFA**
+* **APPC-10SFN**
+* **APPC-10SF**
+* **APPC-10S**
 
 **Configuration minimale requise**
 
-Version de PADS4 requise : **2024.1**
+Version PADS4 requise : **2024.1**
 
-Firmware ProDVX : **PPC-10N-S-series.R25.ProDVX\_013.A25\_02**
+Firmware ProDVX : **PPC-10N-S-series.R25.ProDVX_013.A25_02**
 
-## Configuration initiale de l'appareil {#initial-device-configuration}
+## Configuration initiale de l'appareil
 
 Allumez l'appareil ProDVX APPC 10SFA pour commencer la configuration.
 
-- Sur l'écran d'accueil, **acceptez** les conditions générales, puis cliquez sur **Start**.
-- (Facultatif) Activez ou désactivez ProMGR et cliquez sur Continue.
-- **Activez** l'API PRODVX, car PADS4 en a besoin pour fonctionner correctement, puis cliquez sur Continue.
-- **Désactivez** AutoStart et cliquez sur Continue.
-- Définissez la **mise en veille** de l'écran sur Never et cliquez sur Continue.
-- Cliquez sur **Reboot Device** pour appliquer les modifications.
+* Sur l'écran de bienvenue, **acceptez** les Conditions générales, puis cliquez sur **Démarrer**.
+* (Facultatif) Activez ou désactivez ProMGR et cliquez sur Continuer.
+* **Activez** l'API PRODVX, car PADS4 en dépend pour un bon fonctionnement, puis cliquez sur Continuer.
+* **Désactivez** AutoStart et cliquez sur Continuer.
+* Réglez le **délai d'expiration** de l'écran sur Jamais et cliquez sur Continuer.
+* Cliquez sur **Redémarrer l'appareil** pour appliquer les modifications.
 
-## Installer l'APK du PADS4 Viewer {#installing-pads4-viewer-apk}
+## Installation du PADS4 Viewer APK
 
-Téléchargez le dernier PADS4ProDVXv2.apk depuis votre serveur PADS4 (par exemple https://\[your-server\]/\[domain\]/apps) ou depuis les sources officielles, et copiez-le sur une clé USB.
+Téléchargez le dernier PADS4ProDVXv2.apk depuis votre serveur PADS4 (par ex., https\://\[your-server]/\[domain]/apps) ou des sources officielles, et copiez-le sur une clé USB.
 
 1. Insérez la clé USB dans l'appareil ProDVX.
-2. Ouvrez l'application Files et sélectionnez la clé USB.
+2. Ouvrez l'application Fichiers et sélectionnez la clé USB.
 3. Appuyez sur **PADS4ProDVXv2.apk**.
-4. Cliquez sur **Continue** dans le message d'avertissement.
-5. Cliquez sur **Install** pour continuer.
-6. Une fois l'opération terminée, cliquez sur **Done**.
+4. Cliquez sur **Continuer** sur l'invite d'avertissement.
+5. Cliquez sur **Installer** pour continuer.
+6. Une fois terminé, cliquez sur **Terminé**.
 
-## Configurer le démarrage automatique {#setting-up-autostart}
+## Configuration du démarrage automatique
 
-Après l'installation, lancez l'**application AutoStart** depuis le tiroir d'applications. Cliquez sur Start App, sélectionnez PADS4ProDVXv2, puis fermez AutoStart et redémarrez l'appareil.
+Lancez l'**application AutoStart** depuis le tiroir d'applications après l'installation. Cliquez sur Démarrer l'application, sélectionnez PADS4ProDVXv2, puis fermez AutoStart et redémarrez l'appareil.
 
-Le PADS4 Viewer se lance ainsi automatiquement au démarrage.
+Cela garantit que le PADS4 Viewer se lance automatiquement au démarrage.
 
-## Configurer le PADS4 Viewer {#configuring-pads4-viewer}
+## Configuration du PADS4 Viewer
 
-Après le redémarrage, le PADS4 Viewer s'ouvre. Saisissez l'adresse de votre serveur PADS4 au format `https://<host>:<port>/<domain>/`
+Après le redémarrage, le PADS4 Viewer s'ouvre. Entrez l'adresse de votre serveur PADS4 dans le format `https://<host>:<port>/<domain>/`
 
-- Si vous le souhaitez, saisissez un nom de Viewer personnalisé.
-- Cliquez sur **Start** pour vous connecter.
+* Facultativement, entrez un nom de viewer personnalisé.
+* Cliquez sur **Démarrer** pour vous connecter.
 
-Attendez la connexion. Un voyant vert et le nom du Viewer indiquent qu'elle a réussi.
+Attendez la connexion ; une LED verte et le nom du viewer indiquent le succès.
 
-## Fonctionnalités et possibilités prises en charge {#supported-features-and-possibilities}
+## Fonctionnalités et possibilités prises en charge
 
-### Gestion de l'appareil {#device-management}
+### Gestion des appareils
 
-| Pris en charge | Fonctionnalité |
-| :-: | :-- |
-| ✅ | Gestion à distance de l'appareil via PADS4 CTRL Center |
-| ✅ | Redémarrage de l'appareil et du Viewer |
-| ❌ | Arrêt et Wake-on-LAN |
-| ✅ | Capture d'écran |
-| ✅ | Mode portrait |
+| Pris en charge | Fonctionnalité                                         |
+| :------------: | :----------------------------------------------------- |
+|        ✅       | Gestion à distance des appareils via PADS4 CTRL Center |
+|        ✅       | Redémarrage & Redémarrage du Viewer                    |
+|        ❌       | Arrêt & Wake-on-LAN                                    |
+|        ✅       | Capture d'écran                                        |
+|        ✅       | Mode Portrait                                          |
 
-### Prise en charge de la lecture et du contenu {#playback-&-content-support}
+### Lecture & prise en charge du contenu
 
-| Pris en charge | Fonctionnalité |
-| :-: | --- |
-| ✅ | Jusqu'à 2 vidéos simultanées |
-| ✅ | Streaming vidéo |
-| ✅ | Formats d'image : PNG, JPG, BMP, GIF |
-| ✅ | Formats vidéo : H264, H265 |
-| ✅ | Texte, ligne, forme, texte défilant, texte formaté, tableaux, boutons interactifs |
-| ✅ | Élément web |
-| ✅ | Fournisseurs de données et Data Vault : prend en charge plus de 70 fournisseurs de données PADS4 |
-| ✅ | Viewer Variables : simplifient la gestion du contenu sans modifier les présentations |
-| ✅ | Liaisons de propriétés : permettent des propriétés d'éléments dynamiques à partir de sources de données externes |
-| ✅ | Prise en charge des règles au niveau de la présentation, de la page et de l'élément |
+| Pris en charge | Fonctionnalité                                                                                               |
+| :------------: | ------------------------------------------------------------------------------------------------------------ |
+|        ✅       | Jusqu'à 2 vidéos simultanées                                                                                 |
+|        ✅       | Vidéo en streaming                                                                                           |
+|        ✅       | Format d'image : PNG, JPG, BMP, GIF                                                                          |
+|        ✅       | Format vidéo : H264, H265                                                                                    |
+|        ✅       | Texte, Ligne, Forme, Texte défilant, Texte formaté, Tableaux, Boutons interactifs                            |
+|        ✅       | Élément Web                                                                                                  |
+|        ✅       | Fournisseurs de données et Data Vault – Prend en charge plus de 70 fournisseurs de données PADS4             |
+|        ✅       | Variables du Viewer – Simplifie la gestion du contenu sans modifier les présentations                        |
+|        ✅       | Liaisons de propriétés – Permet des propriétés d'éléments dynamiques à l'aide de sources de données externes |
+|        ✅       | Prise en charge des règles sur la présentation, la page et l'élément                                         |

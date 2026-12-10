@@ -1,0 +1,89 @@
+---
+- title: Configuration Azure
+- description: Enregistrez une application Azure AD pour l'intégration PADS4
+    Microsoft Teams, ajoutez la revendication Login hint, exposez une étendue
+    d'API et créez un secret client pour CTRL Center.
+---
+
+Pour connecter **Microsoft Teams** à PADS4 CTRL Center, enregistrez une nouvelle application dans **Azure Active Directory (AAD)**. Les étapes ci-dessous vous guident à travers l'enregistrement, la revendication optionnelle, la portée de l'API et le secret client dont l'intégration a besoin.
+
+## Avant de commencer
+
+Assurez-vous d'avoir :
+
+* Un **locataire Azure AD** et l'autorisation de créer des enregistrements d'applications.
+* Le nom DNS ou l'adresse IP de votre **PADS4 CTRL Center** (et son port, s'il n'utilise pas les ports HTTP/HTTPS par défaut).
+* Accès à la zone d'administration de PADS4 CTRL Center, où vous saisirez les valeurs collectées à la fin de ce guide.
+
+## Étape 1 : Créer l'enregistrement de l'application
+
+1. Connectez-vous au [portail Microsoft Azure](https://portal.azure.com).
+2. Accédez à **Azure Active Directory** > **Enregistrements d'applications** et sélectionnez **Nouvel enregistrement**.
+3. Configurez l'enregistrement :
+   * **Nom** — tout nom de référence pour l'intégration.
+   * **Types de comptes pris en charge** — sélectionnez **Locataire unique** ou **Multi-locataire** selon vos besoins. Les comptes Microsoft personnels ne sont **pas** pris en charge.
+   * **URI de redirection** :
+     * Platform: **Application monopage (SPA)**.
+     * URI:
+       ```text
+       https://<host>:<port>/credentials/oauth2/authorize/callback
+       ```
+       Remplacez `<host>` par le nom DNS ou l'adresse IP de PADS4 CTRL Center. Incluez `<port>` uniquement si CTRL Center n'utilise pas les ports HTTP/HTTPS par défaut.
+4. Sélectionnez **Enregistrer**.
+
+## Étape 2 : Ajouter la revendication optionnelle Login hint
+
+Cette revendication permet la ré-authentification dans PADS4 CTRL Center afin que les jetons d'accès puissent être renouvelés manuellement.
+
+1. Ouvrez votre **Enregistrement d'application**.
+2. Dans le menu de gauche, sélectionnez **Configuration des jetons**.
+3. Sélectionnez **Ajouter une revendication optionnelle**.
+4. Sélectionnez **Type de jeton : ID**.
+5. Activez **login_hint**.
+6. Sélectionnez **Ajouter**.
+
+## Étape 3 : Exposer une portée d'API
+
+La portée permet à l'intégration PADS4 Teams de rejoindre des réunions Teams au nom des utilisateurs.
+
+1. Dans l' **Enregistrement d'application**, sélectionnez **Exposer une API**.
+2. Définissez un **URI d'ID d'application** :
+   ```text
+   api://your-custom-uri
+   ```
+   L'URI doit commencer par `api://` et ne peut pas contenir d'espaces ni de caractères spéciaux.
+3. Sélectionnez **Enregistrer et continuer**.
+4. Sélectionnez **Ajouter une portée** et définissez :
+   * **Nom de la portée** — un nom unique, sans espaces ni caractères spéciaux.
+   * **Qui peut donner son consentement ?** — **Administrateurs et utilisateurs**.
+   * **Nom d'affichage du consentement administrateur** — tout nom de référence.
+   * **Nom d'affichage du consentement utilisateur** — tout nom de référence.
+   * **État** — **Activé**.
+5. Sélectionnez **Ajouter une portée**.
+
+<Note>
+  L'URI de portée complet est l' **URI d'ID d'application + nom de la portée**. Vous le saisirez dans PADS4 CTRL Center.
+</Note>
+
+## Étape 4 : Créer un secret client
+
+Le secret client permet à l'intégration PADS4 Teams de rejoindre des réunions Teams sans que les utilisateurs aient à se connecter à chaque fois.
+
+1. Dans l' **Enregistrement d'application**, sélectionnez **Certificats et secrets**.
+2. Sélectionnez **Nouveau secret client**.
+3. Entrez une description et sélectionnez une durée d'expiration.
+4. Sélectionnez **Ajouter**.
+5. **Copiez immédiatement la valeur du secret client** — elle n'est plus affichée après avoir quitté la page.
+
+<Warning>
+  Créez et configurez un nouveau secret client avant l'expiration du secret actuel, sinon l'intégration Microsoft Teams cessera de fonctionner.
+</Warning>
+
+## Étape 5 : Collecter les valeurs pour PADS4 CTRL Center
+
+Rassemblez les informations suivantes depuis l'enregistrement de votre application. Vous les saisirez dans PADS4 CTRL Center pour finaliser l'intégration.
+
+* **Application (Client) ID** — depuis **App Registration** > **Overview**.
+* **Directory (Tenant) ID** — depuis **App Registration** > **Overview**.
+* **Secret client** — la valeur copiée à l'étape 4.
+* **Nom de l'étendue** — depuis **Expose an API**.

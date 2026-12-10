@@ -1,0 +1,168 @@
+---
+- title: Tâches planifiées
+- description: Consultez les tâches planifiées de votre serveur PADS4 ou d'un
+    Viewer, vérifiez leurs résultats, et ajoutez, dupliquez, modifiez, supprimez
+    ou désactivez des tâches sur le serveur.
+---
+
+Avec les tâches planifiées, vous voyez les tâches planifiées pour votre PADS4 Server ou pour un Viewer, ainsi que leurs résultats. Sur le PADS4 Server, vous pouvez également ajouter, modifier et supprimer des tâches planifiées.
+
+## Ouvrir les tâches planifiées
+
+<Tabs>
+  <Tab title="Depuis le PADS4 Server">
+    1. Dans le volet de navigation, sélectionnez l'onglet **Server**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Servertab.png" alt="Server tab in the navigation pane of PADS4 Agent" />
+    2. Sélectionnez **Scheduled tasks**.
+
+    Si votre installation comporte des Sub Servers, la fenêtre affiche toujours les résultats pour l'ensemble de l'installation, quel que soit le serveur sélectionné.
+  </Tab>
+
+  <Tab title="Depuis un Viewer">
+    1. Dans le volet de navigation, sélectionnez l'onglet **Viewer**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Viewertab.png" alt="Viewer tab in the navigation pane of PADS4 Agent" />
+    2. Sélectionnez un Viewer dans la liste.
+    3. Sélectionnez **Scheduled tasks**.
+
+    PADS4 Agent n'obtient les informations qu'après avoir sélectionné à la fois un Viewer et une catégorie.
+  </Tab>
+</Tabs>
+
+## Fenêtre des tâches planifiées
+
+La fenêtre indique quand les tâches s'exécutent et les résultats des tâches terminées.
+
+* Sur le PADS4 Server, la fenêtre affiche toutes les tâches planifiées du serveur et de tous ses Viewers.
+* Sur un Viewer, la fenêtre affiche uniquement les tâches pour ce Viewer.
+
+![Scheduled tasks window with tasks, schedules, and task results](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Scheduledtasks.png)
+
+| Colonne                | Description                                                                                |
+| :--------------------- | :----------------------------------------------------------------------------------------- |
+| **Tâche**              | Une description de la tâche. PADS4 crée cette description.                                 |
+| **Planification**      | Quand la tâche s'exécute.                                                                  |
+| **Statut**             | Si la tâche est en attente, en cours d'exécution ou terminée.                              |
+| **Dernière exécution** | Si la dernière exécution a réussi ou échoué, si la tâche a été exécutée au moins une fois. |
+| **Destinations**       | Où la tâche s'exécute. Pour les tâches serveur, c'est `Server`.                            |
+
+### Résultats des tâches
+
+Lorsque vous sélectionnez une tâche qui a été exécutée au moins une fois, **Task Results** affiche les détails de chaque exécution.
+
+| Colonne             | Description                                                                                                              |
+| :------------------ | :----------------------------------------------------------------------------------------------------------------------- |
+| **Heure planifiée** | Quand la tâche était planifiée pour s'exécuter.                                                                          |
+| **Destination**     | Où la tâche s'est exécutée : le PADS4 Server ou un Viewer.                                                               |
+| **Heure de début**  | Quand la tâche a démarré.                                                                                                |
+| **Durée**           | La durée de la tâche, en heures, minutes et secondes. Une tâche ayant duré moins d'1 seconde affiche 1 seconde.          |
+| **Statut**          | Si la tâche est en cours d'exécution ou terminée, et si elle a réussi ou échoué.                                         |
+| **Message**         | Informations sur le résultat. Si le message est **See details**, sélectionnez **Details** pour voir le résultat complet. |
+
+Par défaut, PADS4 supprime les tâches planifiées terminées après 7 jours. Vous pouvez modifier ce paramètre dans les paramètres du serveur dans PADS4 System Management.
+
+### Tâches Wake-on-LAN
+
+Les tâches Wake-on-LAN diffèrent des autres tâches :
+
+* La tâche s'exécute sur le PADS4 Server, mais la **Destination** affiche le Viewer.
+* La tâche apparaît dans les tâches planifiées du Viewer, mais elle est stockée sur le serveur.
+* **Task Results** indique uniquement si le serveur a envoyé le signal Wake-on-LAN. Cela ne signifie pas que le Viewer l'a reçu. Lorsque le Viewer est allumé, son statut passe à connecté dans la [fenêtre des connexions Viewer](/fr/digital-signage/windows-applications/agent/remote-management-and-monitoring/viewer-connections).
+
+## Gérer les tâches planifiées
+
+Vous pouvez ajouter une tâche, ou dupliquer et modifier une tâche existante. Vous pouvez également désactiver une tâche pour la mettre en pause pendant un certain temps.
+
+<Note>
+  Vous pouvez uniquement gérer les tâches planifiées sur le PADS4 Server, y compris les tâches pour les Viewers. La fenêtre des tâches planifiées d'un Viewer ne dispose pas de ces fonctions.
+</Note>
+
+PADS4 envoie une tâche serveur au PADS4 Server, qui la stocke. PADS4 envoie une tâche Viewer au PADS4 Server, qui la transmet au Viewer. Le Viewer la stocke. Ainsi, la tâche s'exécute au bon endroit et au bon moment, même si une partie du système est hors ligne pendant un court instant.
+
+### Ajouter une tâche planifiée
+
+<Steps>
+  <Step title="Démarrer l'assistant">
+    Dans l'onglet **Home**, sélectionnez **New Task**.
+
+    <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-Newtask.png" alt="New Task button on the Home tab" />
+  </Step>
+
+  <Step title="Choisir la tâche">
+    Sélectionnez la tâche, puis sélectionnez **Next**.
+
+    <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Taskwizard-Choosetask.png" alt="Task wizard page to choose a task" />
+
+    | Tâche                   | Type          | Ce qu'elle fait                                                                                                                                                                                                             |
+    | :---------------------- | :------------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+    | **Update software**     | Tâche Viewer  | Télécharge ou installe la dernière mise à jour logicielle, ou les deux, sur un ou plusieurs Viewers. Voir [PADS4 software](/fr/digital-signage/windows-applications/agent/remote-management-and-monitoring/pads4-software). |
+    | **Restart process**     | Tâche Viewer  | Redémarre l'application Viewer sur un ou plusieurs Viewers. Voir [Viewer connections](/fr/digital-signage/windows-applications/agent/remote-management-and-monitoring/viewer-connections).                                  |
+    | **Reboot**              | Tâche Viewer  | Redémarre un ou plusieurs ordinateurs Viewer.                                                                                                                                                                               |
+    | **Shut down**           | Tâche Viewer  | Éteint un ou plusieurs ordinateurs Viewer.                                                                                                                                                                                  |
+    | **Wake-on-LAN**         | Tâche Viewer  | Allume un ou plusieurs ordinateurs Viewer avec Wake-on-LAN.                                                                                                                                                                 |
+    | **Install font**        | Tâche Viewer  | Installe des polices sur un ou plusieurs Viewers. Voir [Fonts](/fr/digital-signage/windows-applications/agent/remote-management-and-monitoring/fonts).                                                                      |
+    | **Update software**     | Tâche serveur | Télécharge ou installe la dernière mise à jour logicielle, ou les deux, sur le PADS4 Server.                                                                                                                                |
+    | **Restart process**     | Tâche serveur | Redémarre le processus PADS4 Server.                                                                                                                                                                                        |
+    | **Alert status report** | Tâche serveur | Crée un rapport des alertes sur une période.                                                                                                                                                                                |
+  </Step>
+
+  <Step title="Saisir les paramètres de la tâche">
+    Saisissez les paramètres de la tâche, puis sélectionnez **Next**.
+
+    * **Update software** : choisissez si vous souhaitez télécharger, installer, ou les deux, et si vous souhaitez redémarrer après l'installation.
+    * **Install font** : sélectionnez les fichiers de polices.
+
+    L'assistant ignore cette étape pour les tâches sans paramètres.
+  </Step>
+
+  <Step title="Sélectionner les Viewers">
+    Sélectionnez les Viewers pour la tâche, puis sélectionnez **Next**. Si vous sélectionnez un groupe de Viewers, la tâche s'exécute sur tous les Viewers de ce groupe.
+
+    <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Taskwizard-Selectdestinations.png" alt="Task wizard page to select Viewers and Viewer groups" />
+
+    L'assistant ignore cette étape pour les tâches serveur.
+  </Step>
+
+  <Step title="Définir quand la tâche s'exécute">
+    Sélectionnez **Now**, ou saisissez une **Heure de début**.
+
+    <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Taskwizard-Specifyperiod.png" alt="Task wizard page to set when the task runs" />
+
+    Pour répéter la tâche, sélectionnez le bouton de récurrence, définissez la récurrence, puis sélectionnez **OK**.
+
+    <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Taskwizard-Recurrencebutton.png" alt="Recurrence button in the task wizard" />
+
+    <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Taskwizard-Recurrenceoptions.png" alt="Recurrence settings of a scheduled task" />
+  </Step>
+
+  <Step title="Terminer l'assistant">
+    Sélectionnez **Terminer**. PADS4 envoie la tâche au serveur ou au Viewer PADS4, qui la stocke.
+  </Step>
+</Steps>
+
+### Dupliquer une tâche planifiée
+
+<Warning>
+  Après avoir dupliqué une tâche, modifiez toujours la planification de la copie. Sinon, deux tâches identiques s'exécutent en même temps sur les mêmes destinations, ce qui peut provoquer des conflits.
+</Warning>
+
+1. Dans la fenêtre des tâches planifiées, sélectionnez la tâche.
+2. Dans l'onglet **Accueil**, sélectionnez **Dupliquer**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-Duplicatetask.png" alt="Duplicate button on the Home tab" />
+
+### Modifier une tâche planifiée
+
+1. Dans la fenêtre des tâches planifiées, sélectionnez la tâche.
+2. Dans l'onglet **Accueil**, sélectionnez **Modifier**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-Edittask.png" alt="Edit button on the Home tab" />
+3. Complétez l'assistant. Voir [Ajouter une tâche planifiée](#add-a-scheduled-task).
+
+### Supprimer une tâche planifiée
+
+1. Dans la fenêtre des tâches planifiées, sélectionnez la tâche.
+2. Dans l'onglet **Accueil**, sélectionnez **Supprimer**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-Deletetask.png" alt="Delete button on the Home tab" />
+3. Sélectionnez **Oui** pour confirmer.
+
+PADS4 supprime la tâche et tous ses résultats.
+
+### Désactiver ou activer une tâche planifiée
+
+1. Dans la fenêtre des tâches planifiées, sélectionnez une tâche qui n'est pas désactivée.
+2. Dans l'onglet **Accueil**, sélectionnez **Désactiver**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-Disabletask.png" alt="Disable button on the Home tab" />
+
+La tâche ne s'exécute pas tant que vous ne la réactivez pas. Pour la réactiver, sélectionnez la tâche, puis dans l'onglet **Accueil**, sélectionnez **Activer**.

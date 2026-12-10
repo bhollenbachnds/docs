@@ -1,97 +1,99 @@
 ---
-title: "APPC series RK3288 (Android 8.1)"
-description: "Installez et configurez le PADS4 Viewer sur les panel PC ProDVX APPC-Series RK3288 sous Android 8.1, y compris les modèles APPC-7XPL, APPC-10X et APPC-22X."
+- title: APPC series RK3288 (Android 8.1)
+- description: Installez et configurez le PADS4 Viewer sur les PC panneaux ProDVX
+    APPC-Series RK3288 Android 8.1, y compris les modèles APPC-7XPL, APPC-10X et
+    APPC-22X.
 ---
 
-Ce guide vous accompagne dans l'installation et la configuration du **PADS4 Viewer** sur les appareils **ProDVX APPC-Series (RK3288)** sous **Android 8.1**.
+Ce guide vous explique comment installer et configurer le **PADS4 Viewer** sur **ProDVX APPC-Series (RK3288)** appareils fonctionnant sous **Android 8.1**.
 
-## Avant de commencer {#before-you-start}
+## Avant de commencer
 
-### Appareils ProDVX APPC-Series pris en charge {#supported-prodvx-appc-series-devices}
+### Appareils ProDVX APPC-Series pris en charge
 
-- APPC-7XPL
-- APPC-7XPLN
-- APPC-10X
-- APPC-10XP
-- APPC-10XPL
-- APPC-10XPLN
-- APPC-10SLB (nécessite le firmware 10X)
-- APPC-10SLBN
-- APPC-15XP
-- APPC-22X
-- APPC-22XP
-- APPC-24
-- APPC-27X
+* APPC-7XPL
+* APPC-7XPLN
+* APPC-10X
+* APPC-10XP
+* APPC-10XPL
+* APPC-10XPLN
+* APPC-10SLB (nécessite le firmware 10X)
+* APPC-10SLBN
+* APPC-15XP
+* APPC-22X
+* APPC-22XP
+* APPC-24
+* APPC-27X
 
 <Note>
-  Une mise à niveau vers Android 9 est disponible pour la plupart de ces appareils. Contactez votre revendeur ProDVX pour connaître sa disponibilité.
+  Une mise à niveau vers Android 9 est disponible pour la plupart de ces appareils. Contactez votre revendeur ProDVX pour connaître la disponibilité.
 </Note>
 
-### Configuration minimale requise pour PADS4 {#minimum-pads4-requirements}
+### Configuration minimale requise pour PADS4
 
-- **PADS4 Server :** 2021.2 ou version ultérieure
-- **Android :** 8.1.0
+* **PADS4 Server :** 2021.2 ou version ultérieure
+* **Android:** 8.1.0
 
 **Firmware**
 
-| Appareil | Noyau | Android | Firmware |
-| :-- | :-- | :-- | :-- |
-| APPC-10X-Series | 4.4.132 | 8.1.0 | APPC-10X-Series.AP6255\_NL.PRODVX.KD101N9\_40NA\_A45.V1.1\_1.11.12x.20220315 |
-| APPC-10XN-Series | 4.4.132 | 8.1.0 | APPC-10XN-Series.AP6255\_NL.PRODVX.KD101N9\_40NA\_A45.PN553.V1.1\_1.11.12k.20211028 |
-| APPC-7XPL | 4.4.103 | 8.1.0 | APPC-7XPL.ProDVX.LVDS-1024x600.PN553.HW-V0.0B.SW-V2.01.09k.20210602 |
+| Appareil         | Kernel  | Android | Firmware                                                                        |
+| :--------------- | :------ | :------ | :------------------------------------------------------------------------------ |
+| APPC-10X-Series  | 4.4.132 | 8.1.0   | APPC-10X-Series.AP6255_NL.PRODVX.KD101N9_40NA_A45.V1.1_1.11.12x.20220315        |
+| APPC-10XN-Series | 4.4.132 | 8.1.0   | APPC-10XN-Series.AP6255_NL.PRODVX.KD101N9_40NA_A45.PN553.V1.1_1.11.12k.20211028 |
+| APPC-7XPL        | 4.4.103 | 8.1.0   | APPC-7XPL.ProDVX.LVDS-1024x600.PN553.HW-V0.0B.SW-V2.01.09k.20210602             |
 
 <Note>
-  Vous pouvez demander les mises à jour du firmware à votre revendeur ProDVX.
+  Les mises à jour du firmware peuvent être demandées auprès de votre revendeur ProDVX.
 </Note>
 
 <Warning>
-  Les paramètres réseau sont désactivés par défaut sur les appareils neufs. Avant l'installation, ouvrez **Android Settings** et activez le **Wi-Fi** ou l'**Ethernet**.
+  Les paramètres réseau sont désactivés par défaut sur les nouveaux appareils. Avant l'installation, ouvrez **Paramètres Android** et activez **Wi-Fi** ou **Ethernet**.
 </Warning>
 
-## Réinitialiser l'appareil (recommandé) {#reset-the-device-recommended}
+## Réinitialiser l'appareil (recommandé)
 
-Si l'appareil a déjà été utilisé, effectuez une **réinitialisation d'usine** pour vider le stockage et éviter les conflits logiciels.
+Si l'appareil a déjà été utilisé, effectuez une **réinitialisation d'usine** pour effacer le stockage et éviter les conflits logiciels.
 
-1. Ouvrez **Android Settings**.
-2. Accédez à **System \> Reset options**.
-3. Sélectionnez **Erase all data (factory reset)**.
-4. Sélectionnez **Reset tablet**, puis confirmez avec **Erase everything**.
+1. Ouvrez **Paramètres Android**.
+2. Accédez à **Système > Options de réinitialisation**.
+3. Sélectionnez **Effacer toutes les données (réinitialisation d'usine)**.
+4. Sélectionnez **Réinitialiser la tablette**, puis confirmez avec **Tout effacer**.
 5. Attendez que l'appareil redémarre automatiquement.
 
-## Installer le PADS4 Viewer {#install-the-pads4-viewer}
+## Installer le PADS4 Viewer
 
-### Étape 1 : télécharger et transférer l'APK {#step-1-download-and-transfer-the-apk}
+### Étape 1 : Télécharger et transférer l'APK
 
-Téléchargez l'APK depuis l'un de ces emplacements :
+Téléchargez l'APK depuis l'un des emplacements suivants :
 
-- **Répertoire du PADS4 Server :** `C:\Program Files\PADS4\Clients\Apps`
-- **Téléchargement officiel :** [APK PADS4ProDVX sur GitHub](https://github.com/PADS4/PADS4-Viewer-ProDVX-x-series/releases/latest)
+* **Répertoire du PADS4 Server :** `C:\Program Files\PADS4\Clients\Apps`
+* **Téléchargement officiel :** [PADS4ProDVX APK sur GitHub](https://github.com/PADS4/PADS4-Viewer-ProDVX-x-series/releases/latest)
 
-Transférez-le ensuite sur l'appareil :
+Ensuite, transférez-le sur l'appareil :
 
 1. Copiez **PADS4ProDVX.apk** sur une clé USB.
 2. Insérez la clé USB dans l'appareil ProDVX APPC-Series.
 
-### Étape 2 : installer l'APK {#step-2-install-the-apk}
+### Étape 2 : Installer l'APK
 
 1. Ouvrez l'application **APK Installer** sur l'appareil. Autorisez l'accès au stockage externe si vous y êtes invité.
-2. Sélectionnez **Install** et recherchez **PADS4ProDVX.apk** sur la clé USB.
-3. Sélectionnez le fichier APK pour lancer l'installation.
-4. Si vous y êtes invité, activez **Allow install from unknown sources**, puis relancez l'installation.
-5. Sélectionnez **Install**, puis **Open** une fois l'installation terminée.
+2. Sélectionnez **Installer** et parcourez la clé USB pour trouver **PADS4ProDVX.apk**.
+3. Sélectionnez le fichier APK pour démarrer l'installation.
+4. Si vous y êtes invité, activez **Autoriser l'installation depuis des sources inconnues**, puis relancez l'installation.
+5. Sélectionnez **Installer**, puis sélectionnez **Ouvrir** lorsque l'installation est terminée.
 
-## Configurer le PADS4 Viewer {#configure-the-pads4-viewer}
+## Configurer le PADS4 Viewer
 
-### Étape 1 : vérifier la date et l'heure {#step-1-validate-date-and-time}
+### Étape 1 : Valider la date et l'heure
 
-Des paramètres de date et d'heure incorrects peuvent provoquer des erreurs de certificat et des problèmes de connexion.
+Des paramètres de date et d'heure incorrects peuvent entraîner des erreurs de certificat et des problèmes de connexion.
 
-1. Ouvrez **PADS4ProDVX** et accédez à **System settings**.
-2. Ouvrez **Date & time**.
-3. Réglez la date et l'heure correctes, ou activez **Auto sync date & time** si l'option est prise en charge.
-4. Revenez au **lanceur PADS4ProDVX**.
+1. Ouvrez **PADS4ProDVX** et accédez à **Paramètres système**.
+2. Ouvrez **Date et heure**.
+3. Définissez la date et l'heure correctes, ou activez **Synchronisation automatique de la date et de l'heure** si pris en charge.
+4. Retournez au **lanceur PADS4ProDVX**.
 
-### Étape 2 : se connecter au PADS4 Server {#step-2-connect-to-the-pads4-server}
+### Étape 2 : Se connecter au PADS4 Server
 
 Utilisez le format d'URL suivant :
 
@@ -105,52 +107,52 @@ Utilisez le format d'URL suivant :
 https://example.pads365.com/pads4
 ```
 
-1. Ouvrez **PADS4ProDVX** et saisissez l'**adresse du PADS4 Server**.
-2. Si vous le souhaitez, saisissez un **nom de Viewer** personnalisé.
-3. Sélectionnez **Start** pour vous connecter.
-4. Si **Android System WebView** est obsolète, il se met à jour automatiquement.
-5. Une fois la mise à jour effectuée, le PADS4 Viewer redémarre. Sélectionnez à nouveau **Start**.
+1. Ouvrez **PADS4ProDVX** et entrez l'**adresse du PADS4 Server**.
+2. Facultativement, entrez un **nom de Viewer** personnalisé.
+3. Sélectionnez **Démarrer** pour vous connecter.
+4. Si l'**Android System WebView** est obsolète, il se met à jour automatiquement.
+5. Une fois mis à jour, le PADS4 Viewer redémarre — sélectionnez **Démarrer** à nouveau.
 
-## Mettre à jour le PADS4 Viewer {#updating-the-pads4-viewer}
+## Mise à jour du PADS4 Viewer
 
 **Après l'installation, le PADS4 Viewer se met à jour automatiquement chaque fois que le PADS4 Server est mis à jour.**
 
-## Fonctionnalités prises en charge et limitations {#supported-features-and-limitations}
+## Fonctionnalités prises en charge et limitations
 
-### Général {#general}
+### Général
 
-| Prise en charge | Fonctionnalité |
-| :-: | :-- |
-| ✅ | Mises à jour automatiques du logiciel PADS4 |
-| ✅ | Mode hors ligne (diffuse le contenu planifié pendant 7 jours) |
-| ✅ | Protocoles HTTP et HTTPS |
+| Prise en charge | Fonctionnalité                                                |
+| :-------------: | :------------------------------------------------------------ |
+|        ✅        | Mises à jour automatiques du logiciel PADS4                   |
+|        ✅        | Mode hors ligne (diffuse le contenu planifié pendant 7 jours) |
+|        ✅        | Protocoles HTTP et HTTPS                                      |
 
-### Capacités de l'appareil {#device-capabilities}
+### Capacités de l'appareil
 
-| Prise en charge | Fonctionnalité |
-| :-: | :-- |
-| ✅ | Mode portrait (ajustement automatique) |
-| ✅ | Éteindre l'écran (rétroéclairage éteint en l'absence de présentation) |
-| ✅ | Réglage du volume |
-| ❌ | Wake-on-LAN |
-| ❌ | Arrêt à distance |
+| Prise en charge | Fonctionnalité                                                        |
+| :-------------: | :-------------------------------------------------------------------- |
+|        ✅        | Mode portrait (ajustement automatique)                                |
+|        ✅        | Éteindre l'écran (rétroéclairage éteint en l'absence de présentation) |
+|        ✅        | Contrôle du niveau de volume                                          |
+|        ❌        | Wake-on-LAN                                                           |
+|        ❌        | Arrêt à distance                                                      |
 
-### Contenu {#content}
+### Contenu
 
-| Prise en charge | Fonctionnalité |
-| :-: | :-- |
-| ✅ | Images JPG, PNG, BMP, GIF |
-| ✅ | Vidéo (1 par page au maximum, paysage uniquement) |
-| ❌ | Lecture vidéo continue |
-| ❌ | Rotation de la vidéo |
-| ✅ | Texte défilant, tableaux, texte formaté |
-| ✅ | PowerPoint (doit être installé sur le PADS4 Server) |
-| ❌ | Contenu Flash, tri interactif des données |
+| Prise en charge | Fonctionnalité                                        |
+| :-------------: | :---------------------------------------------------- |
+|        ✅        | Images JPG, PNG, BMP, GIF                             |
+|        ✅        | Vidéo (max 1 par page, paysage uniquement)            |
+|        ❌        | Lecture vidéo transparente                            |
+|        ❌        | Rotation vidéo                                        |
+|        ✅        | Texte défilant, tableaux, texte formaté               |
+|        ✅        | PowerPoint (nécessite l'installation de PADS4 Server) |
+|        ❌        | Contenu Flash, tri de données interactif              |
 
-## Dépannage {#troubleshooting}
+## Dépannage
 
-| Problème | Résolution |
-| :-- | :-- |
-| Les effets de transition vidéo ne fonctionnent pas | Limitation matérielle de l'appareil. |
-| L'appareil ne parvient pas à se connecter au réseau | Vérifiez que le Wi-Fi ou l'Ethernet est activé dans les paramètres Android. |
-| Le PADS4 Viewer redémarre fréquemment | Vérifiez la connexion au PADS4 Server et qu'Android System WebView est à jour. |
+| Problème                                            | Résolution                                                                      |
+| :-------------------------------------------------- | :------------------------------------------------------------------------------ |
+| Les effets de transition vidéo ne fonctionnent pas  | Limitation matérielle de l'appareil.                                            |
+| L'appareil ne parvient pas à se connecter au réseau | Assurez-vous que le Wi-Fi ou l'Ethernet est activé dans les paramètres Android. |
+| PADS4 Viewer redémarre fréquemment                  | Vérifiez la connexion au PADS4 Server et que Android System WebView est à jour. |

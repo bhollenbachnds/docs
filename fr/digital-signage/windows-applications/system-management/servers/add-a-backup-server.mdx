@@ -1,0 +1,52 @@
+---
+- title: Ajouter un Backup Server
+- description: Ajoutez un Backup Server à votre installation PADS4 dans PADS4
+    System Management, afin que vos Viewers continuent de fonctionner en cas de
+    défaillance d'un serveur.
+---
+
+Un Backup Server se réplique à partir d'un serveur parent : le Main Server ou un Sub Server. Si le serveur parent tombe en panne, le Backup Server prend en charge son rôle pour les Viewers. Ajoutez le Backup Server à votre installation dans PADS4 System Management sur le Main Server. Installez ensuite PADS4 Server sur le PC serveur et connectez-le au Main Server. Pour l'installation, voir [Install a PADS4 Sub Server](/fr/install-pads4/install-pads4-server/How-to-install-PADS4-Sub-Server).
+
+Avant de commencer, assurez-vous de disposer d'une licence serveur disponible.
+
+<Warning>
+  Pendant que le serveur parent est hors service, vous ne pouvez pas effectuer de mises à jour. Le Backup Server maintient uniquement le fonctionnement des Viewers.
+</Warning>
+
+## Ajouter un Backup Server
+
+<Steps>
+  <Step title="Ouvrir la fenêtre Servers">
+    Dans le volet de navigation, sélectionnez **Servers**.
+  </Step>
+
+  <Step title="Démarrer un nouveau Backup Server">
+    Dans l'onglet **Home**, dans le groupe **Manage Servers**, sélectionnez **New Backup Server**.
+  </Step>
+
+  <Step title="Saisir les paramètres généraux">
+    Dans l'onglet **General**, saisissez un **Name** et, éventuellement, une **Description**. Si vous souhaitez une sécurité supplémentaire, définissez un mot de passe. Pour une description de chaque paramètre, voir [General settings](/fr/digital-signage/windows-applications/system-management/servers/add-a-sub-server#general-settings).
+  </Step>
+
+  <Step title="Attribuer une licence">
+    Dans l'onglet **License**, sélectionnez **Assign**. Dans la fenêtre **Assign License**, sélectionnez une licence, puis sélectionnez **Assign**.
+
+    Vous ne pouvez attribuer une licence que si sa valeur **Left** est supérieure à 0.
+  </Step>
+
+  <Step title="Configurer la journalisation des alertes (facultatif)">
+    Dans l'onglet **Alert**, sélectionnez **Write alerts to the system Event Log** et saisissez le nom du journal des événements. Vous n'avez besoin de ce paramètre que si PADS4 Agent écrit des alertes dans le journal des événements Windows.
+
+    Si aucun journal des événements portant ce nom n'existe, PADS4 crée un journal des événements personnalisé.
+  </Step>
+
+  <Step title="Enregistrer le Backup Server">
+    Sélectionnez **OK**.
+  </Step>
+</Steps>
+
+{/* SCREENSHOT: New Backup Server window, General tab */}
+
+<Note>
+  Vous ne pouvez pas définir d'autorisations pour un Backup Server. Un Backup Server utilise les autorisations de son serveur parent.
+</Note>

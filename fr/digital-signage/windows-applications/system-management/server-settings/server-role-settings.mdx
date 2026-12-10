@@ -1,0 +1,40 @@
+---
+- title: Paramètres de rôle du serveur
+- description: Définissez le rôle et le nom d'un PADS4 Server, ainsi que la
+    connexion d'un Sub Server ou d'un Backup Server à son serveur parent.
+---
+
+Les paramètres de rôle du serveur identifient le serveur dans votre système PADS4. Pour un Sub Server ou un Backup Server, ils définissent également la connexion à son serveur parent.
+
+<Warning>
+  Si vous changez le rôle de **Main Server** en **Sub Server** ou **Backup Server**, PADS4 écrase toutes les informations dans la base de données de ce serveur avec les informations du serveur parent.
+</Warning>
+
+## Identification
+
+| Paramètre          | Description                                                                                                                                                                                                                                                                                                                                                                                  |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Rôle**           | Le rôle du serveur : **Main Server** (par défaut), **Sub Server** ou **Backup Server**. Chaque installation possède exactement un Main Server. Les Sub Servers et les Backup Servers répliquent les informations d'un serveur parent. Pour plus d'informations, voir [À propos des serveurs](/fr/digital-signage/windows-applications/system-management/servers/about-servers#server-roles). |
+| **Nom**            | Un nom unique pour le serveur. Pour un Sub Server ou un Backup Server, le nom doit être identique à celui indiqué dans la fenêtre **Servers**. Pour le Main Server, vous ne pouvez pas modifier le nom ici. Modifiez-le dans la fenêtre **Servers**. Voir [Modifier un serveur](/fr/digital-signage/windows-applications/system-management/servers/edit-a-server).                           |
+| **Parent Server**  | Sub Server et Backup Server uniquement. Le nom de l'ordinateur, l'adresse réseau ou le nom DNS du serveur parent. Pour trouver des PADS4 Servers sur votre réseau, sélectionnez **Browse**.                                                                                                                                                                                                  |
+| **Numéro de port** | Sub Server et Backup Server uniquement. Le port que le serveur utilise pour communiquer avec son serveur parent. Il doit être identique au port du serveur parent. La valeur par défaut est `7237`.                                                                                                                                                                                          |
+| **Mot de passe**   | Facultatif. Le mot de passe pour se connecter au serveur parent, si le serveur parent en requiert un.                                                                                                                                                                                                                                                                                        |
+
+<Note>
+  Si le serveur parent utilise un pare-feu, celui-ci doit autoriser la communication sur ce numéro de port.
+</Note>
+
+## Paramètres HTTP
+
+Ces paramètres sont disponibles uniquement pour un Sub Server et un Backup Server.
+
+| Paramètre     | Description                                                                                                                                |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Mode**      | **Automatic** détecte les paramètres du serveur parent et se connecte avec eux. **Manual** vous permet de saisir les paramètres vous-même. |
+| **Hostpath**  | Pour le mode manuel, lorsque votre installation utilise des domaines. Sans domaines, le chemin d'hôte est `PADS4`.                         |
+| **Protocole** | **HTTP** ou **HTTPS**.                                                                                                                     |
+| **Port**      | Le port pour la communication HTTP ou HTTPS entre le serveur et son serveur parent.                                                        |
+
+<Note>
+  Vous ne pouvez pas modifier les autorisations d'un Backup Server. Un Backup Server utilise les autorisations de son serveur parent.
+</Note>

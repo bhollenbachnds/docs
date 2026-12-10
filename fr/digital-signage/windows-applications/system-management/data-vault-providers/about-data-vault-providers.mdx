@@ -1,0 +1,88 @@
+---
+- title: À propos des Data Vault Providers
+- description: Découvrez ce qu'est un Data Vault Provider, en quoi il diffère d'un
+    Data Provider normal, et quand en utiliser un dans votre installation PADS4.
+---
+
+Un Data Vault Provider est un Data Provider qui s'exécute de manière centralisée sur un serveur PADS4. Comme un Data Provider normal, il lit les données depuis une source externe. La différence réside dans la sécurité et dans l'endroit où PADS4 lit les données.
+
+Vous créez et gérez les Data Vault Providers dans PADS4 System Management. Les designers les utilisent ensuite dans leurs présentations dans PADS4 Designer.
+
+## Fonctionnement
+
+* Un utilisateur crée le Data Vault Provider dans PADS4 System Management.
+* Le Data Vault Provider s'exécute sur un seul serveur : le Main Server ou un Sub Server. Vous choisissez quel serveur.
+* Le Data Vault Provider fonctionne 24h/24 et 7j/7, de sorte que les données sont toujours disponibles.
+* Les données sont disponibles dans toute l'installation PADS4.
+* PADS4 chiffre les données lors de leur transmission vers le Viewer. Le Viewer déchiffre les données uniquement en mémoire et les met en cache localement.
+* Les utilisateurs de PADS4 Designer ne peuvent pas voir ni modifier les identifiants, tels que le nom d'utilisateur et le mot de passe de la source de données. Ils peuvent toujours utiliser le tri, le filtrage et les expressions.
+
+## Avantages
+
+| Avantage                     | Description                                                                                                                                                                                           |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Identifiants centralisés** | Vous modifiez un mot de passe une seule fois dans PADS4 System Management. Vous n'avez pas à ouvrir et mettre à jour chaque présentation planifiée.                                                   |
+| **Sécurité**                 | Les données restent chiffrées jusqu'au moment où le Viewer les affiche.                                                                                                                               |
+| **Vitesse**                  | Les données sont prêtes lorsqu'une présentation planifiée démarre, il n'y a donc aucun délai pour les lire. Le Viewer utilise également ses données en cache lorsqu'il n'y a pas de connexion réseau. |
+| **Bande passante**           | Un seul serveur lit depuis la source externe. Cela limite le nombre de connexions à la source.                                                                                                        |
+| **Choix du serveur**         | Vous pouvez exécuter le Data Vault Provider sur un serveur spécifique, par exemple le seul serveur ayant accès à Internet.                                                                            |
+
+## Quand utiliser un Data Vault Provider
+
+Utilisez un Data Vault Provider à la place d'un Data Provider normal lorsque :
+
+* Le mot de passe de la source de données change souvent.
+* Les données doivent être sécurisées.
+* La source externe est lente.
+* La source externe limite la bande passante ou le nombre de connexions.
+* Un seul serveur de votre installation peut atteindre la source externe.
+
+## La fenêtre Data Vault Providers
+
+Pour ouvrir la **Data Vault Providers** fenêtre, sélectionnez **Data Vault Providers** dans le volet de navigation. La fenêtre répertorie tous les Data Vault Providers de votre installation.
+
+{/* SCREENSHOT: Data Vault Providers window */}
+
+Vous trouvez toutes les actions pour les Data Vault Providers dans l'onglet **Home**, dans le **Data Vault Providers** groupe.
+
+## Gérer les Data Vault Providers
+
+<CardGroup cols={2}>
+  <Card title="Ajouter un Data Vault Provider" icon="plus" href="/fr/digital-signage/windows-applications/system-management/data-vault-providers/add-a-data-vault-provider">
+    Créez un nouveau Data Vault Provider avec l'assistant Data Provider.
+  </Card>
+
+  <Card title="Modifier un Data Vault Provider" icon="pen" href="/fr/digital-signage/windows-applications/system-management/data-vault-providers/edit-a-data-vault-provider">
+    Modifiez les paramètres, tels que les identifiants.
+  </Card>
+
+  <Card title="Dupliquer un Data Vault Provider" icon="copy" href="/fr/digital-signage/windows-applications/system-management/data-vault-providers/duplicate-a-data-vault-provider">
+    Faites une copie d'un Data Vault Provider.
+  </Card>
+
+  <Card title="Supprimer un Data Vault Provider" icon="trash" href="/fr/digital-signage/windows-applications/system-management/data-vault-providers/remove-a-data-vault-provider">
+    Supprimez un Data Vault Provider.
+  </Card>
+
+  <Card title="Activer ou désactiver un Data Vault Provider" icon="power-off" href="/fr/digital-signage/windows-applications/system-management/data-vault-providers/enable-or-disable-a-data-vault-provider">
+    Démarrez ou arrêtez la lecture des données depuis la source.
+  </Card>
+
+  <Card title="Prévisualiser un Data Vault Provider" icon="eye" href="/fr/digital-signage/windows-applications/system-management/data-vault-providers/preview-a-data-vault-provider">
+    Consultez les dernières données lues par le Data Vault Provider.
+  </Card>
+
+  <Card title="Assigner un Data Vault Provider à un serveur" icon="server" href="/fr/digital-signage/windows-applications/system-management/data-vault-providers/assign-a-data-vault-provider-to-a-server">
+    Choisissez le serveur qui exécute le Data Vault Provider.
+  </Card>
+
+  <Card title="Exporter et importer des Data Vault Providers" icon="file-export" href="/fr/digital-signage/windows-applications/system-management/data-vault-providers/export-and-import-data-vault-providers">
+    Déplacez des Data Vault Providers vers une autre installation PADS4.
+  </Card>
+</CardGroup>
+
+## Rubriques connexes
+
+* [Utilisation des Data Providers dans PADS4 Designer](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Introduction)
+* [Connecter un fournisseur OAuth 2.0 personnalisé](/fr/ctrl-centre/administration/custom-o-auth2)
+* [Data Server dans PADS4 Agent](/fr/digital-signage/windows-applications/agent/remote-management-and-monitoring/data-server)

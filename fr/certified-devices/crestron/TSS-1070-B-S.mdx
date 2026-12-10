@@ -1,143 +1,145 @@
 ---
-title: "Crestron TSS-1070-B-S"
-description: "Installez et configurez le PADS4 Viewer sur les écrans tactiles de réservation de salles Crestron TSS-1070-B-S : mode d'application, lien avec le serveur et capteur d'occupation."
-sidebarTitle: "TSS-1070-B-S"
+- title: Crestron TSS-1070-B-S
+- description: Installez et configurez PADS4 Viewer sur les panneaux tactiles de
+    planification de salle Crestron TSS-1070-B-S, y compris le mode application,
+    le lien serveur et le capteur d'occupation.
+- sidebarTitle: TSS-1070-B-S
 ---
 
-Les écrans tactiles de réservation de salles Crestron TSS-1070-B-S intègrent le PADS4 Viewer dans le firmware Crestron. Vous définissez le mode d'application de l'écran sur PADS4, puis l'écran charge le Viewer depuis votre PADS4 Server. Cette page explique comment préparer l'écran, définir le mode d'application, connecter le Viewer à votre PADS4 Server et configurer le capteur d'occupation Crestron.
+Les panneaux tactiles de planification de salle Crestron TSS-1070-B-S incluent PADS4 Viewer dans le firmware Crestron. Vous définissez le mode d'application du panneau sur PADS4, et le panneau charge ensuite le Viewer depuis votre PADS4 Server. Cette page explique comment préparer le panneau, définir le mode d'application, connecter le Viewer à votre PADS4 Server et configurer le capteur d'occupation Crestron.
 
-## Avant de commencer {#before-you-begin}
+## Avant de commencer
 
-### Appareils pris en charge {#supported-devices}
+### Appareils pris en charge
 
-- Crestron TSS-1070-B-S
+* Crestron TSS-1070-B-S
 
-### Configuration minimale requise {#minimum-requirements}
+### Configuration minimale requise
 
-| Exigence | Minimum |
-| --- | --- |
-| PADS4 Server | PADS4 2022.3 ou version ultérieure |
-| Firmware de l'appareil | `2.003.1011` |
+| Exigence               | Minimum                            |
+| ---------------------- | ---------------------------------- |
+| PADS4 Server           | PADS4 2022.3 ou version ultérieure |
+| Firmware de l'appareil | `2.003.1011`                       |
 
-### Autres prérequis {#other-prerequisites}
+### Autres prérequis
 
-- Un PADS4 Server installé et en fonctionnement. Vous avez besoin de son emplacement pour connecter le Viewer.
-- Un accès réseau de l'écran vers le PADS4 Server.
-- Un accès à l'interface web de configuration de l'écran.
-- (Facultatif) Un capteur d'occupation Crestron POE, si vous souhaitez utiliser les données d'occupation. Vous avez aussi besoin de PADS4 Workspace.
+* Un PADS4 Server installé et en cours d'exécution. Vous avez besoin de son emplacement pour connecter le Viewer.
+* Accès réseau depuis le panneau vers le PADS4 Server.
+* Accès à l'interface de configuration web du panneau.
+* (Facultatif) Un capteur d'occupation Crestron POE, si vous souhaitez utiliser des données d'occupation. Vous avez également besoin de PADS4 Workspace.
 
-## Préparer l'appareil {#prepare-the-device}
+## Préparer l'appareil
 
-### Réinitialiser l'appareil {#reset-the-device}
+### Réinitialiser l'appareil
 
-Réinitialisez l'écran s'il a déjà été utilisé. Cela vide le stockage et évite les conflits logiciels.
+Réinitialisez le panneau s'il a déjà été utilisé. Cela efface le stockage et évite les conflits logiciels.
 
 <Warning>
-  Une réinitialisation d'usine supprime toutes les données et tous les paramètres de l'écran.
+  Une réinitialisation d'usine supprime toutes les données et paramètres du panneau.
 </Warning>
 
-1. Connectez-vous à l'interface web de configuration Crestron.
+1. Connectez-vous à l'interface de configuration web Crestron.
 2. Sélectionnez la flèche à côté du bouton **Action** dans le coin supérieur droit.
 3. Sélectionnez **Restore**.
 4. Dans la boîte de dialogue de confirmation, sélectionnez **Yes**.
 
-### Vérifier la version du firmware {#check-the-firmware-version}
+### Vérifier la version du firmware
 
-Le PADS4 Viewer fait partie du firmware Crestron. Vous ne pouvez pas l'installer séparément. Le PADS4 Viewer nécessite le firmware `2.003.1011` ou une version ultérieure.
+PADS4 Viewer fait partie du firmware Crestron. Vous ne pouvez pas l'installer séparément. PADS4 Viewer nécessite la version de firmware `2.003.1011` ou version ultérieure.
 
-## Installer le PADS4 Viewer {#install-pads4-viewer}
+## Installer PADS4 Viewer
 
-Définissez le mode d'application de l'écran sur PADS4. L'écran télécharge alors le PADS4 Viewer depuis votre PADS4 Server lorsque vous le connectez.
+Définissez le mode d'application du panneau sur PADS4. Le panneau télécharge ensuite PADS4 Viewer depuis votre PADS4 Server lorsque vous le connectez.
 
-1. Connectez-vous à l'interface web de configuration Crestron.
+1. Connectez-vous à l'interface de configuration web Crestron.
 2. Sélectionnez l'onglet **Settings**.
 3. Sélectionnez **Applications**.
 4. Dans la liste **Application Mode**, sélectionnez **PADS4**.
 5. Dans le coin supérieur droit, sélectionnez **Save Changes**.
 6. Dans la boîte de dialogue de confirmation, sélectionnez **Yes, Reboot Now**.
 
-## Connecter le Viewer au PADS4 Server {#connect-the-viewer-to-the-pads4-server}
+## Connecter le Viewer au PADS4 Server
 
 L'emplacement du serveur a ce format : `http(s)://<server>/<domain>`. Remplacez `<server>` par l'adresse IP ou le nom d'hôte de votre PADS4 Server. Remplacez `<domain>` par votre domaine PADS4. Le domaine par défaut est `PADS4`.
 
-1. Saisissez l'emplacement du PADS4 Server.
-2. (Facultatif) Saisissez un nom pour le Viewer. Si vous laissez le champ vide, le PADS4 Server génère un nom.
+1. Entrez l'emplacement du PADS4 Server.
+2. (Facultatif) Entrez un nom pour le Viewer. Si vous laissez le champ vide, le PADS4 Server génère un nom.
 3. Sélectionnez **Start**.
 
 <Check>
-  Le Viewer affiche un voyant vert et le nom du Viewer. Cela signifie que la connexion fonctionne.
+  Le Viewer affiche une LED verte et le nom du Viewer. Cela signifie que la connexion fonctionne.
 </Check>
 
-## Modifier les paramètres de la plateforme {#change-platform-settings}
+## Modifier les paramètres de la plateforme
 
-### Ouvrir les options du Viewer {#open-the-viewer-options}
+### Ouvrir les options du Viewer
 
-1. Touchez l'écran pendant 3 secondes, ou maintenez le bouton de la souris enfoncé. L'écran des options s'ouvre.
+1. Touchez l'écran pendant 3 secondes, ou appuyez et maintenez le bouton de la souris. L'écran des options s'ouvre.
 2. Pour revenir à l'application PADS4, sélectionnez **Launcher Settings**.
 
-## Configurer le capteur d'occupation Crestron {#configure-the-crestron-occupancy-sensor}
+## Configurer le capteur d'occupation Crestron
 
-PADS4 prend en charge le capteur d'occupation Crestron. Associez d'abord le capteur à l'écran, puis recherchez le capteur dans PADS4 Workspace.
+PADS4 prend en charge le capteur d'occupation Crestron. Commencez par associer le capteur au panneau, puis trouvez le capteur dans PADS4 Workspace.
 
-### Associer le capteur d'occupation à l'écran {#pair-the-occupancy-sensor-with-the-panel}
+### Associer le capteur d'occupation au panneau
 
-1. Connectez-vous à l'interface web de configuration Crestron de l'écran.
+1. Connectez-vous à l'interface de configuration web Crestron du panneau.
 2. Sélectionnez l'onglet **Settings**.
 3. Ouvrez **Device Pairing**.
 4. Dans la liste **Device Model**, sélectionnez **POE Occupancy Sensor**.
-5. Saisissez l'adresse IP ou le FQDN du capteur.
+5. Entrez l'adresse IP ou le FQDN du capteur.
 6. Dans le coin supérieur droit, sélectionnez **Save Changes**.
 7. Vérifiez que **Pairing Status** passe à **Online**.
 
-### Trouver le capteur d'occupation dans PADS4 Workspace {#find-the-occupancy-sensor-in-pads4-workspace}
+### Trouver le capteur d'occupation dans PADS4 Workspace
 
 1. Connectez-vous à PADS4 Workspace Admin.
 2. Sélectionnez **Occupancy Sensors**.
-3. Sélectionnez l'onglet **Sensors**.
+3. Sélectionnez le **Sensors** onglet.
 
 Le capteur apparaît dans le tableau.
 
-## Fonctionnalités prises en charge et limitations {#supported-features-and-limitations}
+## Fonctionnalités prises en charge et limitations
 
-### Général {#general}
+### Général
 
-| Fonctionnalité | Prise en charge | Remarques |
-| --- | --- | --- |
-| Mode hors ligne | Partielle | Le Viewer met en cache la Content Library sur l'écran. Le stockage local de fichiers pour le contenu n'est pas pris en charge. |
-| HTTP et HTTPS | Oui |  |
-| Mode portrait | Oui |  |
-| Cluster Viewer | n/a | |
+| Fonctionnalité  | Support | Remarques                                                                                                                                 |
+| --------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Mode hors ligne | Partiel | Le Viewer met en cache la bibliothèque de contenu sur le panneau. Le stockage local de fichiers pour le contenu n'est pas pris en charge. |
+| HTTP et HTTPS   | Oui     |                                                                                                                                           |
+| Mode portrait   | Oui     |                                                                                                                                           |
+| Cluster Viewer  | n/a     |                                                                                                                                           |
 
-### Vidéo et images {#video-and-images}
+### Vidéo et images
 
-| Fonctionnalité | Prise en charge | Remarques |
-| --- | --- | --- |
-| Vidéos sur une page | Oui | Une vidéo à la fois. |
-| Streaming vidéo | Non |  |
-| Formats d'image | Oui | JPG, PNG, BMP et GIF. |
+| Fonctionnalité      | Support | Remarques             |
+| ------------------- | ------- | --------------------- |
+| Vidéos sur une page | Oui     | Une vidéo à la fois.  |
+| Streaming vidéo     | Non     |                       |
+| Formats d'image     | Oui     | JPG, PNG, BMP et GIF. |
 
-### Contenu et données {#content-and-data}
+### Contenu et données
 
-| Fonctionnalité | Prise en charge | Remarques |
-| --- | --- | --- |
-| Texte, texte défilant, tableaux, formes et boutons interactifs | Oui |  |
-| Élément web | Oui | La barre d'adresse interactive n'est pas prise en charge. |
-| Fournisseurs de données, Viewer Variables et règles | Oui |  |
+| Fonctionnalité                                                 | Support | Remarques                                                 |
+| -------------------------------------------------------------- | ------- | --------------------------------------------------------- |
+| Texte, texte défilant, tableaux, formes et boutons interactifs | Oui     |                                                           |
+| Élément web                                                    | Oui     | La barre d'adresse interactive n'est pas prise en charge. |
+| Fournisseurs de données, variables Viewer et règles            | Oui     |                                                           |
 
-### Gestion de l'appareil {#device-management}
+### Gestion des appareils
 
-| Fonctionnalité | Prise en charge | Remarques |
-| --- | --- | --- |
-| Gestion à distance dans PADS4 CTRL Center | Oui |  |
-| Redémarrer le Viewer | Oui |  |
-| Redémarrer l'appareil | Oui |  |
-| Éteindre l'appareil | Non |  |
-| Wake-on-LAN | Non |  |
-| Bloquer la télécommande | Non | |
-| Récupérer des captures d'écran | Oui |  |
-| Récupérer les journaux | Oui |  |
-| Preuve de diffusion | Oui | L'écran stocke jusqu'à 50 000 enregistrements lorsqu'il est hors ligne. |
-| Installer des polices | Oui |  |
-| Capteur d'occupation Crestron | Oui | Consultez [Configurer le capteur d'occupation Crestron](#configure-the-crestron-occupancy-sensor). |
+| Fonctionnalité                            | Support | Remarques                                                                                     |
+| ----------------------------------------- | ------- | --------------------------------------------------------------------------------------------- |
+| Gestion à distance dans PADS4 CTRL Center | Oui     |                                                                                               |
+| Redémarrer le Viewer                      | Oui     |                                                                                               |
+| Redémarrer l'appareil                     | Oui     |                                                                                               |
+| Éteindre l'appareil                       | Non     |                                                                                               |
+| Wake-on-LAN                               | Non     |                                                                                               |
+| Bloquer la télécommande                   | Non     |                                                                                               |
+| Récupérer des captures d'écran            | Oui     |                                                                                               |
+| Récupérer les journaux                    | Oui     |                                                                                               |
+| Preuve de diffusion                       | Oui     | Le panneau stocke jusqu'à 50 000 enregistrements lorsqu'il est hors ligne.                    |
+| Installer des polices                     | Oui     |                                                                                               |
+| Capteur d'occupation Crestron             | Oui     | Voir [Configurer le capteur d'occupation Crestron](#configure-the-crestron-occupancy-sensor). |
 
 Le stockage local de fichiers pour le contenu n'est pas pris en charge.

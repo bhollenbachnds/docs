@@ -1,0 +1,51 @@
+---
+- title: Ajouter un Sub Server
+- description: Ajoutez un Sub Server à votre installation PADS4 dans PADS4 System
+    Management et attribuez une licence serveur.
+---
+
+Un Sub Server dessert une partie de vos Viewers, généralement les Viewers d'un même emplacement. Ajoutez le Sub Server à votre installation dans PADS4 System Management sur le Main Server. Installez ensuite PADS4 Server sur le PC serveur et connectez-le au Main Server. Pour l'installation, voir [Install a PADS4 Sub Server](/fr/install-pads4/install-pads4-server/How-to-install-PADS4-Sub-Server).
+
+Avant de commencer, assurez-vous de disposer d'une licence serveur disponible.
+
+## Ajouter un Sub Server
+
+<Steps>
+  <Step title="Ouvrir la fenêtre Servers">
+    Dans le volet de navigation, sélectionnez **Servers**.
+  </Step>
+
+  <Step title="Démarrer un nouveau Sub Server">
+    Dans l'onglet **Home**, sélectionnez **New Sub Server**. La fenêtre **New Sub Server** s'ouvre.
+  </Step>
+
+  <Step title="Entrez les paramètres généraux">
+    Sur l'**General** onglet, entrez un **Name** et, optionnellement, une **Description**. Si vous souhaitez une sécurité supplémentaire, définissez un mot de passe. Voir [General settings](#general-settings).
+  </Step>
+
+  <Step title="Attribuer une licence">
+    Sur l'**License** onglet, sélectionnez **Assign**. Dans la **Assign License** fenêtre, sélectionnez une licence puis sélectionnez **Assign**.
+
+    Vous ne pouvez attribuer une licence que lorsque sa valeur **Left** est supérieure à 0.
+  </Step>
+
+  <Step title="Configurer la journalisation des alertes (optionnel)">
+    Sur l'**Alert** onglet, sélectionnez **Write alerts to the system Event Log** et entrez le nom du journal d'événements. Vous n'avez besoin de ce paramètre que si PADS4 Agent écrit des alertes dans le journal d'événements Windows.
+
+    Si aucun journal d'événements portant ce nom n'existe, PADS4 crée un journal d'événements personnalisé.
+  </Step>
+
+  <Step title="Définir les autorisations">
+    Sur l'**Permissions** onglet, sélectionnez les autorisations pour ce Sub Server. Vous ne pouvez attribuer des autorisations de contenu qu'à un serveur.
+  </Step>
+
+  <Step title="Enregistrer le Sub Server">
+    Sélectionnez **OK**.
+  </Step>
+</Steps>
+
+{/* SCREENSHOT: New Sub Server window, General tab */}
+
+<Tip>
+  Pour ajouter un serveur qui prend le relais lorsqu'un serveur tombe en panne, voir [Add a Backup Server](/fr/digital-signage/windows-applications/system-management/servers/add-a-backup-server).
+</Tip>

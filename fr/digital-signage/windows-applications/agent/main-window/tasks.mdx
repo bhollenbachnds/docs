@@ -1,0 +1,40 @@
+---
+- title: Tâches
+- description: Découvrez comment PADS4 Agent exécute chaque fonction en tant que
+    tâche de serveur ou de Viewer, et utilisez la fenêtre des tâches pour
+    vérifier le statut, la durée et le résultat de vos tâches.
+---
+
+PADS4 Agent exécute chaque fonction que vous utilisez en tant que tâche. Par exemple, lorsque vous obtenez une capture d'écran d'un Viewer, PADS4 Agent crée une tâche pour cela.
+
+## Comment les tâches s'exécutent
+
+* **Tâches du serveur** sont envoyées au PADS4 Server auquel vous êtes connecté. Le serveur exécute la tâche et renvoie le résultat à PADS4 Agent.
+* **Tâches du Viewer** sont également envoyées au PADS4 Server. Le serveur envoie la tâche au Viewer. Le Viewer exécute la tâche et renvoie le résultat via le serveur à PADS4 Agent.
+
+Vous pouvez exécuter une tâche immédiatement ou la planifier pour plus tard. Voir [Tâches planifiées](/fr/digital-signage/windows-applications/agent/remote-management-and-monitoring/scheduled-tasks).
+
+<Tip>
+  PADS4 transfère chaque tâche au bon endroit, même lorsqu'une partie du système est hors ligne pendant un court moment. Les tâches s'exécutent en arrière-plan, vous pouvez donc continuer à travailler dans PADS4 Agent pendant qu'une tâche s'exécute.
+</Tip>
+
+## Fenêtre des tâches
+
+La fenêtre des tâches affiche toutes les tâches en cours et terminées, avec leur statut, leur durée et leur résultat.
+
+![Tasks window of PADS4 Agent with a list of tasks](/images/digital-signage/windows-applications/agent/main-window/EN-Agent-Tasks.png)
+
+| Colonne            | Description                                                                                                                                                                                                           |
+| :----------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Tâche**          | Une description de la tâche. PADS4 crée cette description.                                                                                                                                                            |
+| **Destination**    | L'endroit où la tâche s'exécute : le PADS4 Server ou un Viewer. Exception : pour une tâche Wake-on-LAN, la colonne affiche le Viewer, mais la tâche s'exécute sur le serveur.                                         |
+| **Heure de début** | Quand la tâche a démarré.                                                                                                                                                                                             |
+| **Durée**          | La durée de la tâche, en heures, minutes et secondes. Une tâche ayant duré moins d'1 seconde affiche 1 seconde.                                                                                                       |
+| **Statut**         | Si la tâche est en cours d'exécution ou terminée. Pour une tâche terminée, indique si la tâche a réussi ou échoué.                                                                                                    |
+| **Message**        | Informations sur le résultat de la tâche. Si le message est **Voir les détails**, sélectionnez **Détails** dans la fenêtre des tâches pour voir le résultat complet. L'apparence du résultat dépend du type de tâche. |
+
+Pour vider la fenêtre des tâches, sélectionnez **Effacer le journal**. Cela n'affecte pas les tâches en cours d'exécution.
+
+<Note>
+  Certaines fonctions n'apparaissent pas dans la fenêtre des tâches, par exemple l'obtention des connexions Viewer d'un PADS4 Server. Ces informations sont disponibles immédiatement, donc PADS4 Agent n'a pas besoin d'une tâche pour les obtenir.
+</Note>

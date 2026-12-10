@@ -1,0 +1,72 @@
+---
+- title: Exigences réseau et pare-feu de PADS4
+- description: Trouvez les ports utilisés par PADS4 Server et les Viewers, y
+    compris le port par défaut 7237, et ouvrez les règles de pare-feu dont vous
+    avez besoin.
+---
+
+Les composants PADS4 communiquent via TCP/IP sur un seul port. Le port par défaut est 7237. Les numéros de port sur cette page sont des paramètres par défaut, et vous pouvez en modifier certains.
+
+Si vous utilisez un pare-feu sur le PADS4 Server ou le client, ouvrez les ports dont vous avez besoin à partir des tableaux de cette page.
+
+## Ports du PADS4 Server
+
+| Port        | Protocole | Règle de pare-feu  | Description                                                                       |
+| ----------- | --------- | ------------------ | --------------------------------------------------------------------------------- |
+| 7237        | TCP       | Entrant            | Port par défaut pour la communication PADS4.                                      |
+| 3702        | UDP       | Entrant            | Découverte réseau, pour trouver un PADS4 Server sur le réseau.                    |
+| 4525 ou 443 | HTTP(S)   | Sortant            | Activation en ligne. Un seul des deux ports doit être disponible.                 |
+| 443 ou 80   | HTTP(S)   | Entrant et sortant | Mises à jour logicielles et réplication lorsque vous utilisez plusieurs serveurs. |
+| 7           | UDP       | Sortant            | Wake on LAN.                                                                      |
+| 9           | UDP       | Sortant            | Wake on LAN.                                                                      |
+| 123         | UDP       | Entrant et sortant | Protocole de temps réseau (NTP), pour la synchronisation de l'heure des Viewers.  |
+
+<Info>
+  À partir de PADS4 2021.3, la réplication fonctionne dans les deux sens. Les modifications sur un Sub Server ou un Backup Server se synchronisent avec le Main Server, et les modifications sur le Main Server se synchronisent avec les Sub Servers et les Backup Servers.
+</Info>
+
+## Ports du PADS4 Windows Viewer
+
+| Port | Protocole | Règle de pare-feu  | Description                                                    |
+| ---- | --------- | ------------------ | -------------------------------------------------------------- |
+| 7237 | TCP       | Sortant            | Port par défaut pour la communication PADS4.                   |
+| 3702 | UDP       | Sortant            | Découverte réseau, pour trouver un PADS4 Server sur le réseau. |
+| 7    | UDP       | Entrant            | Wake on LAN.                                                   |
+| 9    | UDP       | Entrant            | Wake on LAN.                                                   |
+| 123  | UDP       | Entrant et sortant | NTP, pour la synchronisation de l'heure.                       |
+
+## Ports PADS4 HTML5 Viewer
+
+<table>
+  <colgroup>
+    <col width="100" />
+
+    <col width="100" />
+
+    <col width="515" />
+  </colgroup>
+
+  <thead>
+    <tr>
+      <th>Port</th>
+      <th>Protocole</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>443 ou 80</td>
+      <td>HTTP(S)</td>
+      <td>Communication entre le HTML5 Viewer et PADS4 Server.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Détection automatique de PADS4 Server
+
+PADS4 peut trouver automatiquement un PADS4 Server sur votre réseau.
+
+<Note>
+  La détection automatique ne fonctionne que si aucun pare-feu ne bloque le port UDP 3702, sur l'ordinateur serveur ou ailleurs sur le réseau.
+</Note>
