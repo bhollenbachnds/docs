@@ -1,135 +1,116 @@
 ---
-title: "Windows HTML5 Viewer"
-description: "Installez et configurez le PADS4 Windows HTML5 Viewer sur les PC sous Windows 10 build 1909 ou ultérieur, avec la prise en charge de la répétition synchronisée et le changement d'utilisateur en mode kiosque."
+- title: Windows HTML5 Viewer
+- description: Installez et configurez le PADS4 Windows HTML5 Viewer sur des PC
+    Windows 10 build 1909 ou plus récents, avec prise en charge de la répétition
+    synchronisée et changement d'utilisateur en mode Kiosk.
 ---
 
-Le Windows HTML5 Viewer offre plusieurs avantages par rapport à l'ancien Windows Viewer :
+Le Windows HTML5 Viewer offre plusieurs avantages par rapport au Windows Viewer hérité :
 
-- Prise en charge de la répétition synchronisée
-- Changement d'orientation possible sans modifier les paramètres de Windows
-- Expérience homogène sur tous les Viewers HTML
-- Utilisable comme écran de veille
-- Prise en charge plus simple des nouvelles fonctionnalités
-- Performances améliorées
-- Sécurité renforcée grâce au mode kiosque
-- Mises à jour automatiques depuis le PADS4 Server (aucune mise à jour manuelle nécessaire)
+* Prend en charge la fonctionnalité de répétition synchronisée
+* Permet les changements d'orientation sans modifier les paramètres Windows
+* Offre une expérience cohérente sur tous les viewers HTML
+* Peut être utilisé comme économiseur d'écran
+* Prise en charge facilitée des nouvelles fonctionnalités
+* Performances améliorées
+* Sécurité renforcée via le mode Kiosk
+* Mises à jour automatiques depuis le PADS4 Server (aucune mise à jour manuelle requise)
 
 <Note>
-  Ce Viewer présente les mêmes limitations que les autres Viewers HTML. Pour en savoir plus, consultez [HTML5 Viewer Known Limitations](https://support.pads4.com/en/support/solutions/articles/204000036395-known-limitations-for-html5-viewer).
+  Ce viewer partage les mêmes limitations que les autres viewers HTML. Pour plus d'informations, voir [HTML5 Viewer Known Limitations](https://support.pads4.com/en/support/solutions/articles/204000036395-known-limitations-for-html5-viewer).
 </Note>
 
-## Avant de commencer {#before-you-begin}
+## Avant de commencer
 
-### Configuration minimale requise {#minimum-requirements}
+### Configuration minimale requise
 
-| Exigence | Minimum |
-| --- | --- |
-| Windows | Windows 10 build 1909 ou ultérieur |
-| PADS4 Server | PADS4 2025.1 ou version ultérieure |
+| Exigence     | Minimum                                     |
+| ------------ | ------------------------------------------- |
+| Windows      | Windows 10 build 1909 ou version ultérieure |
+| PADS4 Server | PADS4 2025.1 ou version ultérieure          |
 
 <Warning>
-  L'option **Switch User** des paramètres du lanceur nécessite le PADS4 Windows HTML Viewer version 1.4.0 et PADS4 version 2025.2. Cette option vous permet de changer de compte utilisateur lorsque vous utilisez le mode kiosque de Windows.
+  L'option **Switch User** dans les paramètres du Launcher nécessite PADS4 Windows HTML viewer version 1.4.0 et PADS4 version 2025.2. Cette option vous permet de changer de compte utilisateur lorsque vous utilisez le mode Windows Kiosk.
 </Warning>
 
-### Autres prérequis {#other-prerequisites}
+### Autres prérequis
 
-- Le paquet d'installation. Téléchargez-le depuis [GitHub](https://github.com/PADS4/PADS4-Viewer-Windows/releases).
+* Le package d'installation. Téléchargez-le depuis [GitHub](https://github.com/PADS4/PADS4-Viewer-Windows/releases).
 
-## Installer le PADS4 Viewer {#install-pads4-viewer}
+## Installer PADS4 Viewer
 
-1. Exécutez `PADS4WindowsHTMLviewer.exe` en tant qu'**administrateur**.
-2. Sélectionnez le répertoire d'installation, ou utilisez celui par défaut.
-3. (Facultatif) Décochez **Configure Windows to launch the PADS4 HTML5 Viewer in Kiosk Mode** dans l'un de ces cas :
-   - Vous souhaitez utiliser le Viewer comme écran de veille.
-   - Vous souhaitez exécuter le Viewer sous un utilisateur Windows standard.
-4. Acceptez le contrat de licence, puis sélectionnez **Install**.
+1. Exécuter `PADS4WindowsHTMLviewer.exe` en tant que **Administrateur**.
+2. Sélectionnez le répertoire d'installation ou utilisez celui par défaut.
+3. (Facultatif) Décochez **Configure Windows to launch the PADS4 HTML5 Viewer in Kiosk Mode** si l'une de ces conditions s'applique :
+   * Vous souhaitez utiliser le Viewer comme économiseur d'écran.
+   * Vous souhaitez exécuter le Viewer sous un utilisateur Windows standard.
+4. Acceptez le Contrat de licence, puis sélectionnez **Install**.
 
-<img
-  height="200"
-  src="/images/install-pads4/install-pads4-viewer/intall-pads4-html5-windows-viewer/installer.png"
-/>
+<img height="200" src="/images/install-pads4/install-pads4-viewer/intall-pads4-html5-windows-viewer/installer.png" />
 
-<img
-  height="200"
-  src="/images/install-pads4/install-pads4-viewer/intall-pads4-html5-windows-viewer/installer-progress.png"
-/>
+<img height="200" src="/images/install-pads4/install-pads4-viewer/intall-pads4-html5-windows-viewer/installer-progress.png" />
 
 5. Une fois l'installation terminée, sélectionnez **Reboot** pour redémarrer la machine.
 
-<img
-  height="200"
-  src="/images/install-pads4/install-pads4-viewer/intall-pads4-html5-windows-viewer/installation-succesful.png"
-/>
+<img height="200" src="/images/install-pads4/install-pads4-viewer/intall-pads4-html5-windows-viewer/installation-succesful.png" />
 
-## Connecter le Viewer au PADS4 Server {#connect-the-viewer-to-the-pads4-server}
+## Connecter le Viewer au PADS4 Server
 
-Après le redémarrage, le Viewer démarre en mode kiosque.
+Après le redémarrage, le Viewer démarre en mode Kiosk.
 
-1. Saisissez l'**adresse de votre PADS4 Server** et le **nom du Viewer**.
+1. Saisissez votre **PADS4 Server Address** et **Viewer Name**.
 
-<img
-  height="200"
-  src="/images/install-pads4/install-pads4-viewer/intall-pads4-html5-windows-viewer/server-config.png"
-/>
+<img height="200" src="/images/install-pads4/install-pads4-viewer/intall-pads4-html5-windows-viewer/server-config.png" />
 
 2. Sélectionnez **Start** pour connecter le Viewer.
 
-<img
-  height="200"
-  src="/images/install-pads4/install-pads4-viewer/intall-pads4-html5-windows-viewer/viewer-started.png"
-/>
+<img height="200" src="/images/install-pads4/install-pads4-viewer/intall-pads4-html5-windows-viewer/viewer-started.png" />
 
-Pour ouvrir les paramètres du Viewer ou revenir aux paramètres du lanceur, faites un clic droit n'importe où sur l'écran.
+Pour ouvrir les paramètres du Viewer ou revenir aux paramètres du Launcher, faites un clic droit n'importe où sur l'écran.
 
-<img
-  height="200"
-  src="/images/install-pads4/install-pads4-viewer/intall-pads4-html5-windows-viewer/viewer-settings.png"
-/>
+<img height="200" src="/images/install-pads4/install-pads4-viewer/intall-pads4-html5-windows-viewer/viewer-settings.png" />
 
-## Passer à un compte utilisateur standard {#switch-to-a-regular-user-account}
+## Passer à un compte utilisateur standard
 
-Vous pouvez quitter le mode kiosque et passer à un compte Windows standard de trois façons :
+Vous pouvez quitter le mode Kiosk et passer à un compte Windows standard de trois façons :
 
-- Dans PADS4 2025.2 et versions ultérieures, ouvrez les **paramètres du Viewer**, accédez aux **paramètres du lanceur**, puis sélectionnez **Switch User** dans le coin inférieur droit.
-- Utilisez le **Bureau à distance**, s'il est configuré, pour vous connecter avec un autre compte utilisateur.
-- Maintenez la touche **Maj** enfoncée pendant le redémarrage de la machine. L'écran de connexion Windows s'ouvre.
+* Dans PADS4 2025.2 et versions ultérieures, ouvrez les **Viewer settings**, accédez à **Launcher settings**, puis sélectionnez **Switch User** dans le coin inférieur droit.
+* Utilisez **Remote Desktop**, si configuré, pour vous connecter avec un compte utilisateur différent.
+* Maintenez la touche **Shift** enfoncée pendant le redémarrage de la machine. L'écran de connexion Windows s'ouvre.
 
-## Utiliser le Viewer comme écran de veille {#use-the-viewer-as-a-screensaver}
+## Utiliser le Viewer comme économiseur d'écran
 
-1. Pendant l'installation, vérifiez que le mode kiosque n'est **pas** activé.
-2. Ouvrez les **paramètres de l'écran de veille** dans Windows.
-3. Sélectionnez **Pads4viewer** comme écran de veille.
+1. Lors de l'installation, assurez-vous que le mode Kiosk n'est **pas** activé.
+2. Ouvrez **Screensaver Settings** dans Windows.
+3. Sélectionnez **Pads4viewer** comme économiseur d'écran.
 
-<img
-  height="200"
-  src="/images/install-pads4/install-pads4-viewer/intall-pads4-html5-windows-viewer/screensaver.png"
-/>
+<img height="200" src="/images/install-pads4/install-pads4-viewer/intall-pads4-html5-windows-viewer/screensaver.png" />
 
-4. Sélectionnez **Appliquer**, puis **OK**.
+4. Sélectionnez **Apply**, puis sélectionnez **OK**.
 
-Le Viewer démarre désormais selon le délai configuré pour l'écran de veille.
+Le Viewer démarre désormais selon le minuteur d'économiseur d'écran configuré.
 
-## Référence du script du mode kiosque {#kiosk-mode-script-reference}
+## Référence du script du mode Kiosk
 
-Pour vérifier la configuration du mode kiosque du système, consultez ce script PowerShell :
+Pour examiner la configuration du mode Kiosk du système, consultez ce script PowerShell :
 
 ```plaintext
 C:\Program Files\PADS4\Launcher Service\configure-kioskmode
 ```
 
-## Fonctionnalités prises en charge et limitations {#supported-features-and-limitations}
+## Fonctionnalités prises en charge et limitations
 
-| Fonctionnalité | Prise en charge | Remarques |
-| --- | --- | --- |
-| Mises à jour automatiques du Viewer | Oui | Mise à jour automatique depuis le PADS4 Server. |
-| Mode hors ligne | Oui | Diffuse les présentations jusqu'à 7 jours sans connexion réseau. |
-| HTTP et HTTPS | Oui |  |
-| Vidéos sur une page | Oui | 4 vidéos par page au maximum. |
-| Rotation vidéo, vidéos continues et retournement | Non | |
-| Streaming vidéo | Oui | Streaming via HTTP et HTTPS. |
-| Cluster Viewer | Oui |  |
-| Éléments interactifs | Oui | Boutons, texte, texte défilant, images et tableaux. |
-| PowerPoint et PDF | Oui | PowerPoint doit être installé sur le PADS4 Server. |
-| Gestion à distance de l'appareil | Oui | Gérée avec PADS4 Agent. |
-| Wake-on-LAN | Oui | Vous pouvez allumer les appareils à distance. |
-| Éteindre l'écran | Non |  |
+| Fonctionnalité                                           | Prise en charge | Remarques                                                        |
+| -------------------------------------------------------- | --------------- | ---------------------------------------------------------------- |
+| Mises à jour automatiques du Viewer                      | Oui             | Se met à jour automatiquement depuis le PADS4 Server.            |
+| Mode hors ligne                                          | Oui             | Exécute des présentations jusqu'à 7 jours sans connexion réseau. |
+| HTTP et HTTPS                                            | Oui             |                                                                  |
+| Vidéos sur une page                                      | Oui             | Maximum de 4 vidéos sur une page.                                |
+| Rotation vidéo, vidéos sans interruption et retournement | Non             |                                                                  |
+| Streaming vidéo                                          | Oui             | Streaming via HTTP et HTTPS.                                     |
+| Cluster Viewer                                           | Oui             |                                                                  |
+| Éléments interactifs                                     | Oui             | Boutons, texte, texte défilant, images et tableaux.              |
+| PowerPoint et PDF                                        | Oui             | PowerPoint doit être installé sur le PADS4 Server.               |
+| Gestion des appareils à distance                         | Oui             | Géré avec PADS4 Agent.                                           |
+| Wake-on-LAN                                              | Oui             | Vous pouvez allumer des appareils à distance.                    |
+| Éteindre l'écran                                         | Non             |                                                                  |

@@ -1,0 +1,60 @@
+---
+- title: À propos des Variables Viewer
+- description: Découvrez ce que sont les Variables Viewer, comment PADS4 System
+    Management et PADS4 CTRL Center se comparent pour les gérer, et pourquoi
+    CTRL Center est la méthode privilégiée.
+---
+
+Une Viewer Variable est un espace réservé nommé qui possède sa propre valeur sur chaque Viewer. Grâce aux Viewer Variables, une seule présentation peut afficher un contenu différent sur différents Viewers. Par exemple, une présentation pour 50 panneaux de salles de réunion, où chaque panneau affiche le nom de sa propre salle.
+
+<Tip>
+  Gérez les Viewer Variables dans PADS4 CTRL Center. C'est la méthode recommandée. Dans CTRL Center, vous pouvez également définir la valeur pour chaque Viewer et mettre à jour de nombreuses valeurs à la fois avec Microsoft Excel. Voir [Viewer Variables dans PADS4 CTRL Center](/fr/ctrl-centre/viewer-variables).
+</Tip>
+
+## Fonctionnement
+
+Dans une présentation, vous écrivez le nom de la Viewer Variable entre `#` caractères, par exemple `#Store name#`. Lorsque le Viewer lit la présentation, PADS4 remplace l'espace réservé par la valeur de ce Viewer.
+
+Par exemple, le texte `Welcome to the #Store name#.` s'affiche comme `Welcome to the New York Health shop.` sur un Viewer où **Store name** a la valeur `New York Health shop`.
+
+Chaque Viewer Variable possède une valeur par défaut. Un Viewer utilise la valeur par défaut jusqu'à ce que vous lui attribuiez sa propre valeur. Les nouveaux Viewers obtiennent automatiquement les valeurs par défaut.
+
+Lorsque vous modifiez la valeur d'une Viewer Variable, toutes les présentations qui l'utilisent changent également. Vous n'avez pas à modifier les présentations.
+
+Pour savoir où vous pouvez utiliser les Variables Viewer et quand PADS4 les remplace, voir [Viewer Variables](/fr/digital-signage/windows-applications/designer/Working-with-presentations/Viewer-Variables) dans le manuel PADS4 Designer.
+
+## Variables Viewer système
+
+PADS4 dispose de Variables Viewer intégrées, telles que `Viewername` et `Monitorname`. Vous ne pouvez pas utiliser ces noms pour vos propres Variables Viewer. Pour la liste complète, voir [Variables Viewer système](/fr/ctrl-centre/viewer-variables/System-Viewer-Variables).
+
+## La fenêtre Viewer Variables
+
+Pour ouvrir la fenêtre **Viewer Variables**, sélectionnez **Viewer Variables** dans le volet de navigation. La fenêtre répertorie toutes les Variables Viewer de votre installation.
+
+| Colonne               | Description                                                                          |
+| --------------------- | ------------------------------------------------------------------------------------ |
+| **Nom**               | Le nom unique de la Variable Viewer.                                                 |
+| **Valeur par défaut** | La valeur utilisée par tous les Viewers, sauf si un Viewer possède sa propre valeur. |
+| **Description**       | Informations sur la Variable Viewer destinées aux autres utilisateurs.               |
+
+{/* SCREENSHOT: Viewer Variables window */}
+
+<Note>
+  La fenêtre **Viewer Variables** n'affiche pas les valeurs de chaque Viewer. Pour consulter et modifier ces valeurs, utilisez [PADS4 CTRL Center](/fr/ctrl-centre/viewer-variables).
+</Note>
+
+## Gérer les Variables Viewer dans System Management
+
+<CardGroup cols={3}>
+  <Card title="Ajouter une Variable Viewer" icon="plus" href="/fr/digital-signage/windows-applications/system-management/viewer-variables/add-a-viewer-variable">
+    Créer une Variable Viewer avec une valeur par défaut.
+  </Card>
+
+  <Card title="Modifier une Variable Viewer" icon="pen" href="/fr/digital-signage/windows-applications/system-management/viewer-variables/edit-a-viewer-variable">
+    Modifier le nom, la valeur par défaut ou la description.
+  </Card>
+
+  <Card title="Supprimer une Variable Viewer" icon="trash" href="/fr/digital-signage/windows-applications/system-management/viewer-variables/remove-a-viewer-variable">
+    Supprimer une Variable Viewer de tous les Viewers.
+  </Card>
+</CardGroup>

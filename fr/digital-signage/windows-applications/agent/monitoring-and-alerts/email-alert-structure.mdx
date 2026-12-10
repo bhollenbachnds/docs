@@ -1,0 +1,43 @@
+---
+- title: Structure des alertes par e-mail
+- description: "Découvrez comment sont construits les e-mails d'alerte que PADS4
+    envoie aux utilisateurs : l'objet, le corps et les messages possibles."
+---
+
+Lorsque PADS4 envoie une alerte par e-mail, l'e-mail a une structure fixe. PADS4 regroupe toutes les alertes qu'il doit envoyer à un utilisateur en une minute dans un seul e-mail. Ainsi, les utilisateurs ne reçoivent pas de nombreux e-mails séparés.
+
+## Objet
+
+L'objet est toujours `PADS Alert`. PADS4 ne traduit pas l'objet, même si vous utilisez PADS4 dans une autre langue.
+
+## Corps
+
+Le corps contient une ou plusieurs alertes. Chaque alerte est sur une nouvelle ligne. Sous la dernière alerte, il y a deux lignes vides, une ligne de séparation et deux lignes avec un message automatique. PADS4 traduit le message automatique dans la langue sélectionnée.
+
+```text
+<alert 1>
+<alert 2>
+<alert x>
+
+
+===============================================
+This is an automatically generated message by PADS4.
+Please do not respond to this e-mail.
+```
+
+Chaque alerte a cette structure. La date et l'heure utilisent les paramètres régionaux de votre système Windows.
+
+```text
+<Date Time><Tab><Message> (<Destination public name>)
+```
+
+## Messages
+
+PADS4 traduit les messages dans la langue que vous avez définie dans PADS4.
+
+| Alerte                  | Messages possibles                                                                                                                                                                                                                                                                                                                                                                                                          |
+| :---------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Espace disque           | `System is low on diskspace.`<br />`System is no longer low on diskspace.`                                                                                                                                                                                                                                                                                                                                                  |
+| Consommation de mémoire | `System is low on memory.`<br />`System is no longer low on memory.`                                                                                                                                                                                                                                                                                                                                                        |
+| Redémarrage inattendu   | `Restarting 'x', system is low on memory.` (x est le nom du Viewer)<br />`'x' has a high memory usage, restarting 'y' process.` (x est le nom du Viewer, y est le nom de l'application)<br />`Restarting 'x', because request was received from user or scheduled task.` (x est le nom du Viewer)<br />`'x' is not responding, restarting 'y' process.` (x est l'application qui a perdu sa connexion, y est l'application) |
+| Connexion réseau        | `Connection with server 'x' re-established.` (x est le nom du serveur)<br />`Connection with server 'x' lost.` (x est le nom du serveur)<br />`Connection with viewer 'x' re-established.` (x est le nom du Viewer)<br />`Connection with viewer 'x' lost.` (x est le nom du Viewer)                                                                                                                                        |

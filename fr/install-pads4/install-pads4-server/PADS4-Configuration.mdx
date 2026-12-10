@@ -1,84 +1,86 @@
 ---
-title: "PADS4 Configuration"
-description: "Configurez PADS4 après l'installation : ports d'hébergement, HSTS, version TLS, message broker, proxy inverse, utilisateur root et stockage de Foundation."
+- title: PADS4 Configuration
+- description: "Configurez PADS4 après l'installation : définissez les ports
+    d'hébergement, HSTS, la version TLS, le courtier de messages, le proxy
+    inverse, l'utilisateur root et le stockage Foundation."
 ---
 
-L'outil PADS4 Configuration vous permet de définir et de gérer les principaux paramètres système de votre installation. Utilisez-le après l'installation pour adapter l'hébergement, la sécurité et les services.
+L'outil PADS4 Configuration vous permet de définir et de gérer les paramètres système clés de votre installation. Utilisez-le après l'installation pour personnaliser l'hébergement, la sécurité et les services.
 
 <Frame>
-  ![PADS4 Configuration](/images/install-pads4/PADS4Config.png)
+  ![Pads4config](/images/install-pads4/PADS4Config.png)
 </Frame>
 
-### Configuration de l'hébergement {#hosting-configuration}
+### Configuration de l'hébergement
 
-Définissez les ports d'accès à l'interface PADS4 et sécurisez-les avec HTTPS.
+Définissez les ports d'accès pour l'interface PADS4 et sécurisez-les avec HTTPS.
 
-- **HTTP Port** : pour PADS4 CTRL Center (par défaut : 80).
-- **HTTPS Port (SSL)** : active la communication sécurisée (par défaut : 443).
-- **Enable HSTS** : redirige automatiquement HTTP vers HTTPS.
-- **TLS Version** : sélectionnez TLS 1.2\+ ou 1.3. Il s'agit de la version TLS minimale utilisée par PADS4. Si vous sélectionnez TLS 1.2\+ et que TLS 1.3 est disponible, TLS 1.3 est utilisé.
+* **Port HTTP** : Pour PADS4 CTRL Center (par défaut : 80).
+* **Port HTTPS (SSL)** : Active la communication sécurisée (par défaut : 443).
+* **Activer HSTS** : Redirige automatiquement HTTP vers HTTPS.
+* **Version TLS :** Sélectionnez TLS 1.2+ ou 1.3. Il s'agit de la version TLS minimale utilisée par PADS4. Si vous sélectionnez TLS 1.2+ et que TLS 1.3 est disponible, TLS 1.3 est utilisé.
 
-### Configuration du message broker {#message-broker-configuration}
+### Configuration du courtier de messages
 
-- **PADS4 Message Broker** : paramètre par défaut, adapté à la plupart des installations.
-- **RabbitMQ** : pour les installations héritées ou spécifiques.
+* **PADS4 Message Broker :** Il s'agit du paramètre par défaut applicable à la plupart des installations.
+* **RabbitMQ:** Ceci est destiné aux installations héritées ou spécifiques.
 
-### Configuration du proxy inverse {#reverse-proxy-configuration}
+### Configuration du proxy inverse
 
-- **PADS4 Reverse Proxy** : paramètre par défaut, adapté à la plupart des installations.
-- **NGinx** : pour les installations héritées ou spécifiques.
+* **PADS4 Reverse Proxy :** Il s'agit du paramètre par défaut applicable à la plupart des installations.
+* **NGinx:** Ceci est destiné aux installations héritées ou spécifiques.
 
-### Configuration de l'utilisateur root {#root-user-configuration}
+### Configuration de l'utilisateur root
 
-- **Username** : su/root
-- **Password** : saisissez un mot de passe fort pour l'utilisateur su\\root ; [nécessaire pour la connexion au système.](/fr/ctrl-centre/creation-de-compte)
+* **Username:** su/root
+* **Password:** Entrez un mot de passe fort pour l'utilisateur su\root ; [requis pour la connexion au système.](https://docs.pads4.com/ctrl-centre/account-creation)
 
-### PADS4 Foundation Services {#pads4-foundation-services}
+### PADS4 Foundation Services
 
-- **Custom Storage Location** : si nécessaire, modifiez l'**emplacement de stockage par défaut** des **PADS4 Foundation Services**.
-
-<Note>
-  Ce paramètre **n'affecte pas** le **dossier de contenu**. Vous pouvez définir l'emplacement du **dossier de contenu** pour chaque **domaine** avec **PADS4 System Management**.
-</Note>
-
-### PADS4 CMS (hérité) {#pads4-cms-legacy}
-
-Ces paramètres concernent PADS4 CMS 1.0.
-
-- **Default Language** : définissez la langue par défaut de la base de données.
-- **Database Configuration** : sélectionnez le type de base de données pour le stockage :
-  - **SQLite** : paramètre par défaut, adapté à la plupart des installations.
-  - **Microsoft SQL Server**
-    - Nom d'hôte et port de Microsoft SQL Server
-    - Nom d'utilisateur et mot de passe de Microsoft SQL Server
+* **Emplacement de stockage personnalisé :** Si nécessaire, modifiez l'emplacement de **stockage par défaut** pour **PADS4 Foundation Services**.
 
 <Note>
-  Si vous changez de base de données alors que PADS4 est en cours d'utilisation, les données existantes ne sont pas migrées. La nouvelle base de données démarre vide.
+  Ce paramètre **n'affecte pas** le **dossier de contenu**. Vous pouvez définir l'emplacement du **dossier de contenu** pour chaque **domaine** en utilisant **PADS4 System Management**.
 </Note>
 
-### Sélection des services {#service-selection}
+### PADS4 CMS (legacy)
+
+Ces paramètres sont destinés à PADS4 CMS 1.0.
+
+* **Langue par défaut :** Définir la langue par défaut de la base de données.
+* **Configuration de la base de données :** Sélectionner le type de base de données pour le stockage :
+  * **SQLite:** Il s'agit du paramètre par défaut, applicable à la plupart des installations.
+  * **Microsoft SQL Server**
+    * Nom d'hôte et port pour Microsoft SQL Server
+    * Nom d'utilisateur et mot de passe pour Microsoft SQL Server
+
+<Note>
+  Si vous modifiez la base de données pendant que PADS4 est en cours d'utilisation, les données existantes ne sont pas migrées. La nouvelle base de données démarre vide.
+</Note>
+
+### Sélection des services
 
 Pour améliorer les performances, désactivez les microservices inutilisés sur le PADS4 Server. Les options configurables incluent NDS.PADS4.FIDS.Server, NDS.Services.PowerBI et NDS.Services.Teams.Integration.
 
 <Warning>
-  La désactivation peut provoquer une instabilité. En cas de doute, contactez le support.
+  La désactivation peut provoquer une instabilité. Contactez le support en cas de doute.
 </Warning>
 
-### Base de données des capteurs {#sensor-database}
+### Base de données des capteurs
 
-Sélectionnez **Change Sensor Database**.
+Sélectionner **Change Sensor Database**.
 
-- Sélectionnez le type de base de données que vous souhaitez utiliser. Vous pouvez choisir parmi les options suivantes :
-  - SQLite (par défaut)
-  - SQL Server
-  - PostgreSQL
-  - MongoDB
-- La base de données sélectionnée est créée.
+* Sélectionnez le type de base de données que vous souhaitez utiliser. Vous pouvez choisir parmi les options suivantes :
+  * SQLite (par défaut)
+  * SQL Server
+  * PostgreSQL
+  * MongoDB
+* La base de données sélectionnée est créée.
 
 <Note>
-  Si vous changez de base de données alors que PADS4 est en cours d'utilisation, les données existantes ne sont pas migrées. La nouvelle base de données démarre vide.
+  Si vous modifiez la base de données pendant que PADS4 est en cours d'utilisation, les données existantes ne sont pas migrées. La nouvelle base de données démarre vide.
 </Note>
 
-### Enregistrer et redémarrer la configuration {#save-and-restart-configuration}
+### Enregistrer et redémarrer la configuration
 
-Sélectionnez **Apply** pour enregistrer les paramètres et redémarrer automatiquement les services (environ 30 secondes).
+Sélectionner **Apply** pour enregistrer les paramètres et redémarrer automatiquement les services (environ 30 secondes).

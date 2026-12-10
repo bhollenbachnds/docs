@@ -1,222 +1,246 @@
 ---
-title: "ChromeOS et ChromeOS Flex"
-description: "Installez et configurez le PADS4 Viewer sur les appareils kiosque ChromeOS et ChromeOS Flex gérés via la console d'administration Google et Chrome Enterprise."
+- title: ChromeOS & ChromeOS Flex
+- description: Installez et configurez le PADS4 Viewer sur les appareils kiosque
+    ChromeOS et ChromeOS Flex gérés via la Google Admin Console et Chrome
+    Enterprise.
 ---
 
-Ce guide fournit des instructions pas à pas pour installer et configurer le **PADS4 Viewer** sur les **appareils ChromeOS**.
+Ce guide fournit des instructions étape par étape pour installer et configurer **PADS4 Viewer** sur **les appareils ChromeOS**.
 
-## **1. Préparer l'appareil** {#1-preparing-the-device}
+## **1. Préparation de l'appareil**
 
-Pendant la configuration, vous devez indiquer l'**emplacement du PADS4 Server**. **Terminez d'abord l'installation du PADS4 Server** avant de configurer votre **appareil ChromeOS**.
+Lors de la configuration, vous devez configurer l'emplacement du **serveur PADS4**. **Terminez d'abord l'installation du serveur PADS4** avant de configurer votre **appareil ChromeOS**.
 
 <Note>
-  La **version minimale de PADS4 Foundation** requise pour ChromeOS est **2024.1**.
+  La version minimale de **PADS4 Foundation** requise pour ChromeOS est **2024.1**.
 </Note>
 
-### **1.1 Prérequis** {#1-1-prerequisites}
+### **1.1 Prérequis**
 
-Avant d'utiliser **PADS4 sur ChromeOS**, vérifiez que les conditions suivantes sont remplies :
+Avant d'utiliser **PADS4 sur ChromeOS**, assurez-vous que les conditions suivantes sont remplies :
 
-1. Vous connaissez **ChromeOS** et la gestion des appareils dans la **console d'administration Google**.
-2. La **plateforme de gestion Google** est hébergée dans le cloud, ce qui nécessite un **accès à Internet** pour les Viewers.
-3. La **version de ChromeOS** est **120 ou ultérieure**.
-4. L'appareil est **connecté à un réseau** disposant d'un **accès à Internet**.
-5. Vous avez créé **une ou plusieurs unités organisationnelles (UO)** pour les **PADS4 Viewers**.
-6. L'appareil est **provisionné dans la console d'administration Google**.
+1. Vous êtes familier avec **ChromeOS** et la gestion des appareils dans la **Google Admin Console**.
+2. La **Google Management Platform** est basée sur le cloud, nécessitant un **accès à Internet** pour les visionneuses.
+3. La **version de ChromeOS** est **120 ou supérieure**.
+4. L'appareil est **connecté à un réseau** avec **accès à Internet**.
+5. Vous avez créé **une ou plusieurs Unités Organisationnelles (UO)** pour **les PADS4 Viewers**.
+6. L'appareil est **provisionné dans la Google Admin Console**.
 7. Vous avez acheté une licence **Chrome Enterprise** ou **Kiosk & Signage Upgrade**.
-8. Une **licence Chrome Enterprise ou Kiosk & Signage Upgrade a été attribuée** à l'appareil.
+8. Une licence **Chrome Enterprise ou Kiosk & Signage Upgrade a été attribuée à l'appareil**.
 
----
+***
 
-## **2. Ajouter PADS4 comme application** {#2-adding-pads4-as-an-application}
+## **2. Ajout de PADS4 en tant qu'application**
 
-Pour installer **PADS4 sur ChromeOS**, suivez ces étapes pour **ajouter PADS4 comme application** dans la **console d'administration Google** :
+Pour installer **PADS4 sur ChromeOS**, suivez ces étapes pour **ajouter PADS4 en tant qu'application** dans la **Google Admin Console** :
 
 <Steps>
   <Step title="Étape 1">
-    Ouvrez la **console d'administration Google** et connectez-vous.
+    Ouvrez la **Google Admin Console** et connectez-vous.
   </Step>
+
   <Step title="Étape 2">
-    Accédez à : **Devices → Chrome → Apps & Extensions**.
+    Accédez à : **Appareils → Chrome → Applications et extensions**.
   </Step>
+
   <Step title="Étape 3">
     Accédez à **Kiosks**.
   </Step>
+
   <Step title="Étape 4">
-    Sélectionnez l'**unité organisationnelle appropriée**.
+    Sélectionnez l'**Unité Organisationnelle appropriée**.
   </Step>
+
   <Step title="Étape 5">
-    Cliquez sur le **signe plus (\+)** pour ajouter une application.
+    Cliquez sur le **signe plus (+)** pour ajouter une application.
   </Step>
+
   <Step title="Étape 6">
-    Sélectionnez **« Add by URL »**.
+    Sélectionnez **"Ajouter par URL"**.
   </Step>
+
   <Step title="Étape 7">
-    Indiquez l'URL suivante :
+    Spécifiez l'URL suivante :
 
     ```text
     http://[PADS4server]/PADS4/apps/Viewer/  
     ```
 
     <Note>
-      Si votre **PADS4 Server** fonctionne sous un **domaine**, remplacez `"PADS4"` par le **nom de votre domaine**.
+      Si votre **serveur PADS4** fonctionne sous un **domaine**, remplacez `"PADS4"` par votre **nom de domaine**.
     </Note>
   </Step>
+
   <Step title="Étape 8">
-    Cliquez sur **Save**.
+    Cliquez sur **Enregistrer**.
   </Step>
+
   <Step title="Étape 9">
-    Sous l'**unité organisationnelle**, sélectionnez **PADS4** comme **Auto-launch App**.
+    Sous le **Organizational Unit**, sélectionnez **PADS4** comme **Auto-launch App**.
   </Step>
-  <Step title="Étape 10">
-    Le **PADS4 Viewer** démarre désormais automatiquement comme **application par défaut** pour les appareils de cette **unité organisationnelle**.
+
+  <Step title="Étape Dix">
+    **PADS4 Viewer** démarrera désormais automatiquement comme **application par défaut** pour les appareils de cette **Organizational Unit**.
   </Step>
 </Steps>
 
----
+***
 
-## **3. Configurer les paramètres des appareils ChromeOS pour PADS4** {#3-configuring-chromeos-device-settings-for-pads4}
+## **3. Configuration des paramètres des appareils ChromeOS pour PADS4**
 
-### **3.1 Ajuster les paramètres d'inactivité** {#3-1-adjusting-idle-settings}
+### **3.1 Ajustement des paramètres d'inactivité**
 
-Pour empêcher **ChromeOS** d'assombrir ou d'éteindre l'écran, suivez ces étapes :
+Pour empêcher **ChromeOS** d'atténuer ou d'éteindre l'écran, suivez ces étapes :
 
 <Steps>
-  <Step title="Étape 1">
-    Ouvrez la **console d'administration Google** et connectez-vous.
+  <Step title="Étape Un">
+    Ouvrez la **Google Admin Console** et connectez-vous.
   </Step>
-  <Step title="Étape 2">
+
+  <Step title="Étape Deux">
     Accédez à : **Devices → Chrome → Settings**.
   </Step>
-  <Step title="Étape 3">
-    Sélectionnez l'**unité organisationnelle** des **appareils PADS4**.
+
+  <Step title="Étape Trois">
+    Sélectionnez l'**Organizational Unit** pour les **PADS4 Devices**.
   </Step>
-  <Step title="Étape 4">
+
+  <Step title="Étape Quatre">
     Accédez à **Device Settings**.
   </Step>
-  <Step title="Étape 5">
+
+  <Step title="Étape Cinq">
     Faites défiler jusqu'à **AC Kiosk Power Settings**.
   </Step>
-  <Step title="Étape 6">
-    Saisissez `0` pour **Screen Dim Timeout (minutes)**.
+
+  <Step title="Étape Six">
+    Entrez `0` pour **Screen Dim Timeout (minutes)**.
   </Step>
-  <Step title="Étape 7">
-    Saisissez `0` pour **Screen Off Timeout (minutes)**.
+
+  <Step title="Étape Sept">
+    Entrez `0` pour **Screen Off Timeout (minutes)**.
   </Step>
-  <Step title="Étape 8">
+
+  <Step title="Étape Huit">
     Cliquez sur **Save**.
   </Step>
 </Steps>
 
----
+***
 
-### **3.2 Déplacer l'appareil vers l'unité organisationnelle** {#3-2-moving-the-device-to-the-organizational-unit}
+### **3.2 Déplacement de l'appareil vers l'unité organisationnelle**
 
-Pour que le **PADS4 Viewer** démarre automatiquement au démarrage de l'appareil :
+Pour s'assurer que **PADS4 Viewer** démarre automatiquement au démarrage de l'appareil :
 
 <Steps>
-  <Step title="Étape 1">
-    Ouvrez la **console d'administration Google** et connectez-vous.
+  <Step title="Étape Un">
+    Ouvrez la **Google Admin Console** et connectez-vous.
   </Step>
-  <Step title="Étape 2">
+
+  <Step title="Étape Deux">
     Accédez à : **Devices → Chrome → Devices**.
   </Step>
-  <Step title="Étape 3">
-    Sélectionnez **tous les appareils** qui doivent exécuter le **PADS4 Viewer**.
+
+  <Step title="Étape Trois">
+    Sélectionnez **tous les appareils** qui doivent exécuter **PADS4 Viewer**.
   </Step>
-  <Step title="Étape 4">
+
+  <Step title="Étape Quatre">
     Cliquez sur **Move**.
   </Step>
-  <Step title="Étape 5">
-    Sélectionnez l'**unité organisationnelle** dans laquelle **PADS4 est défini comme Auto-launch App**.
+
+  <Step title="Étape Cinq">
+    Sélectionnez l'**Organizational Unit** avec **PADS4 défini comme Auto-launch App**.
   </Step>
-  <Step title="Étape 6">
+
+  <Step title="Étape Six">
     **Redémarrez les appareils**.
   </Step>
-  <Step title="Étape 7">
-    Les appareils redémarrent et le **PADS4 Viewer** se lance automatiquement.
+
+  <Step title="Étape Sept">
+    Les appareils redémarreront et **PADS4 Viewer** se lancera automatiquement.
   </Step>
 </Steps>
 
----
+***
 
-### **3.3 Renommer le PADS4 Viewer** {#3-3-renaming-the-pads4-viewer}
+### **3.3 Renommer le PADS4 Viewer**
 
-Une fois connecté au **PADS4 Server**, le serveur attribue un **nom de Viewer temporaire**, par exemple :
+Une fois connecté au **PADS4 Server**, le serveur attribue un **nom de viewer temporaire** tel que :
 
 ```text
 Chrome0001  
 ```
 
-Pour renommer le Viewer, utilisez **PADS4 CTRL Center**.
+Pour renommer le viewer, utilisez **PADS4 CTRL Center**.
 
----
+***
 
-## **4. Mettre à jour le PADS4 Viewer** {#4-updating-pads4-viewer}
+## **4. Mise à jour de PADS4 Viewer**
 
-Après l'installation initiale, le **PADS4 Viewer** se **met à jour automatiquement** lorsque le **PADS4 Server** est mis à jour.
+Après l'installation initiale, **PADS4 Viewer** se **mettra à jour automatiquement** lorsque le **PADS4 Server** est mis à jour.
 
-## **5. Accès direct à ChromeOS sur l'appareil** {#5-direct-access-to-chromeos-on-device}
+## **5. Accès direct à ChromeOS sur l'appareil**
 
-Le PADS4 Viewer démarre directement en mode kiosque. Cela protège l'appareil contre toute manipulation directe.
+PADS4 Viewer démarre directement en mode Kiosk. Cela protège l'appareil contre toute manipulation directe.
 
-Vous pouvez avoir besoin d'accéder à ChromeOS, par exemple pour changer le réseau Wi-Fi auquel l'appareil est connecté. Pour empêcher l'appareil de démarrer dans l'application kiosque PADS4, appuyez sur **CTRL \+ ALT \+ S** juste après un redémarrage.
+Vous pourriez avoir besoin d'accéder à ChromeOS, par exemple pour modifier le réseau Wi-Fi auquel l'appareil est connecté. Pour empêcher l'appareil de démarrer dans l'application PADS4 Kiosk, appuyez sur **CTRL + ALT + S** directement après un redémarrage.
 
 <Tip>
-  Certains fabricants utilisent leur propre combinaison de touches au lieu de celle de ChromeOS par défaut. Dans ce cas, consultez la documentation officielle du fabricant de l'appareil.
+  Certains fabricants implémentent leur propre combinaison de touches à la place de la combinaison par défaut de ChromeOS. Dans ce cas, référez-vous à la documentation officielle du fabricant de l'appareil.
 </Tip>
 
----
+***
 
-## **6. Capacités de l'appareil et fonctionnalités prises en charge** {#6-device-capabilities-and-supported-features}
+## **6. Capacités de l'appareil et fonctionnalités prises en charge**
 
-### **Fonctionnalités générales** {#general-features}
+### **Fonctionnalités générales**
 
-| Fonctionnalité | Description |
-| :-: | --- |
-| ✅ | **Mises à jour automatiques** : le PADS4 Viewer se met à jour lorsque le **PADS4 Server** est mis à jour. |
-| ✅ | **Mode hors ligne** : l'appareil continue de diffuser les **présentations planifiées** pendant **7 jours** s'il est hors ligne. |
-| ⚠ | **ChromeOS nécessite une connexion réseau pour démarrer le PADS4 Viewer.** |
+| Fonctionnalité | Description                                                                                                                       |
+| :------------: | --------------------------------------------------------------------------------------------------------------------------------- |
+|        ✅       | **Mises à jour automatiques** – PADS4 Viewer se met à jour lorsque le **PADS4 Server** est mis à jour.                            |
+|        ✅       | **Mode hors ligne** – L'appareil continue de diffuser les **présentations planifiées** pendant **7 jours** en cas de déconnexion. |
+|        ⚠       | **ChromeOS nécessite une connexion réseau pour démarrer PADS4 Viewer.**                                                           |
 
-### **Capacités de l'appareil** {#device-capabilities}
+### **Capacités de l'appareil**
 
-| Fonctionnalité | Description |
-| :-: | --- |
-| ✅ | **Mode portrait** : l'appareil pivote automatiquement. |
-| ✅ | **Prise en charge de la 4K UHD** |
-| ✅ | **Protocoles de transfert** : HTTP, HTTPS |
-| ✅ | **Éteindre l'écran** : l'écran s'éteint lorsqu'aucune présentation n'est planifiée. |
-| ✅ | **Cluster Viewer** : pris en charge |
-| ✅ | **Réglage du volume** : définissez le volume maximal au niveau de l'appareil. |
+| Fonctionnalité | Description                                                                              |
+| :------------: | ---------------------------------------------------------------------------------------- |
+|        ✅       | **Mode Portrait** – L'appareil pivote automatiquement.                                   |
+|        ✅       | **Prise en charge 4K UHD**                                                               |
+|        ✅       | **Protocoles de transfert** – HTTP, HTTPS                                                |
+|        ✅       | **Extinction de l'écran** – L'écran s'éteint lorsqu'aucune présentation n'est planifiée. |
+|        ✅       | **Cluster Viewer** – Pris en charge                                                      |
+|        ✅       | **Contrôle du niveau de volume** – Définissez le volume maximum au niveau de l'appareil. |
 
-### **Éléments pris en charge** {#elements-supported}
+### **Éléments pris en charge**
 
-| Fonctionnalité | Description |
-| :-: | --- |
-| ✅ | **Élément vidéo** : jusqu'à **4 vidéos Full HD** par page. |
-| ✅ | **Rotation vidéo, vidéos continues, réflexion, inclinaison, retournement** : pris en charge. |
-| ❌ | **Streaming vidéo** : non pris en charge. |
-| ✅ | **Images (JPG, PNG, BMP, GIF), texte, tableaux, formes, texte défilant, boutons interactifs** |
-| ✅ | **Élément PowerPoint** : nécessite que **Microsoft PowerPoint soit installé sur le PADS4 Server**. |
-| ✅ | **Élément PDF** : nécessite une **licence Xpert**. |
+| Fonctionnalité | Description                                                                                     |
+| :------------: | ----------------------------------------------------------------------------------------------- |
+|        ✅       | **Élément Vidéo** – Jusqu'à **4 vidéos Full HD** par page.                                      |
+|        ✅       | **Rotation vidéo, Vidéos sans coupure, Réflexion, Inclinaison, Retournement** – Pris en charge. |
+|        ❌       | **Vidéo en streaming** – Non pris en charge.                                                    |
+|        ✅       | **Images (JPG, PNG, BMP, GIF), Texte, Tableaux, Formes, Texte défilant, Boutons interactifs**   |
+|        ✅       | **Élément PowerPoint** – Nécessite **Microsoft PowerPoint installé sur le PADS4 Server**.       |
+|        ✅       | **Élément PDF** – Nécessite **Xpert License**.                                                  |
 
-### **Gestion de l'appareil** {#device-management}
+### **Gestion des appareils**
 
-| Fonctionnalité | Description |
-| :-: | --- |
-| ✅ | **Gestion à distance de l'appareil via PADS4 CTRL Center** |
-| ✅ | **Surveillance de l'état de connexion et alertes** |
-| ❌ | **Redémarrage, arrêt, Wake-on-LAN** : non pris en charge. |
-| ✅ | **Redémarrer le Viewer, récupérer les journaux, installer des polices, suivi de la preuve de diffusion** |
+| Fonctionnalité | Description                                                                                           |
+| :------------: | ----------------------------------------------------------------------------------------------------- |
+|        ✅       | **Gestion à distance des appareils via PADS4 CTRL Center**                                            |
+|        ✅       | **Surveillance de l'état de connexion et alertes**                                                    |
+|        ❌       | **Redémarrage, arrêt, Wake-on-LAN** – Non pris en charge.                                             |
+|        ✅       | **Redémarrer le Viewer, récupérer les journaux, installer des polices, suivi de preuve de diffusion** |
 
----
+***
 
-## **Remarques importantes** {#important-notes}
+## **Remarques importantes**
 
 <Warning>
-  **Intégrité des fichiers de contenu** : la **PADS4 Content Library** vérifie l'intégrité des fichiers à l'aide d'une **somme de contrôle MD5** pendant la synchronisation.
+  **Intégrité des fichiers de contenu** – La **PADS4 Content Library** vérifie l'intégrité des fichiers à l'aide de **somme de contrôle MD5** lors de la synchronisation.
 </Warning>
 
 <Warning>
-  **Limites de la preuve de diffusion** : **50 000 enregistrements** au maximum peuvent être stockés localement. Les enregistrements les plus anciens sont supprimés une fois la limite atteinte.
+  **Limitations de la preuve de diffusion** – Un maximum de **50 000 enregistrements** peuvent être stockés localement. Les enregistrements les plus anciens seront supprimés une fois la limite atteinte.
 </Warning>

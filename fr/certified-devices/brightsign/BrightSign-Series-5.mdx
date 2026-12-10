@@ -1,50 +1,63 @@
 ---
-title: "BrightSign Series 5"
-description: "Installez et configurez le PADS4 Viewer sur les lecteurs BrightSign Series 5 (LS5, HD5, XD5, XT5, HS5) : fichiers du lecteur, carte microSD et connexion au serveur."
-sidebarTitle: "Series 5"
+- title: BrightSign Series 5
+- description: Installez et configurez PADS4 Viewer sur les lecteurs BrightSign
+    Series 5 (LS5, HD5, XD5, XT5, HS5), y compris les fichiers du lecteur, la
+    carte microSD et la connexion au serveur.
+- sidebarTitle: Series 5
 ---
 
-Les lecteurs BrightSign Series 5 exécutent le PADS4 Viewer depuis une carte microSD. Vous générez les fichiers du lecteur sur votre PADS4 Server, puis vous les copiez sur la carte. Cette page explique comment générer les fichiers, configurer le lecteur et le connecter à votre PADS4 Server.
+{/*
+  Template: certified-devices-template-player-image.mdx
+  Suggested path: certified-devices/brightsign/series-5.mdx
+  Replaces: /certified-devices/brightsign/BrightSign-Series-5
+  */}
 
-## Avant de commencer {#before-you-begin}
+Les lecteurs BrightSign Series 5 exécutent PADS4 Viewer à partir d'une carte microSD. Vous générez les fichiers du lecteur sur votre PADS4 Server, puis vous les copiez sur la carte. Cette page explique comment générer les fichiers, configurer le lecteur et le connecter à votre PADS4 Server.
 
-### Appareils pris en charge {#supported-devices}
+## Avant de commencer
 
-- BrightSign LS5
-- BrightSign HD5
-- BrightSign XD5
-- BrightSign XT5
-- BrightSign HS5 (intégré)
+### Appareils pris en charge
+
+* BrightSign LS5
+* BrightSign HD5
+* BrightSign XD5
+* BrightSign XT5
+* BrightSign HS5 (intégré)
 
 <Warning>
-  Le PADS4 Viewer ne prend pas en charge ces fonctions :
+  PADS4 Viewer ne prend pas en charge ces fonctions :
 
-  - L'entrée HDMI sur les XT1145 et XT2145
-  - La double sortie HDMI sur le XT2145
+  * HDMI-in sur les XT1145 et XT2145
+  * Double HDMI-out sur le XT2145
 </Warning>
 
-### Configuration minimale requise {#minimum-requirements}
+### Configuration minimale requise
 
 <table>
   <colgroup>
     <col width="185" />
+
     <col width="529" />
   </colgroup>
+
   <thead>
     <tr>
       <th>Exigence</th>
       <th>Minimum</th>
     </tr>
   </thead>
+
   <tbody>
     <tr>
       <td>PADS4 Server</td>
       <td>PADS4 Foundation 2023.2 ou version ultérieure</td>
     </tr>
+
     <tr>
-      <td>Firmware ou OS du lecteur</td>
+      <td>Firmware ou système d'exploitation du lecteur</td>
       <td>BrightSign OS 9.1.173 ou version ultérieure (recommandé par BrightSign)<br />BrightSign OS 9.0.120 ou version ultérieure</td>
     </tr>
+
     <tr>
       <td>Stockage</td>
       <td>Carte microSD</td>
@@ -52,53 +65,53 @@ Les lecteurs BrightSign Series 5 exécutent le PADS4 Viewer depuis une carte mic
   </tbody>
 </table>
 
-Le lecteur prend en charge uniquement une carte microSD. Il ne prend pas en charge le stockage USB.
+Le lecteur prend uniquement en charge une carte microSD. Il ne prend pas en charge le stockage USB.
 
-### Autres prérequis {#other-prerequisites}
+### Autres prérequis
 
-- Un PADS4 Server installé et en fonctionnement. Terminez l'installation du serveur avant de configurer le lecteur.
-- Un ordinateur équipé d'un lecteur de carte microSD et d'un navigateur web.
-- Un accès réseau du lecteur vers le PADS4 Server.
+* Un PADS4 Server installé et en cours d'exécution. Terminez l'installation du serveur avant de configurer le lecteur.
+* Un ordinateur avec un lecteur de carte microSD et un navigateur web.
+* Accès réseau du lecteur au PADS4 Server.
 
-### Mettre à jour BrightSign OS {#update-the-brightsign-os}
+### Mettre à jour le BrightSign OS
 
-Si le lecteur exécute une version plus ancienne de BrightSign OS, mettez-le à jour avec l'un de ces outils :
+Si le lecteur exécute une version plus ancienne du BrightSign OS, mettez-le à jour avec l'un de ces outils :
 
-- **BNS.cloud**, une plateforme cloud pour les mises à jour de firmware à distance.
-- **BrightAuthor:connected**, qui met à jour le firmware depuis votre PC.
+* **BNS.cloud**, une plateforme cloud pour les mises à jour de firmware à distance.
+* **BrightAuthor:connected**, qui met à jour le firmware depuis votre PC.
 
-## Préparer les fichiers du lecteur {#prepare-the-player-files}
+## Préparer les fichiers du lecteur
 
-Vous générez les fichiers du PADS4 Viewer avec le PADS4 BrightSign Player Wizard sur votre PADS4 Server.
+Vous générez les fichiers PADS4 Viewer avec l'assistant PADS4 BrightSign Player Wizard sur votre PADS4 Server.
 
 1. Sur votre ordinateur, ouvrez un navigateur web.
-2. Accédez à `https://<your-server>/<domain>/Apps/Brightsign`. Remplacez `<your-server>` par le nom DNS ou l'adresse IP de votre PADS4 Server. Remplacez `<domain>` par le nom de votre domaine PADS4.
+2. Accédez à `https://<your-server>/<domain>/Apps/Brightsign`. Remplacez `<your-server>` par le nom DNS ou l'adresse IP de votre serveur PADS4. Remplacez `<domain>` par votre nom de domaine PADS4.
 3. Appuyez sur **Entrée** pour démarrer l'assistant.
-4. À l'étape 1, **Configure PADS4 Server**, vérifiez l'URL du serveur. L'assistant la remplit à partir de l'adresse de votre navigateur. Sélectionnez **Next**.
-5. À l'étape 2, **Download BrightSign player files**, sélectionnez **Download**. Vous obtenez un fichier ZIP contenant l'application du lecteur BrightSign.
-6. Une fois le téléchargement terminé, sélectionnez **Next**.
+4. À l'étape 1, **Configurer le serveur PADS4**, vérifiez l'URL du serveur. L'assistant la renseigne à partir de l'adresse dans votre navigateur. Sélectionnez **Suivant**.
+5. À l'étape 2, **Télécharger les fichiers du lecteur BrightSign**, sélectionnez **Télécharger**. Vous obtenez un fichier ZIP avec l'application du lecteur BrightSign.
+6. Une fois le téléchargement terminé, sélectionnez **Suivant**.
 
 Par exemple : `https://example.pads365.com/PADS4/Apps/Brightsign`
 
-## Écrire les fichiers sur le lecteur {#write-the-files-to-the-player}
+## Écrire les fichiers sur le lecteur
 
 <Warning>
-  La carte microSD doit être vide avant que vous y copiiez les fichiers.
+  La carte microSD doit être vide avant de copier les fichiers dessus.
 </Warning>
 
 1. Extrayez le fichier ZIP téléchargé.
 2. Insérez une carte microSD vide dans le lecteur de carte de votre ordinateur.
 3. Copiez les fichiers extraits sur la carte microSD.
 4. Retirez la carte microSD de votre ordinateur.
-5. Insérez la carte microSD dans l'emplacement microSD du lecteur.
+5. Insérez la carte microSD dans le slot microSD du lecteur.
 
-## Configurer le lecteur {#set-up-the-player}
+## Configurer le lecteur
 
-1. Si le lecteur est déjà allumé, attendez qu'il détecte la carte. Le PADS4 Viewer démarre automatiquement.
-2. Si le lecteur est éteint, allumez-le. Le PADS4 Viewer démarre automatiquement.
-3. Si le PADS4 Viewer ne démarre pas, appuyez sur le bouton **Reset** du lecteur. Le PADS4 Viewer démarre après le redémarrage.
+1. Si le lecteur est déjà allumé, attendez qu'il détecte la carte. PADS4 Viewer démarre automatiquement.
+2. Si le lecteur est éteint, allumez-le. PADS4 Viewer démarre automatiquement.
+3. Si PADS4 Viewer ne démarre pas, appuyez sur le bouton **Réinitialiser** du lecteur. PADS4 Viewer démarre après le redémarrage.
 
-## Connecter le Viewer au PADS4 Server {#connect-the-viewer-to-the-pads4-server}
+## Connecter le Viewer au serveur PADS4
 
 Les fichiers du lecteur contiennent déjà l'emplacement du serveur que vous avez vérifié dans l'assistant. Le Viewer se connecte au démarrage.
 
@@ -109,66 +122,66 @@ Les fichiers du lecteur contiennent déjà l'emplacement du serveur que vous ave
 Pour modifier le nom du Viewer :
 
 1. Dans PADS4 CTRL Center, accédez à Viewers.
-2. Modifiez le **Viewer Name**.
+2. Modifiez le **Nom du Viewer**.
 
-## Mettre à jour le PADS4 Viewer {#update-pads4-viewer}
+## Mettre à jour PADS4 Viewer
 
-Le Viewer se met à jour lui-même.
+Le Viewer se met à jour automatiquement.
 
-## Fonctionnalités prises en charge et limitations {#supported-features-and-limitations}
+## Fonctionnalités prises en charge et limitations
 
-### Général {#general}
+### Général
 
-| Fonctionnalité | Prise en charge | Remarques |
-| --- | --- | --- |
-| Mises à jour automatiques du Viewer | Oui | Le Viewer se met à jour lui-même. |
-| Mode hors ligne | Oui | Le lecteur continue de diffuser les présentations planifiées pendant 7 jours lorsqu'il est hors ligne. |
-| HTTP et HTTPS | Oui |  |
-| Mode portrait | Oui |  |
-| Cluster Viewer | Oui |  |
-| Stockage USB | Non | Le lecteur prend en charge uniquement une carte microSD. |
-| Contrôle d'intégrité du contenu | Oui | La PADS4 Content Library vérifie chaque fichier avec une somme de contrôle MD5 pendant la synchronisation. |
+| Fonctionnalité                         | Prise en charge | Remarques                                                                                                          |
+| -------------------------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Mises à jour automatiques du Viewer    | Oui             | Le Viewer se met à jour automatiquement.                                                                           |
+| Mode hors ligne                        | Oui             | Le lecteur continue de diffuser les présentations planifiées pendant 7 jours lorsqu'il est hors ligne.             |
+| HTTP et HTTPS                          | Oui             |                                                                                                                    |
+| Mode portrait                          | Oui             |                                                                                                                    |
+| Cluster Viewer                         | Oui             |                                                                                                                    |
+| Stockage USB                           | Non             | Le lecteur prend en charge uniquement une carte microSD.                                                           |
+| Vérification de l'intégrité du contenu | Oui             | La bibliothèque de contenu PADS4 vérifie chaque fichier avec une somme de contrôle MD5 lors de la synchronisation. |
 
-### Vidéo et images {#video-and-images}
+### Vidéo et images
 
-| Fonctionnalité | Prise en charge | Remarques |
-| --- | --- | --- |
-| Vidéos sur une page | Oui | Vous pouvez utiliser des vidéos dans les présentations. |
-| Streaming vidéo | Oui |  |
-| Vidéo 4K | Oui | Sur les modèles à graphismes 4K en pleine résolution. |
-| Vidéo en mode portrait | Oui | Sur certains modèles. |
-| Lecture vidéo continue | Oui |  |
-| Formats d'image | Oui |  |
+| Fonctionnalité                  | Prise en charge | Remarques                                               |
+| ------------------------------- | --------------- | ------------------------------------------------------- |
+| Vidéos sur une page             | Oui             | Vous pouvez utiliser des vidéos dans les présentations. |
+| Streaming vidéo                 | Oui             |                                                         |
+| Vidéo 4K                        | Oui             | Sur les modèles graphiques pleine résolution 4K.        |
+| Vidéo portrait                  | Oui             | Sur certains modèles.                                   |
+| Lecture vidéo sans interruption | Oui             |                                                         |
+| Formats d'image                 | Oui             |                                                         |
 
-Pour en savoir plus, consultez [Video formats and Codecs](https://docs.brightsign.biz/technical/video-formats-and-codecs), [Optimizing video quality](https://docs.brightsign.biz/technical/optimize-video-quality) et [Full resolution graphics](https://docs.brightsign.biz/technical/full-resolution-graphics) sur le site de BrightSign.
+Pour plus d'informations, voir [Formats vidéo et Codecs](https://docs.brightsign.biz/technical/video-formats-and-codecs), [Optimisation de la qualité vidéo](https://docs.brightsign.biz/technical/optimize-video-quality), et [Graphiques pleine résolution](https://docs.brightsign.biz/technical/full-resolution-graphics) sur le site web de BrightSign.
 
-### Contenu et données {#content-and-data}
+### Contenu et données
 
-| Fonctionnalité | Prise en charge | Remarques |
-| --- | --- | --- |
-| Texte, texte défilant, tableaux, formes et boutons interactifs | Oui |  |
-| Élément web | Oui |  |
-| PowerPoint et PDF | Oui |  |
-| Fournisseurs de données, Viewer Variables et règles | Oui |  |
+| Fonctionnalité                                                 | Prise en charge | Remarques |
+| -------------------------------------------------------------- | --------------- | --------- |
+| Texte, texte défilant, tableaux, formes et boutons interactifs | Oui             |           |
+| Élément web                                                    | Oui             |           |
+| PowerPoint et PDF                                              | Oui             |           |
+| Fournisseurs de données, Variables du Viewer et règles         | Oui             |           |
 
-### Gestion de l'appareil {#device-management}
+### Gestion des appareils
 
-| Fonctionnalité | Prise en charge | Remarques |
-| --- | --- | --- |
-| Gestion à distance dans PADS4 CTRL Center | Oui | Comprend la modification des paramètres du Viewer. |
-| Surveillance de la connexion et alertes | Oui |  |
-| Redémarrer le Viewer | Oui |  |
-| Redémarrer l'appareil | Non |  |
-| Éteindre l'appareil | Non |  |
-| Wake-on-LAN | Non |  |
-| Éteindre l'écran | n/a |  |
-| Bloquer la télécommande | n/a |  |
-| Récupérer des captures d'écran | Oui |  |
-| Récupérer les journaux | Oui |  |
-| Preuve de diffusion | Oui | Le lecteur stocke jusqu'à 50 000 enregistrements. Lorsque le lecteur atteint cette limite, il supprime les enregistrements les plus anciens. |
+| Fonctionnalité                            | Prise en charge | Remarques                                                                                                                                 |
+| ----------------------------------------- | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Gestion à distance dans PADS4 CTRL Center | Oui             | Inclut la modification des paramètres du Viewer.                                                                                          |
+| Surveillance de la connexion et alertes   | Oui             |                                                                                                                                           |
+| Redémarrer le Viewer                      | Oui             |                                                                                                                                           |
+| Redémarrer l'appareil                     | Non             |                                                                                                                                           |
+| Éteindre l'appareil                       | Non             |                                                                                                                                           |
+| Wake-on-LAN                               | Non             |                                                                                                                                           |
+| Éteindre l'écran                          | n/a             |                                                                                                                                           |
+| Bloquer la télécommande                   | n/a             |                                                                                                                                           |
+| Récupérer des captures d'écran            | Oui             |                                                                                                                                           |
+| Récupérer les journaux                    | Oui             |                                                                                                                                           |
+| Preuve de diffusion                       | Oui             | Le lecteur stocke jusqu'à 50 000 enregistrements. Lorsque le lecteur atteint la limite, il supprime les enregistrements les plus anciens. |
 
-## Dépannage {#troubleshooting}
+## Dépannage
 
-| Problème | Solution |
-| --- | --- |
-| Le PADS4 Viewer ne démarre pas après l'insertion de la carte microSD. | Appuyez sur le bouton **Reset** du lecteur pour le redémarrer. |
+| Problème                                                           | Solution                                                               |
+| ------------------------------------------------------------------ | ---------------------------------------------------------------------- |
+| PADS4 Viewer ne démarre pas après l'insertion de la carte microSD. | Appuyez sur le bouton **Réinitialiser** du lecteur pour le redémarrer. |

@@ -1,0 +1,42 @@
+---
+- title: Présentations planifiées
+- description: Consultez les présentations planifiées pour un Viewer dans son
+    calendrier stocké localement, et vérifiez que votre présentation est bien
+    arrivée sur le Viewer.
+---
+
+Avec les présentations planifiées, vous voyez quelles présentations sont programmées pour un Viewer. Utilisez-les pour vérifier que votre présentation planifiée est bien arrivée sur le Viewer et que le Viewer diffuse ce que vous attendez.
+
+## Ouvrir les présentations planifiées
+
+1. Dans le volet de navigation, sélectionnez l'onglet **Viewer**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Viewertab.png" alt="Viewer tab in the navigation pane of PADS4 Agent" />
+2. Sélectionnez un Viewer dans la liste.
+3. Sélectionnez **Présentations planifiées**.
+
+PADS4 Agent obtient les informations du Viewer via le PADS4 Server. Il ne récupère les informations qu'après avoir sélectionné à la fois un Viewer et une catégorie.
+
+## Fenêtre des présentations planifiées
+
+La fenêtre affiche le calendrier des présentations planifiées que le Viewer stocke localement.
+
+![Scheduled presentations window with start dates, end dates, and presentations](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Scheduledpresentations.png)
+
+| Colonne           | Description                                                                                                                |
+| :---------------- | :------------------------------------------------------------------------------------------------------------------------- |
+| **Date de début** | La date et l'heure de début calculées de la présentation planifiée.                                                        |
+| **Date de fin**   | La date et l'heure de fin calculées de la présentation planifiée.                                                          |
+| **Présentation**  | Le nom de la présentation. Pour une liste de lecture, il s'agit du nom de la première présentation de la liste de lecture. |
+| **Type**          | Indique si la présentation fait partie d'un calendrier récurrent ou non (**Ad-hoc**).                                      |
+
+## Comment le Viewer stocke les planifications
+
+Lorsque vous planifiez une présentation dans PADS4 Scheduler, PADS4 envoie immédiatement la présentation et la planification aux Viewers. Les Viewers les stockent localement, afin de pouvoir diffuser la présentation même lorsqu'ils sont hors ligne pendant une courte période. Un Viewer peut fonctionner sans connexion à son PADS4 Server pendant une durée maximale d'une semaine.
+
+<Note>
+  La fenêtre affiche les *planifications opérationnelles* du Viewer. Le Viewer les crée à partir des planifications qu'il reçoit, sous forme d'un calendrier de ce qu'il diffuse réellement :
+
+  * Lorsque des planifications se chevauchent partiellement, le Viewer ajuste leurs périodes d'affichage. Pour chaque période, il ne conserve que la planification ayant la priorité la plus élevée.
+  * Lorsqu'une planification de priorité supérieure couvre entièrement une autre planification, le Viewer exclut cette dernière.
+
+  Ainsi, cette fenêtre peut afficher quelque chose de différent de PADS4 Scheduler.
+</Note>

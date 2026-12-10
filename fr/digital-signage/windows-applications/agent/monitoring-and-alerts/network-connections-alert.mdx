@@ -1,0 +1,40 @@
+---
+- title: Alerte de connexions réseau
+- description: Ajoutez une alerte qui notifie les utilisateurs lorsqu'un Sub
+    Server ou un Viewer perd sa connexion réseau à votre PADS4 Server.
+---
+
+Avec une alerte de connexions réseau, vous surveillez les Sub Servers et les Viewers de votre système PADS4. Si un Sub Server ou un Viewer perd sa connexion réseau, PADS4 déclenche une alerte.
+
+## Ajouter une alerte de connexions réseau
+
+1. Démarrer l'assistant d'alerte, comme décrit dans [Gérer les alertes](/fr/digital-signage/windows-applications/agent/monitoring-and-alerts/managing-alerts#add-an-alert).
+2. Sélectionner **Connexions réseau** comme élément à surveiller, et sélectionner **Suivant**.
+3. Si votre système comporte plusieurs PADS4 Servers, sélectionner les serveurs qui surveillent les connexions réseau, et sélectionner **Suivant**.
+4. Sélectionner les destinations pour lesquelles vous souhaitez surveiller les connexions réseau.
+
+   | Option                      | Description                                                                                                                                                           |
+   | :-------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+   | **Toutes les destinations** | PADS4 surveille toutes les destinations. Si vous ajoutez des destinations ultérieurement, PADS4 les inclut automatiquement.                                           |
+   | **Manuel**                  | Sélectionnez les Viewers et les HTML Viewers que vous souhaitez surveiller. Si vous sélectionnez un groupe de Viewers, PADS4 surveille tous les Viewers de ce groupe. |
+   | **Aucun**                   | PADS4 ne surveille aucune destination. Utilisez cette option si vous souhaitez uniquement surveiller les Sub Servers.                                                 |
+
+   Les PADS4 Servers que vous avez sélectionnés à l'étape précédente surveillent les connexions réseau de ces destinations.
+5. Si votre système comporte plusieurs PADS4 Servers, sélectionnez les Sub Servers dont vous souhaitez surveiller les connexions réseau.
+
+   | Option                | Description                                                                                                                                |
+   | :-------------------- | :----------------------------------------------------------------------------------------------------------------------------------------- |
+   | **Tous les serveurs** | PADS4 surveille tous les Sub Servers. Si vous ajoutez des Sub Servers ultérieurement, PADS4 les inclut automatiquement.                    |
+   | **Manuel**            | Sélectionnez les Sub Servers que vous souhaitez surveiller.                                                                                |
+   | **Aucun**             | PADS4 ne surveille aucun Sub Server. Utilisez cette option si vous souhaitez uniquement surveiller les destinations de l'étape précédente. |
+6. Définissez les options pour la connexion réseau, puis sélectionnez **Suivant**.
+
+   | Option                       | Description                                                                                                                                            |
+   | :--------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------- |
+   | **Délai d'expiration**       | Un délai avant que PADS4 déclenche l'alerte. Utilisez-le pour éviter les alertes concernant de courtes pannes réseau.                                  |
+   | **Sélectionner une période** | La période pendant laquelle PADS4 déclenche des alertes. Utilisez-la, par exemple, pour éviter les alertes par e-mail en dehors des heures de travail. |
+
+   <Tip>
+     Vous pouvez utiliser le délai d'expiration pour escalader un problème. Par exemple, créez une alerte qui notifie la personne A après 5 minutes, et une seconde alerte qui notifie la personne B si le problème persiste après 30 minutes.
+   </Tip>
+7. Terminez l'assistant, comme décrit dans [Gérer les alertes](/fr/digital-signage/windows-applications/agent/monitoring-and-alerts/managing-alerts#add-an-alert).
