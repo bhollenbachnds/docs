@@ -1,75 +1,29 @@
 ---
-title: "Concepts de planification des présentations"
-description: "Découvrez les trois éléments de la planification dans PADS4 Scheduler : le contenu créé avec PADS4 Designer, son emplacement d'affichage et le temps."
+title: "Concepts de planification"
+description: "Découvrez les trois parties de chaque planification dans PADS4 Scheduler : le contenu affiché, la destination où il est diffusé et le moment de la diffusion."
 ---
 
-La planification des présentations dans **PADS4 Scheduler** est basée sur trois éléments essentiels :
+Chaque planification dans PADS4 Scheduler répond à trois questions : quoi afficher, où l'afficher et quand l'afficher.
 
-1. **Contenu**
-2. **Emplacement**
-3. **Temps**
+## Contenu : ce que vous affichez
 
-Comprendre comment ces éléments interagissent est essentiel pour une planification et une distribution efficaces du contenu sur votre réseau d'affichage dynamique.
+Le contenu est ce que l'écran affiche, par exemple une vidéo, une image, du texte ou une combinaison. Vous créez le contenu sous forme de présentation PADS4 dans PADS4 Designer. La présentation est un fichier `.padsx`. Vous la stockez dans la bibliothèque de contenu PADS4, sur un disque ou un partage réseau, ou vous l'envoyez directement au PADS4 Server.
 
-***
+<Warning>
+  Quand vous planifiez une présentation depuis la bibliothèque de contenu ou depuis un fichier, PADS4 Scheduler crée une copie et l'envoie au PADS4 Server. Les Viewers affichent cette copie. La copie et l'original sont des fichiers séparés sans lien. Si vous modifiez l'original plus tard, la planification ne change pas. Pour modifier la présentation planifiée, consultez [Modifier le design d'une planification](/fr/digital-signage/windows-applications/scheduler/scheduling-presentations/editing-schedules/editing-the-design-of-your-schedule).
+</Warning>
 
-## 1. Contenu
+## Destination : où vous l'affichez
 
-Dans PADS4, **contenu** fait référence aux médias et aux éléments de design qui composent une présentation. Cela peut inclure :
+PADS4 appelle _destinations_ les écrans qui affichent votre contenu. Une destination est un Viewer ou un groupe de Viewers. Vous configurez les destinations dans PADS4 System Management ou PADS4 CTRL Center. Dans PADS4 Scheduler, vous planifiez une présentation sur un Viewer, sur un groupe de Viewers, ou sur plusieurs Viewers sans lien entre eux.
 
-* Vidéos
-* Images
-* Texte
-* Éléments interactifs
-* Toute combinaison des éléments ci-dessus
+## Moment : quand vous l'affichez
 
-Le contenu est créé à l'aide de **PADS4 Designer** et enregistré sous forme de fichier `.padsx`. Ce fichier peut être stocké :
+Vous définissez la période pendant laquelle la présentation est diffusée. Il peut s'agir d'une seule période, ou d'un modèle qui se répète, par exemple chaque jour ouvré de 08:00 à 12:00. Un modèle qui se répète s'appelle une _récurrence_. Consultez [Récurrence](/fr/digital-signage/windows-applications/scheduler/scheduling-presentations/introduction/recurrence).
 
-* Localement sur le disque
-* Sur un lecteur réseau
-* Dans **PADS4 Content Organizer**
-* Ou envoyé directement au **PADS4 Server**
+Si deux planifications se chevauchent dans le temps, la priorité décide laquelle est diffusée. Consultez [Priorités](/fr/digital-signage/windows-applications/scheduler/scheduling-presentations/introduction/priorities).
 
-> **Important:**\
-> Il existe une distinction claire entre le **fichier `.padsx` original** et la **copie de présentation planifiée** :
->
-> * Lorsque vous planifiez un fichier `.padsx`, **PADS4 Scheduler crée une copie** et la télécharge sur le **PADS4 Server**.
-> * À partir de ce moment, la copie sur le serveur devient indépendante. Les modifications apportées au fichier de conception original **n'affecteront pas la copie planifiée**.
+## Voir aussi
 
-***
-
-## 2. Emplacement
-
-Une fois votre contenu créé, il doit être assigné à un **emplacement d'affichage**.
-
-Dans PADS4, les dispositifs d'affichage physiques sont représentés sous forme de **Destinations**. Celles-ci peuvent être :
-
-* Des **Viewers** individuels (écrans)
-* **Viewer Groups**
-* Plusieurs Destinations indépendantes
-
-Les Destinations sont configurées et gérées dans **PADS4 System Management**. Le Scheduler fournit une liste à jour des Destinations accessibles en fonction de vos autorisations d'utilisateur.
-
-Vous pouvez planifier du contenu pour :
-
-* Une **Destination unique**
-* Un **groupe entier de Destinations**
-* Une **sélection personnalisée** de Destinations non liées
-
-***
-
-## 3. Temps
-
-Le dernier composant de la planification consiste à déterminer **quand** votre contenu doit être affiché.
-
-PADS4 Scheduler offre des options flexibles de gestion du temps :
-
-* Planifier une présentation pour une **période spécifique**
-* Créer des **règles de récurrence** pour des cycles d'affichage répétitifs (par exemple, quotidien, hebdomadaire)
-* Combiner plusieurs modèles de temps pour des scénarios de planification plus complexes
-
-Que vous ayez besoin d'afficher du contenu une seule fois, quotidiennement à des heures précises, ou sur une base mensuelle récurrente, PADS4 Scheduler offre les outils nécessaires pour répondre à ces besoins.
-
-***
-
-Avec ces trois concepts fondamentaux (**Contenu, Emplacement et Temps**), vous pouvez créer des planifications hautement personnalisées et efficaces pour alimenter votre stratégie d'affichage dynamique.
+* [Types de planifications](/fr/digital-signage/windows-applications/scheduler/scheduling-presentations/introduction/type-of-schedule)
+* [Bibliothèque de contenu](/fr/digital-signage/windows-applications/scheduler/scheduling-presentations/introduction/content-library)

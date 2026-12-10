@@ -1,66 +1,40 @@
-PADS4 Scheduler allows you to use **cut**, **copy**, and **paste** operations on **recurring schedules**, making it easy to move or duplicate them across different **Viewers** or **Viewer Groups**. The behavior of these actions differs slightly from regular (non-recurring) schedules.
-
+---
+title: "Cut, copy, and paste a recurring schedule"
+sidebarTitle: "Recurring schedules"
+description: "Move a recurring schedule with cut and paste, or add it as an extra timetable entry with copy and paste, in PADS4 Scheduler."
 ---
 
-## Cutting and pasting a recurring schedule
+Cut, copy, and paste work for recurring schedules in the same way as for other schedules:
 
-When you **cut and paste** a recurring schedule, a **new schedule** is created at the destination, and the original is removed.
+- **Cut and paste** deletes the recurring schedule and creates a new recurring schedule at the new date or destination.
+- **Copy and paste** adds a new recurring entry to the timetable of the same schedule.
 
-### Steps:
+## Cut and paste a recurring schedule
 
-1. In the **Destinations tree view**, select the **Viewer** or **Viewer Group** that contains the recurring schedule.
+1. In the **Destinations** area, select the Viewer or Viewer group of the schedule.
 
-2. In the **Calendar** or **Table** view, select the recurring schedule.
+2. In the calendar view or table view, select the recurring schedule.
 
-3. Navigate to the **Home** tab in the ribbon bar and click **Cut** in the **Clipboard** group.
+3. On the **Home** tab, in the **Clipboard** group, select **Cut**.
 
-4. A confirmation dialog will appear. Confirm that you want to delete the recurring schedule.
+4. Select **Yes** to confirm that PADS4 Scheduler deletes the recurring schedule. A copy stays on the clipboard.
 
-   - The schedule is removed from the original location.
-   - A copy remains in the clipboard, ready to be pasted.
+5. Select the date, and if needed the destination, where you want the schedule.
 
-5. Navigate to the new destination and select the desired position.
+6. On the **Home** tab, in the **Clipboard** group, select **Paste**.
 
-6. Click **Paste** in the **Clipboard** group.
+The pasted schedule is a new recurring schedule.
 
-The recurring schedule is now created as a **new, independent schedule** at the destination.
+## Copy and paste a recurring schedule
 
-To confirm:
-- Right-click the pasted schedule
-- Select **Edit > Schedule**
-- The **Edit Schedule** window will show it as a new recurrence definition
+1. In the **Destinations** area, select the Viewer or Viewer group of the schedule.
+2. In the calendar view or table view, select the recurring schedule.
+3. On the **Home** tab, in the **Clipboard** group, select **Copy**.
+4. Select the date, and if needed the destination, where you want the copy.
+5. On the **Home** tab, in the **Clipboard** group, select **Paste**.
 
----
+The copy is a new entry in the timetable of the original schedule.
 
-## Copying and pasting a recurring schedule
+![Timetable with the original and the pasted recurring entry](/images/digital-signage/windows-applications/scheduler/EN-Scheduler-Scheduling-72.png)
 
-When you **copy and paste** a recurring schedule, it creates a **new timetable entry** within the original schedule object, assuming the schedule type supports multiple destinations or time slots (e.g., an Advanced Schedule).
-
-### Steps:
-
-1. In the **Destinations tree view**, select the **Viewer** or **Viewer Group** that contains the recurring schedule.
-
-2. In the **Calendar** or **Table** view, select the recurring schedule.
-
-3. Click **Copy** from the **Clipboard** group in the ribbon bar.
-
-4. Navigate to the new date or Viewer where the schedule should be duplicated.
-
-5. Click **Paste**.
-
-The recurring schedule is now added as a **new entry in the schedule’s timetable**.
-
-To confirm:
-- Right-click the pasted schedule
-- Select **Edit > Schedule**
-- The **Edit Schedule** window will show multiple entries, including the new one
-
----
-
-## Summary
-
-| Action         | Result                                                        |
-|----------------|---------------------------------------------------------------|
-| Cut + Paste    | Removes original and creates a **new recurring schedule**     |
-| Copy + Paste   | Adds a **new recurring entry** to the **existing schedule**   |
-
+{/* TODO: confirm which date the pasted recurrence starts on: the selected date, or the original start date. */}

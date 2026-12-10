@@ -1,86 +1,64 @@
-A **Playlist Schedule** allows you to schedule **multiple presentations** to be shown **sequentially** on a single destination during a defined display period. This is ideal for rotating content such as promotional videos, announcements, or mixed media content.
-
+---
+title: "Create a playlist schedule"
+sidebarTitle: "Playlist schedule"
+description: "Use the Schedule Wizard in PADS4 Scheduler to schedule a list of presentations that play one after the other on one destination."
 ---
 
-## How to create a playlist schedule
+A playlist schedule shows a list of presentations, one after the other, on one destination during one period.
 
-Creating a Playlist Schedule follows a similar process to a Simple Schedule, with a few additional steps to manage the presentation list.
+## Create a playlist schedule
 
----
+<Steps>
+  <Step title="Start the Schedule Wizard">
+    On the **Home** tab, in the **New Schedule** group, select **Schedule Wizard**, and then select **Playlist Schedule**.
+  </Step>
+  <Step title="Name the schedule">
+    In the **Identification** section, enter a **Name** for the schedule.
 
-### Step 1: Start the Schedule Wizard
+    ![Identification and Presentations sections of a playlist schedule](/images/digital-signage/windows-applications/scheduler/EN-Scheduler-Scheduling-08.png)
+  </Step>
+  <Step title="Add the presentations">
+    In the **Presentations** section, use the toolbar to add the presentations and put them in order. See [Playlist toolbar](#playlist-toolbar).
 
-1. Open the **Schedule Wizard**.  
-2. Click **Playlist Schedule**.
+    ![Playlist with three presentations](/images/digital-signage/windows-applications/scheduler/EN-Scheduler-Scheduling-10.png)
+  </Step>
+  <Step title="(Optional) Select the pages to show">
+    By default, PADS4 Scheduler shows all pages of a presentation. To show only some pages:
 
----
+    1. Select the presentation, and select the visible pages button in the toolbar.
+    2. In the **Visible Pages** window, select the pages to show and clear the others.
+    3. Select **OK**.
 
-### Step 2: Identification
+    ![Visible Pages window](/images/digital-signage/windows-applications/scheduler/EN-Scheduler-Scheduling-12.png)
 
-In the **Identification** section, enter a **Name** for your schedule. This name helps distinguish it from other schedules.
+    The **Visible Pages** column shows your selection.
+  </Step>
+  <Step title="Set the destination, period, and priority">
+    Select **Next**. Set the destination, display period, and priority in the same way as for a [simple schedule](/digital-signage/windows-applications/scheduler/scheduling-presentations/creating-schedules/schedule-wizard/simple-schedule).
+  </Step>
+  <Step title="Finish">
+    Select **Finish**.
+  </Step>
+</Steps>
 
----
+## Duration of the playlist
 
-### Step 3: Add presentations to the playlist
+The wizard shows the duration of each presentation and of the full playlist. If a presentation contains elements with an unknown duration, for example online data or a video, the duration shows **\+ Automatic**, for example `00:01:00 + Automatic`. The total duration of the playlist then also shows **\+ Automatic**, because PADS4 Scheduler can't calculate it exactly.
 
-In the **Presentations** section, you will define the list of presentations that make up your playlist.
+## Playlist toolbar
 
-Use the **toolbar** to manage presentations:
+![Toolbar of the Presentations section](/images/digital-signage/windows-applications/scheduler/EN-Scheduler-Scheduling-09.png)
 
-| **Icon** | **Function** |
-|----------|--------------|
-| 📂 | Import presentation from the **Content Library** |
-| 📁 | Import presentation from a **file** |
-| ✏️ | **Design and add** a new presentation using PADS4 Designer |
-| 📄 | **Duplicate** selected presentation |
-| ❌ | **Remove** selected item |
-| ⏮️ | Go to **first** item in the list |
-| ◀️ | Go to **previous** item |
-| ▶️ | Go to **next** item |
-| ⏭️ | Go to **last** item |
-| ⬇️ | **Move down** selected item |
-| ⬆️ | **Move up** selected item |
-| 📑 | **Select visible pages** for a presentation |
-| 🎨 | **Edit design** of selected presentation |
+| Button | What it does |
+| :-- | :-- |
+| Import from the PADS4 Library | Adds an existing presentation from the content library. |
+| Import from file | Adds an existing presentation from a file. |
+| Design and add a new presentation | Opens PADS4 Designer to create a new presentation. |
+| Duplicate | Duplicates the selected presentations. |
+| Remove Item | Removes the selected presentation from the list. |
+| Go to first, previous, next, or last item | Selects another presentation in the list. |
+| Move Item down or up | Moves the selected presentation one position down or up. |
+| Visible pages | Selects the pages of the presentation that PADS4 shows. |
+| Edit the Design | Opens the presentation in PADS4 Designer. |
 
----
-
-### Step 4: Managing presentation details
-
-- Once you’ve added your presentations, they will appear in a list.
-- Each entry shows the **duration**, **page count**, and **settings**.
-  
-> **Important:**  
-> If a presentation contains **dynamic content** like RSS feeds or videos, the duration may appear as `00:01:00 + Automatic`. This indicates an **undeterminable duration**, and the **total playlist duration** will also show as `+ Automatic`.
-
----
-
-### Step 5: Select visible pages (optional)
-
-You can define which pages from a presentation should be shown in the schedule.
-
-1. Select the presentation in the list.  
-2. Click the **Select Visible Pages** icon.  
-3. In the **Visible Pages** window, check or uncheck the pages you want included.  
-4. Click **OK** to confirm.
-
-Your selection will now be shown in the schedule overview.
-
----
-
-### Step 6: Set destination, time, and priority
-
-Click **Next** to move to the familiar scheduling options:
-
-- **Destination**: Select a Viewer or Viewer Group  
-- **Display Period**: Define start and end date (optionally apply recurrence)  
-- **Priority**: Set a priority level (e.g., High, Medium, Low)
-
-> These steps function the same as in a **Simple Schedule**. For more information, see the *Simple Schedule* section.
-
----
-
-### Step 7: Finish
-
-Click **Finish** to complete the Playlist Schedule. The scheduled playlist will now be distributed and displayed on the selected destination.
-
+{/* TODO: confirm the exact tooltips of the toolbar buttons. The names come from the old manual. */}

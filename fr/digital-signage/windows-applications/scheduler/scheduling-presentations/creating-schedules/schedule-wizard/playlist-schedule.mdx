@@ -1,85 +1,64 @@
-Un **Playlist Schedule** vous permet de programmer **plusieurs présentations** à afficher **séquentiellement** sur une seule destination pendant une période d'affichage définie. C'est idéal pour faire tourner du contenu comme des vidéos promotionnelles, des annonces ou du contenu multimédia mixte.
+---
+title: "Créer une planification de liste de lecture"
+sidebarTitle: "Planification de liste de lecture"
+description: "Utilisez le Schedule Wizard de PADS4 Scheduler pour planifier une liste de présentations diffusées l'une après l'autre sur une destination."
+---
 
-***
+Une planification de liste de lecture affiche une liste de présentations, l'une après l'autre, sur une destination pendant une période.
 
-## Comment créer un planning de playlist
+## Créer une planification de liste de lecture
 
-La création d'un planning de playlist suit un processus similaire à celui d'un planning simple, avec quelques étapes supplémentaires pour gérer la liste de présentation.
+<Steps>
+  <Step title="Démarrer le Schedule Wizard">
+    Dans l'onglet **Home**, dans le groupe **New Schedule**, sélectionnez **Schedule Wizard**, puis **Playlist Schedule**.
+  </Step>
+  <Step title="Nommer la planification">
+    Dans la section **Identification**, saisissez un **Name** pour la planification.
 
-***
+    ![Sections Identification et Presentations d'une planification de liste de lecture](/images/digital-signage/windows-applications/scheduler/EN-Scheduler-Scheduling-08.png)
+  </Step>
+  <Step title="Ajouter les présentations">
+    Dans la section **Presentations**, utilisez la barre d'outils pour ajouter les présentations et les mettre dans l'ordre. Consultez [Barre d'outils de la liste de lecture](#barre-doutils-de-la-liste-de-lecture).
 
-### Étape 1 : Démarrer l'assistant de planning
+    ![Liste de lecture avec trois présentations](/images/digital-signage/windows-applications/scheduler/EN-Scheduler-Scheduling-10.png)
+  </Step>
+  <Step title="(Facultatif) Sélectionner les pages à afficher">
+    Par défaut, PADS4 Scheduler affiche toutes les pages d'une présentation. Pour afficher seulement certaines pages :
 
-1. Ouvrez le **Schedule Wizard**.
-2. Cliquez sur **Playlist Schedule**.
+    1. Sélectionnez la présentation, puis le bouton des pages visibles dans la barre d'outils.
+    2. Dans la fenêtre **Visible Pages**, sélectionnez les pages à afficher et désélectionnez les autres.
+    3. Sélectionnez **OK**.
 
-***
+    ![Fenêtre Visible Pages](/images/digital-signage/windows-applications/scheduler/EN-Scheduler-Scheduling-12.png)
 
-### Étape 2 : Identification
+    La colonne **Visible Pages** affiche votre sélection.
+  </Step>
+  <Step title="Définir la destination, la période et la priorité">
+    Sélectionnez **Next**. Définissez la destination, la période d'affichage et la priorité comme pour une [planification simple](/fr/digital-signage/windows-applications/scheduler/scheduling-presentations/creating-schedules/schedule-wizard/simple-schedule).
+  </Step>
+  <Step title="Terminer">
+    Sélectionnez **Finish**.
+  </Step>
+</Steps>
 
-Dans la section **Identification**, saisissez un **Name** pour votre planning. Ce nom permet de le distinguer des autres plannings.
+## Durée de la liste de lecture
 
-***
+L'assistant affiche la durée de chaque présentation et de toute la liste de lecture. Si une présentation contient des éléments de durée inconnue, par exemple des données en ligne ou une vidéo, la durée affiche **\+ Automatic**, par exemple `00:01:00 + Automatic`. La durée totale de la liste de lecture affiche alors aussi **\+ Automatic**, car PADS4 Scheduler ne peut pas la calculer exactement.
 
-### Étape 3 : Ajouter des présentations à la playlist
+## Barre d'outils de la liste de lecture
 
-Dans la section **Presentations**, vous définirez la liste des présentations qui composent votre playlist.
+![Barre d'outils de la section Presentations](/images/digital-signage/windows-applications/scheduler/EN-Scheduler-Scheduling-09.png)
 
-Utilisez la **toolbar** pour gérer les présentations :
+| Bouton | Rôle |
+| :-- | :-- |
+| Import from the PADS4 Library | Ajoute une présentation existante de la bibliothèque de contenu. |
+| Import from file | Ajoute une présentation existante depuis un fichier. |
+| Design and add a new presentation | Ouvre PADS4 Designer pour créer une nouvelle présentation. |
+| Duplicate | Duplique les présentations sélectionnées. |
+| Remove Item | Supprime la présentation sélectionnée de la liste. |
+| Go to first, previous, next, or last item | Sélectionne une autre présentation de la liste. |
+| Move Item down or up | Déplace la présentation sélectionnée d'une position vers le bas ou vers le haut. |
+| Visible pages | Sélectionne les pages de la présentation que PADS4 affiche. |
+| Edit the Design | Ouvre la présentation dans PADS4 Designer. |
 
-| **Icône** | **Fonction**                                                                  |
-| --------- | ----------------------------------------------------------------------------- |
-| 📂        | Importer une présentation depuis la **Content Library**                       |
-| 📁        | Importer une présentation depuis un **file**                                  |
-| ✏️        | **Concevoir et ajouter** une nouvelle présentation à l'aide de PADS4 Designer |
-| 📄        | **Duplicate** la présentation sélectionnée                                    |
-| ❌         | **Remove** l'élément sélectionné                                              |
-| ⏮️        | Aller au **first** élément de la liste                                        |
-| ◀️        | Aller à l'élément **previous**                                                |
-| ▶️        | Aller à l'élément **next**                                                    |
-| ⏭️        | Aller au **last** élément                                                     |
-| ⬇️        | **Move down** l'élément sélectionné                                           |
-| ⬆️        | **Move up** l'élément sélectionné                                             |
-| 📑        | **Select visible pages** pour une présentation                                |
-| 🎨        | **Edit design** de la présentation sélectionnée                               |
-
-***
-
-### Étape 4 : Gérer les détails de la présentation
-
-* Une fois que vous avez ajouté vos présentations, elles apparaîtront dans une liste.
-* Chaque entrée affiche la **duration**, le **page count** et les **settings**.
-
-> **Important:**\
-> Si une présentation contient du **dynamic content** comme des flux RSS ou des vidéos, la durée peut apparaître comme `00:01:00 + Automatic`. Cela indique une **undeterminable duration**, et la **total playlist duration** affichera également `+ Automatic`.
-
-***
-
-### Étape 5 : Sélectionner les pages visibles (Optionnel)
-
-Vous pouvez définir quelles pages d'une présentation doivent être affichées dans le planning.
-
-1. Sélectionnez la présentation dans la liste.
-2. Cliquez sur l'icône **Select Visible Pages**.
-3. Dans la fenêtre **Visible Pages**, cochez ou décochez les pages que vous souhaitez inclure.
-4. Cliquez sur **OK** pour confirmer.
-
-Votre sélection sera maintenant affichée dans l'aperçu du planning.
-
-***
-
-### Étape 6 : Définir la destination, l'heure et la priorité
-
-Cliquez sur **Next** pour passer aux options de planification habituelles :
-
-* **Destination** : Sélectionnez un Viewer ou un Viewer Group
-* **Display Period** : Définissez la date de début et de fin (appliquez éventuellement une récurrence)
-* **Priority** : Définissez un niveau de priorité (par exemple, High, Medium, Low)
-
-> Ces étapes fonctionnent de la même manière que dans un **Simple Schedule**. Pour plus d'informations, consultez la section *Simple Schedule*.
-
-***
-
-### Étape 7 : Terminer
-
-Cliquez sur **Finish** pour compléter le planning de playlist. La playlist programmée sera maintenant distribuée et affichée sur la destination sélectionnée.
+{/* TODO: confirm the exact tooltips of the toolbar buttons. The names come from the old manual. */}

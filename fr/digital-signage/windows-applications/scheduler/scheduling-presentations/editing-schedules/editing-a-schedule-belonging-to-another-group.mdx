@@ -1,43 +1,24 @@
-Dans les environnements avec des **structures de Destination hiérarchiques** complexes, il peut être difficile de suivre où un planning a été initialement créé—particulièrement lors de la visualisation de **Viewers** individuels au sein d'un **Viewer Group**.
+---
+title: "Modifier une planification d'une autre destination"
+sidebarTitle: "Planification d'une autre destination"
+description: "Trouvez et modifiez dans PADS4 Scheduler une planification qu'un Viewer affiche parce qu'elle appartient à son groupe de Viewers."
+---
 
-Pour simplifier cela, **PADS4 Scheduler** fournit un mécanisme rapide pour identifier et naviguer vers la **Destination d'origine** où réside un planning, rendant l'édition rapide et efficace.
+Un Viewer affiche aussi les planifications des groupes de Viewers auxquels il appartient. Dans une grande structure de destinations, il peut être difficile de trouver à quelle destination appartient une planification. PADS4 Scheduler peut vous y conduire.
 
-***
+## Reconnaître une planification d'une autre destination
 
-## Exemple de scénario
+Par exemple, une présentation est planifiée sur le groupe de Viewers `1stFloor`. Le Viewer `1stFloorViewer01` fait partie de ce groupe.
 
-* Un planning a été créé pour un **Viewer Group** appelé **1stFloor**.
-* Un **Viewer** nommé **1stFloorViewer01** fait partie de ce groupe.
+Quand vous sélectionnez `1stFloorViewer01`, ses planifications affichent aussi la planification de `1stFloor`. La description de la planification contient le nom de la destination à laquelle elle appartient.
 
-Lorsque vous sélectionnez le **1stFloorViewer01** dans l'arborescence des **Destinations**, vous verrez que le **planning au niveau du groupe** (de *1stFloor*) est **visible** dans la vue Calendrier ou Tableau.
+![Planification du groupe de Viewers parmi les planifications d'un Viewer](/images/digital-signage/windows-applications/scheduler/EN-Scheduler-Scheduling-81.png)
 
-> Vous pouvez voir que le planning appartient à un groupe et **non** au Viewer individuel car le planning **affiche le nom de la Destination d'origine** dans sa description (par exemple, "1stFloor").
+Vous ne pouvez pas modifier cette planification depuis le Viewer.
 
-***
+## Aller à la destination de la planification
 
-## Tentative de modification du planning
+1. Cliquez avec le bouton droit sur la planification.
+2. Sélectionnez **Go to Destination of Schedule**.<br /> <img src="/images/digital-signage/windows-applications/scheduler/EN-Scheduler-Scheduling-83.png" alt="Commande Go to Destination of Schedule du menu contextuel" />
 
-Si vous essayez de **modifier directement le planning** depuis le niveau du Viewer (par exemple, 1stFloorViewer01), l'action sera **bloquée**, car le planning **n'appartient pas** à ce Viewer—il appartient au Viewer Group.
-
-***
-
-## Naviguer rapidement vers la Destination correcte
-
-Pour modifier le planning, vous devez naviguer vers le **Viewer Group** où le planning a été initialement créé.
-
-### Steps:
-
-1. **Faites un clic droit** sur le planning qui appartient à un autre groupe.
-2. Sélectionnez **Go to Destination of Schedule** dans le menu contextuel.
-
-PADS4 Scheduler basculera automatiquement la sélection vers le **Viewer Group** correct (par exemple, 1stFloor).
-
-À partir de là, vous pouvez :
-
-* **Modifier le planning**
-* **Changer son contenu, sa destination, son horaire ou sa priorité**
-* **Appliquer ou mettre à jour les paramètres de récurrence**
-
-***
-
-Cette fonctionnalité améliore considérablement l'efficacité lors du travail dans des systèmes avec des structures de destination imbriquées ou à plusieurs niveaux, aidant à garantir que les modifications sont effectuées dans le bon contexte.
+PADS4 Scheduler sélectionne la destination à laquelle la planification appartient. Vous pouvez maintenant modifier la planification.

@@ -1,84 +1,49 @@
-When enabled in the **PADS4 Server settings**, content synchronization ensures that the local **Content Library** on your PADS4 Scheduler remains in sync with the central server. This applies to all media types, including PADS4 presentations, video files, images, and other supported content.
-
-PADS4 supports **two-way synchronization**: any changes made locally or on the server—such as adding, editing, or removing content—are automatically or manually synchronized across systems.
-
+---
+title: "Synchronize content"
+sidebarTitle: "Synchronization"
+description: "Set up, start, cancel, and follow the synchronization of the content library between PADS4 Scheduler and your PADS4 Server."
 ---
 
-## Setting up content synchronization
+PADS4 can synchronize the content library on your computer with the content library on your PADS4 Server. Synchronization works in both directions. When one side adds, changes, or removes content, for example a presentation, video, or image, PADS4 copies the change to the other side. This happens automatically or when you start it.
 
-To configure synchronization:
+Content synchronization must be turned on in the server settings of your PADS4 Server. See [Synchronization settings](/digital-signage/windows-applications/system-management/server-settings/synchronization-settings).
 
-1. Open the **Tools** tab in the ribbon bar.
-2. In the **Synchronization** section, click **Options**.
+<Note>
+  - If PADS4 Server and PADS4 Scheduler are on the same computer, select **This Computer** in the connection settings. PADS4 then detects this and turns off synchronization, because both use the same content.
+  - If several PADS4 applications on your computer, for example PADS4 Designer and PADS4 Scheduler, connect to the same PADS4 Server, they share one synchronization process.
+</Note>
 
-The **Synchronization Settings** window will open.
+## Set up synchronization
 
-### Configuration options
+1. On the **Tools** tab, in the **Synchronization** group, select **Options**.<br /> <img src="/images/digital-signage/windows-applications/scheduler/EN-Scheduler-Tools-07.png" alt="Synchronization group on the Tools tab" />
+2. In the **Synchronization Settings** window, in the **Content Library Synchronization Activation** section, select **Automatic**, **Manual**, or **Never**. In most cases, **Automatic** is the best choice.<br /> <img src="/images/digital-signage/windows-applications/scheduler/EN-Scheduler-Tools-08.png" alt="Synchronization Settings window" />
+3. In the **PADS4 Content Library Storage Folder** section, select the local folder for your content. If you don't work with more than one PADS4 Server or domain, select **Automatic**.
+4. Select **OK**.
 
-- **Content Library Synchronization Activation**  
-  Select one of the following synchronization modes:
-  - **Automatically** – Synchronization starts when a content change is detected.
-  - **Manually** – Requires user-initiated synchronization.
-  - **Never** – Disables synchronization entirely.
+## Start synchronization
 
-- **PADS4 Content Library Storage Folder**  
-  Defines the local folder where synchronized content is stored.
-  - **Automatic** is recommended if not using multiple servers or domains.
+With automatic synchronization, PADS4 starts synchronizing when it detects a change in the content library. With manual synchronization, you start it yourself:
 
-Click **OK** to apply the settings.
+1. On the **Tools** tab, in the **Synchronization** group, select **Synchronize Now**. The **Synchronization Progress** window opens.
+2. Wait until the progress bar shows 100% and the log says that the synchronization session has finished.
+3. Select **Close**.
 
-> **Note:**  
-> If **PADS4 Server** and **PADS4 Scheduler** are installed on the same computer, be sure to select **This Computer** in the connection settings. This automatically disables synchronization since both components share the same local content.
+With automatic synchronization, **Synchronize Now** starts a synchronization at once, or shows the progress if a synchronization is running. Normally, you don't need this.
 
-> When multiple PADS4 applications (e.g., Scheduler, Designer) run on the same PC and connect to the same server, they share the same synchronization process.
+## Cancel synchronization
 
----
+1. If the **Synchronization Progress** window is open, select **Close**.
+2. On the **Tools** tab, in the **Synchronization** group, select **Cancel**.
 
-## Starting content synchronization
+If **Cancel** is unavailable, no synchronization is running.
 
-If **Automatic** synchronization is enabled, the system will initiate synchronization when it detects changes in the content library.
+## Show the progress and the log
 
-If **Manual** synchronization is enabled:
+On the **Tools** tab, in the **Synchronization** group, select **Show Progress**.
 
-1. Go to the **Tools** tab.
-2. Click **Synchronize Now** under the **Synchronization** section.
+![Synchronization Progress window](/images/digital-signage/windows-applications/scheduler/EN-Scheduler-Tools-12.png)
 
-The **Synchronization Progress** window will open and display the progress of the current session.
-
-Once synchronization is complete, the log will display:  
-> *"The synchronization session has finished."*
-
-Click **Close** to exit the window.
-
-> If you use automatic synchronization, clicking **Synchronize Now** will either manually start the process or show its current progress.
-
----
-
-## Canceling content synchronization
-
-To stop an ongoing synchronization session:
-
-1. If the **Synchronization Progress** window is open, you can simply click **Close**.
-2. Alternatively, click **Cancel** in the **Tools > Synchronization** section.
-
-> If the **Cancel** button is disabled, no synchronization process is currently running.
-
----
-
-## Viewing synchronization progress and logs
-
-To check real-time synchronization status or review recent logs:
-
-1. In the **Tools** tab, under **Synchronization**, click **Show Progress**.
-2. The **Synchronization Progress** window will open.
-
-### Window breakdown
-
-- **Synchronization Status**  
-  - Top progress bar: shows overall sync progress.
-  - Bottom progress bar: shows progress of the current item.
-  - Once completed, only one progress bar is visible at 100%.
-
-- **Download Progress / Log**  
-  - Displays logs from the current or most recent session.
-  - Click **Refresh** to update the log view with the latest information.
+| Section | What it shows |
+| :-- | :-- |
+| **Synchronization Status** | The progress of a running synchronization. The top bar shows the total progress. The bottom bar shows the progress of the current item. When the synchronization is complete, one bar shows 100%. |
+| **Download Progress** | The log of the running or the last synchronization. The log doesn't refresh automatically. Select **Refresh** to see the latest information. |

@@ -1,78 +1,47 @@
 ---
-title: "Créer un calendrier simple"
-description: "Créez un calendrier simple avec l'Assistant de Calendrier de PADS4 Scheduler : nom, présentation, destination, période d'affichage et priorité."
+title: "Créer une planification simple"
+sidebarTitle: "Planification simple"
+description: "Utilisez le Schedule Wizard de PADS4 Scheduler pour planifier une présentation sur une destination pendant une période."
 ---
 
-Un **Calendrier Simple** est la forme la plus basique de planification dans PADS4 Scheduler. Il implique :
+Une planification simple affiche une présentation sur une destination pendant une période.
 
-* Une présentation
-* Une destination (Viewer ou Groupe de Viewers)
-* Une période d'affichage
+## Créer une planification simple
 
-Ce type de calendrier est idéal pour un déploiement de contenu simple et non répétitif.
+<Steps>
+  <Step title="Démarrer le Schedule Wizard">
+    Dans l'onglet **Home**, dans le groupe **New Schedule**, sélectionnez **Schedule Wizard**.
 
-***
+    ![Bouton Schedule Wizard de l'onglet Home](/images/digital-signage/windows-applications/scheduler/EN-Scheduler-Scheduling-01.png)
+  </Step>
+  <Step title="Sélectionner le type de planification">
+    Sélectionnez **Simple Schedule**.
 
-## Comment créer un calendrier simple
+    ![Types de planifications dans le Schedule Wizard](/images/digital-signage/windows-applications/scheduler/EN-Scheduler-Scheduling-03.png)
+  </Step>
+  <Step title="Nommer la planification et sélectionner la présentation">
+    Dans la section **Identification**, saisissez un **Name** pour la planification.
 
-La création d'un Calendrier Simple dans PADS4 Scheduler est rapide et intuitive en utilisant l'**Assistant de Calendrier**.
+    Dans la section **Presentation to be Scheduled**, sélectionnez la provenance de la présentation :
 
-***
+    - **From the content library** : sélectionnez une présentation de la bibliothèque de contenu PADS4. Consultez [Planifier depuis la bibliothèque de contenu](/fr/digital-signage/windows-applications/scheduler/scheduling-presentations/introduction/content-library).
+    - **From file** : recherchez un fichier `.padsx` sur votre ordinateur ou sur le réseau.
+    - **By creating a new presentation** : PADS4 Designer s'ouvre et vous créez une présentation. Consultez [Créer et planifier une nouvelle présentation](/fr/digital-signage/windows-applications/scheduler/scheduling-presentations/creating-schedules/new-presentation/designing-and-scheduling-a-new-presentation).
 
-### Étape 1 : Démarrer l'Assistant de calendrier
+    ![Sections Identification et Presentation to be Scheduled](/images/digital-signage/windows-applications/scheduler/EN-Scheduler-Scheduling-06.png)
 
-1. Ouvrez l'**Assistant de Calendrier**.
-2. Cliquez sur **Simple Schedule**.
+    Sélectionnez **Next**.
+  </Step>
+  <Step title="Définir la destination, la période et la priorité">
+    ![Sections Destination, Display Period et Priority](/images/digital-signage/windows-applications/scheduler/EN-Scheduler-Scheduling-07.png)
 
-***
+    - Dans la section **Destination**, sélectionnez un Viewer ou un groupe de Viewers dans la liste. Pour voir les destinations sous forme d'arborescence, sélectionnez **Browse...**. Vous voyez seulement les destinations pour lesquelles vous avez au moins l'autorisation de lecture.
+    - Dans la section **Display Period**, saisissez la date et l'heure de début et de fin. Pour répéter la planification, sélectionnez le bouton de récurrence à droite. Consultez [Appliquer une récurrence](/fr/digital-signage/windows-applications/scheduler/scheduling-presentations/creating-schedules/schedule-wizard/applying-recurrence).
+    - Dans la section **Priority**, sélectionnez la priorité. Vous voyez seulement les priorités auxquelles vous avez accès. Consultez [Priorités](/fr/digital-signage/windows-applications/scheduler/scheduling-presentations/introduction/priorities).
+  </Step>
+  <Step title="Terminer">
+    Sélectionnez **Finish**.
+  </Step>
+</Steps>
 
-### Étape 2 : Identification
-
-Dans la section **Identification**, saisissez un **Nom** pour votre calendrier. Cela vous aidera à le reconnaître et à le gérer facilement plus tard.
-
-***
-
-### Étape 3 : Sélectionner la présentation à planifier
-
-Dans la section **Presentation to be Scheduled**, choisissez comment récupérer votre contenu de présentation :
-
-* **From the Content Library**
-  * Sélectionnez parmi les présentations stockées dans la bibliothèque de contenu centralisée PADS4.
-  * *(Voir la section "Content Library" pour plus de détails.)*
-
-* **From File**
-  * Parcourez votre machine locale ou le réseau pour sélectionner un fichier de `.padsx` présentation.
-
-* **By Creating a New Presentation**
-  * Lancez PADS4 Designer pour créer une présentation à la volée.
-
-> Dans cet exemple, nous sélectionnons une présentation **from a file**.
-
-***
-
-### Étape 4 : Définir la destination, l'heure et la priorité
-
-Dans l'écran suivant, fournissez les détails suivants :
-
-#### **Destination**
-
-* Utilisez le menu déroulant ou cliquez sur **Browse...** pour sélectionner un **Viewer** ou un **Viewer Group**.
-* Seules les destinations pour lesquelles vous avez au moins des **permissions de lecture** seront visibles.
-
-#### **Display Period**
-
-* Définissez les **dates de début et de fin** pour la période d'affichage de la présentation.
-* Pour appliquer un calendrier récurrent, cliquez sur le bouton **Recurrence** (couvert dans la section *Recurrence*).
-
-#### **Priority**
-
-* Choisissez le **niveau de priorité** pour le calendrier (par exemple, High, Medium, Low).
-* Vous ne verrez que les options de priorité auxquelles vous avez accès, en fonction de vos permissions d'utilisateur.
-
-***
-
-### Étape 5 : Finaliser le calendrier
-
-Cliquez sur **Finish** pour terminer la création de votre Calendrier Simple.
-
-La présentation sera maintenant programmée pour la destination et la période spécifiées, prête à être affichée selon les paramètres que vous avez définis.
+La planification apparaît dans la zone des planifications de la destination.

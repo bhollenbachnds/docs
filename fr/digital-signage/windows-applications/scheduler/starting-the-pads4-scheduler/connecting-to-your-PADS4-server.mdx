@@ -1,44 +1,45 @@
-Lorsque **PADS4 Scheduler** démarre, il tente d'établir une connexion à un **PADS4 Server** configuré. Le comportement de l'application au démarrage dépend de la façon dont les **propriétés de connexion** sont définies.
+---
+title: "Se connecter au PADS4 Server"
+description: "Connectez PADS4 Scheduler à votre PADS4 Server pour la première fois, connectez-vous manuellement, et découvrez le fonctionnement de la connexion automatique."
+---
 
-***
+Après son démarrage, PADS4 Scheduler recherche les connexions PADS4 Server de votre ordinateur. Selon vos paramètres de connexion, il se connecte automatiquement, ou vous vous connectez manuellement.
 
-## Connexion pour la première fois
+<Tip>
+  Vous pouvez connecter PADS4 Scheduler à plusieurs PADS4 Servers en même temps. Consultez [Travailler avec plusieurs serveurs](/fr/digital-signage/windows-applications/scheduler/advanced-features/working-with-mulitple-servers).
+</Tip>
 
-Si c'est la **première fois** que vous démarrez PADS4 Scheduler et qu'aucune propriété de connexion n'a été configurée :
+## Se connecter pour la première fois
 
-* Vous recevrez un **message de notification** vous invitant à configurer la connexion.
-* Cliquez sur **OK** pour ouvrir la fenêtre **PADS4 Server Connections**.
-* Dans cette fenêtre, vous pouvez spécifier les paramètres requis pour vous connecter à votre PADS4 Server, y compris l'adresse du serveur, le port et les identifiants.
+Au premier démarrage de PADS4 Scheduler, aucune connexion n'existe encore, et un message vous l'indique.
 
-Une fois complété et enregistré, le Scheduler tentera d'établir une connexion.
+![Message indiquant qu'aucune connexion PADS4 Server n'est configurée](/images/digital-signage/windows-applications/scheduler/EN-Scheduler-Connecting-01.png)
 
-***
+1. Sélectionnez **OK**. La fenêtre **PADS4 Server Connections** s'ouvre.
+2. Sélectionnez **Add...** pour créer une connexion.
+3. Saisissez les paramètres de connexion, puis sélectionnez **OK**. Pour la description des paramètres, consultez [Gérer les connexions de Scheduler](/fr/digital-signage/windows-applications/scheduler/starting-the-pads4-scheduler/Specifying-connection-and-log-on-properties/connection-properties).
+4. Sélectionnez **Connect**.
+5. Si PADS4 vous demande de vous identifier, saisissez votre **User Name** et votre **Password**, puis sélectionnez **Log On**. Consultez [S'identifier sur le PADS4 Server](/fr/digital-signage/windows-applications/scheduler/starting-the-pads4-scheduler/logging-on-to-your-PADS4-server).
 
-## Connexion manuelle
+## Se connecter manuellement
 
-Si vous avez choisi de **gérer manuellement les connexions au serveur**, la fenêtre principale restera vide au démarrage.
+Si la connexion n'est pas configurée pour se connecter automatiquement, la fenêtre principale reste vide après le démarrage de PADS4 Scheduler. Connectez-vous de l'une de ces façons :
 
-Pour vous connecter manuellement :
+* Dans l'onglet **Home** de la barre de ruban, dans le groupe **Connections**, sélectionnez la partie supérieure du bouton **Connect**. PADS4 Scheduler se connecte avec la connexion par défaut.<br /> <img src="/images/digital-signage/windows-applications/scheduler/EN-Scheduler-Connecting-03.png" alt="Partie supérieure du bouton Connect de l'onglet Home" />
+* Pour choisir une connexion, sélectionnez la partie inférieure du bouton **Connect**, puis sélectionnez la connexion dans la liste.<br /> <img src="/images/digital-signage/windows-applications/scheduler/EN-Scheduler-Connecting-06.png" alt="Liste des connexions disponibles sous le bouton Connect" />
 
-### Option 1 : Utiliser le bouton de connexion réseau
+PADS4 Scheduler affiche un message de progression pendant la connexion.
 
-1. Localisez le **bouton de connexion réseau** dans la barre de ruban.
-2. Cliquez dessus pour initier une connexion au serveur par défaut ou précédemment utilisé.
+![Message de progression pendant la connexion de PADS4 Scheduler](/images/digital-signage/windows-applications/scheduler/EN-Scheduler-Connecting-07.png)
 
-### Option 2 : Utiliser le bouton fractionné de connexion au serveur
+{/* TODO: confirm which connection the top part of the Connect button uses. The old manual only says "click it to connect". */}
 
-1. Cliquez sur le **PADS4 Server Connection Split Button** dans le ruban.
-2. Une liste déroulante des connexions de serveur disponibles apparaîtra.
-3. Survolez le serveur auquel vous souhaitez vous connecter, et cliquez dessus.
-4. PADS4 Scheduler tentera de se connecter au serveur sélectionné.
+## Se connecter automatiquement
 
-***
+Si la connexion est configurée pour se connecter automatiquement, PADS4 Scheduler se connecte dès son démarrage. Vous n'avez rien à faire. Si la connexion échoue, PADS4 Scheduler vous demande de vérifier les paramètres de connexion.
 
-## Connexion automatique
+Pour configurer une connexion automatique, sélectionnez l'option **Application Startup** dans l'onglet **Connection** de la connexion. Consultez [Gérer les connexions de Scheduler](/fr/digital-signage/windows-applications/scheduler/starting-the-pads4-scheduler/Specifying-connection-and-log-on-properties/connection-properties).
 
-Si vous avez configuré la **connexion automatique au serveur**, PADS4 Scheduler va :
+## Se déconnecter
 
-* Tenter de se connecter au PADS4 Server spécifié **immédiatement au lancement**
-* Charger l'interface une fois la connexion réussie
-
-Aucune interaction supplémentaire n'est requise, sauf si la connexion échoue, auquel cas vous serez invité à vérifier ou à saisir à nouveau les paramètres de connexion.
+Dans l'onglet **Home**, dans le groupe **Connections**, sélectionnez **Disconnect**.

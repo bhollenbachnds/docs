@@ -1,70 +1,27 @@
-Lorsque vous modifiez un **recurring schedule**, PADS4 Scheduler vous permet de choisir si vous souhaitez :
+---
+title: "Modifier des planifications récurrentes"
+description: "Modifiez toutes les occurrences d'une planification récurrente, ou une seule occurrence, dans PADS4 Scheduler."
+---
 
-* Modifier la **série entière**, ou
-* Modifier uniquement une **occurrence unique** de cette série
+Quand vous modifiez une planification récurrente, vous choisissez de modifier toute la série ou seulement l'occurrence sélectionnée. Vous pouvez le faire avec la barre de ruban ou le menu contextuel.
 
-Cette flexibilité vous permet de maintenir la cohérence dans un planning tout en effectuant des ajustements ponctuels selon les besoins.
+Si votre administrateur a configuré des autorisations, certaines fonctions pour les destinations et les priorités peuvent être masquées ou indisponibles.
 
-> **Note:**\
-> Si des autorisations d'accès sont en place, certaines options de destination et de priorité peuvent être **restreintes ou masquées** en fonction de vos droits d'utilisateur.
+## Modifier la série
 
-***
+1. Dans la vue calendrier ou la vue tableau, cliquez avec le bouton droit sur la planification récurrente.
+2. Sélectionnez **Edit** > **Series**.<br /> <img src="/images/digital-signage/windows-applications/scheduler/EN-Scheduler-Scheduling-101.png" alt="Commande Edit avec Series et Occurrence dans le menu contextuel" />
+3. Dans la fenêtre **Edit Schedule**, modifiez les paramètres, par exemple la priorité.
+4. Pour modifier le modèle de récurrence, sélectionnez le bouton de récurrence. Modifiez les paramètres dans la fenêtre **Recurrence Settings**, puis sélectionnez **OK**. Consultez [Appliquer une récurrence](/fr/digital-signage/windows-applications/scheduler/scheduling-presentations/creating-schedules/schedule-wizard/applying-recurrence).
+5. Sélectionnez **OK**.
 
-## Option 1 : Modifier la **Série Entière**
+## Modifier une occurrence
 
-Cette option vous permet de modifier toutes les occurrences du planning en une seule étape.
+1. Dans la vue calendrier ou la vue tableau, cliquez avec le bouton droit sur l'occurrence.
+2. Sélectionnez **Edit** > **Occurrence**.
+3. Dans la fenêtre **Edit Occurrence**, modifiez la période d'affichage.<br /> <img src="/images/digital-signage/windows-applications/scheduler/EN-Scheduler-Scheduling-105.png" alt="Fenêtre Edit Occurrence" />
+4. Sélectionnez **OK**.
 
-### Steps:
-
-1. Dans la vue **Calendar** ou **Table**, **faites un clic droit** sur le planning récurrent que vous souhaitez modifier.
-2. Passez la souris sur **Edit**, puis sélectionnez **Series** dans le sous-menu.
-
-La fenêtre **Edit Schedule** s'ouvre, affichant les paramètres généraux du planning.
-
-* Vous pouvez mettre à jour les propriétés standard comme :
-  * **Destination**
-  * **Priority**
-  * **Display Period**
-  * **Playlist content**
-
-3. Cliquez sur le bouton **Recurrence** pour ouvrir la fenêtre **Recurrence Settings**.
-
-4. Modifiez le modèle de récurrence selon vos besoins.
-
-5. Cliquez sur **OK** pour appliquer les modifications de récurrence.
-
-6. Cliquez à nouveau sur **OK** pour appliquer toutes les modifications du planning.
-
-> Vos mises à jour s'appliqueront désormais à **toutes les instances futures et passées** du planning récurrent.
-
-***
-
-## Option 2 : Modifier une **Occurrence Unique**
-
-Cette option vous permet d'ajuster uniquement **une instance spécifique** d'un planning récurrent.
-
-### Steps:
-
-1. Dans la vue **Calendar** ou **Table**, **faites un clic droit** sur l'occurrence spécifique que vous souhaitez modifier.
-2. Passez la souris sur **Edit**, puis sélectionnez **Occurrence** dans le sous-menu.
-
-La fenêtre **Edit Occurrence** s'ouvrira.
-
-* Vous pouvez ajuster la **période d'affichage** et d'autres détails de base pour cette instance.
-
-3. Cliquez sur **OK** pour appliquer la modification uniquement à cette occurrence.
-
-> Le planning affichera maintenant une **Recurrence Exception**. Cela signifie que l'occurrence fait toujours partie de la série mais possède une configuration modifiée.
-
-***
-
-## Important: Managing Exceptions
-
-**Les modifications apportées à la série affecteront toujours les exceptions, sauf si elles sont explicitement supprimées.**
-
-Si vous souhaitez **déconnecter complètement une occurrence** du planning récurrent :
-
-1. **Supprimez** l'occurrence.
-2. **Créez manuellement** un nouveau **Simple Schedule** pour la remplacer.
-
-Cela garantit que la nouvelle entrée est complètement **indépendante** de la série récurrente d'origine.
+<Note>
+  L'occurrence modifiée fait toujours partie de la série. C'est maintenant une _exception de récurrence_. Une modification ultérieure de la série modifie aussi l'exception. Pour séparer l'occurrence de la série, supprimez l'occurrence et créez une nouvelle planification sans récurrence.
+</Note>
