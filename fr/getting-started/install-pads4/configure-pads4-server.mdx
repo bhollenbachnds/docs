@@ -1,0 +1,63 @@
+---
+title: "Configurer PADS4 Server pour la première fois"
+description: "Définissez les ports d'hébergement, la sécurité HTTPS et le mot de passe root dans PADS4 Configuration, et vérifiez que la page de connexion de PADS4 s'ouvre."
+---
+
+À la fin de l'installation de PADS4, l'application PADS4 Configuration s'ouvre automatiquement. Utilisez-la pour définir les ports, les paramètres de sécurité et le mot de passe de l'utilisateur root. Les valeurs par défaut conviennent à la plupart des installations.
+
+Cette page couvre les paramètres que vous définissez lors de la première installation. Pour une description de tous les paramètres, consultez [PADS4 Configuration](/fr/install-pads4/install-pads4-server/PADS4-Configuration).
+
+## Avant de commencer {#before-you-begin}
+
+- Installez PADS4 Server. Consultez [Installer PADS4 Server](/fr/install-pads4/install-pads4-server/installer-le-serveur-principal-PADS4).
+- Choisissez un mot de passe fort pour l'utilisateur `su/root`. Vous avez besoin de cet utilisateur pour vous connecter la première fois.
+
+## Définir l'hébergement, la sécurité et l'utilisateur root {#set-the-hosting-security-and-root-user}
+
+<img
+  src="/images/getting-started/install-pads4/configure-pads4.png"
+  alt="Configurer PADS4"
+  title="Configurer PADS4"
+  style={{ width:"64%" }}
+/>
+
+<Steps>
+  <Step title="Définir les ports">
+    Dans PADS4 Configuration, saisissez le **HTTP Port** et le **HTTPS Port (SSL)** que les utilisateurs utilisent pour ouvrir PADS4. Les valeurs par défaut sont 80 et 443.
+  </Step>
+  <Step title="Rediriger HTTP vers HTTPS">
+    (Facultatif) Activez **Enable HSTS**. PADS4 redirige alors tout le trafic HTTP vers HTTPS.
+  </Step>
+  <Step title="Définir la version TLS minimale">
+    Dans **TLS Version**, sélectionnez la version TLS minimale pour le chiffrement SSL. TLS 1.3 est recommandé.
+  </Step>
+  <Step title="Vérifier le message broker et le proxy inverse">
+    (Facultatif) Conservez **PADS4 Message Broker** et **PADS4 Reverse Proxy**. Ne les modifiez que si votre installation nécessite d'autres composants.
+  </Step>
+  <Step title="Saisir le mot de passe root">
+    Sous **Root user**, saisissez un mot de passe fort pour l'utilisateur `su/root`. Vous avez besoin de cet utilisateur pour vous connecter à PADS4 la première fois. Consultez [Créer un compte](/fr/ctrl-centre/creation-de-compte).
+  </Step>
+  <Step title="Enregistrer les paramètres">
+    Sélectionnez **Apply**. PADS4 enregistre les paramètres et redémarre ses services. Cela prend environ 30 secondes.
+  </Step>
+</Steps>
+
+## Vérifier l'installation {#verify-the-installation}
+
+Sur le serveur, ouvrez `http://localhost` ou `https://localhost` dans un navigateur. La page de connexion de PADS4 s'ouvre.
+
+<Check>
+  La page de connexion indique que PADS4 Server fonctionne.
+</Check>
+
+## Étapes suivantes {#next-steps}
+
+<CardGroup cols={2}>
+  <Card title="Activer PADS4 avec une clé de licence" icon="key" href="/fr/install-pads4/install-pads4-server/entrer-la-cle-de-produit-PADS4">
+    Activez votre installation avec une clé de licence.
+  </Card>
+
+  <Card title="PADS4 Configuration" icon="sliders" href="/fr/install-pads4/install-pads4-server/PADS4-Configuration">
+    Découvrez tous les paramètres, comme la base de données et l'emplacement de stockage.
+  </Card>
+</CardGroup>

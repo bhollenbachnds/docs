@@ -1,107 +1,28 @@
-Voici votre version révisée avec le formatage préféré et le ton professionnel :
+---
+title: "Installer un PADS4 Backup Server"
+description: "Installez un PADS4 Backup Server, configurez-le depuis System Management sur le Main Server, et définissez les ports de pare-feu nécessaires à la réplication entre serveurs."
+---
 
-***
+Le processus d'installation est le même que pour PADS4 Server. Consultez [Installer PADS4 Server](/fr/install-pads4/install-pads4-server/installer-le-serveur-principal-PADS4) et exécutez le programme d'installation.
 
-## **Télécharger le PADS4 Foundation Setup**
+## Configurer un Backup Server {#configure-a-backup-server}
 
-Veuillez télécharger **PADS4 Foundation** depuis **[here](http://go.pads4.com/?fwlink=1010)**.
+Pour configurer un Backup Server, effectuez les étapes suivantes dans PADS4 System Management sur le Main Server :
 
-***
+1. Ouvrez **PADS4 System Management** sur le Main Server.
+2. Dans le menu de gauche, sélectionnez **Servers**.
+3. Dans la barre de ruban, cliquez sur **Add Backup Server**.
+4. Saisissez un **nom d'affichage** pour le Backup Server, tel qu'il doit apparaître dans PADS4.
+5. Vérifiez qu'une **licence valide** est attribuée au Backup Server.
 
-## **Considérations préalables à l'installation**
+## Configuration des ports réseau {#network-port-configuration}
 
-Avant de commencer l'installation de PADS4, assurez-vous que les conditions préalables suivantes sont remplies :
+PADS4 utilise des ports réseau spécifiques pour sa communication interne et ses services. Consultez la page [**Exigences réseau et pare-feu**](/fr/exigences-reseau) pour la liste complète des ports et paramètres nécessaires.
 
-1. Si vous prévoyez d'utiliser **Workspace** et/ou **CMS**, vérifiez que **Internet Information Services (IIS)** est installé sur le serveur.
-2. Si vous avez l'intention de stocker **Workspace** et/ou **CMS data** dans une **SQL Server database**, assurez-vous que SQL Server est installé et configuré.
+Pour en savoir plus sur la synchronisation des données entre le Main Server, les Sub Servers et les Backup Servers, consultez la page [**Réplication avec des Sub Servers et des Backup Servers**](/fr/install-pads4/install-pads4-server/replication-avec-serveurs-secondaires-et-sauvegarde).
 
-<Note>Il est recommandé de désactiver les scanners antivirus avant de commencer le processus d'installation ou de mise à jour. Certains programmes antivirus peuvent interférer avec l'installation, entraînant des erreurs de type "could not lock file".</Note>
-
-***
-
-## **Processus d'installation**
-
-<Steps>
-  <Step title="Étape Un">
-    Exécutez le fichier d'installation en tant qu'**Administrator**. Pour ce faire, faites un clic droit sur le fichier d'installation et sélectionnez **"Run as Administrator."**
-  </Step>
-
-  <Step title="Étape Deux">
-    Modifiez le dossier racine d'installation si nécessaire. L'emplacement par défaut est :
-
-    ```
-    C:\Program Files\PADS4  
-    ```
-  </Step>
-
-  <Step title="Étape Trois">
-    Lisez attentivement la **installation documentation** et le **license agreement** avant de continuer. Cochez les cases requises pour confirmer.
-  </Step>
-
-  <Step title="Étape Quatre">
-    Vérifiez les options nécessaires et appuyez sur **"Install"** pour commencer le processus d'installation.
-  </Step>
-
-  <Step title="Étape Cinq">
-    La fenêtre **PADS4 Configuration** s'ouvrira pendant la configuration. Configurez les paramètres selon vos besoins d'installation et votre type de licence.
-  </Step>
-
-  <Step title="Étape Six">
-    Une fois l'installation réussie, un message de confirmation apparaîtra indiquant que **PADS4 Foundation has been installed successfully.**
-  </Step>
-
-  <Step title="Étape Sept - *Optionnel*">
-    Si vous souhaitez installer des **Windows-based PADS4 programs** supplémentaires (tels que **PADS4 Scheduler, PADS4 Designer, etc.**), cochez la case pour **start the setup after PADS4 Foundation installation completes.** La configuration vous permettra de sélectionner les **composants client**.
-  </Step>
-</Steps>
-
-***
-
-## **Gestion des erreurs d'installation**
-
-### **Erreur pendant l'installation**
-
-Si une erreur se produit, une **fenêtre contextuelle** apparaîtra contenant un lien **"cliquez ICI"** vers le fichier journal d'installation.
-
-* Ce fichier journal enregistre chaque étape du processus d'installation et peut aider à diagnostiquer les problèmes d'installation.
-
-### **Emplacements des fichiers journaux**
-
-Pour plus de détails sur les fichiers journaux, consultez la page **Application Log Files**. Ces fichiers sont utiles pour résoudre les problèmes d'exécution.
-
-***
-
-## **Configuration d'un serveur de sauvegarde**
-
-Si vous installez un **Backup Server**, suivez ces étapes en utilisant **PADS4 System Management** sur le **Main Server** :
-
-1. Ouvrez **PADS4 System Management**.
-2. Sélectionnez **Servers** dans le menu de gauche.
-3. Cliquez sur **"Add Backup Server"** dans la barre de ruban.
-4. Entrez un **nom d'affichage** pour le Backup Server dans **PADS4 Agent**.
-5. Configurez les **paramètres réseau** pour que le **Main Server** communique avec le Backup Server.
-6. Assurez-vous qu'une **licence valide** est attribuée au Backup Server.
-
-Pour plus de détails, consultez le **PADS4 System Management Manual**, disponible lors de l'installation des **Windows Clients**.
-
-***
-
-## **Configuration réseau**
-
-### **Ports réseau utilisés par PADS4**
-
-Pour une liste des ports requis et des paramètres réseau, consultez la page **[Network Ports Configuration](#)**.
-
-Pour des informations sur la **synchronisation**, consultez la page **[Replication with Sub and/or Backup Servers](#)**.
-
-***
-
-## **Considérations importantes pour l'installation**
+## Exigences d'installation du serveur {#server-installation-requirements}
 
 <Warning>
-  ⚠ **N'installez PAS PADS4 Foundation sur un poste de travail ou un PC Viewer.**
-
-  * **PADS4 Foundation** doit être installé uniquement sur des **machines serveur**.
-  * L'installation de **PADS4 Foundation** sur un **poste de travail/PC Viewer** (configuré uniquement pour **PADS4 Designer, Scheduler, ou Messenger**) activera la **fonctionnalité serveur**, modifiant sa configuration.
-  * Cependant, une fois que **PADS4 Foundation** est installé sur un **serveur**, vous pouvez installer le **logiciel client PADS4** (par exemple, **Scheduler, Designer, Messenger**) sur la même machine si nécessaire.
+  N'installez pas **PADS4 Foundation** sur un poste de travail ou un PC Viewer. Il doit fonctionner sur une **machine serveur** dédiée.
 </Warning>
