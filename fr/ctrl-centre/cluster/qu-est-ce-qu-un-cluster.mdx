@@ -1,85 +1,81 @@
-Un **Cluster** est une combinaison de **deux ou plusieurs Viewers** qui fonctionnent ensemble pour afficher du contenu comme une zone unifiée. C'est particulièrement utile lorsque les informations ne peuvent pas tenir sur un seul écran, assurant une **expérience visuelle transparente**.
+---
+title: "Qu'est-ce qu'un cluster"
+description: "Introduction aux clusters PADS4 : comment des Viewers regroupés affichent un contenu unifié, gèrent automatiquement les pannes matérielles et prennent en charge des dispositions flexibles."
+---
 
-Les Clusters sont largement utilisés dans des environnements tels que **les aéroports**, **les restaurants de restauration rapide**, et **les grands panneaux de menu**, où les informations doivent être affichées dynamiquement sur plusieurs écrans.
+Un **cluster** est une combinaison de **deux Viewers ou plus** qui fonctionnent ensemble pour afficher du contenu comme une zone unifiée. C'est particulièrement utile lorsque les informations ne tiennent pas sur un seul écran, et garantit une **expérience visuelle homogène**.
 
-***
+Les clusters sont largement utilisés dans des environnements comme les **aéroports**, les **restaurants rapides** et les **grands panneaux de menu**, où les informations doivent s'afficher dynamiquement sur plusieurs écrans.
 
-## **Comment fonctionnent les Clusters**
+## **Fonctionnement des clusters** {#how-clusters-work}
 
-### **Example: A Horizontal 3-Viewer Cluster**
+### **Exemple : un cluster horizontal de 3 Viewers** {#example-a-horizontal-3-viewer-cluster}
 
-Imaginez un cluster de **trois Viewers alignés horizontalement**. Cette configuration est couramment observée dans :
+Imaginez un cluster de **trois Viewers alignés horizontalement**. Cette configuration est courante dans :
 
-* **Les aéroports** (Affichages d'informations de vol)
-* **Les chaînes de restauration rapide** (Panneaux de menu numériques)
+- Les **aéroports** (écrans d'information des vols)
+- Les **chaînes de restauration rapide** (panneaux de menu numériques)
 
-Si **le Viewer 2 tombe en panne**, le système peut automatiquement demander au **Viewer 3 de prendre en charge son contenu**, évitant ainsi toute lacune dans les informations affichées.
+Si le **Viewer 2 tombe en panne**, le système peut automatiquement demander au **Viewer 3 de reprendre son contenu**, ce qui évite toute lacune dans les informations affichées.
 
-#### **Exemples de cas d'utilisation**
+#### **Exemples de cas d'utilisation** {#example-use-cases}
 
-* **Airports:**
-  * Le vol qui **part en premier** obtient **une priorité plus élevée** sur l'affichage.
-  * Si un Viewer tombe en panne, le système **réorganise le contenu** dynamiquement, garantissant que les vols les plus **sensibles au temps restent visibles**.
+- **Aéroports :**
+  - Le vol qui **part en premier** obtient une **priorité plus élevée** à l'écran.
+  - Si un Viewer tombe en panne, le système **réorganise le contenu** dynamiquement, afin que les **vols les plus urgents restent visibles**.
+- **Restaurants rapides :**
+  - Le **matin**, le Viewer 2 peut afficher les **offres de café**.
+  - À **midi**, il peut passer aux **formules repas**.
+  - Si le **Viewer 2 tombe en panne**, un système automatisé peut :
+    - Afficher à la fois les produits du café et du déjeuner sur le Viewer 3.
+    - Introduire un **effet carrousel** qui alterne entre les menus du petit-déjeuner et du déjeuner.
 
-* **Restaurants de restauration rapide :**
-  * Le **matin**, le Viewer 2 pourrait afficher des **offres spéciales de café**.
-  * Pendant **le déjeuner**, il pourrait passer aux **formules repas**.
-  * Si **le Viewer 2 tombe en panne**, un système automatisé pourrait :
-    * Afficher à la fois les articles de café et de déjeuner sur le Viewer 3.
-    * Introduire un **effet de carrousel**, alternant entre les menus du petit-déjeuner et du déjeuner.
+En définissant des **règles** dans PADS4, le système peut **réagir automatiquement aux pannes matérielles** et garantir un affichage continu et cohérent du contenu.
 
-En définissant des **règles** dans PADS4, le système peut **réagir automatiquement aux pannes matérielles**, assurant un affichage continu et logique du contenu.
+### **Exemple : un cluster sur plusieurs rangées (configuration 3x2)** {#example-a-multi-row-cluster-3x2-configuration}
 
-***
+Les clusters **ne se limitent pas aux dispositions horizontales**. Dans cet exemple :
 
-### **Example: A Multi-Row Cluster (3x2 Configuration)**
+- Trois **Viewers horizontaux** sur deux **rangées superposées**.
+- **Les rangées peuvent être configurées différemment** (par exemple, le Viewer 2 peut être placé **sous** le Viewer 1).
+- Des **règles automatisées** peuvent :
+  - **Ajouter des en-têtes sur la première rangée** et **les retirer de la seconde**.
+  - Ajuster dynamiquement la position du contenu lorsque les informations passent d'un Viewer à l'autre.
 
-Les Clusters ne sont **pas limités aux dispositions horizontales**. Dans cet exemple :
+## **Avantages des clusters** {#benefits-of-using-clusters}
 
-* Trois **Viewers horizontaux** dans deux **rangées superposées**.
-* **Les rangées peuvent être configurées différemment** (par exemple, le Viewer 2 peut être positionné **en dessous** du Viewer 1).
-* **Règles automatisées** can:
-  * **Ajouter des en-têtes à la première rangée** et **les supprimer de la deuxième rangée**.
-  * Ajuster dynamiquement le positionnement du contenu lorsque les informations se déplacent entre les Viewers.
+### **1. Gestion simplifiée** {#1-simplified-management}
 
-***
+- Au lieu de **gérer plusieurs Viewers séparément**, les clusters permettent une **gestion centralisée**.
+- La **détection des problèmes au niveau du cluster** simplifie le dépannage.
 
-## **Avantages de l'utilisation des Clusters**
+### **2. Priorisation automatique du contenu** {#2-automated-content-prioritization}
 
-### **1. Gestion simplifiée**
+- Si un **Viewer tombe en panne**, le contenu **s'ajuste automatiquement** selon les priorités.
+- Les **informations critiques** restent visibles en permanence.
 
-* Au lieu de **gérer plusieurs Viewers séparément**, les clusters permettent une **gestion centralisée**.
-* **La détection des problèmes au niveau du cluster** simplifie le dépannage.
+### **3. Affichage continu du contenu** {#3-seamless-content-display}
 
-### **2. Priorisation automatique du contenu**
+- Même en cas de **panne matérielle**, les clusters évitent les **lacunes d'information**.
+- Le système **réorganise automatiquement le contenu** pour conserver un **enchaînement logique**.
 
-* Si un **Viewer tombe en panne**, le contenu **s'ajuste automatiquement** en fonction de la priorité.
-* **Les informations critiques** restent visibles à tout moment.
+### **4. Automatisation fondée sur des règles** {#4-rule-based-automation}
 
-### **3. Affichage fluide du contenu**
+- Les clusters peuvent réagir **automatiquement** à des conditions précises.
+- Exemple : si un écran tombe en panne, le contenu peut être **déplacé**, **redimensionné** ou **remis en forme** sans intervention manuelle.
 
-* Même lorsque **le matériel tombe en panne**, les clusters empêchent **les lacunes dans l'information**.
-* Le système **réorganise automatiquement le contenu** pour maintenir un **flux logique**.
+### **5. Dispositions flexibles** {#5-flexible-layouts}
 
-### **4. Automatisation basée sur des règles**
+- **Prise en charge des configurations horizontales et verticales**.
+- Le contenu peut **changer dynamiquement selon la position** (par exemple, des en-têtes différents selon les rangées).
 
-* Les clusters peuvent réagir **automatiquement** à des conditions spécifiques.
-* Example: If a screen fails, content can **déplacer**, **redimensionner**, ou **reformater** sans intervention manuelle.
+### **6. Taille de cluster illimitée** {#6-unlimited-cluster-size}
 
-### **5. Dispositions flexibles**
+- Aucune **limite au nombre de Viewers** dans un cluster.
+- Adapté aux **grandes installations** (aéroports, centres de contrôle, etc.).
 
-* **Prend en charge les configurations horizontales et verticales**.
-* Le contenu peut **changer dynamiquement en fonction de la position** (par exemple, différents en-têtes dans différentes rangées).
+## **Conclusion** {#conclusion}
 
-### **6. Taille de cluster illimitée**
+Les clusters de **PADS4** apportent **flexibilité, automatisation et fiabilité** aux réseaux d'affichage dynamique. En regroupant des Viewers, les organisations peuvent **optimiser l'affichage du contenu**, **automatiser la réponse aux pannes matérielles** et **garantir une diffusion ininterrompue des informations**, tout en réduisant les interventions manuelles.
 
-* Aucune **restriction sur le nombre de Viewers** dans un cluster.
-* Évolutif pour **les grandes installations** (aéroports, centres de contrôle, etc.).
-
-***
-
-## **Conclusion**
-
-Les clusters dans **PADS4** offrent **flexibilité, automatisation et fiabilité** pour les réseaux d'affichage dynamique. En regroupant les Viewers, les organisations peuvent **optimiser l'affichage du contenu**, **automatiser les réponses aux pannes matérielles**, et **assurer une diffusion ininterrompue des informations**—tout en réduisant l'intervention manuelle.
-
-Qu'ils soient utilisés dans un **aéroport**, **restaurant**, ou **environnement d'entreprise**, **Clusters** fournissent une **solution puissante** pour gérer **le contenu multi-écrans de manière transparente**.
+Que ce soit dans un **aéroport**, un **restaurant** ou un **environnement d'entreprise**, les **clusters** offrent une **solution performante** pour gérer **sans accroc du contenu multi-écran**.

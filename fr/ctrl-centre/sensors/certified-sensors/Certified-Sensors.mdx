@@ -1,0 +1,58 @@
+---
+title: "Capteurs certifiés"
+description: "Découvrez quelles caméras Hikvision et Mobotix se connectent directement à PADS4 et quels outils tiers comme Milestone, Quividi, SightCorp et Saimos sont pris en charge."
+---
+
+PADS4 prend en charge les **connexions de capteurs directes et indirectes**, ce qui permet l'intégration de diverses **caméras et de logiciels de mesure d'audience**. Les capteurs peuvent se connecter **directement** via des appareils IP, ou **indirectement** via un **logiciel tiers** qui communique avec plusieurs capteurs.
+
+---
+
+## **Connexions directes de capteurs** {#direct-sensor-connections}
+Les **appareils suivants ont été testés** et validés par NDS pour une **intégration directe** avec PADS4.
+
+### **Caméras Hikvision** {#hikvision-cameras}
+| Fabricant | Modèle | Fonctionnalité | Description |
+|-------------|--------|--------------|-------------|
+| **Hikvision** | DS-2TD1217B-6/PA | Reconnaissance faciale, détection du masque (firmware requis) | Caméra tourelle thermographique |
+| | DS-2TD2617B-3/PA | Reconnaissance faciale, détection du masque (firmware requis) | Caméra bullet thermographique |
+| | DS-2CD6365G0-IS | Détection de franchissement de ligne | Caméra réseau fisheye |
+| | DS-2CD6825G0/C-I(V)(S) | Comptage de personnes | Caméra réseau à double objectif pour le comptage de personnes |
+
+### **Configuration de l'API Hikvision** {#hikvision-api-configuration}
+Pour activer l'accès API pour PADS4 :
+1. Ouvrez le **portail d'administration** de la caméra.
+2. Accédez à **Configuration > Security > Verification**.
+3. Définissez **RTSP authentication** sur **Digest/Basic**.
+4. Définissez **Web verification** sur **Digest/Basic**.
+
+---
+
+### **Caméras Mobotix** {#mobotix-cameras}
+| Fabricant | Modèle | Fonctionnalité | Description |
+|-------------|--------|--------------|-------------|
+| **Mobotix** | M7 Series | Détection du masque (nécessite l'application AIFacedetect), imagerie thermique | Plusieurs focales d'objectif disponibles. Vérifiez la compatibilité auprès du fabricant. |
+
+**Configuration :** consultez la **page de configuration Mobotix** pour les détails d'intégration.
+
+---
+
+## **Connexions indirectes de capteurs (logiciels tiers)** {#indirect-sensor-connections-third-party-software}
+PADS4 peut récupérer des **données et des événements** depuis divers **logiciels tiers de reconnaissance faciale ou de mesure d'audience**.
+
+### **Logiciels tiers pris en charge** {#supported-third-party-software}
+| Fabricant | Logiciel | Fonctionnalité | Description |
+|-------------|----------|--------------|-------------|
+| **Milestone** | XProtect | Récupération des alarmes | Se connecte à **plus de 9 000 caméras** et fournit des alarmes que PADS4 peut utiliser pour informer ou guider le public. Consultez la **configuration de Milestone XProtect** pour les détails d'intégration. |
+| **Quividi** | Vidireports 6/7 | Données de mesure d'audience | Calcule des **analyses d'audience** à partir des flux vidéo des caméras. Fournit **le genre, l'âge, l'humeur et plus encore** en temps réel. Consultez le **site de Quividi** pour plus de détails. |
+| **SightCorp** | DeepSight | Données de mesure d'audience, reconnaissance faciale | Récupère en temps réel **le port du masque, le genre, l'âge, l'humeur et d'autres analyses**. Consultez le **site de SightCorp** pour plus de détails. |
+| **Saimos** | Saimos | Données de mesure d'audience, reconnaissance faciale, comptage de personnes | Envoie en temps réel des **événements de détection du masque** lorsqu'une personne quitte le champ de la caméra. Consultez le **site de Saimos** pour plus de détails. |
+
+---
+
+### **Points clés** {#key-takeaways}
+- PADS4 prend en charge les connexions de capteurs **directes** et **via des logiciels tiers**.
+- Les intégrations directes comprennent les **caméras Hikvision et Mobotix**.
+- Les intégrations indirectes fonctionnent avec **Milestone, Quividi, SightCorp et Saimos**.
+- Une configuration de l'API peut être nécessaire pour la connexion directe des capteurs.
+
+Pour plus de détails, consultez le **site web du fabricant** ou la documentation PADS4.
