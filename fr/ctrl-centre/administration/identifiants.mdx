@@ -1,83 +1,83 @@
-PADS4 vous permet désormais d'intégrer **des services cloud et des identifiants tiers** dans **PADS4 CTRL Center**. Cela est géré via la section **Credentials** située dans l'onglet **Administration** dans le **coin inférieur gauche** du tableau de bord PADS4 CTRL Center.
+---
+title: "Identifiants"
+description: "Gérez les identifiants tiers dans PADS4 CTRL Center, connectez les fournisseurs Microsoft Teams et Power BI, et émettez des jetons utilisateur à utiliser dans PADS4 Designer."
+---
 
-***
+PADS4 vous permet désormais d'intégrer des **services cloud et des identifiants tiers** dans **PADS4 CTRL Center**. Cette intégration se gère dans la section **Credentials**, située dans l'onglet **Administration**, dans le **coin inférieur gauche** du tableau de bord de PADS4 CTRL Center.
 
-## **1. Aperçu des identifiants**
+## **1. Vue d'ensemble des identifiants** {#1-overview-of-credentials}
 
-La section **Credentials** fournit un **aperçu des identifiants actifs et des jetons utilisateur** configurés pour PADS4 CTRL Center.
+La section **Credentials** donne une **vue d'ensemble des identifiants actifs et des jetons utilisateur** configurés pour PADS4 CTRL Center.
 
-Vous pouvez :
-✔ Afficher **tous les identifiants stockés**.\
-✔ **Authentifier** avec des services tiers.\
-✔ **Valider** les fournisseurs dans PADS4 CTRL Center.\
-✔ **Activer les jetons utilisateur** à utiliser dans les applications PADS4.
+Vous pouvez : ✔ consulter **tous les identifiants enregistrés**.\
+✔ **Vous authentifier** auprès de services tiers.\
+✔ **Valider** des fournisseurs dans PADS4 CTRL Center.\
+✔ **Activer des jetons utilisateur** à utiliser dans les applications PADS4.
 
-### **Détails des identifiants**
+### **Détails d'un identifiant** {#credential-details}
 
-* **Token** – Un **jeton utilisateur généré** à partir d'un service tiers.
-* **Email Address** – L'**email lié** au jeton utilisateur.
-* **Provider Name** – Le **service tiers** (par exemple, Microsoft Teams, PowerBI).
-* **App Name** – Le **nom d'application configuré** dans PADS4.
-* **Valid Permissions** – Les **permissions restantes** attribuées au jeton utilisateur.
+- **Token** : un **jeton utilisateur généré** par un service tiers.
+- **Email Address** : l'**adresse e-mail associée** au jeton utilisateur.
+- **Provider Name** : le **service tiers** (par exemple Microsoft Teams, PowerBI).
+- **App Name** : le **nom de l'application configurée** dans PADS4.
+- **Valid Permissions** : les **autorisations restantes** attribuées au jeton utilisateur.
 
-***
-
-## **2. Gestion des fournisseurs**
+## **2. Gérer les fournisseurs** {#2-managing-providers}
 
 La section **Providers** vous permet de configurer des **identifiants tiers**.
 
-### **Fournisseurs actuellement pris en charge :**
+### **Fournisseurs actuellement pris en charge :** {#currently-supported-providers}
 
-### **✔ Microsoft Teams Integration**
+### **✔ Intégration de Microsoft Teams** {#✔-microsoft-teams-integration}
 
-Vous pouvez intégrer **Microsoft Teams** dans PADS4 en saisissant les détails suivants :
+Vous pouvez intégrer **Microsoft Teams** à PADS4 en saisissant les informations suivantes :
 
-* **Name**: *(par exemple, "Company Teams")*
-* **Tenant ID**: `xxxxxxx`
-* **Client ID**: `xxxxxxx`
-* **Scope Name**: `api://xxxxx`
-* **Client Secret**: `xxxxxxxx`
-* **Communication Service String**: `\endpoint=https://xxxxxx`
+- **Name** : _(par exemple « Company Teams »)_
+- **Tenant ID** : `xxxxxxx`
+- **Client ID** : `xxxxxxx`
+- **Scope Name** : `api://xxxxx`
+- **Client Secret** : `xxxxxxxx`
+- **Communication Service String** : `\endpoint=https://xxxxxx`
 
-Après avoir saisi ces détails, **authentifiez-vous** en cliquant sur **+ Connect** dans l'onglet **Overview**.
+Après avoir saisi ces informations, **authentifiez-vous** en cliquant sur **\+ Connect** dans l'onglet **Overview**.
 
-**Pour des instructions étape par étape**, consultez la documentation **"**[**How to add Teams support to PADS4**](/fr/ctrl-centre/administration/teams)**"**.
+**Pour des instructions pas à pas**, consultez la documentation **« [Ajouter la prise en charge de Teams à PADS4](/fr/ctrl-centre/administration/teams) »**.
 
-***
+---
 
-### **✔ Microsoft PowerBI Integration**
+### **✔ Intégration de Microsoft PowerBI** {#✔-microsoft-powerbi-integration}
 
-Vous pouvez ajouter des **rapports PowerBI** à vos **PADS4 Templates & Presentations** en saisissant les détails suivants :
+Vous pouvez ajouter des **rapports PowerBI** à vos **modèles et présentations PADS4** en saisissant les informations suivantes :
 
-* **App Name**: `xxxxxxxx`
-* **Tenant ID**: `xxxxxxx`
-* **Client ID**: `xxxxxxx`
-* **Client Secret**: `xxxxxxxx`
+- **App Name** : `xxxxxxxx`
+- **Tenant ID** : `xxxxxxx`
+- **Client ID** : `xxxxxxx`
+- **Client Secret** : `xxxxxxxx`
 
-**Pour des instructions étape par étape**, consultez la documentation **"**[**How to add PowerBI to PADS4**](/fr/ctrl-centre/administration/Power-BI)**"**.
+**Pour des instructions pas à pas**, consultez la documentation **« [Ajouter PowerBI à PADS4](/fr/ctrl-centre/administration/power-bi-in-ctrl-center) »**.
 
-***
+---
 
-## **3. Modification et utilisation des identifiants**
+## **3. Modifier et utiliser les identifiants** {#3-editing-&-using-credentials}
 
-### **Modification des identifiants**
+### **Modifier des identifiants** {#editing-credentials}
 
-* Vous pouvez **modifier les identifiants** à tout moment dans la section **Providers**.
-* Assurez-vous de **vous ré-authentifier** après avoir apporté des modifications.
+- Vous pouvez **modifier les identifiants** à tout moment dans la section **Providers**.
+- Veillez à **vous authentifier à nouveau** après toute modification.
 
-### **Utilisation des jetons utilisateur**
+### **Utiliser les jetons utilisateur** {#using-user-tokens}
 
-* **Les jetons utilisateur** peuvent être attribués dans **PADS4 Designer** pour être utilisés avec des **Data Providers**.
-* Ils permettent un **accès sécurisé** aux données tierces **dans vos présentations PADS4**.
+- Les **jetons utilisateur** peuvent être attribués dans **PADS4 Designer** pour être utilisés avec les **fournisseurs de données**.
+- Ils permettent un **accès sécurisé** aux données tierces **dans vos présentations PADS4**.
 
-***
+---
 
-## **Points clés à retenir**
+## **Points clés** {#key-takeaways}
 
 ✔ **Gérez les identifiants des services cloud** directement dans PADS4 CTRL Center.\
-✔ **Prend en charge l'intégration de Microsoft Teams & PowerBI**.\
-✔ **Authentification sécurisée** via des jetons utilisateur.\
+✔ **Prise en charge des intégrations Microsoft Teams et PowerBI**.\
+✔ **Authentification sécurisée** par jetons utilisateur.\
 ✔ **Modifiez, validez et activez facilement** les identifiants.\
-✔ **Utilisez les jetons dans PADS4 Designer** pour du contenu basé sur les données.
+✔ **Utilisez les jetons dans PADS4 Designer** pour du contenu piloté par les données.
 
 Pour plus de détails, consultez la **documentation officielle de PADS4**.
