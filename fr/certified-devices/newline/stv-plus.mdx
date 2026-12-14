@@ -1,0 +1,154 @@
+---
+title: "Newline STV+"
+sidebarTitle: "STV+"
+description: "Installez et configurez le PADS4 Viewer sur l'écran Newline STV+ sous Android 14 : vérification du firmware, installation de l'application et connexion au serveur."
+---
+
+Le Newline STV+ est un écran Android 14. Vous installez l'application PADS4 Viewer sur l'écran pour afficher les présentations PADS4. Cette page explique comment vérifier le firmware, installer l'application depuis une clé USB et la connecter à votre PADS4 Server.
+
+## Avant de commencer {#before-you-begin}
+
+### Appareils pris en charge {#supported-devices}
+
+- Newline STV+ (Android 14)
+
+### Configuration minimale requise {#minimum-requirements}
+
+| Exigence | Minimum |
+| --- | --- |
+| PADS4 Server | PADS4 2026.1 ou version ultérieure |
+| Firmware de l'appareil | `V2.0.16` |
+| Version d'Android | Android 14 |
+
+### Autres prérequis {#other-prerequisites}
+
+- Une clé USB. Vous l'utilisez pour installer l'application.
+- La télécommande de l'écran.
+- Un accès réseau de l'écran vers le PADS4 Server.
+
+### Ouvrir le menu Android {#open-the-android-menu}
+
+Pour ouvrir le menu Android, appuyez sur la **roue dentée** de la télécommande.
+
+## Préparer l'appareil {#prepare-the-device}
+
+Lorsque vous allumez l'écran pour la première fois, l'assistant de configuration démarre automatiquement. Si l'assistant ne démarre pas, ou si l'écran a déjà été utilisé, réinitialisez d'abord l'écran.
+
+### Réinitialiser l'appareil {#reset-the-device}
+
+Réinitialisez l'écran pour vider le stockage et éviter les conflits logiciels.
+
+<Warning>
+  Une réinitialisation d'usine supprime toutes les données et tous les paramètres de l'écran.
+</Warning>
+
+1. Ouvrez le menu Android.
+2. Dans le menu des paramètres, accédez à **System**.
+3. Dans **System**, sélectionnez **About**.
+4. Sélectionnez **Reset**.
+5. Sélectionnez **Factory Reset**.
+6. Saisissez le code PIN.
+   <Note>
+     Le code PIN par défaut est 1111.
+   </Note>
+7. Confirmez la réinitialisation d'usine.
+
+## Vérifier la version du firmware {#check-the-firmware-version}
+
+Le PADS4 Viewer a besoin du firmware `V2.0.16` ou d'une version ultérieure pour fonctionner pleinement.
+
+1. Ouvrez le menu Android.
+2. Dans le menu des paramètres, accédez à **System**.
+3. Dans **System**, sélectionnez **About**.
+4. Comparez la version du firmware avec `V2.0.16`.
+
+Si la version est inférieure, mettez à jour le firmware.
+
+### Mettre à jour le firmware {#update-the-firmware}
+
+<Warning>
+  N'éteignez pas l'écran pendant la mise à jour.
+</Warning>
+
+1. Ouvrez le menu Android.
+2. Dans le menu des paramètres, accédez à **System**.
+3. Sélectionnez **System Update**.
+4. Sélectionnez la méthode de mise à jour à distance (OTA).
+
+## Installer le PADS4 Viewer {#install-pads4-viewer}
+
+Installez le fichier `PADS4WebLauncher.apk` depuis une clé USB. Vous trouvez le fichier sur votre PADS4 Server dans `http(s)://<server>/<domain>/apps`. Vous pouvez aussi télécharger la dernière version depuis [GitHub](https://github.com/PADS4/PADS4-Viewer-Android/releases).
+
+1. Copiez le fichier APK sur une clé USB.
+2. Insérez la clé USB dans l'écran.
+3. Ouvrez l'application **File Commander**.
+4. Accédez au fichier APK sur la clé USB, puis sélectionnez-le.
+5. Si un avertissement de sécurité s'affiche, autorisez l'installation depuis cette source.
+6. Sélectionnez **Install**, puis **Done**.
+
+## Démarrer le Viewer automatiquement {#start-the-viewer-automatically}
+
+Définissez PADS4 Web Launcher comme application d'accueil afin que l'écran démarre automatiquement le PADS4 Viewer.
+
+1. Ouvrez le menu Android.
+2. Accédez à **Source & Inputs**.
+3. Sous **Starting Source**, accédez à **Android**.
+4. Accédez à **Select App auto-launch**, puis sélectionnez **Custom**.
+5. Sélectionnez **PADS4 Web Launcher**.
+6. Sélectionnez **OK**.
+
+L'écran démarre désormais automatiquement le PADS4 Viewer.
+
+## Connecter le Viewer au PADS4 Server {#connect-the-viewer-to-the-pads4-server}
+
+L'emplacement du serveur a ce format : `http(s)://<server>/<domain>`. Remplacez `<server>` par l'adresse IP ou le nom d'hôte de votre PADS4 Server. Remplacez `<domain>` par votre domaine PADS4. Le domaine par défaut est `PADS4`.
+
+1. Saisissez l'emplacement du PADS4 Server.
+2. (Facultatif) Saisissez un nom pour le Viewer. Si vous laissez le champ vide, le PADS4 Server génère un nom.
+3. Sélectionnez **Start**.
+
+<Check>
+  Le Viewer affiche un voyant vert et le nom du Viewer. Cela signifie que la connexion fonctionne.
+</Check>
+
+## Fonctionnalités prises en charge et limitations {#supported-features-and-limitations}
+
+### Général {#general}
+
+| Fonctionnalité | Prise en charge | Remarques |
+| --- | --- | --- |
+| Mode hors ligne | Oui |  |
+| HTTP et HTTPS | Oui |  |
+| Mode portrait | Oui |  |
+| Cluster Viewer | Oui |  |
+
+### Vidéo et images {#video-and-images}
+
+| Fonctionnalité | Prise en charge | Remarques |
+| --- | --- | --- |
+| Vidéos sur une page | Oui |  |
+| Streaming vidéo | Oui |  |
+| Vidéo 4K | Oui |  |
+| Lecture vidéo continue | Oui |  |
+| Rotation, réflexion, inclinaison et retournement de la vidéo | Oui |  |
+
+### Contenu et données {#content-and-data}
+
+| Fonctionnalité | Prise en charge | Remarques |
+| --- | --- | --- |
+| Texte, texte défilant, tableaux, formes et boutons interactifs | Oui |  |
+| Élément web | Oui |  |
+| PowerPoint et PDF | Oui | PowerPoint doit être installé sur le PADS4 Server. |
+| Fournisseurs de données, Viewer Variables et règles | Oui |  |
+
+### Gestion de l'appareil {#device-management}
+
+| Fonctionnalité | Prise en charge | Remarques |
+| --- | --- | --- |
+| Gestion à distance dans PADS4 CTRL Center | Oui |  |
+| Surveillance de la connexion et alertes | Oui |  |
+| Redémarrer le Viewer | Oui |  |
+| Redémarrer l'appareil | Oui |  |
+| Récupérer des captures d'écran | Oui |  |
+| Récupérer les journaux | Oui |  |
+| Preuve de diffusion | Oui |  |

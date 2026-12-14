@@ -1,0 +1,42 @@
+---
+title: "Email alert structure"
+description: "See how the alert emails that PADS4 sends to users are built up: the subject, the body, and the possible messages."
+---
+
+When PADS4 sends an alert by email, the email has a fixed structure. PADS4 collects all alerts that it must send to a user within one minute into one email. This way, users don't get many separate emails.
+
+## Subject
+
+The subject is always `PADS Alert`. PADS4 doesn't translate the subject, also if you use PADS4 in another language.
+
+## Body
+
+The body contains one or more alerts. Each alert is on a new line. Below the last alert, there are two empty lines, a separator line, and two lines with an automatic message. PADS4 translates the automatic message to the selected language.
+
+```text
+<alert 1>
+<alert 2>
+<alert x>
+
+
+===============================================
+This is an automatically generated message by PADS4.
+Please do not respond to this e-mail.
+```
+
+Each alert has this structure. The date and time use the regional settings of your Windows system.
+
+```text
+<Date Time><Tab><Message> (<Destination public name>)
+```
+
+## Messages
+
+PADS4 translates the messages to the language that you set in PADS4.
+
+| Alert | Possible messages |
+| :-- | :-- |
+| Disk space | `System is low on diskspace.`<br />`System is no longer low on diskspace.` |
+| Memory consumption | `System is low on memory.`<br />`System is no longer low on memory.` |
+| Unexpected reboot or restart | `Restarting 'x', system is low on memory.` (x is the Viewer name)<br />`'x' has a high memory usage, restarting 'y' process.` (x is the Viewer name, y is the application name)<br />`Restarting 'x', because request was received from user or scheduled task.` (x is the Viewer name)<br />`'x' is not responding, restarting 'y' process.` (x is the application that lost its connection, y is the application) |
+| Network connection | `Connection with server 'x' re-established.` (x is the server name)<br />`Connection with server 'x' lost.` (x is the server name)<br />`Connection with viewer 'x' re-established.` (x is the Viewer name)<br />`Connection with viewer 'x' lost.` (x is the Viewer name) |

@@ -1,212 +1,178 @@
 ---
 title: "Scheduled tasks"
-description: "View scheduled tasks for your PADS4 Server or a PADS4 Viewer, check task results, and add, duplicate, edit, delete, or disable tasks on the server."
+description: "See the scheduled tasks of your PADS4 Server or a Viewer, check their results, and add, duplicate, edit, delete, or disable tasks on the server."
 ---
 
-With the scheduled task functions, you can view the scheduled tasks of your PADS4 Server or PADS4 Viewer. On your server, scheduled tasks can be added, edited, or removed.
+With scheduled tasks, you see the tasks that are scheduled for your PADS4 Server or for a Viewer, and their results. On the PADS4 Server, you can also add, change, and delete scheduled tasks.
 
- 
+## Open the scheduled tasks
 
-#### **To view the scheduled tasks of your PADS4 Server**
+<Tabs>
+  <Tab title="From the PADS4 Server">
+    1. In the navigation pane, select the **Server** tab.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Servertab.png" alt="Server tab in the navigation pane of PADS4 Agent" />
+    2. Select **Scheduled tasks**.
 
-1. Click on the **Server** tab in the navigation pane.
+    If your installation has Sub Servers, the window always shows the results for the whole installation, whichever server you selected.
+  </Tab>
+  <Tab title="From a Viewer">
+    1. In the navigation pane, select the **Viewer** tab.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Viewertab.png" alt="Viewer tab in the navigation pane of PADS4 Agent" />
+    2. Select a Viewer in the list.
+    3. Select **Scheduled tasks**.
 
-   ![EN Agent Navigationpane Servertab Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Servertab.png)
-2. Click **Scheduled tasks** in the list of available server information categories.
+    PADS4 Agent only gets the information after you select both a Viewer and a category.
+  </Tab>
+</Tabs>
 
-After this, the system will automatically retrieve the requested information from the connected PADS4 Server and display the results in the scheduled tasks window. If your PADS4 installation includes sub-servers, then the scheduled tasks window will always show the global results of your entire PADS4 installation, no matter what server you have selected.
+## Scheduled tasks window
 
- 
+The window shows when tasks run and the results of finished tasks.
 
-#### **To view the scheduled tasks of a PADS4 Viewer**
+- On the PADS4 Server, the window shows all scheduled tasks of the server and of all its Viewers.
+- On a Viewer, the window only shows the tasks for that Viewer.
 
-1. Click on the **Viewer** tab in the navigation pane.
+![Scheduled tasks window with tasks, schedules, and task results](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Scheduledtasks.png)
 
-   ![EN Agent Navigationpane Viewertab Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Viewertab.png)
-2. Select a Viewer from the list of available destinations.
-3. Click **Scheduled tasks** in the list of available viewer information categories.
+| Column | Description |
+| :-- | :-- |
+| **Task** | A description of the task. PADS4 creates this description. |
+| **Schedule** | When the task runs. |
+| **Status** | Whether the task is waiting, running, or finished. |
+| **Last Run** | Whether the last run succeeded or failed, if the task ran at least once. |
+| **Destinations** | Where the task runs. For server tasks, this is `Server`. |
 
-After this, the system will automatically connect to the connected PADS4 Server to retrieve the requested information from the selected Viewer and display the results in the scheduled tasks window.
+### Task results
 
-<Warning>
-  The PADS4 application will only be able to start retrieving the requested viewer information when you have selected <u>both</u> a Viewer and a Category in the navigation pane.
-</Warning>
+When you select a task that ran at least once, **Task Results** shows the details of each run.
 
- 
+| Column | Description |
+| :-- | :-- |
+| **Scheduled Time** | When the task was scheduled to run. |
+| **Destination** | Where the task ran: the PADS4 Server or a Viewer. |
+| **Start Time** | When the task started. |
+| **Duration** | How long the task took, in hours, minutes, and seconds. A task that took less than 1 second shows 1 second. |
+| **Status** | Whether the task is running or finished, and whether it succeeded or failed. |
+| **Message** | Information about the result. If the message is **See details**, select **Details** to see the full result. |
 
-#### **Scheduled tasks window**
+By default, PADS4 removes finished scheduled tasks after 7 days. You change this in the server settings in PADS4 System Management.
 
-The scheduled tasks window shows all tasks that have been scheduled for your PADS4 Server or PADS4 Viewer. This enables you to check when certain tasks will be executed and inspect the results of finished tasks.
+### Wake-on-LAN tasks
 
-![EN Agent Scheduledtasks Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Scheduledtasks.png)
+Wake-on-LAN tasks are different from other tasks:
 
-In the scheduled tasks window of your PADS4 server all scheduled tasks of both your server and all its viewers are displayed. In the scheduled tasks window of a PADS4 Viewer only the tasks that are applicable to this viewer are shown.
+- The task runs on the PADS4 Server, but the **Destination** shows the Viewer.
+- The task shows in the scheduled tasks of the Viewer, but it is stored on the server.
+- **Task Results** only shows whether the server sent the Wake-on-LAN signal. This doesn't mean that the Viewer received it. When the Viewer is on, its status changes to connected in the [Viewer connections window](/digital-signage/windows-applications/agent/remote-management-and-monitoring/viewer-connections).
 
-**Task**\
-System defined description of the scheduled task.
+## Manage scheduled tasks
 
-**Schedule**\
-Generated description that shows when the task will be executed.
+You can add a task, or duplicate and change an existing task. You can also disable a task to turn it off for some time.
 
-**Status**\
-Shows if the task is waiting for executing, is currently running or has been finished.
+<Note>
+  You can only manage scheduled tasks on the PADS4 Server, also tasks for Viewers. The scheduled tasks window of a Viewer doesn't have these functions.
+</Note>
 
-**Last Run**\
-If the task has been executed at least once, this information shows if the last execution was successful or failed.
+PADS4 sends a server task to the PADS4 Server, which stores it. PADS4 sends a Viewer task to the PADS4 Server, which sends it on to the Viewer. The Viewer stores it. This way, the task runs at the right place and time, also when part of the system is offline for a short time.
 
-**Destinations**\
-Shows all destinations for which the task has been scheduled. For server tasks the value 'Server' will be displayed.
+### Add a scheduled task
 
- 
+<Steps>
+  <Step title="Start the wizard">
+    On the **Home** tab, select **New Task**.
 
-#### **Task results**
+    <img
+      src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-Newtask.png"
+      alt="New Task button on the Home tab"
+    />
+  </Step>
+  <Step title="Choose the task">
+    Select the task, and select **Next**.
 
-If you select a task in the scheduled tasks window that has been executed at least once, then the **Task Results** show details about the execution of the task.
+    <img
+      src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Taskwizard-Choosetask.png"
+      alt="Task wizard page to choose a task"
+    />
 
-**Scheduled Time**\
-Date and time for which execution of the task was scheduled.
+    | Task | Type | What it does |
+    | :-- | :-- | :-- |
+    | **Update software** | Viewer task | Downloads or installs the latest software update, or both, on one or more Viewers. See [PADS4 software](/digital-signage/windows-applications/agent/remote-management-and-monitoring/pads4-software). |
+    | **Restart process** | Viewer task | Restarts the Viewer application on one or more Viewers. See [Viewer connections](/digital-signage/windows-applications/agent/remote-management-and-monitoring/viewer-connections). |
+    | **Reboot** | Viewer task | Restarts one or more Viewer computers. |
+    | **Shut down** | Viewer task | Turns off one or more Viewer computers. |
+    | **Wake-on-LAN** | Viewer task | Turns on one or more Viewer computers with Wake-on-LAN. |
+    | **Install font** | Viewer task | Installs fonts on one or more Viewers. See [Fonts](/digital-signage/windows-applications/agent/remote-management-and-monitoring/fonts). |
+    | **Update software** | Server task | Downloads or installs the latest software update, or both, on the PADS4 Server. |
+    | **Restart process** | Server task | Restarts the PADS4 Server process. |
+    | **Alert status report** | Server task | Creates a report of the alerts in a period. |
+  </Step>
+  <Step title="Enter the task settings">
+    Enter the settings for the task, and select **Next**.
 
-**Destination**\
-\
-Destination where the task has been executed. This can be the server of your system or a viewer. One exception is the Wake-on-LAN task, for which the Viewer is listed while the task is executed on the server.
+    - **Update software**: choose whether to download, install, or both, and whether to restart after the installation.
+    - **Install font**: select the font files.
 
-**Start Time**\
-Timestamp of the moment that the task was started.
+    The wizard skips this step for tasks without settings.
+  </Step>
+  <Step title="Select the Viewers">
+    Select the Viewers for the task, and select **Next**. If you select a Viewer group, the task runs on all Viewers in that group.
 
-**Duration**\
-\
-The hours, minutes, and seconds that it took to execute the task. When it took less than a second to execute your task a value of 1 second is displayed.
+    <img
+      src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Taskwizard-Selectdestinations.png"
+      alt="Task wizard page to select Viewers and Viewer groups"
+    />
 
-**Status**\
-\
-Indicates if the task is running or finished. When it's finished it shows whether the execution was successful or failed.
+    The wizard skips this step for server tasks.
+  </Step>
+  <Step title="Set when the task runs">
+    Select **Now**, or enter a **Start Time**.
 
-**Message**\
-Shows information about the result of the task.\
-If the message is 'See details' then you can click the **Details** button to check the detailed results of the task. The way the detailed results are shown depends on the kind of task.
+    <img
+      src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Taskwizard-Specifyperiod.png"
+      alt="Task wizard page to set when the task runs"
+    />
 
- 
+    To repeat the task, select the recurrence button, set the recurrence, and select **OK**.
 
-By default, finished scheduled tasks are automatically removed after 7 days. This option can be adjusted by changing the server settings of your PADS4 installation via the PADS4 System Management application.
+    <img
+      src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Taskwizard-Recurrencebutton.png"
+      alt="Recurrence button in the task wizard"
+    />
 
-Wake-on-LAN tasks have a couple of exceptions. Although wake-on-LAN tasks are executed on your server, the viewer is listed as destination. Also, when you look at the scheduled tasks of a viewer, the wake-on-LAN task will be included in the list, while this task in reality resides on the server.
+    <img
+      src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Taskwizard-Recurrenceoptions.png"
+      alt="Recurrence settings of a scheduled task"
+    />
+  </Step>
+  <Step title="Finish the wizard">
+    Select **Finish**. PADS4 sends the task to the PADS4 Server or Viewer, which stores it.
+  </Step>
+</Steps>
 
-In the task results pane you can see if the wake-on-LAN signal was successfully sent by PADS4 Server. This does NOT automatically mean that the wake-on-LAN function was successfully received by the viewer. If the viewer has been successfully switched on you normally will see its Viewer status and Controller status in the [viewer connections window](https://pads4documentation.blob.core.windows.net/agent/Content/Remote%20management%20and%20monitoring/Viewer%20connections.htm) being updated to 'connected'.
-
- 
-
-#### **Managing scheduled tasks**
-
-From the scheduled tasks window you can remotely schedule new tasks, modify existing scheduled tasks or remove scheduled tasks. New scheduled tasks can be created from scratch or by duplicating and editing an existing task. Tasks can be disabled to temporarily switch them off.
-
-<Warning>
-  Scheduled tasks - not only server tasks, but also viewer tasks - can only be managed on your PADS4 Server. The functions for managing scheduled tasks are NOT available in the scheduled tasks window of a PADS4 Viewer.
-</Warning>
-
-When scheduling a task there is a distinction between server tasks and viewer tasks. When you schedule a server task that needs to be processed by your connected PADS4 Server, then the task is automatically forwarded to the right PADS4 Server where it is locally stored. Scheduled viewer tasks are also automatically forwarded to the right PADS4 Server, but the PADS4 Server in its turn forwards the task to the right PADS4 Viewer where it is locally stored. This automatic task forwarding system ensures that your task will be executed at the right place and on the right time, even when the system is temporarily offline.
-
- 
-
-#### **To add a new scheduled task**
-
-1. Click **New Task** on the **Home** menu.
-
-   ![EN Agent Ribbon Newtask Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-Newtask.png)
-2. Select the task you want to schedule and click **Next** to continue.
-
-   ![EN Agent Taskwizard Choosetask Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Taskwizard-Choosetask.png)
-
-   You can select from the following tasks:
-
-   | **Task**            | **Type**    | **Description**                                                                                                                                                                                                                                                                 |
-   | :------------------ | :---------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-   | Update software     | Viewer task | Download and/or install the newest software update on one or more Viewer PCs. For more details about the update software task, see the description of the [PADS Software](/digital-signage/windows-applications/agent/remote-management-and-monitoring/pads4-software) window.  |
-   | Restart process     | Viewer task | Restart the PADS4 Viewer process on one or more Viewer PCs. For more details about the restart process task, see the description of the [Viewer connections](/digital-signage/windows-applications/agent/remote-management-and-monitoring/viewer-connections) window.           |
-   | Reboot              | Viewer task | Restart one or more Viewer PCs. For more details about the reboot task, see the description of the [Viewer connections](/digital-signage/windows-applications/agent/remote-management-and-monitoring/viewer-connections) window.                                                |
-   | Shut down           | Viewer task | Turn off one or more Viewer PCs. For more details about the shut down task, see the description of the [Viewer connections](/digital-signage/windows-applications/agent/remote-management-and-monitoring/viewer-connections) window.                                            |
-   | Wake-on-LAN         | Viewer task | Turn on one or more Viewer PCs via wake-on-LAN. For more details about the wake-on-LAN task, see the description of the [Viewer connections](/digital-signage/windows-applications/agent/remote-management-and-monitoring/viewer-connections) window.                           |
-   | Install font        | Viewer task | Install fonts on one or more Viewer PCs. For more details about the install font task, see the description of the [Fonts](https://pads4documentation.blob.core.windows.net/agent/Content/Remote%20management%20and%20monitoring/Fonts.htm) window.                              |
-   | Update software     | Server task | Download and/or install the newest software update on your Server PC. For more details about the update software task, see the description of the [PADS Software](/digital-signage/windows-applications/agent/remote-management-and-monitoring/pads4-software) window.          |
-   | Restart process     | Server task | Restart the PADS4 Server process on your Server PC.                                                                                                                                                                                                                             |
-   | Alert status report | Server task | Generate a status report with details about generated alerts in a certain period.                                                                                                                                                                                               |
-3. Specify the task-specific settings and click **Next** to continue.
-
-   If you have selected the **Update software** task, you will be asked about the download and/or install action to be taken and if the system must automatically perform a reboot after installation. When you have selected the **Install font** task, you are asked to specify the font files that need to be installed.
-
-   If your selected task doesn't require specific settings, this step will automatically be skipped.
-4. Select the Viewers for whom you want to schedule the task and click **Next** to continue.
-
-   If you have selected a server task, this step will automatically be skipped.
-
-   ![EN Agent Taskwizard Selectdestinations Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Taskwizard-Selectdestinations.png)
-
-   When you select a viewer group as a destination, then automatically all viewers who are members of this group will be included.
-5. Specify when your task must be executed.
-
-   ![EN Agent Taskwizard Specifyperiod Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Taskwizard-Specifyperiod.png)
-
-   You can schedule your task to be executed at one specific moment by selecting **Now** or specifying a **Start Time**.
-
-   To make your task recurring, click the recurrence button. 
-
-   ![EN Agent Taskwizard Recurrencebutton Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Taskwizard-Recurrencebutton.png)
-
-   Specify in the recurrence settings window when you want the occurrences of your scheduled task to take place and click **OK**.
-
-   ![EN Agent Taskwizard Recurrenceoptions Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Taskwizard-Recurrenceoptions.png)
-6. Click **Finish** to complete the wizard.
-
-After this, your task will be created and forwarded to your PADS4 Server or PADS4 Viewer, where it is locally stored.
-
- 
-
-#### **To duplicate a scheduled task**
-
-1. Click the scheduled task in the scheduled task window to select it.
-2. Click **Duplicate** on the **Home** menu.
-
-   ![EN Agent Ribbon Duplicatetask Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-Duplicatetask.png)
-
-After this an exact copy of the task will be created and forwarded to your PADS4 Server or PADS4 Viewer where it is locally stored.
+### Duplicate a scheduled task
 
 <Warning>
-  When you have created a duplicated task you always have to edit the scheduling of your duplicated task. Otherwise you will have two identical tasks running at the same moment for the same destinations, which may lead to conflicts.
+  After you duplicate a task, always change the schedule of the copy. Otherwise, two identical tasks run at the same time on the same destinations, which can cause conflicts.
 </Warning>
 
- 
+1. In the scheduled tasks window, select the task.
+2. On the **Home** tab, select **Duplicate**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-Duplicatetask.png" alt="Duplicate button on the Home tab" />
 
-#### **To edit a scheduled task**
+### Edit a scheduled task
 
-1. Click the scheduled task in the scheduled task window to select it.
-2. Click **Edit** on the **Home** menu.
+1. In the scheduled tasks window, select the task.
+2. On the **Home** tab, select **Edit**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-Edittask.png" alt="Edit button on the Home tab" />
+3. Complete the wizard. See [Add a scheduled task](#add-a-scheduled-task).
 
-   ![EN Agent Ribbon Edittask Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-Edittask.png)
-3. Follow the instructions of the scheduled task wizard as described above.
+### Delete a scheduled task
 
-After finishing the wizard, the updated task will be forwarded to your PADS4 Server or PADS4 Viewer, where it is locally stored.
+1. In the scheduled tasks window, select the task.
+2. On the **Home** tab, select **Delete**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-Deletetask.png" alt="Delete button on the Home tab" />
+3. Select **Yes** to confirm.
 
- 
+PADS4 removes the task and all its results.
 
-#### **To delete a scheduled task**
+### Disable or enable a scheduled task
 
-1. Click the scheduled task in the scheduled task window to select it.
-2. Click **Delete** on the **Home** menu.
+1. In the scheduled tasks window, select a task that is not disabled.
+2. On the **Home** tab, select **Disable**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-Disabletask.png" alt="Disable button on the Home tab" />
 
-   ![EN Agent Ribbon Deletetask Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-Deletetask.png)
-3. Click **Yes** to confirm that you want to delete the task.
-
-After this, your task including all task results will be removed from your PADS4 Server or PADS4 Viewer.
-
- 
-
-#### **To disable a scheduled task**
-
-1. Click the scheduled task in the scheduled task window to select it.\
-   The task status must have another value than 'disabled'.
-2. Click **Disable** on the **Home** menu.
-
-   ![EN Agent Ribbon Disabletask Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-Disabletask.png)
-
-After this, your task will be disabled on your PADS4 Server or PADS4 Viewer to prevent further execution.
-
-To enable the scheduled task again, you must select the task again and click **Enable** on the **Home** menu.
+The task doesn't run until you enable it again. To enable it, select the task, and on the **Home** tab, select **Enable**.

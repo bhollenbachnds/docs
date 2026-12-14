@@ -1,0 +1,52 @@
+---
+title: "PADS4 hardware requirements"
+description: "Size the hardware for PADS4 Platform Servers and Viewers by number of Viewers, and apply tips that keep content synchronization fast."
+---
+
+Use this page to choose the hardware for a PADS4 Platform Server and for the Viewers. For the minimum requirements to install PADS4 Server, see [PADS4 Server system requirements](/system-requirements).
+
+The hardware that you need depends on the purpose of your system. Static content needs fewer resources than full multimedia deployments.
+
+<Note>
+  PADS4 provides this information "as is". It does not guarantee that the information is complete, accurate, useful, or up to date, and it accepts no liability for errors or omissions.
+</Note>
+
+## Platform Server requirements
+
+The requirements grow with the number of Viewers. 
+
+<Info>
+  For systems with more than 500 Viewers, a Sub Server can be necessary. For systems with more than 1000 Viewers, use Backup Servers and Sub Servers. Contact [support@pads4.com](mailto:support@pads4.com) for advice.
+</Info>
+
+| Viewers | CPU | Memory | Application storage | Content storage | Operating system | Maximum Data Servers |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 - 100 | 4 cores | 16 GB | 2 GB | 16 GB | Windows Server 2019 or later, 64-bit | 25 |
+| 100 - 500 | 8 cores | 16 GB | 2 GB | 64 GB | Windows Server 2019 or later, 64-bit | 25 |
+| 500 - 1000 | 8 cores | 24 GB | 2 GB | 64 GB | Windows Server 2019 or later, 64-bit | 100 |
+| 1000 - 1500 | 16 cores | 32 GB | 2 GB | 256 GB | Windows Server 2019 or later, 64-bit | 200 |
+
+## Viewer requirements
+
+| Viewer type | CPU | RAM | Application storage | Content storage | Operating system | Data providers |
+| --- | --- | --- | --- | --- | --- | --- |
+| Windows Viewer, minimum | 2 cores (x64) | 2 GB | 2 GB | 16 GB | Windows 11, 64-bit | 25 |
+| Windows Viewer, recommended | 4 cores (x64) | 4 GB | 2 GB | 128 GB | Windows 11, 64-bit | 50 |
+| Android Viewer, recommended | Not specified | 4 GB | 1 GB | 4 GB | Android 8.1, WebView version 100 | Not specified |
+
+## Tips for better performance
+
+| Area | Tip |
+| --- | --- |
+| Disk | Use SSDs. Content synchronization has a large effect on server performance, and SSDs make it faster. |
+| Virus scanners | Exclude the PADS4 folders from scanning. Scanning slows down content synchronization and other processes. |
+| Virtual servers | Assign a static MAC address. A dynamic MAC address disrupts licensing when the server restarts. |
+| Network | Use a stable connection of at least 100 Mbps. 1 Gbps is preferred. |
+| Content storage | Choose a size that fits your content. SSDs make the server and the Viewers faster. For HD displays, resize 4K media to Full HD to reduce bandwidth and playback load. |
+| Content permissions | Synchronize content only to the Viewer groups and user groups that need it. This reduces unnecessary transfers. |
+| Data Server | Retrieve only the data that you need, and limit the number of rows and columns. Use short read intervals only for data that changes in real time. This saves CPU and bandwidth. |
+
+## Related
+
+- [PADS4 Server system requirements](/system-requirements)
+- [PADS4 network and firewall requirements](/network-requirements)

@@ -1,67 +1,40 @@
-PADS4 Scheduler vous permet d'utiliser les opérations **cut**, **copy**, et **paste** sur les **recurring schedules**, ce qui facilite leur déplacement ou leur duplication entre différents **Viewers** ou **Viewer Groups**. Le comportement de ces actions diffère légèrement des planifications régulières (non récurrentes).
+---
+title: "Couper, copier et coller une planification récurrente"
+sidebarTitle: "Planifications récurrentes"
+description: "Déplacez une planification récurrente avec couper-coller, ou ajoutez-la comme entrée supplémentaire de l'horaire avec copier-coller, dans PADS4 Scheduler."
+---
 
-***
+Couper, copier et coller fonctionnent pour les planifications récurrentes de la même façon que pour les autres planifications :
 
-## Couper et coller un planning récurrent
+* **Couper et coller** supprime la planification récurrente et crée une nouvelle planification récurrente à la nouvelle date ou destination.
+* **Copier et coller** ajoute une nouvelle entrée récurrente à l'horaire de la même planification.
 
-Lorsque vous **cut and paste** un planning récurrent, un **new schedule** est créé à la destination, et l'original est supprimé.
+## Couper et coller une planification récurrente
 
-### Steps:
+1. Dans la zone **Destinations**, sélectionnez le Viewer ou le groupe de Viewers de la planification.
 
-1. Dans la **Destinations tree view**, sélectionnez le **Viewer** ou **Viewer Group** qui contient le planning récurrent.
+2. Dans la vue calendrier ou la vue tableau, sélectionnez la planification récurrente.
 
-2. Dans la vue **Calendar** ou **Table**, sélectionnez le planning récurrent.
+3. Dans l'onglet **Home**, dans le groupe **Clipboard**, sélectionnez **Cut**.
 
-3. Naviguez vers l'onglet **Home** dans la barre de ruban et cliquez sur **Cut** dans le groupe **Clipboard**.
+4. Sélectionnez **Yes** pour confirmer que PADS4 Scheduler supprime la planification récurrente. Une copie reste dans le presse-papiers.
 
-4. Une boîte de dialogue de confirmation apparaîtra. Confirmez que vous souhaitez supprimer le planning récurrent.
+5. Sélectionnez la date, et si nécessaire la destination, où placer la planification.
 
-   * Le planning est supprimé de l'emplacement d'origine.
-   * Une copie reste dans le presse-papiers, prête à être collée.
+6. Dans l'onglet **Home**, dans le groupe **Clipboard**, sélectionnez **Paste**.
 
-5. Naviguez vers la nouvelle destination et sélectionnez la position souhaitée.
+La planification collée est une nouvelle planification récurrente.
 
-6. Cliquez sur **Paste** dans le groupe **Clipboard**.
+## Copier et coller une planification récurrente
 
-Le planning récurrent est maintenant créé comme un **new, independent schedule** à la destination.
+1. Dans la zone **Destinations**, sélectionnez le Viewer ou le groupe de Viewers de la planification.
+2. Dans la vue calendrier ou la vue tableau, sélectionnez la planification récurrente.
+3. Dans l'onglet **Home**, dans le groupe **Clipboard**, sélectionnez **Copy**.
+4. Sélectionnez la date, et si nécessaire la destination, où placer la copie.
+5. Dans l'onglet **Home**, dans le groupe **Clipboard**, sélectionnez **Paste**.
 
-Pour confirmer :
+La copie est une nouvelle entrée dans l'horaire de la planification d'origine.
 
-* Faites un clic droit sur le planning collé
-* Sélectionnez **Edit > Schedule**
-* La fenêtre **Edit Schedule** montrera qu'il s'agit d'une nouvelle définition de récurrence
+![Horaire avec l'entrée récurrente d'origine et l'entrée collée](/images/digital-signage/windows-applications/scheduler/EN-Scheduler-Scheduling-72.png)
 
-***
-
-## Copier et coller un planning récurrent
-
-Lorsque vous **copy and paste** un planning récurrent, cela crée une **new timetable entry** dans l'objet de planning original, à condition que le type de planning prenne en charge plusieurs destinations ou créneaux horaires (par exemple, un Advanced Schedule).
-
-### Steps:
-
-1. Dans la **Destinations tree view**, sélectionnez le **Viewer** ou **Viewer Group** qui contient le planning récurrent.
-
-2. Dans la **Calendar** ou **Table** vue, sélectionnez le planning récurrent.
-
-3. Cliquez sur **Copy** dans le groupe **Clipboard** de la barre de ruban.
-
-4. Naviguez vers la nouvelle date ou le Viewer où le planning doit être dupliqué.
-
-5. Cliquez sur **Paste**.
-
-Le planning récurrent est maintenant ajouté comme **new entry in the schedule's timetable**.
-
-Pour confirmer :
-
-* Faites un clic droit sur le planning collé
-* Sélectionnez **Edit > Schedule**
-* La **Edit Schedule** fenêtre affichera plusieurs entrées, y compris la nouvelle
-
-***
-
-## Résumé
-
-| Action       | Résultat                                                    |
-| ------------ | ----------------------------------------------------------- |
-| Cut + Paste  | Supprime l'original et crée un **new recurring schedule**   |
-| Copy + Paste | Ajoute une **new recurring entry** au **existing schedule** |
+{/* TODO: confirm which date the pasted recurrence starts on: the selected date, or the original start date. */}

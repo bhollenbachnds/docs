@@ -1,0 +1,39 @@
+---
+title: "Server role settings"
+description: "Set the role and name of a PADS4 Server, and the connection of a Sub Server or Backup Server to its parent server."
+---
+
+The server role settings identify the server in your PADS4 system. For a Sub Server or Backup Server, they also set the connection to its parent server.
+
+<Warning>
+  If you change the role from **Main Server** to **Sub Server** or **Backup Server**, PADS4 overwrites all information in the database of this server with the information from the parent server.
+</Warning>
+
+## Identification
+
+| Setting | Description |
+|---|---|
+| **Role** | The role of the server: **Main Server** (default), **Sub Server** or **Backup Server**. Each installation has exactly one Main Server. Sub Servers and Backup Servers replicate the information of a parent server. For more information, see [About servers](/digital-signage/windows-applications/system-management/servers/about-servers#server-roles). |
+| **Name** | A unique name for the server. For a Sub Server or Backup Server, the name must be the same as in the **Servers** window. For the Main Server, you can't change the name here. Change it in the **Servers** window. See [Edit a server](/digital-signage/windows-applications/system-management/servers/edit-a-server). |
+| **Parent Server** | Sub Server and Backup Server only. The computer name, network address or DNS name of the parent server. To find PADS4 Servers in your network, select **Browse**. |
+| **Port Number** | Sub Server and Backup Server only. The port that the server uses to communicate with its parent server. It must be the same as the port of the parent server. The default is `7237`. |
+| **Password** | Optional. The password to log on to the parent server, if the parent server requires one. |
+
+<Note>
+  If the parent server uses a firewall, the firewall must allow communication on this port number.
+</Note>
+
+## HTTP settings
+
+These settings are available for a Sub Server and a Backup Server only.
+
+| Setting | Description |
+|---|---|
+| **Mode** | **Automatic** detects the settings of the parent server and connects with them. **Manual** lets you enter the settings yourself. |
+| **Hostpath** | For manual mode, when your installation uses domains. Without domains, the host path is `PADS4`. |
+| **Protocol** | **HTTP** or **HTTPS**. |
+| **Port** | The port for the HTTP or HTTPS communication between the server and its parent server. |
+
+<Note>
+  You can't change the permissions of a Backup Server. A Backup Server uses the permissions of its parent server.
+</Note>

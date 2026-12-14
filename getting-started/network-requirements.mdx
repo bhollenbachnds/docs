@@ -1,0 +1,66 @@
+---
+title: "PADS4 network and firewall requirements"
+description: "Find the ports that PADS4 Server and the Viewers use, including default port 7237, and open the firewall rules that you need."
+---
+
+PADS4 components communicate over TCP/IP through one port. The default port is 7237. The port numbers on this page are default settings, and you can change some of them. 
+
+If you use a firewall on PADS4 Server or client, open the ports that you need from the tables on this page.
+
+## PADS4 Server ports
+
+| Port | Protocol | Firewall rule | Description |
+| --- | --- | --- | --- |
+| 7237 | TCP | Inbound | Default port for PADS4 communication. |
+| 3702 | UDP | Inbound | Network discovery, to find a PADS4 Server on the network. |
+| 4525 or 443 | HTTP(S) | Outbound | Online activation. Only one of the two ports must be available. |
+| 443 or 80 | HTTP(S) | Inbound and outbound | Software updates, and replication when you use more than one server. |
+| 7 | UDP | Outbound | Wake on LAN. |
+| 9 | UDP | Outbound | Wake on LAN. |
+| 123 | UDP | Inbound and outbound | Network Time Protocol (NTP), for Viewer time synchronization. |
+
+<Info>
+  From PADS4 2021.3, replication works in both directions. Changes on a Sub Server or Backup Server synchronize with the Main Server, and changes on the Main Server synchronize with the Sub Servers and Backup Servers.
+</Info>
+
+## PADS4 Windows Viewer ports
+
+| Port | Protocol | Firewall rule | Description |
+| --- | --- | --- | --- |
+| 7237 | TCP | Outbound | Default port for PADS4 communication. |
+| 3702 | UDP | Outbound | Network discovery, to find a PADS4 Server on the network. |
+| 7 | UDP | Inbound | Wake on LAN. |
+| 9 | UDP | Inbound | Wake on LAN. |
+| 123 | UDP | Inbound and outbound | NTP, for time synchronization. |
+
+## PADS4 HTML5 Viewer ports
+
+<table>
+  <colgroup>
+    <col width="100" />
+    <col width="100" />
+    <col width="515" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Port</th>
+      <th>Protocol</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>443 or 80</td>
+      <td>HTTP(S)</td>
+      <td>Communication between the HTML5 Viewer and PADS4 Server.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Automatic detection of PADS4 Server
+
+PADS4 can find a PADS4 Server on your network automatically.
+
+<Note>
+  Automatic detection works only if no firewall blocks UDP port 3702, on the server computer or elsewhere on the network.
+</Note>

@@ -1,59 +1,31 @@
 ---
 title: "Data providers"
-description: "Inspect the Data Providers of the presentation playing on a PADS4 Viewer, including their settings, performance, and the real-time data they deliver."
+description: "Check the data providers of the presentation that plays on a Viewer: their settings, performance, and the live data they deliver."
 ---
 
-With the Data Provider functions, you can inspect the Data Provider settings and real-time data that is delivered to your PADS4 Viewer.
+With the data providers function, you check the data providers of the presentation that a Viewer plays now. You see the settings, the performance, and the live data of each data provider.
 
- 
+## Open the data providers
 
-#### **To retrieve the Data Providers information of a PADS4 Viewer**
+1. In the navigation pane, select the **Viewer** tab.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Viewertab.png" alt="Viewer tab in the navigation pane of PADS4 Agent" />
+2. Select a Viewer in the list.
+3. Select **Data providers**.
 
-1. Click on the **Viewer** tab in the navigation pane.
+PADS4 Agent gets the information from the Viewer through the PADS4 Server. It only gets the information after you select both a Viewer and a category.
 
-   ![EN Agent Navigationpane Viewertab Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Viewertab.png)
-2. Select a Viewer from the list of available destinations.
-3. Click **Data providers** in the list of available viewer information categories.
+## Data Providers window
 
-After this the system will automatically connect to the connected PADS4 Server to retrieve the requested information from the selected Viewer and display the results in the Data Providers window.
+![Data Providers window with a list of data providers, details, and data](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Dataproviders2.png)
 
-<Warning>
-  The PADS4 application will only be able to start retrieving the requested viewer information when you have selected <u>both</u> a Viewer and a Category in the navigation pane.
-</Warning>
+| Area | Description |
+| :-- | :-- |
+| **Data Providers** | All data providers of the presentation that plays now, including Data Vault Providers. Point to an item to see a tooltip with details. Select an item to see its details and data. |
+| **Data Provider** | The performance and the settings of the selected data provider. If the data provider doesn't use a Data Server, you also see the query execution time. The settings are read-only. To change them, edit the data provider in the presentation in PADS4 Designer. |
+| **Data** | The live data that the selected data provider delivers, with filters applied. If the data provider uses a Data Server, this is the data that the Viewer received from the Data Server. |
+| **Unfiltered Data** | The data from the source, without filter. This tab only shows when the data provider has a filter. You set a filter in the data provider wizard. |
 
- 
-
-#### **Data Providers window**
-
-The Data Providers window shows the Data Providers of the presentation that is currently played by PADS4 Viewer. This enables you to check the settings, performance, and delivered real-time data of each individual Data Provider.
-
-![EN Agent Dataproviders2 Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Dataproviders2.png)
-
-**Data Providers**\
-A list of all defined Data Providers of the PADS4 presentation that is currently playing. By selecting one of the listed Data Providers, you can view more details about it.
-
-#### **Data Vault Providers**
-
-More information about using Data Vault Providers can be found in the PADS4 System Management documentation.\
-Data Vault Providers will allow you to specify system-defined Data Providers, which are not editable by Designer Users, and encrypt the data.
-
-If you hover above the item in the list, a tooltip with detailed information will be displayed.
-
-By selecting one of the listed Providers, PADS4 will show in the right area (Data Provider) detailed information, and at the bottom, the actual data.
-
-**Data Provider**\
-Performance details and configuration settings of the selected Data Provider. If the Data Provider does not use a Data Server, then details about the query execution time are listed. The configuration settings are read-only. To change the configuration settings of a Data Provider, you must adjust the Data Provider in your presentation with the PADS4 Designer application.
-
- 
-
-**Data**\
-The real-time data that is delivered by the selected Data Provider, including optional filters. If your Data Provider uses a Data Server, then this is the data that the PADS4 Viewer has received from the PADS4 Data Server.
-
-**Unfiltered Data** (If no filter is specified, this Tab will be invisible.)\
-Contains the data retrieved from the source without a filter specified. You can specify a filter in the Data Provider wizard.
-
- 
+_Data Vault Providers_ are system-defined data providers. Designer users can't edit them, and their data is encrypted. See [About Data Vault Providers](/digital-signage/windows-applications/system-management/data-vault-providers/about-data-vault-providers).
 
 <Tip>
-  If your Data Provider uses PADS4 Data Server to collect and deliver real-time data, then you can use a combination of the Data Provider's window and the [<u>Data Server window</u>](https://pads4documentation.blob.core.windows.net/agent/Content/Remote%20management%20and%20monitoring/Data%20Server.htm) to check the delivery of real-time data. In the Data Server window, you can check if the real-time data is collected correctly by PADS4 Data Server. In the Data Providers window, you can check if the collected data is delivered correctly to your PADS4 Viewer by the Data Server.
+  If a data provider uses the PADS4 Data Server, use this window together with the [Data Server window](/digital-signage/windows-applications/agent/remote-management-and-monitoring/data-server). In the Data Server window, check that the Data Server collects the data correctly. In the Data Providers window, check that the Viewer receives the data correctly.
 </Tip>
