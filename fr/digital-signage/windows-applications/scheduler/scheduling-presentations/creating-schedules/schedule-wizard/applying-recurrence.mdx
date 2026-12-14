@@ -1,93 +1,59 @@
-Comme indiqué dans la *Récurrence* vue d'ensemble, PADS4 Scheduler vous permet de définir **des planifications répétitives** en utilisant des modèles de récurrence personnalisables. La récurrence peut être appliquée aux planifications **Simple**, **Playlist**, et **Advanced** et garantit que le contenu est affiché de manière répétée sur des intervalles définis sans avoir besoin de créer des planifications en double.
+---
+title: "Appliquer une récurrence"
+description: "Répétez une planification dans PADS4 Scheduler : définissez la période, le modèle quotidien, hebdomadaire, mensuel ou annuel, et les heures dans la journée."
+---
 
-***
+Vous pouvez répéter tout type de planification : simple, de liste de lecture ou avancée. Pour l'explication des parties d'un modèle de récurrence, consultez [Récurrence](/fr/digital-signage/windows-applications/scheduler/scheduling-presentations/introduction/recurrence).
 
-## Accéder aux paramètres de récurrence
+## Ouvrir les paramètres de récurrence
 
-Vous pouvez appliquer la récurrence de deux façons :
+Dans le Schedule Wizard, dans la section **Display Period**, sélectionnez le bouton de récurrence.
 
-* Pendant la création de la planification dans l'**Assistant de planification** en cliquant sur le bouton **Récurrence**.
-* Depuis la **Barre de ruban** en sélectionnant la fonction **Récurrence** (voir le sujet *Récurrence* pour plus de détails).
+![Bouton de récurrence de la section Display Period](/images/digital-signage/windows-applications/scheduler/EN-Scheduler-Scheduling-20.png)
 
-Une fois accessible, la fenêtre **Paramètres de récurrence** apparaîtra.
+La fenêtre **Recurrence Settings** s'ouvre.
 
-***
+![Fenêtre Recurrence Settings](/images/digital-signage/windows-applications/scheduler/EN-Scheduler-Recurrence-02.png)
 
-## Fenêtre des paramètres de récurrence
+Vous pouvez aussi ouvrir les paramètres de récurrence d'une planification existante. Consultez [Modifier des planifications récurrentes](/fr/digital-signage/windows-applications/scheduler/scheduling-presentations/editing-schedules/editing-recurring-schedules).
 
-Cette fenêtre est divisée en quatre sections principales :
+## Définir la période
 
-1. **Période**
-2. **Type**
-3. **Dans une journée**
-4. **Description**
+Dans la section **Period**, saisissez la date de **Start**. Puis sélectionnez quand la récurrence se termine :
 
-Chacune est décrite ci-dessous.
+* À une date de fin.
+* Après un nombre d'occurrences. Saisissez le nombre de diffusions de la planification.
+* Jamais. Sélectionnez **No End Date**.
 
-***
+## Définir le type de récurrence
 
-### 1. Période : Définir la durée
+Dans la section **Type**, sélectionnez le type et définissez ses options.
 
-Dans cette section, vous définissez les **conditions de début et de fin** globales du modèle de récurrence.
+| Type | Options |
+| :-- | :-- |
+| **Daily** | Tous les X jours, ou chaque jour de la semaine. |
+| **Weekly** | Sélectionnez les jours de la semaine, et saisissez l'intervalle en semaines. |
+| **Monthly** | Un numéro de jour tous les X mois, par exemple le jour 23 tous les 3 mois. Ou un modèle, par exemple le deuxième lundi de chaque mois. |
+| **Yearly** | Un numéro de jour dans un mois, par exemple le 23 mars. Ou un modèle, par exemple le dernier jour de semaine de mars. |
 
-* **Date de début** : Spécifie quand la récurrence commence.
-* **Options de fin** :
-  * **Par date de fin** : Se termine à une date spécifique.
-  * **Par nombre d'occurrences** : Se termine après un nombre défini de répétitions.
-  * **Pas de date de fin** : Se répète indéfiniment.
+Un modèle pour **Monthly** et **Yearly** a trois parties :
 
-***
+1. La position : **first**, **second**, **third**, **fourth** ou **last**.
+2. Le jour : **day**, **weekday**, **weekend day**, ou un jour de **Monday** à **Sunday**.
+3. Pour **Monthly**, l'intervalle en mois. Pour **Yearly**, le mois.
 
-### 2. Type : Définir le modèle de récurrence
+## Définir les heures dans la journée
 
-PADS4 Scheduler offre **quatre types de récurrence**, chacun avec des options de configuration flexibles :
+Dans la section **Within One Day**, saisissez l'heure **From** et l'heure **Until**. La présentation est diffusée pendant cette plage horaire.
 
-#### **Quotidien**
+![Section Within One Day](/images/digital-signage/windows-applications/scheduler/EN-Scheduler-Scheduling-26.png)
 
-* Se répète tous les *X* jours
-* En option, restreindre aux jours de semaine uniquement
+(Facultatif) Divisez davantage cette plage. Par exemple, diffusez la présentation quelques minutes toutes les X heures, ou quelques minutes toutes les X minutes.
 
-#### **Hebdomadaire**
+## Vérifier le résultat
 
-* Sélectionnez des jours spécifiques de la semaine (par ex., lun, mer, ven)
-* Choisissez l'intervalle de répétition en semaines (par ex., toutes les 2 semaines)
+La section **Description** décrit le modèle de récurrence en mots. Elle se met à jour pendant que vous modifiez les paramètres.
 
-#### **Mensuel**
+![Section Description avec le modèle de récurrence en mots](/images/digital-signage/windows-applications/scheduler/EN-Scheduler-Scheduling-27.png)
 
-* Deux options de configuration :
-  * **Par date** : par ex., chaque 15 du mois
-  * **Par modèle** : par ex., *Deuxième mardi* tous les 3 mois
-    * Choose: `first`, `second`, `third`, `fourth`, `last`
-    * Puis sélectionnez : `day`, `weekday`, `weekend day`, ou un jour spécifique (par ex., lundi)
-
-#### **Annuel**
-
-* Similaire à Mensuel, avec deux options :
-  * **Par date** : par ex., 23 mars chaque année
-  * **Par modèle** : par ex., *Dernier vendredi* d'avril
-    * Définissez l'ordinal, le jour de la semaine et le mois
-
-***
-
-### 3. Dans une journée : Répétition basée sur le temps
-
-Cette section définit **quand pendant une journée** le contenu doit être affiché :
-
-* **De / Jusqu'à** : Définissez la plage horaire quotidienne (par exemple, 08:00–18:00)
-
-Vous pouvez également spécifier une granularité plus fine dans cette plage horaire :
-
-* **Ininterrompu** : Afficher en continu dans la plage horaire
-* **Plusieurs minutes par heure**
-* **Plusieurs minutes par X minutes**
-
-> Ceci est utile lorsque vous souhaitez que le contenu n'apparaisse qu'à intervalles, comme 10 minutes toutes les heures.
-
-***
-
-### 4. Description : Examinez le résumé de récurrence
-
-La **Description** se met à jour dynamiquement au fur et à mesure que vous ajustez les paramètres. Elle fournit un **résumé lisible** du modèle de récurrence pour une vérification facile.
-
-Exemple de sortie :\
-*"Se produit chaque lundi et mercredi, de 08:00 à 18:00, à partir du 1er mars, se terminant après 10 occurrences."*
+Sélectionnez **OK** pour appliquer la récurrence.

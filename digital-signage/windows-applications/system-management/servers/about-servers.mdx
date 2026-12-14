@@ -1,0 +1,75 @@
+---
+title: "About servers"
+description: "Learn about the Main Server, Sub Servers and Backup Servers in a PADS4 installation, and how to manage them and their licenses in PADS4 System Management."
+---
+
+In the **Servers** window you manage all servers of your PADS4 installation. You add Sub Servers and Backup Servers, assign server licenses, and set the e-mail and event log behavior of each server.
+
+## Server roles
+
+Every PADS4 installation has one PADS4 Server: the Main Server. For larger installations, for example with several sites, you can add Sub Servers and Backup Servers.
+
+| Role | Description |
+|---|---|
+| **Main Server** | The central server of the installation. It stores all information, manages the licenses, and distributes schedules, content files and real-time data. Each installation has exactly one Main Server. |
+| **Sub Server** | Replicates from the Main Server or from another Sub Server. A Sub Server serves a part of the Viewers, usually the Viewers on one location. This reduces the load on the Main Server and the network traffic. You can nest Sub Servers. |
+| **Backup Server** | Replicates from a parent server (the Main Server or a Sub Server). If the parent server fails, the Backup Server takes over its role for the Viewers. A Backup Server uses the permissions of its parent server. You can't change them. |
+
+<Warning>
+While the parent server is down, you can't make updates. A Backup Server only keeps the Viewers running.
+</Warning>
+
+For more information about how data replicates between the servers, see [Install a PADS4 Sub Server](/install-pads4/install-pads4-server/How-to-install-PADS4-Sub-Server).
+
+## The Servers window
+
+To open the **Servers** window, select **Servers** in the navigation pane.
+
+The window always shows all servers of the installation. It does not matter which server you are connected to.
+
+| Column | Description |
+|---|---|
+| **Name** | The unique name of the server. A new server gets the computer name by default. |
+| **Description** | An optional description of the server. |
+| **Role** | The role of the server: **Main Server**, **Sub Server** or **Backup Server**. |
+| **License** | The license assigned to the server. PADS4 assigns the license of the Main Server automatically. |
+| **License Status** | The status of the license. See [License status](#license-status). |
+
+{/* SCREENSHOT: Servers window with a Main Server, a Sub Server and a Backup Server */}
+
+<Warning>
+Every server of your installation must be in this list and have a valid license. A Sub Server or Backup Server without a license doesn't work. If a server is missing, add it yourself.
+</Warning>
+
+<Note>
+The **Servers** window is not the same as the server settings window. The **Servers** window shows all servers and you use it mainly to assign licenses. The server settings window shows the detailed settings of the server that you are connected to.
+</Note>
+
+## License status
+
+| Status | Description |
+|---|---|
+| **No license** | The server has no license. It doesn't work correctly. |
+| **License assigned** | The server has a license, but the license is not active yet. The license becomes active when the server connects to the Main Server. |
+| **License activated** | The license is assigned and active. It stays active as long as the hardware of the server PC doesn't change. |
+
+<Note>
+If the hardware of the server PC changes, you must assign the license again.
+</Note>
+
+## Manage servers
+
+<CardGroup cols={2}>
+  <Card title="Add a Sub Server" icon="plus" href="/digital-signage/windows-applications/system-management/servers/add-a-sub-server">
+    Add a Sub Server for a location and assign a license.
+  </Card>
+  <Card title="Add a Backup Server" icon="server" href="/digital-signage/windows-applications/system-management/servers/add-a-backup-server">
+    Add a Backup Server that takes over when its parent server fails.
+  </Card>
+  <Card title="Edit a server" icon="pen" href="/digital-signage/windows-applications/system-management/servers/edit-a-server">
+    Change the name, license, e-mail, alert and log settings of a server.
+  </Card>
+  <Card title="Remove a server" icon="trash" href="/digital-signage/windows-applications/system-management/servers/remove-a-server">
+    Remove a Sub Server or Backup Server.
+  </Card>
+</CardGroup>

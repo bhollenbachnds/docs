@@ -1,59 +1,46 @@
 ---
 title: "Screenshot"
-description: "Retrieve a screenshot of the actual situation on your PADS4 Viewer, use the built-in zoom functions to view details, and save the screenshot to a file."
+description: "Get a screenshot of what a Viewer shows now, zoom in to see details, and save the screenshot as a PNG file."
 ---
 
-With the screenshot functions, you can retrieve a screenshot of the actual situation on your PADS4 Viewer. The built-in zoom functions enable you to view detailed aspects of screenshots.
+With the screenshot function, you see what a Viewer shows at this moment. You can zoom in to see details and save the screenshot.
 
- 
+## Get a screenshot
 
-#### **To retrieve the screenshot of a PADS4 Viewer**
+1. In the navigation pane, select the **Viewer** tab.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Viewertab.png" alt="Viewer tab in the navigation pane of PADS4 Agent" />
+2. Select a Viewer in the list.
+3. Select **Screenshot**.
 
-1. Click on the **Viewer** tab in the navigation pane.
+PADS4 Agent gets the screenshot from the Viewer through the PADS4 Server, and shows it in the screenshot window.
 
-   ![EN Agent Navigationpane Viewertab Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Viewertab.png)
-2. Select a Viewer from the list of available destinations.
-3. Click **Screenshot** in the list of available viewer information categories.
+<Note>
+  PADS4 Agent only gets the screenshot after you select both a Viewer and a category.
+</Note>
 
-After this, the system will automatically connect to the connected PADS4 Server to retrieve the requested information from the selected Viewer and display the results in the screenshot window.
+## Screenshot window
 
-<Warning>
-  The PADS4 application will only be able to start retrieving the requested viewer information when you have selected <u>both</u> a Viewer and a Category in the navigation pane.
-</Warning>
+The screenshot window shows the screen of the Viewer computer at the moment PADS4 Agent took the screenshot.
 
- 
+![Screenshot window showing what a Viewer displays](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Screenshot.png)
 
-#### **Screenshot window**
+What you see depends on the status of the Viewer:
 
-The screenshot window shows a snapshot of the situation on your PADS4 Viewer PC when the screenshot was taken. This enables you to quickly check the actual situation of your PADS4 Viewer.
+- If the **Viewer Status** is connected, you see the Viewer window.
+- If the Viewer is disconnected but the PADS4 Controller is connected, you see the whole Windows desktop.
 
-![EN Agent Screenshot Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Screenshot.png)
+<Note>
+  PADS4 Agent always takes screenshots at full size. The data is compressed, but a screenshot still adds network traffic. On a slow network, a screenshot can take a long time.
+</Note>
 
-<Tip>
-  Screenshots are always taken at real size. Although the information is compressed when sent over the network, retrieving a screenshot may lead to an increase of the network traffic. On low bandwidth networks it may take a significant amount of time to retrieve a screenshot.
-</Tip>
+## Zoom in or out
 
-When the status of your PADS4 Viewer is 'connected' then the screenshot window will show a screenshot of the PADS4 Viewer window. If the PADS4 Viewer is disconnected, but your PADS4 Controller is still connected then a screenshot of the entire Windows desktop will be returned instead.
+Because screenshots are full size, you can zoom in to see every detail. Use the zoom functions on the ribbon bar, or the zoom control on top of the screenshot window.
 
- 
+![Zoom functions on the ribbon bar](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-Zoom.png)
 
-#### **Zooming**
+## Save the screenshot
 
-Several zoom functions enable you to view the screenshot at your own preferred zoom level. Because screenshots are always retrieved at real size you can zoom into every detail you like.
+1. On the **Home** tab, select **Save**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-SaveScreenshot.png" alt="Save button on the Home tab" />
+2. Enter a **File name**, and select **Save**.
 
-You can access the available zoom functions via the ribbon bar of the application, or you can use the zoom control that is displayed on top of the screenshot window.
-
-![EN Agent Ribbon Zoom Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-Zoom.png)
-
- 
-
-#### **Saving the screenshot**
-
-To save the displayed screenshot to file for later use:
-
-1. Click **Save** on the **Home** menu.
-
-   ![EN Agent Ribbon Save Screenshot Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-SaveScreenshot.png)
-2. Enter a **File name** and click **Save** to save the screenshot.
-
-After this, the screenshot file is saved in .PNG file format on your computer.
+PADS4 Agent saves the screenshot on your computer as a PNG file.

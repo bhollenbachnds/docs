@@ -1,89 +1,59 @@
-As outlined in the *Recurrence* overview, PADS4 Scheduler allows you to define **repetitive schedules** using customizable recurrence patterns. Recurrence can be applied to **Simple**, **Playlist**, and **Advanced** schedules and ensures that content is shown repeatedly over defined intervals without needing to create duplicate schedules.
-
+---
+title: "Apply recurrence"
+description: "Make a schedule repeat in PADS4 Scheduler: set the period, the daily, weekly, monthly, or yearly pattern, and the times within one day."
 ---
 
-## Accessing the recurrence settings
+You can make any type of schedule repeat: a simple, playlist, or advanced schedule. For an explanation of the parts of a recurrence pattern, see [Recurrence](/digital-signage/windows-applications/scheduler/scheduling-presentations/introduction/recurrence).
 
-You can apply recurrence in two ways:
+## Open the recurrence settings
 
-- During schedule creation in the **Schedule Wizard** by clicking the **Recurrence** button.
-- From the **Ribbon Bar** by selecting the **Recurrence** function (see the *Recurrence* topic for details).
+In the Schedule Wizard, in the **Display Period** section, select the recurrence button.
 
-Once accessed, the **Recurrence Settings** window will appear.
+![Recurrence button in the Display Period section](/images/digital-signage/windows-applications/scheduler/EN-Scheduler-Scheduling-20.png)
 
----
+The **Recurrence Settings** window opens.
 
-## Recurrence settings window
+![Recurrence Settings window](/images/digital-signage/windows-applications/scheduler/EN-Scheduler-Recurrence-02.png)
 
-This window is divided into four key sections:
+You can also open the recurrence settings of an existing schedule. See [Edit recurring schedules](/digital-signage/windows-applications/scheduler/scheduling-presentations/editing-schedules/editing-recurring-schedules).
 
-1. **Period**  
-2. **Type**  
-3. **Within One Day**  
-4. **Description**  
+## Set the period
 
-Each is described below.
+In the **Period** section, enter the **Start** date. Then select when the recurrence ends:
 
----
+- On an end date.
+- After a number of occurrences. Enter the number of times the schedule plays.
+- Never. Select **No End Date**.
 
-### 1. Period: Defining the time span
+## Set the recurrence type
 
-In this section, you set the overall **start and end conditions** of the recurrence pattern.
+In the **Type** section, select the type and set its options.
 
-- **Start Date**: Specifies when the recurrence begins.
-- **End Options**:
-  - **By End Date**: Ends on a specific date.
-  - **By Number of Occurrences**: Ends after a set number of repeats.
-  - **No End Date**: Repeats indefinitely.
+| Type | Options |
+| :-- | :-- |
+| **Daily** | Every number of days, or every weekday. |
+| **Weekly** | Select the days of the week, and enter the interval in weeks. |
+| **Monthly** | A day number every number of months, for example day 23 of every 3 months. Or a pattern, for example the second Monday of every month. |
+| **Yearly** | A day number in a month, for example 23 March. Or a pattern, for example the last weekday of March. |
 
----
+A pattern for **Monthly** and **Yearly** has three parts:
 
-### 2. Type: Defining the recurrence pattern
+1. The position: **first**, **second**, **third**, **fourth**, or **last**.
+2. The day: **day**, **weekday**, **weekend day**, or a day from **Monday** to **Sunday**.
+3. For **Monthly**, the interval in months. For **Yearly**, the month.
 
-PADS4 Scheduler offers **four recurrence types**, each with flexible configuration options:
+## Set the times within one day
 
-#### **Daily**
-- Repeats every *X* number of days  
-- Optionally, restrict to weekdays only
+In the **Within One Day** section, enter the **From** and **Until** time. The presentation plays during this time of day.
 
-#### **Weekly**
-- Select specific days of the week (e.g., Mon, Wed, Fri)  
-- Select the repeat interval in weeks (e.g., every 2 weeks)
+![Within One Day section](/images/digital-signage/windows-applications/scheduler/EN-Scheduler-Scheduling-26.png)
 
-#### **Monthly**
-- Two configuration options:
-  - **By Date**: e.g., every 15th of the month  
-  - **By Pattern**: e.g., *Second Tuesday* of every 3 months  
-    - Choose: `first`, `second`, `third`, `fourth`, `last`  
-    - Then select: `day`, `weekday`, `weekend day`, or a specific day (e.g., Monday)
+(Optional) Divide this time further. For example, play the presentation for some minutes every number of hours, or for some minutes every number of minutes.
 
-#### **Yearly**
-- Similar to Monthly, with two options:
-  - **By Date**: e.g., March 23rd every year  
-  - **By Pattern**: e.g., *Last Friday* of April  
-    - Define the ordinal, weekday, and month
+## Check the result
 
----
+The **Description** section shows the recurrence pattern in words. It updates while you change the settings.
 
-### 3. Within one day: Time-based repetition
+![Description section with the recurrence pattern in words](/images/digital-signage/windows-applications/scheduler/EN-Scheduler-Scheduling-27.png)
 
-This section defines **when during a single day** the content should be displayed:
-
-- **From / Until**: Set the daily time window (e.g., 08:00–18:00)
-
-You can also specify finer granularity within that window:
-
-- **Uninterrupted**: Show continuously within the time window  
-- **Several minutes per hour**  
-- **Several minutes per X minutes**
-
-> This is useful when you want content to appear only at intervals, such as 10 minutes every hour.
-
----
-
-### 4. Description: Review the recurrence summary
-
-The **Description** section dynamically updates as you adjust the settings. It provides a **readable summary** of the recurrence pattern for easy verification.
-
-Example output:  
-*“Occurs every Monday and Wednesday, from 08:00 to 18:00, starting on March 1st, ending after 10 occurrences.”*
+Select **OK** to apply the recurrence.

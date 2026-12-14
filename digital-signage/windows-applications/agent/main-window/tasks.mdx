@@ -1,51 +1,38 @@
 ---
 title: "Tasks"
-description: "Learn how PADS4 Agent turns each function into a server or viewer task, and use the tasks window to track status, duration, and results of your tasks."
+description: "Learn how PADS4 Agent runs each function as a server or Viewer task, and use the tasks window to check the status, duration, and result of your tasks."
 ---
 
-Each function you call in PADS4 Agent (e.g. retrieving a screenshot of a Viewer) is automatically translated by the system into a task.
+PADS4 Agent runs each function that you use as a task. For example, when you get a screenshot of a Viewer, PADS4 Agent creates a task for it.
 
-When it's a server task that needs to be processed by your connected PADS4 Server, then the task is automatically forwarded to the right PADS4 Server. Here it is locally processed and when the task is ready, the results will be returned to the PADS4 Agent application.
+## How tasks run
 
-Viewer tasks are also automatically forwarded to the right PADS4 Server, where the PADS4 Server in its turn forwards the task to the right PADS4 Viewer. When the task is processed, the result is sent back to the PADS4 Server which returns it to the PADS4 Agent application.
+- **Server tasks** go to the PADS4 Server that you are connected to. The server runs the task and sends the result back to PADS4 Agent.
+- **Viewer tasks** also go to the PADS4 Server. The server sends the task to the Viewer. The Viewer runs the task and sends the result back through the server to PADS4 Agent.
 
-Beside executing a task instantly, you can also schedule a task to be executed at a later time.
-
-<Tip>
-  The automatic task forwarding system ensures that your task will be executed at the right place and on the right time, even when the system is temporarily offline.\
-  \
-  Tasks are processed asynchronously, enabling you to continue with other features of the application while your task is being processed.
-</Tip>
-
-#### **Tasks window**
-
-The tasks window gives you a complete overview of all running or finished tasks, including their status, duration and results.
-
-![EN Agent Tasks Pn](/images/digital-signage/windows-applications/agent/main-window/EN-Agent-Tasks.png)
-
-**Task**\
-System defined description of your task.
-
-**Destination**\
-Destination where your task is executed. This can be the server of your system or a viewer. One exception is the Wake-on-LAN task, for which the Viewer is listed while the task is executed on the server.
-
-**Start Time**\
-Timestamp of the moment that your task was started.
-
-**Duration**\
-The hours, minutes, and seconds that it took to execute your task. When it took less than a second to execute your task a value of 1 second is displayed.
-
-**Status**\
-Indicates if your task is running or finished. When it's finished it shows whether the execution was successful or failed.
-
-**Message**\
-Shows information about the result of the task.\
-If the message is 'See details' then you can click the **Details** button in the tasks window to check the detailed results of the task. The way the detailed results are shown depends on the kind of task.
-
-To clear the displayed information in the tasks window, click the **Clear Log** button in the tasks window. Clearing the log will in no way affect the execution of your tasks.
-
- 
+You can run a task immediately, or schedule it to run later. See [Scheduled tasks](/digital-signage/windows-applications/agent/remote-management-and-monitoring/scheduled-tasks).
 
 <Tip>
-  Some tasks are not listed in the tasks window (like retrieving the viewer connection information on a PADS4 Server), because this information is instantly available and not retrieved by executing a task.
+  PADS4 forwards each task to the right place, also when part of the system is offline for a short time. Tasks run in the background, so you can continue to work in PADS4 Agent while a task runs.
 </Tip>
+
+## Tasks window
+
+The tasks window shows all running and finished tasks, with their status, duration, and result.
+
+![Tasks window of PADS4 Agent with a list of tasks](/images/digital-signage/windows-applications/agent/main-window/EN-Agent-Tasks.png)
+
+| Column | Description |
+| :-- | :-- |
+| **Task** | A description of the task. PADS4 creates this description. |
+| **Destination** | Where the task runs: the PADS4 Server or a Viewer. Exception: for a Wake-on-LAN task, the column shows the Viewer, but the task runs on the server. |
+| **Start Time** | When the task started. |
+| **Duration** | How long the task took, in hours, minutes, and seconds. A task that took less than 1 second shows 1 second. |
+| **Status** | Whether the task is running or finished. For a finished task, it shows whether the task succeeded or failed. |
+| **Message** | Information about the result of the task. If the message is **See details**, select **Details** in the tasks window to see the full result. How the result looks depends on the kind of task. |
+
+To empty the tasks window, select **Clear Log**. This does not affect tasks that are running.
+
+<Note>
+  Some functions don't show in the tasks window, for example getting the Viewer connections of a PADS4 Server. This information is available immediately, so PADS4 Agent doesn't need a task to get it.
+</Note>
