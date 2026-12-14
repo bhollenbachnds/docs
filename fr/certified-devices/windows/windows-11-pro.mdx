@@ -1,0 +1,56 @@
+---
+title: "Installer Windows 11 Pro et Enterprise avec un compte local"
+description: "Installez Windows 11 Pro sur un PADS4 Viewer avec un compte local au lieu d'un compte Microsoft, grâce à l'option Joindre un domaine à la place."
+---
+
+Par défaut, Windows 11 vous incite à vous connecter avec un compte Microsoft lors de la configuration. Ce n'est pas toujours ce que vous souhaitez. Sur un PADS4 Viewer, un compte local est souvent plus pratique.
+
+Ce guide vous accompagne dans l'installation de Windows 11 Pro et sa configuration avec un compte local au lieu d'un compte Microsoft. À la fin, vous disposez d'une installation propre de Windows 11 Pro dans le groupe de travail par défaut, prête à l'emploi ou à être jointe à un domaine plus tard.
+
+**Avant de commencer, assurez-vous de disposer de :**
+
+- Une clé USB amorçable Windows 11 Pro
+- Un appareil qui répond à la configuration requise de Windows 11, y compris TPM 2.0 et le démarrage sécurisé, ainsi qu'à la configuration requise de PADS4
+- Un nom d'utilisateur et un mot de passe pour le compte local
+
+Une fois que tout est prêt, suivez les étapes ci-dessous pour installer Windows 11 Pro et créer votre compte local.
+
+## Guide pas à pas {#step-by-step-guide}
+
+1. Démarrez le PC à partir de la clé USB Windows 11 Pro et effectuez l'installation normalement.
+2. Sur l'écran **« Comment voulez-vous configurer cet appareil ? »**, sélectionnez **Configurer pour un usage professionnel ou scolaire**, puis cliquez sur **Suivant**.
+   ![Configuration professionnelle](/images/certified_devices/windows/sign-up-work.png "Configuration professionnelle")
+3. Lorsque vous êtes invité à vous connecter avec un compte Microsoft, cliquez sur **Options de connexion**.
+   ![Domaine](/images/certified_devices/windows/domain.png "Domaine")
+4. Sélectionnez **Joindre un domaine à la place**.
+   ![Domaine 2](/images/certified_devices/windows/domain2.png "Domaine 2")
+5. Saisissez un nom d'utilisateur pour le compte **local** et cliquez sur **Suivant**. Saisissez ensuite un mot de passe et confirmez-le.
+   ![Nom local](/images/certified_devices/windows/local-name.png "Nom local")
+6. Sélectionnez trois questions de sécurité et répondez à chacune d'elles. Windows les utilise pour réinitialiser le mot de passe si vous l'oubliez.
+   ![Questions de sécurité](/images/certified_devices/windows/security-questions.png "Questions de sécurité")
+7. Vérifiez les paramètres de confidentialité (localisation, données de diagnostic, etc.). Définissez chacun d'eux selon vos besoins et cliquez sur **Accepter**.
+   ![Confidentialité](/images/certified_devices/windows/Privacy.png "Confidentialité")
+8. Windows termine la configuration et redémarre. Le PC démarre ensuite sous Windows 11 Pro 26H2.
+
+Windows 11 est prêt à l'emploi. Le PC est membre du groupe de travail par défaut **WORKGROUP** et n'est joint à aucun domaine.
+
+## Solution de repli par ligne de commande {#command-fallback}
+
+Si l'option **Joindre un domaine à la place** est absente ou si la configuration exige un compte en ligne :
+
+1. Sur l'écran du compte ou du réseau, appuyez sur **Maj + F10** (ou **Maj + Fn + F10**).
+2. Exécutez :
+
+   ```bash
+   start ms-cxh:localonly
+   ```
+
+3. Une fenêtre de création de compte local s'affiche. Créez le nom d'utilisateur et le mot de passe, puis continuez.
+
+Si cela ne fonctionne pas sur votre build 26H1, utilisez :
+
+```bash
+oobe\bypassnro
+```
+
+Le PC redémarre. Sélectionnez ensuite **Je n'ai pas Internet** puis **Continuer avec une configuration limitée**.

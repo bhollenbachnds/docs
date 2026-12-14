@@ -1,50 +1,88 @@
 ---
 title: "Prérequis d'installation de PADS4"
-description: "Composants ajoutés par l'installateur PADS4 Foundation, prérequis téléchargés pendant l'installation et logiciels optionnels comme IIS et SQL Server."
+description: "Découvrez quels composants le programme d'installation de PADS4 Foundation ajoute à votre serveur, et de quels composants facultatifs vos modules ont besoin."
 ---
 
-Pendant le processus d'installation, PADS4 installera les prérequis suivants :
+Le programme d'installation de PADS4 Foundation installe ou met à jour les composants dont PADS4 a besoin. Vous n'avez pas besoin de les installer vous-même.
 
-### Inclus dans l'installateur PADS4
+<Warning>
+  N'installez pas ces composants sur un serveur ou un poste de travail avant d'exécuter le programme d'installation, même pour une liste d'autorisation ou d'autres exigences de projet. Des composants installés à l'avance peuvent perturber PADS4 Foundation.
+</Warning>
 
-*L'installateur PADS4 Foundation installe ou met à jour tous les prérequis. N'installez pas ces composants au préalable sur un serveur ou un poste de travail, que ce soit pour la liste blanche ou pour d'autres besoins liés au projet. Cela peut perturber le fonctionnement du produit PADS4 Foundation.*
+## Composants ajoutés par le programme d'installation {#components-that-the-installer-adds}
 
-| Package                                                                  | Description                                                                                                                                                                                                    |
-| ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| NDS Package Manager                                                      | Outil d'installation NDS, qui est utilisé pour installer, mettre à jour ou supprimer l'installation PADS4. Lorsque cet outil est désinstallé séparément, vous ne pourrez pas désinstaller PADS4.               |
-| Microsoft Visual C++ 2015-2022 Redistributable (x64 & x86) - 14.32.31332 | Les packages redistribuables Visual C++ installent des composants d'exécution des bibliothèques Visual C++. Ces composants sont nécessaires pour exécuter les applications C++ développées par l'équipe PADS4. |
-| Microsoft .NET Runtime 6 (déprécié depuis 2025.1)                        | .NET Framework, utilisé par le middleware PADS4                                                                                                                                                                |
-| Microsoft ASP.NET 6 (déprécié depuis 2025.1)                             | .NET Framework, utilisé par le middleware PADS4                                                                                                                                                                |
-| Microsoft .NET Runtime 8                                                 | .NET Framework, utilisé par le middleware PADS4                                                                                                                                                                |
-| Microsoft ASP.NET 8                                                      | .NET Framework, utilisé par le middleware PADS4                                                                                                                                                                |
-| Erlang 24.0 (déprécié depuis 2022.3)                                     | Une bibliothèque pour gérer la concurrence et la tolérance aux pannes afin de fournir un système robuste                                                                                                       |
-| RabbitMQ Server 3.9.1 (déprécié depuis 2022.3)                           | Mécanisme de messagerie utilisé par PADS4                                                                                                                                                                      |
-| NDS Message Broker                                                       | Nouveau dans PADS4 2022.3. Optionnel pour remplacer RabbitMQ.                                                                                                                                                  |
-| NGinx Reverse Proxy                                                      | Équilibreur de charge haute performance utilisé par PADS4                                                                                                                                                      |
-| PADS4 Reverse Proxy                                                      | Nouveau dans PADS4 2025.1. Équilibreur de charge proxy inverse basé sur YARP, qui offre de meilleures performances que NGinx. Optionnel pour remplacer NGinx.                                                  |
-| Dokan 1.5.1.1000 bundle                                                  | Bibliothèque de disque virtuel utilisée par PADS4 pour créer une connexion à la nouvelle Content Library introduite avec la version 2021.3                                                                     |
-| Microsoft Edge WebView2 Runtime                                          | Moteur d'élément Web                                                                                                                                                                                           |
+| Paquet | Description |
+| --- | --- |
+| PADS4 Reverse Proxy | Proxy inverse et répartiteur de charge, basé sur YARP. |
+| PADS4 Message Broker | Système de messagerie par défaut. Il gère la communication interne entre les microservices PADS4. |
+| PADS4 Package Manager | Outil qui installe, met à jour et supprime PADS4. Si vous le désinstallez séparément, vous ne pouvez plus supprimer PADS4. |
+| Microsoft ASP.NET 10 | Framework .NET pour le middleware PADS4. |
+| Microsoft .NET Runtime 10 | Runtime .NET pour le middleware PADS4. |
+| Microsoft Edge WebView2 Runtime | Moteur qui affiche les éléments web. |
+| Microsoft Visual C++ 2015-2022 Redistributable (x64 et x86), 14.32.31332 | Composants d'exécution pour les applications C++. |
+| Dokan 1.5.1.1000 bundle | Bibliothèque de lecteur virtuel pour la Content Library. |
+| NGINX Reverse Proxy (facultatif) | Répartiteur de charge que vous pouvez utiliser à la place du PADS4 Reverse Proxy. |
 
-### Prérequis nécessitant une connexion Internet pour le téléchargement pendant le processus d'installation
+## Composants téléchargés par le programme d'installation {#components-that-the-installer-downloads}
 
-| Package                        | Description                                                                                                                                                                                  |
-| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Microsoft .NET Framework 4.7.2 | Le composant Framework est très probablement disponible sur tous les systèmes. Si ce composant manque sur un ancien système, PADS4 essaiera de le télécharger depuis Internet.                 |
-| Microsoft .NET Framework 4.6.2 | Le composant Framework est très probablement disponible sur tous les systèmes. Si ce composant manque sur un ancien système, PADS4 essaiera de le télécharger depuis Internet.                 |
-| Powershell 3.0                 | Powershell 3.0 qui est disponible sur tous les systèmes d'exploitation Windows sauf Windows 7 pour lequel PADS4 essaiera de le télécharger depuis Internet.                                  |
+Si ces composants sont absents, le programme d'installation peut les télécharger et les installer.
 
-### Optionnel
+<table>
+  <colgroup>
+    <col width="260" />
+    <col width="383" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Paquet</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Microsoft .NET Framework 4.7.2</td>
+      <td>Framework commun.</td>
+    </tr>
+    <tr>
+      <td>Microsoft .NET Framework 4.6.2</td>
+      <td>Framework commun.</td>
+    </tr>
+  </tbody>
+</table>
 
-Certains modules nécessitent des logiciels supplémentaires mentionnés ci-dessous.
+## Composants facultatifs {#optional-components}
 
-*Selon les paramètres de configuration, SQL Server pourrait être requis.*
+Vous avez besoin de ces composants uniquement pour certains modules ou certaines configurations.
 
-| Package              | Description                                                                                                                                                                                   |
-| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| \*IIS                | Digital Signage CMS, Workspace, Wayfinding et Videowall nécessitent IIS.                                                                                                                      |
-| \*\*SQL Server       | La base de données par défaut utilisée après l'installation est SQLite. Cela ne nécessite pas l'installation de logiciels supplémentaires.                                                    |
-| Microsoft Powerpoint | Pour afficher des présentations Powerpoint sur les Viewers HTML5, installez Microsoft Powerpoint sur le serveur PADS4. PADS4 utilise Powerpoint pour la conversion.                           |
+<table>
+  <colgroup>
+    <col width="185" />
+    <col width="455" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Composant</th>
+      <th>Quand en avez-vous besoin</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Microsoft IIS</td>
+      <td>Pour PADS4 Digital Signage CMS 1.0 et PADS4 Workspace.</td>
+    </tr>
+    <tr>
+      <td>Microsoft SQL Server</td>
+      <td>Pour PADS4 Workspace, PADS4 CMS 1.0 et PADS4 FIDS, si vous souhaitez l'utiliser. <br /><br />PADS4 Workspace et PADS4 CMS utilisent SQLite par défaut, qui ne nécessite aucune installation. <br />Pour PADS4 FIDS, SQL Server est obligatoire.</td>
+    </tr>
+    <tr>
+      <td>Microsoft PowerPoint</td>
+      <td>Sur PADS4 Server, pour convertir les fichiers PowerPoint au format du HTML5 Viewer.</td>
+    </tr>
+  </tbody>
+</table>
 
-\* *Par défaut, IIS est disponible sur les serveurs Windows.*
+## Étapes suivantes {#next-steps}
 
-\*\* *Si vous choisissez SQL Server comme base de données pour PADS4 CMS, vous devez installer SQL Server sur le serveur.*
+- [Configuration système requise](/fr/exigences-systeme)
+- [Exigences réseau et pare-feu](/fr/exigences-reseau)
+- [Installer PADS4 Server](/fr/install-pads4/install-pads4-server/installer-le-serveur-principal-PADS4)

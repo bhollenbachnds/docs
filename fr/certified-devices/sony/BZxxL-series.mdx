@@ -1,0 +1,167 @@
+---
+title: "Sony xxBZxxL"
+description: "Installez et configurez le PADS4 Viewer sur les écrans professionnels Sony BZxx Series sous Android."
+---
+
+Ce guide vous accompagne dans l'installation et la configuration du **PADS4 Viewer** sur les écrans professionnels **Sony BZxx Series**.
+
+## Avant de commencer {#before-you-start}
+
+### Modèles Sony BZxx pris en charge {#supported-sony-bzxx-models}
+
+- BZ53L
+- BZ50L
+- BZ40L
+- BZ35L
+- BZ30L
+- BZ30J
+
+<Warning>
+  Installez et configurez votre **PADS4 Server** avant de configurer l'écran.
+</Warning>
+
+### Configuration minimale requise {#minimum-requirements}
+
+- **PADS4 Server :** 2024.2.6 ou version ultérieure
+- **Firmware :** 6.7612 ou version ultérieure
+
+Vérifiez que le firmware de l'appareil atteint la version minimale avant d'installer PADS4.
+
+## Configuration initiale : vérifier le firmware {#first-time-setup-check-firmware}
+
+Avant d'installer PADS4, vérifiez la version du firmware de l'écran :
+
+1. Accédez à **Settings > About > Android TV OS build**.
+2. Vérifiez le numéro de version affiché avant « release keys ».
+3. Si l'écran est en ligne, recherchez les mises à jour du firmware sous **About**.
+4. Si l'écran est hors ligne, téléchargez le dernier firmware depuis la page des firmwares de Sony.
+
+## Installer PADS4Sony depuis une clé USB {#install-pads4sony-from-a-usb-stick}
+
+Installez le lanceur PADS4Sony depuis une clé USB.
+
+1. Téléchargez le **fichier .pkg PADS4Sony** depuis la [page des versions PADS4 sur GitHub](https://github.com/PADS4/PADS4-Viewer-Sony/releases/latest).
+2. Copiez le fichier `.pkg` sur une **clé USB** et insérez-la dans l'écran Sony.
+3. Effectuez une **réinitialisation d'usine** de l'écran (à ignorer sur un écran neuf) :
+   - Accédez à **Settings > System > About > Reset > Factory data reset**.
+   - Sélectionnez **Erase everything**.
+4. L'écran lance la réinitialisation d'usine dans les 15 secondes et redémarre.
+5. Lorsque l'écran de configuration initiale s'affiche (sélection de la langue), **ne commencez pas** la configuration.
+6. L'écran détecte le fichier `.pkg` sur la clé USB et affiche l'écran d'installation du paquet.
+7. Sélectionnez **Install** et suivez les instructions à l'écran.
+8. Après l'installation, le téléviseur ouvre un **écran d'activation**.
+9. Faites défiler vers le bas et sélectionnez **Activate this device admin app**.
+10. Lorsque le message **« Install is complete »** s'affiche, retirez la clé USB et sélectionnez **OK**.
+11. L'écran revient à l'écran de configuration initiale. Terminez la configuration, mais **ignorez la connexion au compte Google**.
+
+<Tip>
+  Acceptez toutes les demandes d'autorisation présentées pendant ou juste après l'installation.
+</Tip>
+
+## Se connecter au PADS4 Server {#connect-to-the-pads4-server}
+
+Configurez l'URL du PADS4 Server pour établir une connexion.
+
+**Format de l'URL**
+
+```text
+<protocol>://<host>:<port>/<hostpath>/
+```
+
+- **protocol** : `http` ou `https` (selon votre certificat SSL).
+- **host** : nom DNS ou adresse IP du PADS4 Server.
+- **port** : facultatif. Indiquez-le uniquement si le PADS4 Server n'utilise pas les ports HTTP/HTTPS par défaut.
+- **hostpath** : `PADS4` par défaut.
+
+**Exemple**
+
+```text
+http://localhost/pads4
+```
+
+### Connecter l'écran {#connect-the-display}
+
+1. Saisissez l'**emplacement du PADS4 Server**.
+2. Si vous le souhaitez, saisissez un **nom de Viewer**, ou laissez le PADS4 Server en générer un.
+3. Sélectionnez **Start**.
+4. Attendez la fin du téléchargement du Viewer. Le Viewer démarre ensuite.
+5. Lorsque vous y êtes invité, accordez l'autorisation de stocker durablement le contenu sur l'appareil.
+
+<Check>
+  Le PADS4 Viewer démarre et se connecte au PADS4 Server.
+</Check>
+
+## Ajuster les paramètres du PADS4 Viewer {#adjust-pads4-viewer-settings}
+
+Vous pouvez ajuster les paramètres du Viewer directement sur l'écran :
+
+1. Connectez une **souris** à l'appareil.
+2. **Faites un clic droit** pour ouvrir le menu des paramètres du Viewer.
+3. Ajustez l'orientation de l'écran, les paramètres d'affichage et d'autres options.
+
+Pour revenir à la configuration de PADS4Sony, sélectionnez **Launcher settings**.
+
+## Mettre à jour l'application PADS4Sony {#update-the-pads4sony-app}
+
+L'application PADS4Sony se met à jour automatiquement lorsque le PADS4 Server est mis à jour.
+
+Pour la mettre à jour manuellement :
+
+1. Vérifiez la version du PADS4 Server.
+2. Si une version plus récente est disponible, redémarrez l'écran Sony.
+3. L'application PADS4Sony se met à jour automatiquement au redémarrage.
+
+## Accéder au menu Android pendant l'exécution de PADS4 {#access-the-android-menu-while-pads4-is-running}
+
+**Paramètres rapides**
+
+1. Appuyez sur le bouton **Options** de la télécommande.
+2. Ajustez les paramètres rapides selon vos besoins.
+
+**Menu complet des paramètres**
+
+1. Appuyez sur le bouton **Home** de la télécommande.
+2. L'application PADS4 se ferme.
+3. Pour redémarrer PADS4, accédez à **Settings > System > Restart**. PADS4 se lance automatiquement au démarrage.
+
+## Fonctionnalités prises en charge et limitations {#supported-features-and-limitations}
+
+### Général {#general}
+
+| Prise en charge | Fonctionnalité |
+| :-: | :-- |
+| ✅ | Mises à jour logicielles automatiques lors de la mise à jour du PADS4 Server |
+| ✅ | Mode hors ligne : diffuse le contenu planifié pendant 7 jours |
+
+### Appareil {#device}
+
+| Prise en charge | Fonctionnalité |
+| :-: | :-- |
+| ✅ | Mode portrait (menu de l'appareil non pris en charge en mode portrait) |
+| ❌ | Bloquer la télécommande |
+| ✅ | Cluster Viewer |
+| ✅ | Éteindre l'écran : rétroéclairage éteint lorsqu'aucune présentation n'est planifiée |
+
+### Vidéo et contenu {#video-and-content}
+
+| Prise en charge | Fonctionnalité |
+| :-: | :-- |
+| ✅ | 2 vidéos par page avec lecture continue (1920x1080) |
+| ❌ | Rotation, superposition, inclinaison, retournement de la vidéo |
+| ✅ | Streaming HTTP |
+| ✅ | Mode 4K (3840x2160) |
+
+### Gestion de l'appareil {#device-management}
+
+| Prise en charge | Fonctionnalité |
+| :-: | :-- |
+| ✅ | Gestion à distance via PADS4 CTRL Center |
+| ✅ | Redémarrer l'appareil, redémarrer le Viewer |
+| ✅ | Récupérer des captures d'écran (hors vidéo) et les journaux |
+| ❌ | Blocage de la télécommande et arrêt |
+
+## Étapes suivantes {#next-steps}
+
+- Vérifiez l'état du Viewer sur le PADS4 Server.
+- Ajustez les paramètres depuis le menu du Viewer sur l'écran.
+- Gérez l'appareil à distance depuis [PADS4 CTRL Center](/fr/ctrl-centre/introduction).

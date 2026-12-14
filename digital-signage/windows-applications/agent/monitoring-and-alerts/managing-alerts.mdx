@@ -1,0 +1,90 @@
+---
+title: "Manage alerts"
+description: "Add, duplicate, change, disable, and delete alert definitions on your PADS4 Server, and change the status of an alert that PADS4 raised."
+---
+
+With PADS4 Agent, you add, change, and delete alert definitions remotely. You can create an alert definition from scratch, or duplicate an existing one and change it. You can turn off an alert definition for some time by disabling it.
+
+<Warning>
+  You can only manage alert definitions on a PADS4 Server. This includes the alert definitions for Viewers. The functions to manage alerts are not available in the [monitoring & alerts window](/digital-signage/windows-applications/agent/monitoring-and-alerts/monitoring-and-alerts-window) of a Viewer.
+</Warning>
+
+PADS4 Agent sends an alert definition for the PADS4 Server to that server, which stores it locally. For a Viewer, PADS4 Agent sends the definition to the PADS4 Server. The PADS4 Server then forwards it to the Viewer, which stores it locally. Because of this, PADS4 keeps monitoring your items when the system is offline for some time.
+
+## Add an alert
+
+1. In the monitoring & alerts window, on the **Home** tab, select **Add.**
+2. Select the item to monitor, and select **Next**.<br /> <img src="/images/digital-signage/agent/monitoring-and-alerts/EN-Agent-Alertwizard-Alerttype.png" alt="Alert type page of the alert wizard" />
+
+   | Item | What PADS4 monitors |
+   | :-- | :-- |
+   | **Network connections** | The PADS4 Server monitors its connected Sub Servers and Viewers. If one of them loses its network connection, PADS4 raises an alert. See [Network connections alert](/digital-signage/windows-applications/agent/monitoring-and-alerts/network-connections-alert). |
+   | **Viewers** | PADS4 monitors aspects of a Viewer, for example the free disk space and the memory use. If there is a problem, PADS4 raises an alert. See [Viewers alert](/digital-signage/windows-applications/agent/monitoring-and-alerts/viewers-alert). |
+   | **Licenses** | PADS4 monitors the availability of PADS4 licenses. If the system runs out of licenses, PADS4 raises an alert. |
+   | **HTTPS certificate** | PADS4 raises an alert when the HTTPS certificate expires. |
+3. Follow the pages of the wizard for the item that you selected.
+4. On the users page, select who gets a notification when PADS4 raises an alert.<br /> 
+
+   | Option | Description |
+   | :-- | :-- |
+   | **Users to notify** | Select one or more users. You can select all users that you defined in PADS4 System Management. |
+   | **All Agent users** | Notify all users that have a valid PADS4 Agent license. PADS4 follows changes to the license assignment in PADS4 System Management automatically. |
+   | **Send an e-mail** | Send an email to the selected users. Each selected user needs a valid email address. |
+   | **Plan an alarm sound** | Play a sound on your computer if PADS4 Agent is running when PADS4 raises the alert. You set the sound in the [alerts options](/digital-signage/windows-applications/agent/tools/options/alerts-options). |
+   | **Show notification in taskbar** | Show a pop-up message in the Windows notification area on your computer if PADS4 Agent is running when PADS4 raises the alert. |
+5. On the servers page, select the servers to notify. 
+
+   | Option | Description |
+   | :-- | :-- |
+   | **Servers to notify** | Select the PADS4 Servers to notify. This option is only available if your system has more than one PADS4 Server. |
+   | **Create a Windows Event Log message** | Write an entry in the Windows application log when PADS4 raises the alert. |
+6. Set the other options, and select **Next**.<br /> 
+
+   | Option | Description |
+   | :-- | :-- |
+   | **Alert name** | A name that identifies the alert definition. |
+   | **Repeated Alert** | How often PADS4 notifies you about the same problem while the problem is not resolved. |
+7. Select **Finish**.
+
+PADS4 creates the alert definition and sends it to the PADS4 Server or the Viewer, which stores it locally.
+
+## Duplicate an alert
+
+1. In the monitoring & alerts window, select the alert definition.
+2. On the **Home** tab, select **Duplicate**.
+
+PADS4 creates an exact copy of the alert definition and sends it to the PADS4 Server or the Viewer.
+
+<Warning>
+  Always edit the duplicate. If you don't, two identical alert definitions raise the same alerts, which makes no sense.
+</Warning>
+
+## Edit an alert
+
+1. In the monitoring & alerts window, select the alert definition.
+2. On the **Home** tab, select **Edit**.
+3. Follow the steps of the alert wizard, as in [Add an alert](#add-an-alert).
+
+PADS4 sends the changed alert definition to the PADS4 Server or the Viewer.
+
+## Disable or enable an alert
+
+1. In the monitoring & alerts window, select the alert definition. To disable an alert, the **Enabled** column must show **Yes**.
+2. On the **Home** tab, select **Disable**.
+
+PADS4 stops monitoring the item. To start monitoring again, select the alert definition, and select **Enable** on the **Home** tab.
+
+## Delete an alert
+
+1. In the monitoring & alerts window, select the alert definition.
+2. On the **Home** tab, select **Delete**.
+3. Select **Yes** to confirm.
+
+PADS4 removes the alert definition and all alerts that it raised from the PADS4 Server or the Viewer.
+
+## Change the status of an alert
+
+1. In the bottom part of the monitoring & alerts window, select the alert that PADS4 raised.
+2. On the **Home** tab, select **Pending** or **Resolved**.
+
+If you set the status to **Resolved**, PADS4 does not raise new alerts for the same problem.
