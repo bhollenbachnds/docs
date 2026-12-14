@@ -1,108 +1,219 @@
-Dans notre dernière version, 2025.1, nous introduisons notre nouveau système de gestion des utilisateurs.
+---
+title: "Utilisateurs et rôles"
+description: "Gérez les utilisateurs et les rôles PADS4 dans le portail web, attribuez des rôles par défaut ou personnalisés, et contrôlez l'accès au contenu, aux Viewers, aux modèles CMS 2.0 et aux licences."
+---
 
-Ce changement fondamental déplace les paramètres de gestion des utilisateurs de l'application System Management vers le portail Web PADS4.
+PADS4 version 2025.1 introduit un nouveau système de gestion des utilisateurs.
 
-Avec ce changement, nous avons également introduit des Rôles pour affiner davantage la partie gestion des utilisateurs de PADS4.
+Ce changement fondamental déplace les paramètres de gestion des utilisateurs de l'application System Management vers le portail web PADS4.
 
-Les rôles vous permettront d'attribuer rapidement un certain ensemble de licences et d'autorisations à un utilisateur.
+Cette version introduit aussi des rôles pour affiner la gestion des utilisateurs dans PADS4.
+
+Les rôles vous permettent d'attribuer rapidement un ensemble de licences et d'autorisations à un utilisateur.
 
 <Warning>
-  Le nouveau système de gestion des utilisateurs n'est pas encore compatible avec Legacy CMS et Workspace
+  Dans PADS4 version 2025.1, le nouveau système de gestion des utilisateurs n'est pas compatible avec Legacy CMS et Workspace. Leur prise en charge a été ajoutée dans PADS4 version 2025.2.
 </Warning>
 
-## Comment utiliser les rôles dans PADS4
+## Utiliser les rôles dans PADS4 {#how-to-use-roles-in-pads4}
 
 <Info>
-  Les licences System Management et License Management sont nécessaires pour administrer vos utilisateurs et rôles
+  Les licences System Management et License Management sont nécessaires pour administrer vos utilisateurs et vos rôles.
 </Info>
 
-* Vous pouvez y accéder en vous connectant à votre portail Web PADS4 avec votre compte Administrateur. Allez dans le Tableau de bord, et en bas à gauche, accédez à **Users**.
+- Pour accéder à la gestion des utilisateurs, connectez-vous à votre portail web PADS4 avec votre compte administrateur. Accédez au Dashboard, puis, en bas à gauche, à **Users**.
 
-![Users Pn](/images/ctrl-centre/administration/user-management/Users.png)
+<img
+  src="/images/ctrl-centre/administration/user-management/Users.png"
+  alt="Utilisateurs"
+  style={{ width:"50%" }}
+/>
 
-* Sur le côté gauche, vous pouvez basculer entre les Utilisateurs et les Rôles
+- Sur le côté gauche, vous pouvez basculer entre Users et Roles.
 
-![Users Overview Pn](/images/ctrl-centre/administration/user-management/Users-overview.png)
+<img
+  src="/images/ctrl-centre/administration/user-management/Users-overview.png"
+  alt="Vue d'ensemble des utilisateurs"
+  style={{ width:"51%" }}
+/>
 
-* Dans l'aperçu des utilisateurs, vous verrez les utilisateurs et leurs informations correspondantes comme :
-  * Name
-  * Username
-  * Roles
-  * License
+- La vue d'ensemble des utilisateurs affiche les utilisateurs et leurs informations :
+  - Nom
+  - Nom d'utilisateur
+  - Rôles
+  - Licence
 
-![Single User Summary Pn](/images/ctrl-centre/administration/user-management/single-user-summary.png)
+![Récapitulatif d'un utilisateur](/images/ctrl-centre/administration/user-management/single-user-summary.png)
 
-* Dans la section Rôles, vous obtiendrez l'aperçu suivant des rôles disponibles, y compris les rôles par défaut, qui sont expliqués ci-dessous.
+- La section Roles affiche une vue d'ensemble des rôles disponibles, y compris les rôles par défaut décrits ci-dessous.
 
-![Role Overview Pn](/images/ctrl-centre/administration/user-management/role-overview.png)
+![Rôles par défaut](/images/ctrl-centre/administration/user-management/default-roles.png)
 
-## Rôles par défaut
+### Rechercher des utilisateurs {#search-for-users}
 
-Il y a 5 rôles par défaut :
+Utilisez la fonction de recherche pour trouver rapidement des utilisateurs précis dans le système. Elle porte sur les champs clés : Name, Username, Roles et License. Elle est idéale pour les administrateurs qui gèrent PADS4.
 
-### CMS Advanced users group
+**Comment rechercher**
 
-| Application  | Access            | Inheritance         |
+1. Saisissez des mots-clés dans la zone de recherche (par exemple « john.doe », « admin role » ou « Cms users group »).
+2. Les résultats se filtrent au fur et à mesure de la saisie. Inutile d'appuyer sur Entrée.
+
+**Exporter les résultats**
+
+Cliquez sur le bouton **Export** pour télécharger les résultats au format Excel. Vous pouvez ainsi les analyser en masse ou en faire des rapports. Les données exportées comprennent toutes les colonnes visibles, pour une importation facile ailleurs.
+
+## Rôles par défaut {#default-roles}
+
+<Note>
+  PADS4 version 2025.1 comporte cinq rôles par défaut. PADS4 version 2025.2 ajoute cinq autres rôles, présentés plus loin dans cet article.
+</Note>
+
+### CMS Advanced users group {#cms-advanced-users-group}
+
+| Application | Accès | Héritage |
 | ------------ | ----------------- | ------------------- |
-| Web Designer | Read/Write/Delete |                     |
-| CMS          | Read              |                     |
-| Content      | Read/Write/Delete | Content users group |
+| Web Designer | Lecture/Écriture/Suppression | |
+| CMS | Lecture | |
+| Content | Lecture/Écriture/Suppression | Content users group |
 
-### CMS Manager group
+### CMS Manager group {#cms-manager-group}
 
-| Application | Access            | Inheritance         |
+| Application | Accès | Héritage |
 | ----------- | ----------------- | ------------------- |
-| CMS         | Read/Write/Delete |                     |
-| Users       | Read/Write/Delete |                     |
-| Content     | Read/Write/Delete | Content users group |
+| CMS | Lecture/Écriture/Suppression | |
+| Users | Lecture/Écriture/Suppression | |
+| Content | Lecture/Écriture/Suppression | Content users group |
 
-### CMS User group
+### CMS User group {#cms-user-group}
 
-| Application | Access            | Inheritance         |
+| Application | Accès | Héritage |
 | ----------- | ----------------- | ------------------- |
-| CMS         | Read              |                     |
-| Content     | Read/Write/Delete | Content users group |
+| CMS | Lecture | |
+| Content | Lecture/Écriture/Suppression | Content users group |
 
-### Content Managers group
+### Content Managers group {#content-managers-group}
 
-| Application | Access                   | Inheritance |
+| Application | Accès | Héritage |
 | ----------- | ------------------------ | ----------- |
-| Content     | Read/Write/Delete/Modify |             |
+| Content | Lecture/Écriture/Suppression/Modification | |
 
-### Content User group
+### Content User group {#content-user-group}
 
-| Application | Access            | Inheritance |
+| Application | Accès | Héritage |
 | ----------- | ----------------- | ----------- |
-| Content     | Read/Write/Delete |             |
+| Content | Lecture/Écriture/Suppression | |
 
-## Personnalisation des rôles
+<Note>
+  Avec la sortie de PADS4 version 2025.2, les rôles par défaut suivants ont été ajoutés.
+</Note>
 
-* Vous pouvez modifier ces rôles selon votre configuration préférée, ou vous pouvez créer vos propres rôles où vous pouvez spécifier d'autres rôles dont il est membre, ou attribuer certaines licences.
+<Danger>
+  Pour être effectifs en dehors de CMS 2.0, les rôles Viewer nécessitent une licence Agent ou System Management (uniquement pour l'état en ligne/hors ligne et la suppression des Viewers). Les rôles ne définissent des autorisations qu'une fois l'accès accordé par la licence attribuée à l'utilisateur.
 
-![New Roles Pn](/images/ctrl-centre/administration/user-management/new-roles.png)
+  Vous pouvez adapter les rôles Viewer par défaut pour ajouter automatiquement cette licence aux utilisateurs auxquels ce rôle est attribué.
+</Danger>
 
-![Create Role Pn](/images/ctrl-centre/administration/user-management/create-role.png)
+### Viewer manager group {#viewer-manager-group}
 
-* Avec ces rôles ou les rôles que vous avez créés, vous pouvez ensuite préciser davantage l'accès que vous accordez aux utilisateurs ayant un certain rôle aux applications disponibles dans le portail Web PADS4.
+| Application | Accès | Héritage |
+| ---------------- | ---------- | ----------- |
+| Viewers | Lecture/Écriture | |
+| **Restrictions** | | |
+| Aucune restriction | | |
 
-### Content library
+### Viewer observer group {#viewer-observer-group}
 
-* Faites un clic droit sur le dossier pour lequel vous souhaitez modifier/examiner l'accès et appuyez sur **"Edit access"**
+| Application | Accès | Héritage |
+| ----------------------------------- | ------ | ----------- |
+| Viewers | Lecture | |
+| **Restrictions** | | |
+| Impossible de redémarrer les Viewers ou les appareils | | |
+| Impossible de modifier les autorisations d'accès | | |
+| Impossible de modifier les paramètres des Viewers | | |
 
-![Content Access Pn](/images/ctrl-centre/administration/user-management/content-access.png)
+### Viewer user group {#viewer-user-group}
 
-* Un aperçu des rôles et des utilisateurs avec leurs droits sur ce dossier particulier s'affichera et vous permettra d'ajouter ou de supprimer des rôles et des utilisateurs.
+| Application | Accès | Héritage |
+| ----------------------------------- | ---------- | ----------- |
+| Viewers | Lecture/Écriture | |
+| **Restrictions** | | |
+| Impossible de modifier les autorisations d'accès | | |
+| Impossible de modifier les paramètres des Viewers | | |
 
-![Content Access 2 Pn](/images/ctrl-centre/administration/user-management/content-access-2.png)
+### Workspace users group {#workspace-users-group}
 
-### Catégories du Web designer
+| Application | Accès | Héritage |
+| ----------- | ---------- | ----------- |
+| Workspace | Lecture/Écriture | |
 
-* Cliquez sur les 3 points à droite de votre catégorie et cliquez sur **"Edit access"**
+### CMS 1.0 administrators group {#cms-1-0-administrators-group}
 
-![Webdesigner Category Access Pn](/images/ctrl-centre/administration/user-management/Webdesigner-category-access.png)
+| Application | Accès | Héritage |
+| ----------- | ---------- | ----------- |
+| CMS 1.0 | Lecture/Écriture | |
 
-### Modèles du Web designer
+## Personnaliser les rôles {#customizing-roles}
 
-* Passez votre souris sur un modèle et cliquez sur les trois points, cliquez sur **"Edit access"**
+- Vous pouvez modifier ces rôles selon la configuration de votre choix, ou créer vos propres rôles. Dans vos propres rôles, vous pouvez indiquer d'autres rôles dont le rôle est membre, ou attribuer certaines licences.
 
-![Webdesigner Template Access Pn](/images/ctrl-centre/administration/user-management/Webdesigner-template-access.png)
+<img
+  src="/images/ctrl-centre/administration/user-management/new-roles.png"
+  alt="Nouveaux rôles"
+  style={{ width:"65%" }}
+/>
+
+<img
+  src="/images/ctrl-centre/administration/user-management/create-role.png"
+  alt="Création d'un rôle"
+  style={{ width:"78%" }}
+/>
+
+- Avec ces rôles ou les rôles que vous avez créés, vous pouvez ensuite préciser l'accès des utilisateurs d'un rôle donné aux applications disponibles dans le portail web PADS4.
+
+### Bibliothèque de contenu {#content-library}
+
+- Faites un clic droit sur le dossier dont vous souhaitez modifier ou consulter l'accès, puis cliquez sur **« Edit access »**.
+
+<img
+  src="/images/ctrl-centre/administration/user-management/content-access.png"
+  alt="Accès au contenu"
+  style={{ width:"71%" }}
+/>
+
+- Une vue d'ensemble des rôles et des utilisateurs, avec leurs droits sur ce dossier, s'affiche. Vous pouvez y ajouter ou retirer des rôles et des utilisateurs.
+
+![Accès au contenu 2](/images/ctrl-centre/administration/user-management/content-access-2.png)
+
+### Catégories Web Designer {#web-designer-categories}
+
+- Cliquez sur les trois points à droite de votre catégorie, puis sur **« Edit access »**.
+
+<img
+  src="/images/ctrl-centre/administration/user-management/Webdesigner-category-access.png"
+  alt="Accès à une catégorie Web Designer"
+  style={{ width:"57%" }}
+/>
+
+### Modèles Web Designer {#web-designer-templates}
+
+- Survolez un modèle, cliquez sur les trois points, puis sur **« Edit access »**.
+
+![Accès à un modèle Web Designer](/images/ctrl-centre/administration/user-management/Webdesigner-template-access.png)
+
+### Viewers et groupes de Viewers {#viewers-&-viewer-groups}
+
+- En vue arborescente, faites un clic droit sur le groupe de Viewers et cliquez sur **« Edit Access »**.
+
+<img
+  src="/images/ctrl-centre/administration/user-management/treeview-perm.png"
+  alt="Autorisations en vue arborescente"
+  style={{ width:"61%" }}
+/>
+
+- En vue détaillée, survolez le groupe de Viewers ou le Viewer, cliquez sur les trois points, puis sur **« Edit access »**.
+
+<img
+  src="/images/ctrl-centre/administration/user-management/detailviewer-perm.png"
+  alt="Autorisations en vue détaillée"
+  style={{ width:"65%" }}
+/>

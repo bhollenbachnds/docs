@@ -1,0 +1,37 @@
+---
+title: "Configuration de Canva"
+description: "Procédure que chaque utilisateur Canva doit suivre pour créer sa propre intégration de développeur, générer la clé secrète client et autoriser PADS4 à accéder à son compte Canva."
+---
+
+Chaque utilisateur Canva doit effectuer cette procédure individuellement. L'intégration est propre à chaque utilisateur et ne peut pas être partagée.
+
+1. Ouvrez un navigateur web et accédez à [https://canva.com/developers](https://canva.com/developers).
+2. Connectez-vous à votre compte Canva.
+3. Accédez à **Your apps**.
+4. Cliquez sur **Create an app**.
+5. Saisissez un **App name**.
+   <img
+     src="/images/digital-signage/designer/Canva-create-app.png"
+     alt="Création d'une application Canva"
+     title="Création d'une application Canva"
+     style={{ width:"56%" }}
+   />
+6. Sélectionnez une intégration publique (Public) ou privée (Private). Acceptez les Canva Developer Terms et cliquez sur **Create App**.
+7. Sélectionnez **Outside Canva** et cliquez sur **Go to setup**.
+   ![PADS4 Canva](/images/digital-signage/designer/PADS4Canva.png "PADS4 Canva")
+8. Cliquez sur **Start integration**.
+9. Sur la page de configuration, saisissez un nom pour l'intégration. Cliquez sur **Generate secret**.
+   ![Clé secrète Canva](/images/digital-signage/designer/canva-secret.png "Clé secrète Canva")
+   <Warning>
+     Copiez le **Client ID** et le **Client Secret**, et conservez-les en lieu sûr. Vous en aurez besoin pour la configuration de PADS4. Si vous perdez le Client Secret, vous devez en générer un nouveau.
+   </Warning>
+10. Accédez à la section **Scopes** et activez les étendues requises indiquées ci-dessous.<br />
+    <img
+      src="/images/digital-signage/designer/canva-scope.png"
+      alt="Étendues Canva"
+      title="Étendues Canva"
+      style={{ width:"72%" }}
+    />
+11. Accédez à la section **Authentication**. <br />Définissez **URL1** sur :<br />https://\<PADS4Server>/rdx/NDS.Services.Credentials/api/v1/credentials/canva/auth/callback/<br />Remplacez `<PADS4Server>` par le nom d'hôte ou l'adresse IP de votre serveur PADS4.
+    ![Redirection Canva](/images/digital-signage/designer/canva-redirectpng.png "Redirection Canva")
+12. La configuration de Canva est terminée. Configurez l'intégration dans PADS4 avec les identifiants enregistrés.
