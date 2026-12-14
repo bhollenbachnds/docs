@@ -1,0 +1,56 @@
+---
+title: "About Viewer Variables"
+description: "Learn what Viewer Variables are, how PADS4 System Management and PADS4 CTRL Center compare for managing them, and why CTRL Center is the preferred way."
+---
+
+A Viewer Variable is a named placeholder that has its own value on each Viewer. With Viewer Variables, one presentation can show different content on different Viewers. For example, one presentation for 50 meeting room signs, where each sign shows its own room name.
+
+<Tip>
+  Manage Viewer Variables in PADS4 CTRL Center. This is the preferred way. In CTRL Center you can also set the value for each Viewer and update many values at once with Microsoft Excel. See [Viewer Variables in PADS4 CTRL Center](/ctrl-centre/viewer-variables).
+</Tip>
+
+## How it works
+
+In a presentation, you write the name of the Viewer Variable between `#` characters, for example `#Store name#`. When the Viewer plays the presentation, PADS4 replaces the placeholder with the value of that Viewer.
+
+For example, the text `Welcome to the #Store name#.` shows as `Welcome to the New York Health shop.` on a Viewer where **Store name** has the value `New York Health shop`.
+
+Each Viewer Variable has a default value. A Viewer uses the default value until you give it its own value. New Viewers get the default values automatically.
+
+When you change the value of a Viewer Variable, every presentation that uses it changes too. You don't have to edit the presentations.
+
+For where you can use Viewer Variables, and when PADS4 replaces them, see [Viewer Variables](/digital-signage/windows-applications/designer/Working-with-presentations/Viewer-Variables) in the PADS4 Designer manual.
+
+## System Viewer Variables
+
+PADS4 has built-in Viewer Variables, such as `Viewername` and `Monitorname`. You can't use these names for your own Viewer Variables. For the full list, see [System Viewer Variables](/ctrl-centre/viewer-variables/System-Viewer-Variables).
+
+## The Viewer Variables window
+
+To open the **Viewer Variables** window, select **Viewer Variables** in the navigation pane. The window lists all Viewer Variables of your installation.
+
+| Column | Description |
+|---|---|
+| **Name** | The unique name of the Viewer Variable. |
+| **Default value** | The value that all Viewers use, unless a Viewer has its own value. |
+| **Description** | Information about the Viewer Variable for other users. |
+
+{/* SCREENSHOT: Viewer Variables window */}
+
+<Note>
+  The **Viewer Variables** window doesn't show the values of each Viewer. To see and change these values, use [PADS4 CTRL Center](/ctrl-centre/viewer-variables).
+</Note>
+
+## Manage Viewer Variables in System Management
+
+<CardGroup cols={3}>
+  <Card title="Add a Viewer Variable" icon="plus" href="/digital-signage/windows-applications/system-management/viewer-variables/add-a-viewer-variable">
+    Create a Viewer Variable with a default value.
+  </Card>
+  <Card title="Edit a Viewer Variable" icon="pen" href="/digital-signage/windows-applications/system-management/viewer-variables/edit-a-viewer-variable">
+    Change the name, default value or description.
+  </Card>
+  <Card title="Remove a Viewer Variable" icon="trash" href="/digital-signage/windows-applications/system-management/viewer-variables/remove-a-viewer-variable">
+    Delete a Viewer Variable from all Viewers.
+  </Card>
+</CardGroup>

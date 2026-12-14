@@ -1,60 +1,31 @@
-PADS4 Scheduler supports connections to **multiple PADS4 Servers** simultaneously. This feature allows you to view and manage schedules from different servers within a single instance of the application—ideal for environments with distributed or segmented deployments.
-
+---
+title: "Work with multiple servers"
+sidebarTitle: "Multiple servers"
+description: "Connect PADS4 Scheduler to more than one PADS4 Server at the same time and view their schedules side by side."
 ---
 
-## Connecting to an additional PADS4 Server
+PADS4 Scheduler can connect to more than one PADS4 Server at the same time. You can then view the destinations and schedules of different PADS4 Servers.
 
-Assuming you already have one connection active (e.g., **MyPADSServer**), and another server connection has been configured (e.g., **AnotherPADSServer**) via the **Connection Properties** settings:
+## Before you begin
 
-To establish a connection to a second server:
+Set up a connection for each PADS4 Server. See [Manage Scheduler connections](/digital-signage/windows-applications/scheduler/starting-the-pads4-scheduler/Specifying-connection-and-log-on-properties/connection-properties).
 
-1. Go to the **Home** tab in the ribbon bar.
-2. In the **Connections** group, click the **Connect** split button.
-3. From the dropdown list, select the additional server connection (e.g., **AnotherPADSServer**).
+## Connect to another PADS4 Server
 
-Once connected, both server connections will appear in the **navigation pane** at the bottom-left of the interface. The newly selected server becomes the **active** server, indicated by:
+1. On the **Home** tab, in the **Connections** group, select the bottom part of the **Connect** button. The list shows the connections that are not active yet.
+2. Select the connection.<br /> <img src="/images/digital-signage/windows-applications/scheduler/EN-Scheduler-Advanced-Features-13_189x421.png" alt="List of available connections under the Connect button" />
 
-- Highlighted server name in the navigation pane
-- Display of the server name above the calendar
-- Updated status bar information
+The navigation pane now shows a pane for each connected PADS4 Server. The new connection is active. You see this in the highlighted pane, in the name above the calendar, and in the status bar.
 
-> **Note:** Navigation panes are only shown when two or more server connections are active. If only one server is connected, the pane remains hidden.
+<Note>
+  The panes for the connections only appear when you are connected to two or more PADS4 Servers.
+</Note>
 
----
+To view schedules of different PADS4 Servers side by side, open a new window. See [Work with multiple windows](/digital-signage/windows-applications/scheduler/advanced-features/working-with-mulitple-windows).
 
-## Viewing schedules from multiple servers
+![Schedules of a destination on another PADS4 Server](/images/digital-signage/windows-applications/scheduler/EN-Scheduler-Advanced-Features-16.png)
 
-You can now open **separate windows** for different PADS4 Servers and compare schedules side by side.
+## Disconnect from a PADS4 Server
 
-To do this:
-
-- Use the **New Window** button under the **View** tab (see the *Working with Multiple Windows* section).
-- Assign each window to a different **Destination** on a separate server.
-
-This layout allows simultaneous visibility into schedules from both servers.
-
----
-
-## Disconnecting from PADS4 Servers
-
-To disconnect from one or more server connections:
-
-### Disconnect a single server
-
-1. Go to the **Home** tab.
-2. In the **Connections** group, click the **Disconnect** split button.
-3. Select the specific server connection you wish to disconnect.
-
-This will:
-
-- Close the selected connection
-- Remove its navigation pane
-- Close any windows associated with that server
-
-### Disconnect all servers
-
-To close all active server connections at once:
-
-- In the **Home** tab, under **Connections**, click **Disconnect All**.
-
-All connected servers and associated windows will be closed.
+- To disconnect one connection, on the **Home** tab, in the **Connections** group, select the arrow on **Disconnect**, and select the connection. PADS4 Scheduler closes the connection, its pane, and its open windows.
+- To disconnect all connections, select **Disconnect All**.

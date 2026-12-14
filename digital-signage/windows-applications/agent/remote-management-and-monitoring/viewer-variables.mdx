@@ -1,64 +1,56 @@
-With the Viewer variables functions you can view and edit the current available Viewer variables in the PADS4 System.
+---
+title: "Viewer variables"
+description: "View and change the Viewer variables of your PADS4 system, reset them, copy them to other Viewers, and export or import them with Microsoft Excel."
+---
 
- 
+With Viewer variables, you see and change the Viewer variables that are available in your PADS4 system.
 
-#### **To view the Viewer variable information that is stored on your PADS4 Server**
+<Note>
+  You add and remove Viewer variables in PADS4 System Management. In PADS4 Agent, you change their values. 
+</Note>
 
-1. Click on the **Server** tab in the navigation pane.
+## Open the Viewer variables
 
-   ![EN Agent Navigationpane Servertab Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Servertab.png)
-2. Click **Viewer variables** in the list of available server information categories.
+1. In the navigation pane, select the **Server** tab.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Servertab.png" alt="Server tab in the navigation pane of PADS4 Agent" />
+2. Select **Viewer variables**.
 
-After this, the system will automatically retrieve the requested information from the connected PADS4 Server and display the results in the Viewer variables window.
+PADS4 Agent gets the information from the PADS4 Server and shows the Viewer variables window with all Viewer variables.
 
- 
+## Change a value
 
-#### **Viewer variables window**
+1. In the Viewer variables window, select the **Value** column of the Viewer variable that you want to change.
+2. On the **Home** tab, select **Edit**.
+3. Enter the new value.
 
-The Viewer variables window shows all entries that have been stored on your PADS4 Server.\
-Viewer variables are created by using the PADS4 System Management application.
+## Reset a value
 
- 
+1. Select the Viewer variable.
+2. On the **Home** tab, select **Reset**.
 
-**Edit**\
-Edit a Viewer variable value. Click on the **Edit** button on the ribbon bar.
+PADS4 sets the value back to the default value for this Viewer.
 
-![En Agent Viewervariablesdocedit Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/en_agent_viewervariablesdocedit.png)
+## Copy a value to other Viewers
 
-\
-Click on the Value column for the Viewer variable you want to edit manually.
+1. Select the Viewer variable.
+2. On the **Home** tab, select **Duplicate**.
+3. Select the Viewers that must get the same value.
 
-**Reset**\
-Click on the Reset button on the ribbon bar to reset the values back to the default value for this Viewer.
+## Export and import with Excel
 
- 
+Export the Viewer variables to copy them to another PADS4 system, or to change values in Excel with advanced copy and paste.
 
-**Duplicate**\
-Click on the **Duplicate** button on the ribbon bar to duplicate this value to one or more Viewers.\
-You will be asked to specify the destinations.\
-\
-This allows you to set the value to more than one viewer at the same time.
+1. On the **Home** tab, select **Export**.
+2. Save the Excel file.
 
- 
+In the Excel file, only the cells that you can change are unlocked.
 
-**Export**\
-Export all viewer variables to Microsoft Excel. When you want to duplicate viewer variables to another PADS4 system, or when you want to edit viewer variable values in Excel, which allows more advanced copy/paste actions, the export creates an Excel sheet with all viewer variables. Only cells that are editable are unlocked.
+To import the file, on the **Home** tab, select **Import**. PADS4 Agent shows a preview of the result. Select one of these options.
 
- 
+| Option | Result |
+| :-- | :-- |
+| **Replace** | PADS4 replaces all Viewer variables. |
+| **Merge** | PADS4 updates existing Viewer variables and adds new ones. |
 
-**Import**\
-Import viewer variables from Microsoft Excel.
-
-During import, a Preview window is displayed showing the results after import. There are two options for import. One is a replace where all viewer variables are replaced, and a merge where existing viewer variables are updated, and new viewer variables are added.
-
-- It is possible to import new viewer variables in the Excel document
-- It is not possible to import new viewer names in the Excel document
-- Cells that are not editable are locked
-- Make use of the Excel document template from export
-- Excel documents that do not match the template will be ignored
-
- 
-
-<Warning>
-  Adding/Removing Viewer variables is performed with the PADS4 System Management application.
-</Warning>
+- You can import new Viewer variables with the Excel file. You can't import new Viewer names.
+- Use the Excel template that the export creates. PADS4 ignores Excel files that don't match the template.
+- You can't change locked cells.

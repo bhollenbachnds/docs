@@ -1,53 +1,66 @@
 ---
 title: "Exigences réseau et pare-feu de PADS4"
-description: "Ports TCP, UDP et HTTP utilisés par le serveur PADS4 et les Viewers, dont le port par défaut 7237, avec les règles de pare-feu entrantes et sortantes."
+description: "Trouvez les ports qu'utilisent PADS4 Server et les Viewers, dont le port par défaut 7237, et ouvrez les règles de pare-feu nécessaires."
 ---
 
-Cette page explique l'utilisation des ports réseau par PADS4. Sachez que les numéros de port mentionnés sont les paramètres par défaut. Certains ports peuvent être ajustés.
+Les composants de PADS4 communiquent en TCP/IP par un seul port. Le port par défaut est 7237. Les numéros de port de cette page sont des paramètres par défaut, et vous pouvez en modifier certains.
 
-La communication réseau entre les composants du système PADS4 utilise TCP/IP. PADS4 utilise maintenant un numéro de port pour communiquer et par défaut c'est 7237.
+Si vous utilisez un pare-feu sur PADS4 Server ou sur un client, ouvrez les ports nécessaires indiqués dans les tableaux de cette page.
 
-Si vous utilisez un pare-feu sur le serveur PADS4, cela signifie qu'un ou plusieurs des numéros de port ci-dessus devront être ouverts pour que PADS4 puisse communiquer sur le réseau. Du côté client (par exemple le serveur PADS4), il n'est pas nécessaire d'ouvrir des numéros de port dans le pare-feu.
+## Ports de PADS4 Server {#pads4-server-ports}
 
-## Ports du serveur PADS4 utilisés avec des connexions externes
+| Port | Protocole | Règle de pare-feu | Description |
+| --- | --- | --- | --- |
+| 7237 | TCP | Entrante | Port par défaut pour la communication PADS4. |
+| 3702 | UDP | Entrante | Découverte réseau, pour trouver un PADS4 Server sur le réseau. |
+| 4525 ou 443 | HTTP(S) | Sortante | Activation en ligne. Un seul des deux ports doit être disponible. |
+| 443 ou 80 | HTTP(S) | Entrante et sortante | Mises à jour logicielles, et réplication lorsque vous utilisez plusieurs serveurs. |
+| 7 | UDP | Sortante | Wake on LAN. |
+| 9 | UDP | Sortante | Wake on LAN. |
+| 123 | UDP | Entrante et sortante | Network Time Protocol (NTP), pour la synchronisation de l'heure des Viewers. |
 
-| Port         | Protocole | Règles de pare-feu | Description                                                                                 |
-| ------------ | --------- | ------------------ | ------------------------------------------------------------------------------------------- |
-| 7237         | TCP       | Entrant            | Port par défaut utilisé pour la communication PADS4                                         |
-| 3702         | UDP       | Entrant            | Requis pour la fonction de recherche du serveur PADS4 (fonctionnalité de découverte réseau) |
-| 4525 ou 443  | HTTP      | Sortant            | Activation en ligne (un seul port doit être disponible)                                     |
-| 80 et/ou 443 | HTTP      | Entrant / Sortant  | Mises à jour logicielles et réplication lors de l'utilisation de plusieurs serveurs         |
-| 7            | UDP       | Sortant            | Fonction Wake On LAN (port WOL standard)                                                    |
-| 9            | UDP       | Sortant            | Fonction Wake On LAN (port WOL standard)                                                    |
-| 123          | UDP       | Entrant / Sortant  | Requis pour NTP (Network Time Protocol pour la synchronisation temporelle du Viewer)        |
+<Info>
+  Depuis PADS4 2021.3, la réplication fonctionne dans les deux sens. Les modifications effectuées sur un Sub Server ou un Backup Server se synchronisent avec le Main Server, et les modifications effectuées sur le Main Server se synchronisent avec les Sub Servers et les Backup Servers.
+</Info>
 
-## Ports locaux utilisés par le serveur PADS4
+## Ports du PADS4 Windows Viewer {#pads4-windows-viewer-ports}
 
-*Attention, ces ports sont utilisés uniquement en local !*
+| Port | Protocole | Règle de pare-feu | Description |
+| --- | --- | --- | --- |
+| 7237 | TCP | Sortante | Port par défaut pour la communication PADS4. |
+| 3702 | UDP | Sortante | Découverte réseau, pour trouver un PADS4 Server sur le réseau. |
+| 7 | UDP | Entrante | Wake on LAN. |
+| 9 | UDP | Entrante | Wake on LAN. |
+| 123 | UDP | Entrante et sortante | NTP, pour la synchronisation de l'heure. |
 
-| Port  | Protocole | Description                                                   |
-| ----- | --------- | ------------------------------------------------------------- |
-| 15672 | HTTP      | Utilisé par RabbitMQ pour la connexion API HTTP               |
-| 15671 | HTTP      | Utilisé par RabbitMQ https pour la connexion API HTTP via TLS |
-| 5672  | TCP       | Utilisé par RabbitMQ AMQP                                     |
-| 5671  | TCP       | Utilisé par RabbitMQ AMQP via TLS                             |
+## Ports du PADS4 HTML5 Viewer {#pads4-html5-viewer-ports}
 
-## Ports PADS4 Viewer
+<table>
+  <colgroup>
+    <col width="100" />
+    <col width="100" />
+    <col width="515" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Port</th>
+      <th>Protocole</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>443 ou 80</td>
+      <td>HTTP(S)</td>
+      <td>Communication entre le HTML5 Viewer et PADS4 Server.</td>
+    </tr>
+  </tbody>
+</table>
 
-| Port | Protocole         | Règles de pare-feu                                                                   | Description                                                                                 |
-| ---- | ----------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
-| 7237 | TCP               | Sortant                                                                              | Port par défaut utilisé pour la communication PADS4                                         |
-| 3702 | UDP               | Sortant                                                                              | Requis pour la fonction de recherche du serveur PADS4 (fonctionnalité de découverte réseau) |
-| 7    | UDP               | Entrant                                                                              | Fonction Wake On LAN (port WOL standard)                                                    |
-| 9    | UDP               | Entrant                                                                              | Fonction Wake On LAN (port WOL standard)                                                    |
-| 123  | UDP               | Entrant / Sortant                                                                    | Requis pour NTP (Network Time Protocol pour la synchronisation temporelle du Viewer)        |
+## Détection automatique de PADS4 Server {#automatic-detection-of-pads4-server}
 
-## Ports PADS4 HTML5 Viewer
+PADS4 peut trouver automatiquement un PADS4 Server sur votre réseau.
 
-Port 80 et/ou 443 (HTTP)
-
-### Remarque
-
-<Note>PADS4 dispose de fonctionnalités intégrées pour détecter automatiquement un serveur PADS4 dans votre réseau. Cependant, un serveur PADS4 ne peut être détecté automatiquement que lorsque le port UDP 3702 n'est pas bloqué par un pare-feu sur le PC serveur ou ailleurs dans le réseau.</Note>
-
-<Note>Avec la version 2021.3, un nouveau mécanisme est introduit qui réplique dans les deux sens. Les modifications sur le serveur secondaire/de sauvegarde sont synchronisées avec le serveur principal et les modifications du serveur principal sont synchronisées avec les serveurs secondaires/de sauvegarde.</Note>
+<Note>
+  La détection automatique fonctionne uniquement si aucun pare-feu ne bloque le port UDP 3702, sur l'ordinateur serveur ou ailleurs sur le réseau.
+</Note>

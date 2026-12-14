@@ -1,0 +1,55 @@
+---
+title: "Add a content category"
+description: "Create a content category in PADS4 System Management that filters the folders and files that Viewers download, with folder paths and file name filters."
+---
+
+A content category selects part of the content library with one or more *content library references*. Each reference filters one folder, optionally with its subfolders, and optionally only the files that match a file name filter. Content categories only work with Viewers.
+
+## Add the content category
+
+<Steps>
+  <Step title="Open the Content Categories window">
+    In the navigation pane, select **Content Categories**.
+  </Step>
+  <Step title="Start a new content category">
+    On the **Home** tab, select **New Content Category**.
+    The **New Content Category** window opens.
+  </Step>
+  <Step title="Enter the general settings">
+    On the **General** tab, enter a unique **Name** and, optionally, a **Description**.
+  </Step>
+  <Step title="Add a content library reference">
+    Select **Add...**.
+    The **New Content Library Reference** window opens.
+  </Step>
+  <Step title="Set the filter">
+    Enter the filter settings. See [Content library reference settings](#content-library-reference-settings).
+  </Step>
+  <Step title="Save the reference">
+    Select **OK**.
+
+    To filter more folders or files, repeat the last three steps.
+  </Step>
+  <Step title="Save the content category">
+    Select **OK**.
+  </Step>
+</Steps>
+
+## Content library reference settings
+
+| Setting | Description |
+| :-- | :-- |
+| **Folder** | The path of the folder in the content library, relative to the root folder. To choose an existing folder, select **Browse...**. If you leave this empty, PADS4 uses the root folder of the content library. |
+| **File Name Filter** | A file mask with Windows wildcards. Separate more than one mask with a semicolon. See the examples below. |
+| **Include Subfolders** | Also filters all subfolders of the folder. |
+
+**File name filter examples**
+
+| Filter | Selects |
+| :-- | :-- |
+| `*.avi` | All AVI files. |
+| `*office*.padsx;*management.jpg` | All PADSX files with `office` in the name, and all JPG files whose name ends with `management`. |
+
+## Next steps
+
+[Add a content permission](/digital-signage/windows-applications/system-management/permissions/add-a-content-permission) that uses the content category.

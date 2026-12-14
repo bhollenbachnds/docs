@@ -1,0 +1,141 @@
+---
+title: "Innes DMB300 et DMB400"
+description: "Configurez les lecteurs Innes DMB300 et DMB400 sous Gekkota OS pour exécuter le PADS4 HTML5 Viewer : firmware, licences et configuration du PADS4 Server."
+---
+
+Les Innes DMB300 et DMB400 fonctionnent sous **Gekkota OS** et se connectent à PADS4 via le HTML5 Viewer. Ce guide vous accompagne pour le firmware, la configuration de l'appareil et l'installation du Viewer.
+
+## Avant de commencer {#before-you-begin}
+
+Assurez-vous :
+
+- D'avoir installé et configuré un **PADS4 Server**. Faites-le avant de configurer l'appareil.
+- De disposer du **numéro de licence d'usine** de l'appareil (envoyé par e-mail lors de la commande de l'appareil).
+- D'avoir un accès réseau à la **console d'administration** de l'appareil à l'adresse `http://<device_IP_address>/`.
+- D'avoir contacté votre représentant PADS4 pour obtenir les fichiers supplémentaires côté serveur nécessaires pour l'Innes DMB300/DMB400.
+
+<Warning>
+  Vous devez installer un logiciel supplémentaire sur le PADS4 Server avant d'utiliser l'Innes DMB300 ou DMB400. Contactez votre représentant PADS4 pour obtenir et configurer ces fichiers.
+</Warning>
+
+## Versions minimales {#minimum-versions}
+
+| Appareil | PADS4 Server minimal |
+| :-- | :-- |
+| DMB300 | PADS4 2025.1 |
+| DMB400 | PADS4 2025.1 |
+
+## Premier accès {#first-time-access}
+
+Les deux appareils proposent une console d'administration à l'adresse `http://<device_IP_address>/`. Identifiants par défaut :
+
+- **Nom d'utilisateur :** `admin`
+- **Mot de passe :** `admin`
+
+À la sortie de l'emballage, l'appareil affiche une **mire de test** : un graphique qui aide à la configuration. Désactivez-la dans la console d'administration sous **Maintenance** avant d'envoyer du contenu PADS4.
+
+<Frame>
+  ![Console d'administration Innes DMB300/DMB400](/images/Certify-Devices/Innes/DMB300Config.png)
+</Frame>
+
+## Mettre à jour le firmware {#update-the-firmware}
+
+PADS4 prend en charge **Gekkota OS 5**. Le firmware de l'appareil doit donc être mis à niveau vers une version compatible. Dans la console d'administration, ouvrez **Maintenance \> Middleware** et déposez le fichier `.frm` dans la zone **Drop file here**.
+
+| Appareil | Firmware minimal | Téléchargement |
+| :-- | :-- | :-- |
+| DMB300 | 5.10.10 | [V5.10.11](https://www.innes.pro/en/support/index.php?DMB300/Firmware_and_documentation_for_DMB300) |
+| DMB400 | 5.11.10 | [V5.11.10](https://www.innes.pro/en/support/index.php?DMB400/Firmware_and_documentation_for_DMB400) |
+
+<Warning>
+  Avant de mettre à niveau un DMB300 vers Gekkota OS 5, contactez le [support Qeedji](https://www.innes.pro/en/support/).
+</Warning>
+
+## Configurer les paramètres préalables de l'appareil {#configure-prerequisite-device-settings}
+
+PADS4 configure automatiquement la plupart des paramètres de l'appareil, mais quelques-uns doivent d'abord être définis manuellement. Configurez-les dans l'ordre indiqué. La console d'administration vous invite à valider et à redémarrer au fur et à mesure.
+
+| Paramètre | Emplacement | À configurer |
+| :-- | :-- | :-- |
+| **License** | Configuration \> License | Saisissez le numéro de licence de votre e-mail d'usine s'il n'est pas déjà défini. |
+| **Hostname** | Configuration \> Administrator | Définissez un nom d'hôte unique par appareil (par exemple `Room-D-Amsterdam-1`). |
+| **Preferences** | Maintenance \> Preferences | Définissez `innes.app-profile.addon-manager.*.*.*.authorized = true`. Si vous utilisez des écrans tactiles HDMI/USB, définissez aussi `innes.hid.pointer-event.*.authorized = true`. |
+| **Date and time** |  | Sélectionnez la valeur **UTC Date and Time**, puis cliquez sur **Now**. |
+| **App configuration** | Configuration \> App | Sélectionnez le bouton radio **Pull Webdav** et configurez l'URL (voir ci-dessous). |
+
+**Format de l'URL Pull Webdav**
+
+```text
+<protocol>://<PADS4_server>:<port>/<PADS4_hostpath>/Innes/
+```
+
+- **protocol** : `http`, ou `https` si le serveur utilise un certificat SSL public signé.
+- **port** : facultatif. Indiquez-le uniquement si le PADS4 Server utilise des ports HTTP/HTTPS autres que ceux par défaut.
+- **PADS4\_server** : nom DNS ou adresse IP du PADS4 Server.
+- **PADS4\_hostpath** : la valeur `hostpath` configurée dans PADS4 System Management. `PADS4` par défaut.
+
+Vérifiez que **Use this URL for status server and software and configurations installation server** est coché.
+
+## Installer le PADS4 Viewer et se connecter au serveur {#install-the-pads4-viewer-and-connect-to-the-server}
+
+Une fois les paramètres préalables enregistrés et l'appareil redémarré, il télécharge automatiquement le dernier PADS4 HTML5 Viewer depuis votre serveur. Cela peut prendre quelques minutes. Au démarrage, le Viewer se connecte au PADS4 Server. Vous pouvez ensuite gérer les paramètres du Viewer, comme l'orientation de l'écran, depuis **PADS4 Agent**.
+
+### Ajuster les paramètres du Viewer sur l'appareil {#adjust-viewer-settings-on-the-device}
+
+Pour ouvrir l'écran des options sur l'appareil, maintenez le **bouton gauche de la souris** enfoncé (ou touchez l'écran) pendant **3 secondes**.
+
+<Note>
+  En raison des ressources limitées des deux appareils, la modification des paramètres du Viewer sur l'appareil n'est pas entièrement prise en charge. Utilisez de préférence PADS4 Agent pour la configuration.
+</Note>
+
+### Mettre à jour le Viewer {#updating-the-viewer}
+
+Après l'installation initiale, la mise à niveau du PADS4 Server déclenche automatiquement la mise à jour du Viewer vers la version correspondante.
+
+### Installer le Viewer avec un script (avancé) {#install-the-viewer-with-a-script-advanced}
+
+Pour une configuration automatisée, utile lorsque vous configurez de nombreux appareils, vous pouvez installer le Viewer avec un script de configuration JavaScript fourni avec le PADS4 Server.
+
+L'emplacement par défaut du script dans une installation PADS4 est :
+
+```text
+C:\Program Files\PADS4\Clients\Apps\Innes\anonymous\.setup\configuration.js
+```
+
+Modifiez le script en suivant les indications du fichier, puis téléversez-le sur l'appareil avec un client WebDAV. Sous Windows, nous recommandons [WinSCP](https://winscp.net/eng/index.php).
+
+**Téléverser avec WinSCP**
+
+1. Démarrez WinSCP et attendez la boîte de dialogue de connexion.
+2. Sélectionnez le protocole de fichiers **WebDAV**.
+3. Saisissez l'**adresse IP** de l'appareil (port par défaut `80`).
+4. Saisissez le **nom d'utilisateur** et le **mot de passe** de l'appareil (voir [Premier accès](#first-time-access)).
+5. Cliquez sur **Login** et attendez que WinSCP se connecte.
+6. Dans le volet de gauche (système de fichiers local), accédez au répertoire apps de PADS4.
+7. Dans le volet de droite (appareil), accédez à `/.extension`.
+8. Faites glisser `configuration.js` du volet de gauche vers celui de droite.
+
+WinSCP prend aussi en charge les [transferts de fichiers automatisés](https://winscp.net/eng/docs/guide_automation) par script, ce qui est utile pour provisionner de nombreux appareils. Contactez le [support Qeedji](https://www.innes.pro/en/support/) pour obtenir de l'aide.
+
+<Tip>
+  Lorsque vous utilisez un script automatisé, ajoutez un délai d'au moins **5 secondes** entre les appareils pour éviter de surcharger le PADS4 Server.
+</Tip>
+
+## Fonctionnalités prises en charge {#supported-features}
+
+| Fonctionnalité | DMB300 / DMB400 | Remarques |
+| :-- | :-- | :-- |
+| Paysage et portrait | ✅ | Pris en charge |
+| Bloquer la télécommande | ❌ | Non pris en charge |
+| Vidéo | ✅ | 1 vidéo au maximum sur le DMB300, 3 vidéos au maximum sur le DMB400 |
+| Image | ✅ | JPG, PNG, GIF |
+| Ligne et forme | ✅ | Pris en charge |
+| Texte défilant | ✅ | Pris en charge |
+| Texte formaté | ✅ | Pris en charge |
+| Tableau | ✅ | Pris en charge |
+| Bouton interactif | ❌ | Non pris en charge |
+| Web | ✅ | Pris en charge |
+| Actualiser l'appareil | ✅ | Pris en charge |
+| Redémarrer l'appareil | ✅ | Pris en charge |
+| Éteindre l'appareil | ✅ | Pris en charge |
+| Éteindre l'écran | ❌ | Non pris en charge |

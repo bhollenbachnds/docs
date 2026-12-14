@@ -1,66 +1,58 @@
-## Télécharger le programme d'installation de PADS4
+---
+title: "Installer PADS4 Server"
+description: "Exécutez le programme d'installation de PADS4 en tant qu'administrateur sur un serveur Windows, et découvrez quoi faire si l'installation échoue."
+---
 
-Veuillez télécharger l'installateur PADS4 depuis **[ici](http://go.pads4.com/?fwlink=1010)**.
+Cette page explique comment exécuter le programme d'installation de PADS4 sur un serveur. À la fin de l'installation, l'application PADS4 Configuration s'ouvre automatiquement. Continuez avec [Configurer PADS4 Server pour la première fois](/fr/getting-started/install-pads4/configure-pads4-server).
 
-Avant de commencer l'installation du produit PADS4, vous devez prendre en compte les éléments suivants :
+<Warning>
+  N'installez jamais PADS4 Foundation sur un poste de travail ou un PC Viewer que vous utilisez uniquement pour des applications clientes telles que Designer, Scheduler ou Messenger. L'installation ajoute des fonctionnalités serveur et reconfigure l'ordinateur en tant que serveur. Cela peut perturber les applications clientes.
 
-1. Si vous souhaitez utiliser Workspace et/ou CMS, vérifiez si Internet Information Services (IIS) est installé sur le serveur.
-2. Si vous souhaitez stocker les données de Workspace et/ou CMS dans une base de données SQL Server, vérifiez si celle-ci est installée sur le serveur.
+  Après avoir installé PADS4 Foundation sur un serveur, vous pouvez ajouter le logiciel client PADS4 sur ce serveur.
+</Warning>
 
-<Note>Veuillez désactiver les antivirus avant de commencer le processus d'installation ou de mise à jour. Il est possible que vous receviez un message "could not lock file" pendant la mise à jour en raison d'un antivirus.</Note>
+## Avant de commencer {#before-you-begin}
 
-## Processus d'installation
+- Vérifiez que le serveur répond à la [configuration système requise](/fr/exigences-systeme) et que les [ports réseau](/fr/exigences-reseau) sont ouverts.
+- Lisez les [prérequis d'installation](/fr/prerequis). Le programme d'installation ajoute la plupart des composants dont PADS4 a besoin.
+- Téléchargez le programme d'installation de PADS4 Server depuis la page [Téléchargements](/fr/install-pads4/telechargements).
+- Si vous utilisez PADS4 Workspace ou PADS4 CMS 1.0, installez Internet Information Services (IIS) sur le serveur.
+- Si vous souhaitez stocker les données de Workspace ou de CMS 1.0 dans une base de données SQL Server, installez SQL Server sur le serveur.
+- Désactivez les antivirus sur le serveur. Un antivirus peut provoquer un message « could not lock file » pendant l'installation ou une mise à jour.
+
+## Exécuter le programme d'installation {#run-the-installer}
 
 <Steps>
-  <Step title="Première étape">
-    Exécutez le fichier d'installation (en tant qu'Administrateur). Pour ce faire, faites un clic droit avec la souris sur le fichier d'installation et sélectionnez exécuter en tant qu'administrateur.
+  <Step title="Démarrer le programme d'installation en tant qu'administrateur">
+    Cliquez avec le bouton droit sur le fichier d'installation et sélectionnez **Exécuter en tant qu'administrateur**.
   </Step>
-
-  <Step title="Deuxième étape">
-    Modifiez le dossier racine d'installation si nécessaire. Par défaut, c'est C:\Program Files\PADS4
+  <Step title="Choisir le dossier d'installation">
+    (Facultatif) Modifiez le dossier racine d'installation. Le dossier par défaut est `C:\Program Files\PADS4`.
   </Step>
-
-  <Step title="Troisième étape">
-    Assurez-vous de lire le document d'installation et le contrat de licence avant de cocher les cases et d'installer le logiciel.
+  <Step title="Accepter le contrat de licence">
+    Lisez le document d'installation et le contrat de licence. Cochez ensuite les cases pour les accepter.
   </Step>
+  <Step title="Installer">
+    Sélectionnez **Install**.<br />
 
-  <Step title="Quatrième étape">
-    Cochez les cases pour confirmer et appuyez sur Installer pour démarrer le processus d'installation.
-  </Step>
-
-  <Step title="Cinquième étape">
-    Pendant la configuration, PADS4 Configuration s'ouvrira. Veuillez effectuer les configurations nécessaires selon vos besoins d'installation et types de licence.
-  </Step>
-
-  <Step title="Sixième étape">
-    Lorsque l'installation est terminée, vous devriez voir le message PADS4 Foundation installé avec succès comme sur l'image ci-dessus.
-  </Step>
-
-  <Step title="Septième étape - *Optionnelle*">
-    Si vous souhaitez installer des programmes PADS4 supplémentaires basés sur Windows sur ce PC, tels que PADS4 Scheduler, PADS4 Designer, etc., cochez la case pour démarrer la configuration après que l'installation de PADS4 Foundation soit terminée. Cette configuration vous permet de sélectionner les composants clients Windows qui doivent être installés.
+    ![Installer PADS4](/images/getting-started/install-pads4/install-pads4.png "Installer PADS4")
   </Step>
 </Steps>
 
-### Erreur pendant l'installation
+À la fin de l'installation, l'application PADS4 Configuration s'ouvre. Passez à [Configurer PADS4 Server pour la première fois](/fr/getting-started/install-pads4/configure-pads4-server).
 
-En cas d'erreur, une fenêtre contextuelle apparaîtra. Cette fenêtre contient un lien cliquez ICI vers le fichier journal créé.
-Si vous rencontrez des problèmes, ce fichier journal peut aider à rechercher la cause du problème. Chaque étape du processus d'installation est écrite dans ce journal.
+## Si l'installation échoue {#if-the-installation-fails}
 
-### Emplacements des fichiers journaux
+Si une erreur se produit, une fenêtre contextuelle s'affiche avec un lien **click HERE**. Ce lien ouvre le fichier journal de l'installation. Le journal enregistre chaque étape et vous aide à trouver la cause. Si le problème persiste, envoyez le fichier journal au support PADS4.
 
-Consultez cette page Fichiers journaux d'application pour plus de détails sur les fichiers journaux. Ces fichiers journaux peuvent être utiles lorsque vous rencontrez des problèmes lors de l'exécution.
+## Étapes suivantes {#next-steps}
 
-### Ports réseau utilisés par PADS4
+<CardGroup cols={2}>
+  <Card title="Configurer PADS4 Server pour la première fois" icon="gear" href="/fr/getting-started/install-pads4/configure-pads4-server">
+    Définissez les ports, la sécurité et le mot de passe root.
+  </Card>
 
-Consultez la page Configurations des ports réseau pour plus d'informations sur les ports réseau utilisés par PADS4.
-
-Consultez la page Réplication avec des serveurs secondaires et/ou de sauvegarde pour plus d'informations sur la synchronisation.
-
-### Changer la base de données des capteurs
-
-Option pour changer le type de base de données utilisée pour le stockage des données de capteurs.
-Cliquez ici pour afficher plus d'informations.
-
-Important
-
-<Warning>Il est d'une importance vitale que vous n'installiez pas PADS4 Foundation sur un poste de travail / PC Viewer (qui est uniquement configuré pour Designer/Scheduler/Messenger, etc.). Cela installerait la fonctionnalité PADS4 Server sur votre poste de travail / PC Viewer, ce qui entraînerait la configuration comme un PC serveur. Il est cependant possible d'installer le logiciel PADS4 Clients après avoir installé PADS4 Foundation, car la machine est alors déjà classée comme PC serveur.</Warning>
+  <Card title="Activer PADS4 avec une clé de licence" icon="key" href="/fr/install-pads4/install-pads4-server/entrer-la-cle-de-produit-PADS4">
+    Activez votre installation après la configuration.
+  </Card>
+</CardGroup>
