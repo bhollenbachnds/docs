@@ -1,0 +1,27 @@
+---
+title: "Proof of Play"
+description: "Découvrez ce qui a été diffusé, où et combien de fois grâce à la page Proof of Play du plug-in : bannières de synchronisation, filtres et trois vues de données."
+---
+
+**Proof of Play** (`/proof-of-play`) répond à la question « qu'est-ce qui a été diffusé, où et combien ». Cette page repose sur les données de journal de diffusion de PADS4, synchronisées en continu en arrière-plan dans la base de données locale du plug-in. La page ne récupère pas les données en direct à chaque affichage, ce qui la rend rapide.
+
+Si PADS4 n'est pas encore configuré, cette page affiche simplement un message demandant à un administrateur de compléter Settings, au lieu des données.
+
+### Bannières que vous pouvez voir {#banners-you-might-see}
+
+- **Collecting proof-of-play history — X of Y days synced.** S'affiche tant que la synchronisation en arrière-plan récupère encore l'historique après la configuration initiale (ou après une modification des paramètres de conservation). Elle se met à jour automatiquement toutes les 10 secondes. Les données apparaissent dans les tableaux au fur et à mesure que chaque jour est synchronisé : vous n'avez pas besoin de recharger la page.
+- **"The last sync from PADS4 failed. Showing the most recently collected data."** La dernière tentative de synchronisation en arrière-plan a rencontré une erreur ; vous consultez les dernières données récupérées avec succès, il ne s'agit pas d'un échec de la page elle-même.
+
+### Filtres {#filters}
+
+Plage de dates (dates incluses), plage horaire facultative (heure From/To), Device, Element, et un champ de recherche libre Search qui porte sur le contenu, l'élément ou le nom de l'appareil (avec temporisation : la requête est lancée lorsque vous arrêtez de saisir).
+
+### Les trois vues {#the-three-views}
+
+1. **Summary** : regroupement par appareil \+ élément \+ contenu, avec le nombre de diffusions, la durée totale à l'écran, le taux moyen de diffusion complète et la première/dernière diffusion. Triez par Plays ou Duration.
+2. **By media** : regroupement d'abord par titre de contenu (ce que vous cherchez généralement à savoir : « combien de fois _ce_ contenu a-t-il été diffusé, et où »). Développez une ligne pour afficher le détail par appareil. Triez par Plays, Duration ou nombre de Devices.
+3. **Event log** : la liste brute des diffusions, avec chaque événement de diffusion individuel : heure de début (et décalage UTC s'il n'est pas nul), appareil, élément, contenu, durée, diffusion complète ou non, et état allumé ou non de l'écran de l'appareil.
+
+Un histogramme **Plays per day** au-dessus des tableaux reflète vos filtres actuels.
+
+**Create report from this view** : ce bouton dans l'en-tête de la page ouvre Reports en reprenant votre plage de dates, vos filtres d'appareil/d'élément et votre terme de recherche, prêts à être exportés.
