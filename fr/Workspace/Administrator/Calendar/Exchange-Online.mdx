@@ -56,7 +56,7 @@ description: "Enregistrez l'application PADS4 dans Microsoft Entra ID pour Excha
 
 Microsoft a renommé Azure Active Directory en Microsoft Entra ID. Pour l'authentification avec le nouveau paramètre OAuth 2.0 dans Exchange 365 (Azure), un autre type de vérification de compte est nécessaire. Vous devez ajouter l'application PADS4 CMS/Workspace dans Microsoft Entra ID et ajouter un compte de service. Suivez les étapes ci-dessous pour configurer votre environnement Microsoft Entra ID pour PADS4.
 
-# Enregistrer l'application
+# Enregistrer l'application {#register-the-application}
 
 1. Ouvrez un navigateur, accédez au centre d'administration Microsoft Entra ID et connectez-vous avec un compte personnel (compte Microsoft) ou un compte professionnel ou scolaire.
 2. Sélectionnez **Identity** dans le volet de navigation de gauche, puis **App registrations** sous **Applications**.
@@ -69,7 +69,7 @@ Microsoft a renommé Azure Active Directory en Microsoft Entra ID. Pour l'authen
 
 4. Cliquez sur **Register**. Sur la page suivante, copiez et enregistrez les valeurs de **Application (client) ID** et **Directory (tenant) ID**. Vous en aurez besoin plus tard pour configurer le plugin de calendrier dans le CMS.
 
-# Configurer l'authentification d'application uniquement
+# Configurer l'authentification d'application uniquement {#configure-for-app-only-authentication}
 
 Pour utiliser des autorisations d'application, suivez ces étapes supplémentaires.
 
@@ -101,7 +101,7 @@ Pour ajouter la prise en charge des réunions Microsoft Teams à Workspace, pour
 
 ![Secret client Entra ID](/images/Entra-ID-client-secret.jpg "Secret client Entra ID")
 
-# Créer un utilisateur de compte de service
+# Créer un utilisateur de compte de service {#create-a-service-account-user}
 
 1. Connectez-vous à Office 365 en tant qu'administrateur.
 2. Accédez à **Office 365 admin center > USERS > Active Users**.
@@ -133,7 +133,7 @@ Set-CalendarProcessing -Identity <ResourceMailbox> -DeleteSubject $false -AddOrg
 
 L'objet reste désormais tel que vous l'avez défini lors de la création de la réservation et n'est plus remplacé par l'organisateur de la réservation.
 
-# Gérer l'accès restreint (si nécessaire)
+# Gérer l'accès restreint (si nécessaire) {#manage-restricted-access-if-required}
 
 <Info>
   Si vous avez ajouté une stratégie d'accès aux applications, vous devez d'abord inclure le compte de service dans le groupe de distribution à accès restreint.
@@ -172,7 +172,7 @@ Le résultat de cette commande indique si l'application a accès à la boîte au
   Les modifications des stratégies d'accès aux applications peuvent mettre jusqu'à 30 minutes pour prendre effet dans les appels à l'API EWS.
 </Note>
 
-# Gérer la liste de salles (pour récupérer les salles à importer)
+# Gérer la liste de salles (pour récupérer les salles à importer) {#manage-room-list-for-retrieving-rooms-to-import}
 
 <Note>
   - Pour importer des salles dans Workspace, créez une liste de salles et ajoutez-y les salles à importer. Sinon, vous devez ajouter les salles manuellement dans Workspace. Une liste de salles est plus pratique que l'ajout manuel.
@@ -227,7 +227,7 @@ Vous pouvez aussi sélectionner par défaut l'option de réunion Teams lors de l
 
 ![Paramètres de l'application Workspace](/images/Workspace-application-settings.png "Paramètres de l'application Workspace")
 
-## Créer un événement avec une réunion Teams depuis Workspace
+## Créer un événement avec une réunion Teams depuis Workspace {#create-an-event-with-a-teams-meeting-from-workspace}
 
 <Info>
   Cette option n'est disponible que si vous avez sélectionné une salle qui utilise une configuration de calendrier externe où cette option est configurée. Elle est aussi disponible si votre utilisateur est configuré pour utiliser la configuration de calendrier externe pour l'emprunt d'identité de l'utilisateur.
@@ -243,36 +243,36 @@ Vous pouvez aussi sélectionner par défaut l'option de réunion Teams lors de l
 
 ![Aperçu d'un événement Teams](/images/event-teams-overview.jpg "Aperçu d'un événement Teams")
 
-# Emprunt d'identité
+# Emprunt d'identité {#impersonation}
 
 Il existe trois modes de fonctionnement, décrits ci-dessous. Définissez le mode de fonctionnement selon les résultats souhaités et les règles de sécurité de votre entreprise :
 
 ![Emprunt d'identité](/images/Impersonation.jpg "Emprunt d'identité")
 
-## #1. Impersonation = Full access
+## #1. Impersonation = Full access {##1-impersonation-=-full-access}
 
 Avec l'emprunt d'identité **Full access**, la fonction de réservation se comporte comme suit :
 
-### Réservation depuis Outlook
+### Réservation depuis Outlook {#booking-from-outlook}
 
 - La réservation est effectuée depuis le compte de l'utilisateur, avec le choix de la salle et des invités.
 - Vous pouvez modifier et supprimer cette réservation depuis Outlook et Workspace.
 - La modification et la suppression de la réservation sur la tablette affectent à la fois le calendrier de l'utilisateur et celui de la ressource.
 
-### Réservation depuis Workspace
+### Réservation depuis Workspace {#booking-from-workspace}
 
 - La réservation est effectuée depuis le compte de l'utilisateur, avec le choix de la salle et des invités.
 - Vous pouvez modifier et supprimer cette réservation depuis Workspace et Outlook.
 - La modification et la suppression de la réservation sur la tablette affectent à la fois le calendrier de l'utilisateur et celui de la ressource.
 
-### Réservation depuis une tablette
+### Réservation depuis une tablette {#booking-from-a-tablet}
 
 - La réservation est effectuée depuis le compte de service, qui emprunte l'identité de l'utilisateur connecté.
 - Le propriétaire / organisateur de la réunion est l'utilisateur connecté.
 - Vous pouvez modifier et supprimer cette réservation depuis la tablette. Cela affecte le calendrier de l'utilisateur et celui de la ressource.
 - Vous pouvez modifier, supprimer ou ajouter des participants depuis le calendrier de l'utilisateur (propriétaire de la réunion).
 
-## #2. Impersonation = Resources only
+## #2. Impersonation = Resources only {##2-impersonation-=-resources-only}
 
 Cette option exige que le compte de service ait le droit d'emprunter l'identité de toutes les ressources importées dans PADS4 CMS. Pour cela, accordez le rôle **ApplicationImpersonation** à l'utilisateur du compte de service avec ce script PowerShell :
 
@@ -284,30 +284,30 @@ New-ManagementRoleAssignment -name "CrystalResourceImpersonation" -Role Applicat
 
 Avec l'emprunt d'identité **Resources only**, la fonction de réservation se comporte comme suit :
 
-### Réservation depuis Outlook
+### Réservation depuis Outlook {#booking-from-outlook}
 
 - La réservation est effectuée depuis le compte de l'utilisateur, avec le choix de la salle et des invités.
 - Vous pouvez modifier et supprimer cette réservation depuis Outlook et Workspace.
 - La modification et la suppression de la réservation sur la tablette n'affectent que le calendrier de la ressource.
 
-### Réservation depuis Workspace
+### Réservation depuis Workspace {#booking-from-workspace}
 
 - La réservation est effectuée depuis le compte de l'utilisateur, avec le choix de la salle et des invités.
 - Vous pouvez modifier et supprimer cette réservation depuis Workspace et Outlook.
 - La modification et la suppression de la réservation sur la tablette n'affectent que le calendrier de la ressource.
 
-### Réservation depuis une tablette
+### Réservation depuis une tablette {#booking-from-a-tablet}
 
 - La réservation est effectuée depuis le compte de service, qui emprunte l'identité de la ressource.
 - Le propriétaire / organisateur de la réunion est la ressource. PADS4 ajoute l'utilisateur connecté comme participant.
 - Vous pouvez modifier et supprimer cette réservation depuis la tablette. Cela affecte le calendrier de l'utilisateur et celui de la ressource.
 - Vous pouvez modifier, supprimer ou ajouter des participants depuis le calendrier de la ressource (propriétaire de la réunion).
 
-## #3. Impersonation = None
+## #3. Impersonation = None {##3-impersonation-=-none}
 
 Avec l'emprunt d'identité **None**, la fonction de réservation se comporte comme suit :
 
-### Réservation depuis Outlook
+### Réservation depuis Outlook {#booking-from-outlook}
 
 - La réservation est effectuée depuis le compte de l'utilisateur, avec le choix de la salle et des invités.
 - Vous pouvez modifier et supprimer cette réservation depuis Outlook.
