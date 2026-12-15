@@ -1,0 +1,21 @@
+---
+title: "License & activation"
+description: "Activez la licence propre au plug-in en ligne ou avec un fichier d'activation hors ligne, lisez la carte de statut de la licence et supprimez une licence pour la déplacer."
+---
+
+**License** (`/license`, réservé aux administrateurs) gère l'activation _propre à ce plug-in_. Elle est distincte des licences d'application de PADS4.
+
+### Carte de statut {#status-card}
+
+Affiche l'état actuel (Active / Expired / Not activated), le titulaire de la licence, la clé de licence, le mode d'activation (Online ou fichier Offline), la date d'activation, l'expiration (ou « Never (perpetual) ») et le nombre de jours restants. Elle indique aussi la date de la dernière vérification en ligne et l'**Installation ID** unique de cette installation. L'ID dispose d'un bouton de copie en un clic, et vous en avez besoin pour les demandes d'activation hors ligne.
+
+### Activation {#activating}
+
+- **En ligne** : collez la clé de licence qui vous a été délivrée et cliquez sur **Activate**. Ce serveur doit pouvoir joindre directement le serveur de licences.
+- **Hors ligne** (sans accès Internet depuis ce serveur) : copiez l'Installation ID depuis la carte de statut. Demandez un fichier d'activation à NDS avec cet ID et votre clé de licence (vous pouvez le faire depuis n'importe quelle machine disposant d'un accès Internet). Utilisez ensuite **Upload activation file…** pour sélectionner le fichier `.lic` reçu. L'application vérifie côté client que la taille du fichier est cohérente avant l'envoi.
+
+### Suppression d'une licence {#removing-a-license}
+
+Une fois la licence active, une option **Remove license…** apparaît (derrière une étape de confirmation, car elle rend immédiatement l'application inutilisable jusqu'à une nouvelle activation). Utilisez-la pour transférer une licence vers une autre installation.
+
+Le plug-in revalide périodiquement une licence active en arrière-plan. Si cette vérification échoue, un avertissement décrivant le problème apparaît sur cette page, sans nécessairement désactiver l'application immédiatement (le comportement de grâce dépend des conditions de la licence).
