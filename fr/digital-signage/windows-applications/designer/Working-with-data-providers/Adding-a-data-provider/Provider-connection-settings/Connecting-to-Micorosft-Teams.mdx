@@ -1,69 +1,59 @@
----
-title: "Se connecter à Microsoft Teams"
-description: "Connectez PADS4 à Microsoft Teams comme fournisseur de données pour récupérer les réunions planifiées d'un tenant Azure et les utiliser dans les présentations d'affichage dynamique."
----
-
-Le **Microsoft Teams** fournisseur de données permet à **PADS4** de se connecter à un **Microsoft Teams Azure environment** et de récupérer les **Teams meetings** programmées pour une utilisation dans les **PADS4 presentations**.
+The **Microsoft Teams** data provider allows **PADS4** to connect to a **Microsoft Teams Azure environment** and retrieve scheduled **Teams meetings** for use in **PADS4 presentations**.
 
 ***
 
-### **Prérequis**
+### **Prerequisites**
 
-Avant de configurer le **Microsoft Teams Data Provider**, assurez-vous que les exigences suivantes sont satisfaites :
+Before setting up the **Microsoft Teams Data Provider**, ensure the following requirements are met:
 
-1. **Configuration du certificat SSL**
-   * Votre **PADS4 server** doit avoir un **SSL certificate** configuré.
-   * La communication doit être établie via **HTTPS**.
-   * Plus de détails peuvent être trouvés dans le **PADS4 Partner Portal** sous *PADS4 and SSL Certificates*.
-
-2. **Accès Administrateur Azure IT**
-   * Vous avez besoin d'un **Azure IT Administrator** pour lier le **PADS4 server** au **Microsoft Teams Azure environment** correct.
-
-3. **Utilisateur Microsoft Teams avec les autorisations appropriées**
-   * L'**Teams user** sélectionné doit avoir les **permissions** et **licenses** nécessaires pour accéder aux **calendar information**.
-
-4. **Configuration de Microsoft Teams dans PADS4**
-   * Configurez les **Microsoft Teams credentials** dans **PADS4 CTRL Center** sous la **Credentials section**.
-   * Assurez-vous qu'un **Azure Administrator** est disponible pour la configuration initiale.
+1. **SSL Certificate Setup**
+   * Your **PADS4 server** must have an **SSL certificate** configured.
+   * Communication must be established through **HTTPS**.
+   * More details can be found in the **PADS4 Partner Portal** under *PADS4 and SSL Certificates*.
+2. **Azure IT Administrator Access**
+   * You need an **Azure IT Administrator** to link the **PADS4 server** to the correct **Microsoft Teams Azure environment**.
+3. **Microsoft Teams User with Proper Permissions**
+   * The selected **Teams user** must have the necessary **permissions** and **licenses** to access **calendar information**.
+4. **Microsoft Teams Configuration in PADS4**
+   * Configure **Microsoft Teams credentials** in **PADS4 CTRL Center** under the **Credentials section**.
+   * Ensure an **Azure Administrator** is available for the initial setup.
 
 ***
 
-### **Étapes pour ajouter/modifier un Microsoft Teams Data Provider**
+### **Steps to add/modify a Microsoft Teams data provider**
 
-#### **1. Démarrer l'Assistant de fournisseur de données**
+#### **1. Start the Data Provider Wizard**
 
-* Ouvrez le **Data Provider Wizard** dans PADS4.
-* Suivez les étapes pour **Adding a Data Provider** ou **Editing a Data Provider**.
-* Sélectionnez **Microsoft Teams** comme **provider type**.
-
-***
-
-#### **2. Configurer les paramètres de connexion Microsoft Teams**
-
-* **Paramètres Teams – User Token**
-  * Récupérez le **user token** depuis **PADS4 CTRL Center** sous l'onglet **Credentials tab**.
-  * Si vous n'avez pas configuré l'**Azure environment** et l'**Teams user**, suivez le **PADS4 tutorial** pour l'**Azure integration**.
-  * Copiez et collez le **user/refresh token** dans le champ approprié.
-
-* **Utiliser un autre PADS4 Server (Optionnel)**
-  * Si vous avez plusieurs **PADS4 servers**, vous pouvez en sélectionner un autre avec une **Teams connection** existante.
-
-* **Aperçu des données**
-  * Cliquez sur le bouton **Preview** pour voir les **current data** récupérées depuis l'**Teams user** configuré.
+* Open the **Data Provider Wizard** in PADS4.
+* Follow the steps for **Adding a Data Provider** or **Editing a Data Provider**.
+* Select **Microsoft Teams** as the **provider type**.
 
 ***
 
-#### **3. Finaliser la configuration**
+#### **2. Configure Microsoft Teams connection settings**
 
-* Cliquez sur **Next** pour continuer.
-* Complétez la configuration en suivant les étapes restantes dans le **Data Provider Wizard**.
+* **Teams Parameters – User Token**
+  * Retrieve the **user token** from **PADS4 CTRL Center** under the **Credentials tab**.
+  * If you have not configured the **Azure environment** and **Teams user**, follow the **PADS4 tutorial** for **Azure integration**.
+  * Copy and paste the **user/refresh token** into the appropriate field.
+* **Use a Different PADS4 Server (Optional)**
+  * If you have multiple **PADS4 servers**, you can select a different one with an existing **Teams connection**.
+* **Preview Data**
+  * Click the **Preview** button to view the **current data** retrieved from the configured **Teams user**.
 
 ***
 
-### **Notes supplémentaires**
+#### **3. Finalize the setup**
 
-* Si vous rencontrez des **connection issues**, vérifiez que votre **PADS4 server**, **Teams user** et **Azure configuration** sont correctement configurés.
-* Assurez-vous que l'**Teams user** dispose des **permissions and licenses** correctes pour accéder aux **calendar data**.
-* Pour plus d'informations, consultez le **PADS4 Partner Portal** ou contactez le **Azure IT support**.
+* Click **Next** to continue.
+* Complete the setup by following the remaining steps in the **Data Provider Wizard**.
 
-Cette configuration permet à **PADS4** de **retrieve and display Microsoft Teams meeting data** en **real-time** dans vos **presentations**.
+***
+
+### **Additional notes**
+
+* If you encounter **connection issues**, verify that your **PADS4 server**, **Teams user**, and **Azure configuration** are set up correctly.
+* Ensure the **Teams user** has the correct **permissions and licenses** to access **calendar data**.
+* For more information, consult the **PADS4 Partner Portal** or contact **Azure IT support**.
+
+This setup allows **PADS4** to **retrieve and display Microsoft Teams meeting data** in **real-time** within your **presentations**.

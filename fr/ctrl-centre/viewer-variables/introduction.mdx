@@ -1,74 +1,86 @@
 ---
-title: "Viewer Variables et filtrage dynamique"
-description: "Utilisez les Viewer Variables dans PADS4 CTRL Center pour filtrer dynamiquement le contenu par écran, comme les numéros de salle, afin qu'une seule présentation serve de nombreux Viewers."
+- title: Variables de visionneuse et filtrage dynamique
+- description: Utilisez les variables de visionneuse dans PADS4 CTRL Center pour
+    filtrer dynamiquement le contenu par écran, comme les numéros de salle, afin
+    qu'une seule présentation serve plusieurs visionneuses.
 ---
 
-Les Viewer Variables, aussi appelées **Dynamic Filtering**, vous permettent de créer un **contenu d'affichage dynamique intelligent et efficace**. Au lieu de concevoir plusieurs présentations pour différents Viewers, vous pouvez utiliser les Viewer Variables pour adapter automatiquement le contenu selon des valeurs prédéfinies.
+Les Viewer Variables, également appelées **Dynamic Filtering**, vous permettent de créer **un contenu d'affichage dynamique intelligent et efficace**. Au lieu de concevoir plusieurs présentations pour différents viewers, vous pouvez utiliser les Viewer Variables pour adapter automatiquement le contenu en fonction de valeurs prédéfinies.
 
----
+***
 
-## **Exemple de salles de réunion** {#meeting-room-example}
-Imaginez que vous gérez 50 panneaux de porte de salles de réunion dans votre réseau d'affichage dynamique. Chaque panneau affiche un numéro de salle unique. Traditionnellement, il vous faudrait 50 présentations distinctes.
+## **Exemple de salle de réunion**
 
-Avec les Viewer Variables, vous concevez une seule présentation et PADS4 insère dynamiquement le bon numéro de salle sur chaque écran.
+Imaginez gérer 50 panneaux de porte de salle de réunion dans votre réseau d'affichage dynamique. Chaque panneau affiche un numéro de salle unique. Traditionnellement, vous auriez besoin de 50 présentations distinctes.
 
----
+Avec les Viewer Variables, vous concevez une seule présentation et PADS4 insère dynamiquement le numéro de salle correct pour chaque écran.
 
-## **Créer une Viewer Variable** {#creating-a-viewer-variable}
-### **Étapes :** {#steps}
+***
+
+## **Créer une viewer variable**
+
+### **Steps:**
+
 1. Ouvrez PADS4 CTRL Center.
 2. Accédez à la catégorie de menu **Viewers**.
 3. Sélectionnez **Variables** dans la section qui s'ouvre.
 4. Créez une nouvelle Viewer Variable :
-   - Saisissez un nom, par exemple **MeetingRoomName**.
-   - Cliquez sur **Create** pour ajouter la variable.
-5. Chaque **Viewer** peut désormais avoir sa propre valeur pour **MeetingRoomName**.
+   * Entrez un nom, par exemple **MeetingRoomName**.
+   * Cliquez sur **Create** pour ajouter la variable.
+5. Désormais, chaque **Viewer** peut avoir sa propre valeur unique pour **MeetingRoomName**.
 
----
+***
 
-## **Concevoir une présentation avec des Viewer Variables** {#designing-a-presentation-with-viewer-variables}
+## **Concevoir une présentation avec des variables de visionneuse**
+
 1. Créez un champ de texte dans PADS4 Designer.
-2. Insérez la Viewer Variable sous la forme **#MeetingRoomName#**.
-3. Planifiez la présentation sur vos Viewers.
+2. Insérez la variable de visionneuse comme **#MeetingRoomName#**.
+3. Planifiez la présentation sur vos visionneuses.
 
-Chaque Viewer affiche le **nom de salle de réunion** qui lui est attribué, sans présentations distinctes.
+Chaque visionneuse affichera le **Meeting Room Name** qui lui est attribué sans avoir besoin de présentations séparées.
 
----
+***
 
-## **Adaptation dynamique du contenu** {#dynamic-content-adaptation}
-Les Viewer Variables ne se limitent pas aux numéros de salle. Vous pouvez les utiliser pour :
-- Des données liées à l'emplacement
-- Des panneaux directionnels
-- Des adresses IP
-- Des horaires d'ouverture
-- Des messages personnalisés
+## **Adaptation dynamique du contenu**
 
-### **Exemple : intégration SQL** {#example-sql-integration}
-Si vous récupérez des données depuis une base de données, vous pouvez insérer des Viewer Variables dans les requêtes SQL :
+Les variables de visionneuse ne se limitent pas aux numéros de salle. Vous pouvez les utiliser pour :
+
+* Données basées sur la localisation
+* Panneaux directionnels
+* Adresses IP
+* Heures d'ouverture
+* Messages personnalisés
+
+### **Example: SQL integration**
+
+Si vous récupérez des données depuis une base de données, vous pouvez insérer des variables de visionneuse dans des requêtes SQL :
 
 ```sql
 SELECT * FROM Table WHERE [field1] = #MeetingRoomName#
 ```
 
-La requête filtre ainsi dynamiquement les données selon la Viewer Variable.
+Cela garantit que la requête filtre dynamiquement les données en fonction de la variable de visionneuse.
 
----
+***
 
-## **Où utiliser les Viewer Variables** {#where-you-can-use-viewer-variables}
-- Champs de texte des présentations
-- Requêtes SQL des fournisseurs de données
-- Éléments de playlist pour une rotation dynamique du contenu
+## **Où vous pouvez utiliser les variables de visionneuse**
 
-Vous **ne pouvez pas** utiliser les Viewer Variables dans les champs de mot de passe.
+* Champs de texte dans les présentations
+* Requêtes SQL dans les fournisseurs de données
+* Éléments de playlist pour la rotation dynamique du contenu
 
----
+Vous **ne pouvez pas** utiliser les variables de visionneuse dans les champs de mot de passe.
 
-## **Fonctionnement des Viewer Variables** {#how-viewer-variables-work}
-PADS4 analyse automatiquement tout le texte à la recherche de Viewer Variables (au format `#VariableName#`) et les remplace par les valeurs attribuées.
+***
 
-Si le **nom d'une salle de réunion** change, mettez à jour la valeur dans **Viewer Variables**. Vous n'avez pas besoin de modifier la présentation.
+## **Fonctionnement des variables de visionneuse**
 
----
+PADS4 analyse automatiquement tout le texte à la recherche de variables de visionneuse (formatées comme `#VariableName#`) et les remplace par les valeurs attribuées.
 
-## **Conclusion** {#conclusion}
-Les Viewer Variables simplifient la gestion du contenu en permettant une personnalisation dynamique sur plusieurs Viewers. Vous obtenez ainsi un système d'affichage dynamique évolutif, efficace et flexible, avec un minimum de mises à jour manuelles.
+Si un **nom de salle de réunion** change, mettez à jour la valeur dans **Viewer Variables**. Vous n'avez pas besoin de modifier la présentation.
+
+***
+
+## **Conclusion**
+
+Les variables de visionneuse simplifient la gestion du contenu en permettant une personnalisation dynamique sur plusieurs visionneuses. Cela garantit un système d'affichage dynamique évolutif, efficace et flexible avec un minimum de mises à jour manuelles.

@@ -1,79 +1,81 @@
 ---
-title: "Authentification unique (SSO)"
-description: "Configurez le plugin SSO de PADS4 CMS avec les informations Azure / Entra ID, chargez les certificats de fédération et de partie de confiance, et configurez la Relation Table."
+- title: Single Sign-on (SSO)
+- description: Configurez le plugin SSO de PADS4 CMS avec les informations Azure /
+    Entra ID, téléchargez les certificats de fédération et de relying party, et
+    configurez la table de relation.
 ---
 
 <Warning>
-  À partir de **PADS4 2025.2**, cette fonctionnalité fait partie de PADS4 CTRL Center. Pour en savoir plus, consultez CTRL Center \> Administration \> Identity.
+  À partir de **PADS4 2025.2 et versions ultérieures**, cette fonctionnalité fait partie de PADS4 CTRL Center. Pour plus d'informations, voir CTRL Center > Administration > Identity.
 </Warning>
 
-Avant de suivre ce guide, configurez le SSO dans votre environnement Azure / Entra ID.
+Avant de suivre ce guide, configurez SSO dans votre environnement Azure / Entra ID.
 
-Maintenant que vous avez rassemblé toutes les informations nécessaires, vous pouvez configurer PADS4 CMS pour utiliser le SSO.
+Maintenant que vous avez rassemblé toutes les informations requises, vous pouvez configurer PADS4 CMS pour utiliser SSO.
 
-## Important {#important}
+## Important
 
-Pour que le SSO fonctionne correctement, configurez PADS4 pour utiliser HTTPS avec un certificat SSL.
+Pour que SSO fonctionne correctement, configurez PADS4 pour utiliser HTTPS avec un certificat SSL.
 
-## Étape 1 : accédez à votre instance PADS4 CMS dans un navigateur {#step-1-navigate-to-your-pads4-cms-instance-in-a-browser}
+## Étape 1 : Accédez à votre instance PADS4 CMS dans un navigateur
 
-Connectez-vous avec un compte administrateur et sélectionnez « CMS Admin ».
+Connectez-vous avec un compte Administrateur et sélectionnez "CMS Admin".
 
-![CMS Admin](/images/CMSadmin.png)
+![CM Sadmin Pn](/images/CMSadmin.png)
 
-## Étape 2 : sélectionnez « Plugins » dans le volet de gauche, puis « Single Sign-on (SSO) » {#step-2-select-“plugins”-in-the-left-pane-then-“single-sign-on-sso”}
+## Étape 2 : Sélectionnez "Plugins" dans le volet gauche, puis "Single Sign-on (SSO)"
 
-Activez le plugin **en haut à droite**. À côté de **« Type »**, sélectionnez l'option **« Azure AD »** dans la liste déroulante.
+Activez le plugin en **haut à droite**. À côté de **"Type"**, sélectionnez l'option **"Azure AD"** dans la liste déroulante.
 
-![Type de plugin Azure AD](/images/Pluging-Type-AzureAD.png)
+![Plugin Type Azure AD Pn](/images/Pluging-Type-AzureAD.png)
 
-## Étape 3 : saisissez les informations obtenues dans la section précédente {#step-3-insert-the-information-obtained-from-the-previous-section}
+## Étape 3 : Insérez les informations obtenues dans la section précédente
 
-| Nom dans Azure Active Directory | Nom dans PADS4 |
-| --- | --- |
-| Azure AD Identifier | Federation Service Identifier |
-| URL of Relying Party | URL of Relying party |
-| SAML SSO URL | SAML SSO URL |
-| App Federation Metadata | Federation Metadata URL |
-| Certificate (Raw) | Certificate of the federation server (.cer) |
-| Object ID | Active directory group ID |
+| Connu dans Azure Active Directory | Connu dans PADS4                           |
+| --------------------------------- | ------------------------------------------ |
+| Azure AD Identifier               | Federation Service Identifier              |
+| URL of Relying Party              | URL of Relying party                       |
+| SAML SSO URL                      | SAML SSO URL                               |
+| App Federation Metadata           | Federation Metadata URL                    |
+| Certificate (Raw)                 | Certificat du serveur de fédération (.cer) |
+| Object ID                         | ID du groupe Active Directory              |
 
-### Important {#important}
+### Important
 
-Dans la configuration SSO du CMS, l'**« URL of the relying party »** doit se terminer par **« /crystal/pads »**. Supprimez le suffixe **« /Saml2 »** qu'Azure inclut dans la chaîne copiée.
+Dans la configuration SSO de CMS, le **"URL of the relying party"** doit se terminer par **"/crystal/pads"**. Supprimez le suffixe **"/Saml2"** qu'Azure inclut dans la chaîne copiée.
 
-Ici, « pads » est le domaine par défaut. Par exemple, le lien copié depuis Azure se présente ainsi :
+Ici, "pads" est le domaine par défaut. Par exemple, le lien copié depuis Azure ressemble à ceci :
 
 [https://robin.pads365.com/crystal/pads/Saml2](https://robin.pads365.com/crystal/pads/Saml2)
 
-Il doit toutefois se présenter ainsi :
+Cependant, il devrait plutôt ressembler à ceci :
 
 [https://robin.pads365.com/crystal/pads](https://robin.pads365.com/crystal/pads)
 
-## Étape 4 : chargez l'Application Certificate (Raw) téléchargé depuis Azure {#step-4-upload-the-application-certificate-raw-that-you-have-downloaded-from-azure}
+## Étape 4 : Téléchargez le certificat d'application (Raw) que vous avez téléchargé depuis Azure
 
-![Certificat brut](/images/CertificateRaw.png)
+![Certificate Raw Pn](/images/CertificateRaw.png)
 
-Pour le **« relying party signing certificate »**, utilisez le certificat de votre configuration HTTPS (recommandé). Convertissez ce certificat au format .pfx.
+Pour le **"relying party signing certificate"**, utilisez le certificat de votre configuration HTTPS (recommandé). Convertissez ce certificat en .pfx.
 
-### Configurer le certificat et la clé privée {#configure-the-certificate-and-private-key}
+### Configurez le certificat et la clé privée
 
-![Certificat de signature de la partie de confiance](/images/Relyingpartysigning.png)
+![Relyingpartysigning Pn](/images/Relyingpartysigning.png)
 
-Lorsque vous configurez la **« Relation Table »** dans CMS Admin pour le SSO, associez aux utilisateurs ou au groupe SSO un profil que vous avez créé, selon leur niveau de privilège.
+Lorsque vous configurez le **"Relation Table"** dans CMS Admin pour SSO, définissez un profil que vous avez créé pour les utilisateurs ou le groupe SSO en fonction de leur niveau de privilège.
 
 Exemple ci-dessous :
 
-![Relation Table](/images/Relationtable.png)
+![Relationtable Pn](/images/Relationtable.png)
 
-Enregistrez la configuration, puis déconnectez-vous. L'option **« Single Sign On »** doit maintenant apparaître ci-dessous :
+Enregistrez la configuration, puis déconnectez-vous. Vous devriez maintenant voir l'option **"Single Sign On"** ci-dessous :
 
-![Continuer avec le SSO](/images/Continuewithsso.png)
+![Continuewithsso Pn](/images/Continuewithsso.png)
 
-## Remarques importantes {#important-notes}
+## Remarques importantes
 
-1. Lorsque votre certificat SSL expire, chargez le nouveau certificat et la nouvelle clé privée dans cette section lors du renouvellement.
-   ![Charger un nouveau certificat](/images/Uploadnewcertificate.png)
-2. Lorsque votre certificat de fédération expire, chargez le nouveau certificat et la nouvelle clé privée dans cette section lors du renouvellement.
+1. Lorsque votre certificat SSL expire, téléchargez le nouveau certificat et la clé privée dans cette section lors du renouvellement.
+   ![Uploadnewcertificate Pn](/images/Uploadnewcertificate.png)
+2. Lorsque votre certificat de fédération expire, téléchargez le nouveau certificat et la clé privée dans cette section lors du renouvellement.
 
-![Renouvellement](/images/renewal2.png)
+![Renewal2 Pn](/images/renewal2.png)

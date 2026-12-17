@@ -1,51 +1,51 @@
-Lorsqu'un élément est connecté à une **source de données**, les **propriétés de défilement des données** contrôlent la façon dont l'élément fait défiler les **données en temps réel**. Vous pouvez ainsi afficher **plusieurs enregistrements** lorsque les données disponibles dépassent ce qui peut être affiché en une fois.
+Lorsqu'un élément est connecté à une **source de données**, **propriétés de défilement des données** contrôlent la façon dont l'élément fait défiler les **données en temps réel**. Cela vous permet d'afficher **plusieurs enregistrements** lorsque plus de données sont disponibles qu'il n'en peut être affiché à la fois.
 
----
+***
 
-### Défilement des données {#data-scrolling}
+### Défilement des données
 
-- **Use Data Scrolling**
-  Active ou désactive le défilement des données en temps réel pour l'élément.
+* **Utiliser le défilement des données**\
+  Activer ou désactiver le défilement des données en temps réel pour l'élément.
 
----
+***
 
-### Pas de défilement {#scrolling-step-size}
+### Taille du pas de défilement
 
-- **Scrolling Step Size**
-  Définit **de combien de lignes** l'élément avance à chaque défilement.
-  Exemple :
-  - Si la valeur est `3` et que l'élément commence à la ligne `2`, les lignes suivantes affichées seront `5`, `8`, `11`, etc.
+* **Taille du pas de défilement**\
+  Définit **le nombre de lignes** à avancer à chaque action de défilement.\
+  Example:
+  * Si la valeur est `3`, et que l'élément commence à la ligne `2`, les prochaines lignes affichées seront `5`, `8`, `11`, etc.
 
-**Important** :
-Lorsque **plusieurs éléments** sont utilisés dans une ligne d'un élément tableau, **tous doivent avoir le même Scrolling Step Size** pour garantir un défilement synchronisé.
+**Important**:\
+Lorsque **plusieurs éléments** sont utilisés dans une ligne d'un élément tableau, **tous les éléments doivent partager la même taille de pas de défilement** pour garantir un défilement synchronisé.
 
----
+***
 
-### Mode de défilement {#scroll-mode}
+### Mode de défilement
 
-Définit **comment et quand** le défilement a lieu. Vous pouvez choisir parmi les options suivantes :
+Définit **comment et quand** le défilement a lieu. Vous pouvez sélectionner parmi les options suivantes :
 
-| Option | Description |
-|----------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Scroll by Using General Page Scroll Interval** | L'**intervalle d'actualisation des données de la page** contrôle la vitesse de défilement. <br />Utilisez cette option pour que **tous les éléments** de la page défilent **de façon synchronisée** et au même rythme. <br />*(Remarque : si l'élément fait partie d'une **ligne de tableau**, c'est la seule option disponible.)* |
-| **Scroll by using Play List Options** | Les **options de playlist** de l'élément contrôlent la vitesse de défilement, ce qui permet de **personnaliser la fréquence de défilement** pour chaque élément de la playlist. |
-| **Scroll in Sync with...** | L'élément **défile de façon synchronisée** avec un autre élément. <br />Indiquez l'élément principal dans la propriété **Element**. <br />Utilisez cette option pour **lier le défilement** de plusieurs éléments. |
+| Option                                                                       | Description                                                                                                                                                                                                                                                                                                                                  |
+| ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Faire défiler en utilisant l'intervalle de défilement général de la page** | Le **intervalle d'actualisation des données de la page** contrôle la vitesse de défilement. <br />Utilisez cette option pour garantir que **tous les éléments** de la page défilent **en synchronisation** et à la même vitesse. <br />*(Remarque : Si l'élément fait partie d'une **ligne de tableau**, c'est la seule option disponible.)* |
+| **Faire défiler en utilisant les options de liste de lecture**               | Les **options de liste de lecture** de l'élément contrôlent la vitesse de défilement, vous permettant de **personnaliser la fréquence de défilement** pour chaque élément de la liste de lecture.                                                                                                                                            |
+| **Faire défiler en synchronisation avec...**                                 | L'élément va **défiler en synchronisation** avec un autre élément. <br />Spécifiez l'élément principal dans la propriété **Élément**. <br />Utilisez cette option pour **lier le défilement** entre plusieurs éléments.                                                                                                                      |
 
----
+***
 
-### 💡 **Astuce** {#💡-tip}
+### 💡 **Conseil**
 
-**Scroll in Sync with...** permet de **synchroniser** le défilement d'un élément avec celui d'un autre.
-**Exemple** : si un élément vidéo diffuse une série de clips et que vous souhaitez que des données associées (par exemple des sous-titres ou des statistiques) défilent au même rythme, vous pouvez les synchroniser. Lorsque la vidéo avance, l'autre élément défile aussi automatiquement.
+L'utilisation de **Faire défiler en synchronisation avec...** vous permet de **synchroniser** le défilement d'un élément avec un autre.\
+**Exemple**: Si vous avez un élément vidéo qui lit une série de clips et que vous souhaitez que les données associées (par ex., sous-titres, statistiques) défilent au même rythme, vous pouvez les synchroniser. Lorsque la vidéo avance, l'autre élément défilera également automatiquement.
 
----
+***
 
-### Remarques {#remarks}
+### Remarques
 
-- Le défilement des données n'est **disponible que** si l'élément est connecté à une **source de données**.
-- Les **données affichées** sont toujours déterminées par la combinaison de :
-  - La **propriété Row** (ligne de départ)
-  - Le **Scrolling Step Size** (nombre de lignes sautées à chaque cycle)
-- Exemple de défilement :
-  - Si **Row = 2** et **Scroll Step Size = 3**, la séquence de défilement est :
-    `Row 2` → `Row 5` → `Row 8` → `Row 11` → ... jusqu'à la fin de la source de données, puis le défilement **revient** à la ligne `2`.
+* Le défilement des données est **uniquement disponible** si l'élément est connecté à une **source de données**.
+* **Les données affichées** sont toujours déterminées par la combinaison de :
+  * **Propriété Ligne** (ligne de départ)
+  * **Taille du pas de défilement** (nombre de lignes à ignorer à chaque cycle)
+* Exemple de flux de défilement :
+  * Si **Ligne = 2** et **Taille du pas de défilement = 3**, la séquence de défilement sera :\
+    `Row 2` → `Row 5` → `Row 8` → `Row 11` → ... jusqu'à la fin de la source de données, puis elle **revient au début** à la ligne `2`.

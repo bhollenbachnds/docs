@@ -1,0 +1,33 @@
+---
+- title: Fournisseurs de données
+- description: "Vérifiez les fournisseurs de données de la présentation qui
+    s'exécute sur un Viewer : leurs paramètres, leurs performances et les
+    données en direct qu'ils fournissent."
+---
+
+Avec la fonction des fournisseurs de données, vous vérifiez les fournisseurs de données de la présentation qu'un Viewer lit actuellement. Vous voyez les paramètres, les performances et les données en direct de chaque fournisseur de données.
+
+## Ouvrir les fournisseurs de données
+
+1. Dans le volet de navigation, sélectionnez l'onglet **Viewer**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Viewertab.png" alt="Viewer tab in the navigation pane of PADS4 Agent" />
+2. Sélectionnez un Viewer dans la liste.
+3. Sélectionnez **Fournisseurs de données**.
+
+PADS4 Agent obtient les informations du Viewer via le PADS4 Server. Il n'obtient les informations qu'après avoir sélectionné à la fois un Viewer et une catégorie.
+
+## Fenêtre Fournisseurs de données
+
+![Data Providers window with a list of data providers, details, and data](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Dataproviders2.png)
+
+| Zone                        | Description                                                                                                                                                                                                                                                                                                                       |
+| :-------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Fournisseurs de données** | Tous les fournisseurs de données de la présentation en cours de lecture, y compris les Data Vault Providers. Pointez sur un élément pour afficher une info-bulle avec des détails. Sélectionnez un élément pour voir ses détails et ses données.                                                                                  |
+| **Fournisseur de données**  | Les performances et les paramètres du fournisseur de données sélectionné. Si le fournisseur de données n'utilise pas de Data Server, vous voyez également le temps d'exécution de la requête. Les paramètres sont en lecture seule. Pour les modifier, éditez le fournisseur de données dans la présentation dans PADS4 Designer. |
+| **Données**                 | Les données en direct que le fournisseur de données sélectionné fournit, avec les filtres appliqués. Si le fournisseur de données utilise un Data Server, ce sont les données que le Viewer a reçues du Data Server.                                                                                                              |
+| **Données non filtrées**    | Les données provenant de la source, sans filtre. Cet onglet s'affiche uniquement lorsque le fournisseur de données possède un filtre. Vous définissez un filtre dans l'assistant du fournisseur de données.                                                                                                                       |
+
+*Data Vault Providers* sont des fournisseurs de données définis par le système. Les utilisateurs de Designer ne peuvent pas les modifier, et leurs données sont chiffrées. Voir [À propos des Data Vault Providers](/fr/digital-signage/windows-applications/system-management/data-vault-providers/about-data-vault-providers).
+
+<Tip>
+  Si un fournisseur de données utilise le PADS4 Data Server, utilisez cette fenêtre conjointement avec la [fenêtre Data Server](/fr/digital-signage/windows-applications/agent/remote-management-and-monitoring/data-server). Dans la fenêtre Data Server, vérifiez que le Data Server collecte les données correctement. Dans la fenêtre Fournisseurs de données, vérifiez que le Viewer reçoit les données correctement.
+</Tip>

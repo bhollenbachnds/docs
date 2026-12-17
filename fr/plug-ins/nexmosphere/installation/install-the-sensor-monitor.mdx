@@ -1,42 +1,49 @@
 ---
-title: "Installer Nexmosphere Sensor Monitor"
-sidebarTitle: "Installer Sensor Monitor"
-description: "Installez Nexmosphere Sensor Monitor comme service Windows depuis le menu ou la ligne de commande, et choisissez les ports du tableau de bord et du contrôleur."
+- title: Installer le Nexmosphere Sensor Monitor
+- sidebarTitle: Installer le Sensor Monitor
+- description: Installez le Nexmosphere Sensor Monitor en tant que service Windows
+    depuis le menu ou depuis la ligne de commande, et choisissez les ports du
+    tableau de bord et du contrôleur.
 ---
 
-Vous installez Nexmosphere Sensor Monitor comme service Windows. Vous pouvez utiliser le menu du programme ou la ligne de commande. Les deux méthodes font la même installation.
+Vous installez le Nexmosphere Sensor Monitor en tant que service Windows. Vous pouvez utiliser le menu du programme ou la ligne de commande. Les deux effectuent la même installation.
 
 ## Avant de commencer
 
-- Vérifiez la [configuration requise](/fr/plug-ins/nexmosphere/installation/before-you-install).
-- Connectez-vous avec un compte qui a des droits d'administrateur sur l'ordinateur.
+* Vérifiez les [prérequis](/fr/plug-ins/nexmosphere/installation/before-you-install).
+* Connectez-vous avec un compte disposant des droits d'administrateur sur l'ordinateur.
 
 ## Installer depuis le menu
 
 <Steps>
-  <Step title="Copier le fichier sur l'ordinateur">
-    Copiez `NexmosphereMonitor.exe` sur l'ordinateur, par exemple dans votre dossier **Téléchargements**.
+  <Step title="Copiez le fichier sur l'ordinateur">
+    Copier `NexmosphereMonitor.exe` sur l'ordinateur, par exemple dans votre dossier **Téléchargements** .
   </Step>
+
   <Step title="Démarrer le programme">
     Double-cliquez sur le fichier. Une fenêtre avec un menu s'ouvre.
 
-    Le fichier n'a pas de signature de code. Si Windows affiche **Windows protected your PC**, sélectionnez **More info**, puis **Run anyway**.
+    Le fichier n'est pas signé numériquement. Si Windows affiche **Windows a protégé votre PC**, sélectionnez **Plus d'informations**, puis sélectionnez **Exécuter quand même**.
   </Step>
+
   <Step title="Démarrer l'installation">
     Tapez `1` et appuyez sur Entrée.
   </Step>
+
   <Step title="Choisir les ports">
-    Appuyez deux fois sur Entrée pour accepter les ports par défaut, ou tapez d'autres numéros de port.
+    Appuyez deux fois sur Entrée pour accepter les ports par défaut, ou saisissez d'autres numéros de port.
   </Step>
+
   <Step title="Autoriser les modifications">
-    Quand Windows demande l'autorisation d'apporter des modifications, sélectionnez **Yes**. Une deuxième fenêtre affiche la progression.
+    Lorsque Windows demande l'autorisation d'effectuer des modifications, sélectionnez **Oui**. Une deuxième fenêtre affiche la progression.
   </Step>
+
   <Step title="Terminer l'installation">
     Attendez la ligne `Installed. The service starts automatically with Windows.` Appuyez ensuite sur Entrée pour fermer les fenêtres.
   </Step>
 </Steps>
 
-Le menu se présente ainsi :
+Le menu ressemble à ceci :
 
 ```text
 Nexmosphere Sensor Monitor
@@ -66,22 +73,22 @@ Pour choisir d'autres ports, ajoutez `--web-port` pour le tableau de bord et `--
 
 ## Ce que fait l'installation
 
-- Copie le programme dans `C:\Program Files\PADS4Plugins\Nexmosphere`.
-- Crée le service Windows **Nexmosphere Sensor Monitor**. Le service démarre avec Windows et s'exécute en tant que Local Service.
-- Ajoute deux règles au pare-feu Windows : une pour le port du tableau de bord et une pour le port du contrôleur.
-- Remplace une ancienne version du moniteur installée avec NSSM, et conserve ses paramètres.
-- Démarre le service et vérifie que le tableau de bord répond.
+* Copie le programme dans `C:\Program Files\PADS4Plugins\Nexmosphere`.
+* Crée le service Windows **Nexmosphere Sensor Monitor**. Le service démarre avec Windows et s'exécute en tant que Service local.
+* Ajoute deux règles de pare-feu Windows : une pour le port du tableau de bord et une pour le port du contrôleur.
+* Remplace une version plus ancienne du moniteur installée avec NSSM et conserve ses paramètres.
+* Démarre le service et vérifie que le tableau de bord répond.
 
-## Gérer vous-même le pare-feu
+## Gérer le pare-feu vous-même
 
-Si vous gérez vous-même le pare-feu, ajoutez `--no-firewall` à la commande d'installation :
+Si vous gérez le pare-feu vous-même, ajoutez `--no-firewall` à la commande d'installation :
 
 ```powershell
 .\NexmosphereMonitor.exe install --no-firewall
 ```
 
 <Note>
-  Sans les règles de pare-feu, Windows bloque le tableau de bord et les messages du contrôleur venant d'autres ordinateurs jusqu'à ce que vous les autorisiez.
+  Sans les règles de pare-feu, Windows bloque le tableau de bord et les messages du contrôleur en provenance d'autres ordinateurs jusqu'à ce que vous les autorisiez.
 </Note>
 
 ## Étape suivante

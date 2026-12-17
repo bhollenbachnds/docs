@@ -1,37 +1,39 @@
 ---
-title: "API de Nexmosphere Sensor Monitor"
-sidebarTitle: "API"
-description: "Lisez les contrôleurs, les appareils et les événements RFID, et envoyez des commandes de LED et de capteur, avec l'API JSON de Nexmosphere Sensor Monitor."
+- title: API du Nexmosphere Sensor Monitor
+- sidebarTitle: API
+- description: Lisez les contrôleurs, les appareils et les événements RFID, et
+    envoyez des commandes LED et capteur, via l'API JSON du Nexmosphere Sensor
+    Monitor.
 ---
 
-D'autres systèmes peuvent lire les données de Nexmosphere Sensor Monitor et envoyer des commandes avec son API. L'API renvoie les données au format JSON.
+D'autres systèmes peuvent lire les données du Nexmosphere Sensor Monitor et envoyer des commandes via son API. L'API retourne les données au format JSON.
 
 L'adresse de base est `http://SERVERNAME:5058/api`. Remplacez `SERVERNAME` par le nom ou l'adresse IP de l'ordinateur qui exécute le moniteur. La page **API Docs** du tableau de bord affiche des exemples.
 
 ## Requêtes
 
-| Requête | Action |
-|---|---|
-| `GET /api/status` | État, durée de fonctionnement, et nombre de contrôleurs et d'appareils |
-| `GET /api/controllers` | Tous les contrôleurs |
-| `GET /api/controllers/{ip}` | Un contrôleur et ses appareils |
-| `POST /api/controllers/{ip}/name` | Renomme un contrôleur |
-| `POST /api/controllers/{ip}/scan` | Identifie à nouveau les capteurs connectés |
-| `POST /api/controllers/{ip}/channels/{channel}/type` | Définit manuellement un type de capteur |
-| `GET /api/types` | Les types de capteurs que vous pouvez définir |
-| `GET /api/devices` | Tous les appareils |
-| `GET /api/devices/{id}` | Un appareil avec ses 100 dernières lectures |
-| `GET /api/rfid` | Tous les événements de tag RFID |
-| `GET /api/rfid/latest` | Le dernier tag pris, ou `9` après le délai d'inactivité |
-| `POST /api/buttons/led` | Règle les LED des boutons |
-| `POST /api/command` | Envoie une commande de capteur ou de sortie |
-| `GET /api/config` | Le délai d'inactivité |
-| `POST /api/config` | Modifie le délai d'inactivité |
-| `GET /api/activity-log` | Les 500 derniers événements |
+| Requête                                              | Ce qu'elle fait                                                          |
+| ---------------------------------------------------- | ------------------------------------------------------------------------ |
+| `GET /api/status`                                    | Statut, temps de fonctionnement, et nombre de contrôleurs et d'appareils |
+| `GET /api/controllers`                               | Tous les contrôleurs                                                     |
+| `GET /api/controllers/{ip}`                          | Un contrôleur et ses appareils                                           |
+| `POST /api/controllers/{ip}/name`                    | Renomme un contrôleur                                                    |
+| `POST /api/controllers/{ip}/scan`                    | Identifie à nouveau les capteurs connectés                               |
+| `POST /api/controllers/{ip}/channels/{channel}/type` | Définit manuellement un type de capteur                                  |
+| `GET /api/types`                                     | Les types de capteurs que vous pouvez définir                            |
+| `GET /api/devices`                                   | Tous les appareils                                                       |
+| `GET /api/devices/{id}`                              | Un appareil avec ses 100 dernières lectures                              |
+| `GET /api/rfid`                                      | Tous les événements de tags RFID                                         |
+| `GET /api/rfid/latest`                               | Le dernier tag détecté, ou `9` après le délai d'inactivité               |
+| `POST /api/buttons/led`                              | Définit les LEDs des boutons                                             |
+| `POST /api/command`                                  | Envoie une commande de capteur ou de sortie                              |
+| `GET /api/config`                                    | Le délai d'inactivité                                                    |
+| `POST /api/config`                                   | Modifie le délai d'inactivité                                            |
+| `GET /api/activity-log`                              | Les 500 derniers événements                                              |
 
-## Exemple : régler les LED du canal 1
+## Example: set the LEDs on channel 1
 
-Dans le corps de la requête, réglez chaque LED sur `off`, `on`, `slow` ou `fast`.
+Dans le corps, définissez chaque LED sur `off`, `on`, `slow` ou `fast`.
 
 ```powershell
 Invoke-RestMethod http://localhost:5058/api/buttons/led -Method Post -ContentType application/json -Body '{"channel":1,"led1":"on","led2":"off","led3":"slow","led4":"fast"}'
@@ -39,4 +41,4 @@ Invoke-RestMethod http://localhost:5058/api/buttons/led -Method Post -ContentTyp
 
 ## Appeler l'API depuis un serveur ou une application
 
-Les pages web hébergées à une autre adresse ne peuvent pas appeler l'API directement depuis le navigateur. Appelez l'API depuis un serveur ou une application.
+Les pages web hébergées sur une autre adresse ne peuvent pas appeler l'API directement depuis le navigateur. Appelez l'API depuis un serveur ou une application à la place.
