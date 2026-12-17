@@ -1,37 +1,106 @@
 ---
 title: "Paramètres de connexion"
-description: "Définissez les ports, certificats, le TLS et les paramètres HTTP/HTTPS des connexions entre le PADS4 Server et les applications PADS4."
+description: "Définissez les ports, certificats et le chiffrement des connexions entre le PADS4 Server et les applications PADS4, et consultez les paramètres HTTP."
 ---
 
-Les **Connection Settings** contrôlent la façon dont les applications PADS4 et les Viewers se connectent au PADS4 Server : le port utilisé, le chiffrement de la connexion et la durée pendant laquelle le serveur maintient ouverte une connexion inactive.
+La page **Connection** > **Settings** contrôle la façon dont les applications PADS4 et les Viewers se connectent au PADS4 Server : le port utilisé, le chiffrement de la connexion et la durée pendant laquelle le serveur maintient ouverte une connexion inactive.
 
-## Connexion au serveur {#server-connection}
+## Server Connection {#server-connection}
 
-| Paramètre | Description |
-| --- | --- |
-| **Server Port Number** | Le port que le PADS4 Server utilise pour communiquer avec les applications. La valeur par défaut est `7237`. Les applications doivent utiliser le même port. |
-| **Trusted Server Certificate** | Le certificat que le serveur utilise pour les connexions chiffrées. Pour sélectionner un certificat, sélectionnez **Browse**. Achetez un certificat de confiance auprès d'une autorité de certification. |
-| **SSL encryption** | Sélectionnez cette option pour chiffrer la connexion entre les applications et le serveur avec SSL. |
-| **TLS (via PADS System Management global certificate)** | Sélectionnez cette option pour que tous les composants PADS4 communiquent en TLS. |
+<table>
+  <colgroup>
+    <col width="220" />
+    <col width="499" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Paramètre</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Server Port Number**</td>
+      <td>Le port que le PADS4 Server utilise pour communiquer avec les applications. La valeur par défaut est `7237`. Pour revenir à la valeur par défaut, sélectionnez **Default**. Les applications doivent utiliser le même port.</td>
+    </tr>
+    <tr>
+      <td>**Trusted Server Certificate**</td>
+      <td>Le certificat que le serveur utilise pour les connexions chiffrées. Pour sélectionner un certificat, sélectionnez **Browse...**. Utilisez un certificat de confiance d'une autorité de certification.</td>
+    </tr>
+    <tr>
+      <td>**SSL encryption**</td>
+      <td>Sélectionnez **Enabled** pour chiffrer la connexion entre les applications et le serveur.</td>
+    </tr>
+  </tbody>
+</table>
 
 <Note>
   Si vous utilisez un pare-feu, il doit autoriser le port du serveur. Si vous modifiez le port, modifiez-le aussi dans les paramètres de connexion des applications et dans les [paramètres du rôle du serveur](/fr/digital-signage/windows-applications/system-management/server-settings/server-role-settings) de vos Sub Servers et Backup Servers.
 </Note>
 
-<Warning>
-  Mettez à niveau le PADS4 Server et tous les Viewers avant d'activer le TLS.
-</Warning>
+## Server Options {#server-options}
 
-## Options du serveur {#server-options}
-
-| Paramètre | Description |
-| --- | --- |
-| **Keep Alive Interval** | La fréquence à laquelle une application, comme PADS4 Designer ou PADS4 Scheduler, envoie un signal au serveur pour maintenir la connexion active. |
-| **Connection Timeout** | La durée pendant laquelle le serveur attend un signal de maintien de connexion. Si aucun signal n'arrive dans ce délai, le serveur ferme la connexion avec l'application. |
+<table>
+  <colgroup>
+    <col width="220" />
+    <col width="499" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Paramètre</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Keep Alive Interval**</td>
+      <td>La fréquence à laquelle une application, comme PADS4 Designer ou PADS4 Scheduler, envoie un signal au serveur pour maintenir la connexion active.</td>
+    </tr>
+    <tr>
+      <td>**Connection Timeout**</td>
+      <td>La durée pendant laquelle le serveur attend un signal de maintien de connexion. Si aucun signal n'arrive dans ce délai, le serveur ferme la connexion avec l'application.</td>
+    </tr>
+  </tbody>
+</table>
 
 ## Paramètres HTTP {#http-settings}
 
-Dans PADS4 System Management, les paramètres HTTP sont en lecture seule. Vous définissez les ports HTTP et HTTPS et la version de TLS dans PADS4 Configuration, lors de l'installation du PADS4 Server.
+La plupart des paramètres HTTP sont gérés par PADS4. Dans System Management, ils sont en lecture seule. Pour les modifier, utilisez PADS4 Configuration.
+
+<table>
+  <colgroup>
+    <col width="220" />
+    <col width="499" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Paramètre</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Host Path**</td>
+      <td>Le chemin sur le serveur web où le PADS4 Server est disponible.</td>
+    </tr>
+    <tr>
+      <td>**Trusted Server Certificate**</td>
+      <td>Le certificat des connexions HTTPS.</td>
+    </tr>
+    <tr>
+      <td>**Directory browsing**</td>
+      <td>Indique si l'exploration des répertoires est activée sur le serveur web.</td>
+    </tr>
+    <tr>
+      <td>**HTTPS Port Number**</td>
+      <td>Le port des connexions HTTPS, et si HTTPS est activé.</td>
+    </tr>
+    <tr>
+      <td>**HTTP Port Number**</td>
+      <td>Le port des connexions HTTP, et si HTTP est activé.</td>
+    </tr>
+  </tbody>
+</table>
 
 - Pour les définir la première fois, consultez [Configurer PADS4 Server pour la première fois](/fr/getting-started/install-pads4/configure-pads4-server).
 - Pour la description de tous les paramètres, consultez [PADS4 Configuration](/fr/install-pads4/install-pads4-server/PADS4-Configuration).

@@ -1,64 +1,144 @@
-Dans la fenêtre des destinations, vous pouvez consulter toutes les destinations définies pour votre installation PADS4 : Viewers, Zone Viewers, HTML Viewers ou Desktop Viewers. Les Viewers peuvent éventuellement être organisés en groupes pour planifier vos présentations PADS4 par groupe. Vous pouvez ajouter, modifier ou supprimer des destinations.
+---
+title: "Fenêtre Destinations"
+description: "Référence de la fenêtre Destinations de PADS4 System Management : les colonnes, le filtre, les fonctions et l'état de licence de chaque destination."
+---
 
- 
+La fenêtre **Destinations** liste toutes les destinations de votre installation PADS4 : groupes de Viewers, Viewers, HTML5 Viewers, Desktop Viewers et Zone Viewers. Depuis cette fenêtre, vous ajoutez, modifiez et supprimez des destinations.
 
-#### Afficher les destinations de votre système PADS4 {#to-view-the-destinations-of-your-pads4-system}
+Pour ouvrir la fenêtre, sélectionnez **Destinations** dans le volet de navigation de la fenêtre principale.
 
-1. Accédez au volet de navigation de la fenêtre principale.
-
-   ![Volet de navigation de System Management](/images/digital-signage/windows-applications/system-management/main-window/EN-SystemManagement-Navigationpane.png)
-2. Cliquez sur Destinations dans la liste des catégories d'informations disponibles.
-
-Le système récupère alors automatiquement les informations demandées auprès du PADS4 Server connecté et affiche les résultats dans la fenêtre des destinations. Si votre installation PADS4 comprend des serveurs secondaires, la fenêtre des destinations affiche toujours les résultats globaux de toute votre installation PADS4, quel que soit le serveur sélectionné.
-
- 
-
-#### Fenêtre des destinations {#destinations-window}
-
-La fenêtre des destinations affiche tous les Viewers et groupes de Viewers de votre installation PADS4. Les destinations listées peuvent avoir été ajoutées manuellement au système ou automatiquement lors de la connexion d'un nouveau PADS4 Viewer à votre PADS4 Server, selon vos **paramètres du serveur**.
-
-**Filter** \
-La barre de ruban comporte un groupe Filter qui permet de filtrer par type de Viewer ou selon une chaîne saisie, recherchée dans les colonnes Viewer Name et Description.
-
-![Fenêtre des destinations de System Management](/images/digital-signage/windows-applications/system-management/managing-destinations/EN-SystemManagement-Destinationswindow.png)
-
-**Name**
-Le nom unique qui identifie la destination dans le système PADS4. Par défaut, les PADS4 Viewers nouvellement connectés sont automatiquement ajoutés au système avec le nom de l'ordinateur comme nom de Viewer.
-
-**Description**
-La chaîne descriptive éventuellement indiquée pour donner des informations supplémentaires sur le Viewer.
-
-**Type**
-Le type de destination défini par le système. Les types possibles sont :
-
-| Type de Viewer | Description |
-| :------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Group | Un groupe est une unité logique composée d'autres destinations. Les membres d'un groupe peuvent être des Viewers ou d'autres groupes. Les groupes peuvent être imbriqués sans limite, et les Viewers ou groupes peuvent être membres d'un nombre illimité de groupes. Les groupes servent généralement à organiser vos destinations selon une structure logique et à les contrôler par groupe plutôt que Viewer par Viewer. |
-| Viewer | Un Viewer standard représente une instance de l'application PADS4 Viewer standard, qui diffuse le contenu planifié sur un écran. Cette application PADS4 Viewer est basée sur Microsoft .NET Framework et fonctionne généralement sur une plateforme Microsoft Windows. |
-| Zone Viewer | Un Zone Viewer est un Viewer particulier. Il est accessible comme élément dans PADS4 Designer pour afficher le contenu planifié pour ce Viewer comme une zone de votre présentation. |
-| HTML Viewer | Un HTML Viewer représente une instance de l'application PADS4 HTML5 Viewer, qui diffuse le contenu planifié dans un navigateur. L'application PADS4 HTML5 Viewer est conçue comme une solution indépendante de la plateforme. |
-| Desktop Viewer | Un Desktop Viewer représente une instance de l'application PADS4 Desktop Viewer, qui diffuse le contenu planifié sur le PC d'un utilisateur final. L'application PADS4 Desktop Viewer peut servir d'écran de veille, permettre de recevoir et consulter manuellement des messages PADS4 ciblés, ou afficher automatiquement des messages contextuels en guise d'alerte. |
-
- 
-
-**License**\
-La licence attribuée à ce Viewer. Les Viewers ne peuvent être utilisés qu'avec une licence valide. Vous pouvez attribuer les licences manuellement en **modifiant une destination** ou comme décrit dans la gestion des licences. Les groupes de Viewers n'ont jamais besoin de licence.
+![Fenêtre Destinations de System Management](/images/digital-signage/windows-applications/system-management/managing-destinations/EN-SystemManagement-Destinationswindow.png)
 
 <Note>
-  Vous ne pouvez pas attribuer de licence aux PADS4 Desktop Viewers. Ils fonctionnent avec des licences simultanées : l'application prend une licence lorsqu'elle se connecte et la libère lorsqu'elle se déconnecte.
+  La fenêtre affiche toutes les destinations de l'ensemble de l'installation, même lorsque votre installation comporte des Sub Servers.
 </Note>
 
-**License Type** \
-Le type de licence Viewer attribué à ce Viewer. Le type de licence détermine le contenu pris en charge par l'application PADS4 Viewer. Les types possibles sont : BASIC (fonctionnalités très limitées), XPRESS (fonctionnalités limitées) et XPERT (aucune restriction).
+## Colonnes {#columns}
 
-**License Status**\
-L'état de la licence attribuée. Les valeurs possibles sont :
+<table>
+  <colgroup>
+    <col width="200" />
+    <col width="519" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Colonne</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Name**</td>
+      <td>Le nom unique de la destination. Un nouveau Viewer reçoit généralement le nom de son ordinateur.</td>
+    </tr>
+    <tr>
+      <td>**Description**</td>
+      <td>(Facultatif) Des informations supplémentaires sur la destination, par exemple son emplacement.</td>
+    </tr>
+    <tr>
+      <td>**Type**</td>
+      <td>Le type de destination : **Group**, **Viewer**, **HTML5 Viewer**, **Desktop Viewer** ou **Zone Viewer**. Consultez [Types de destinations](/fr/digital-signage/windows-applications/system-management/managing-destinations/about-destinations#destination-types).</td>
+    </tr>
+    <tr>
+      <td>**License**</td>
+      <td>La licence attribuée à la destination, par exemple **Full License**. Les groupes de Viewers et les Zone Viewers n'ont pas besoin de licence.</td>
+    </tr>
+    <tr>
+      <td>**License Type**</td>
+      <td>Le type de la licence Viewer attribuée, par exemple **PADS4 XPERT Viewer**. Le type de licence détermine ce que le Viewer peut diffuser.</td>
+    </tr>
+    <tr>
+      <td>**License Status**</td>
+      <td>L'état de la licence. Consultez [État de la licence](#license-status).</td>
+    </tr>
+  </tbody>
+</table>
 
-| **État** | **Description** |
-| :----------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [Vide] | La destination listée n'a pas besoin de licence. |
-| No license | Aucune licence n'est attribuée au Viewer. L'application Viewer ne fonctionnera donc pas correctement. Vous pouvez attribuer une licence manuellement en **modifiant la destination** ou comme décrit dans la gestion des licences. |
-| License assigned | Une licence est attribuée au Viewer, mais elle n'est pas encore activée. Lorsque l'application Viewer se connecte au PADS4 Server, elle active automatiquement la licence attribuée et la lie ainsi au matériel du PC Viewer. Si le matériel du PC Viewer change, vous devez réattribuer la licence manuellement. |
-| Licenses activated | Une licence est attribuée au Viewer et elle a été activée. Tant que le matériel du PC Viewer ne change pas, l'application Viewer fonctionne avec la licence attribuée. |
+Pour trier la liste, sélectionnez un en-tête de colonne.
 
- 
+## État de la licence {#license-status}
+
+<table>
+  <colgroup>
+    <col width="200" />
+    <col width="519" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>État</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>(vide)</td>
+      <td>La destination n'a pas besoin de licence, par exemple un groupe de Viewers.</td>
+    </tr>
+    <tr>
+      <td>**No License**</td>
+      <td>La destination a besoin d'une licence, mais n'en a pas. Elle ne peut pas diffuser de présentations.</td>
+    </tr>
+    <tr>
+      <td>**License assigned**</td>
+      <td>La destination a une licence, mais celle-ci n'est pas encore activée. PADS4 active la licence lorsque le Viewer se connecte au PADS4 Server.</td>
+    </tr>
+    <tr>
+      <td>**License activated**</td>
+      <td>La licence est attribuée et activée. Elle reste activée tant que le matériel du Viewer ne change pas. Consultez [Réactiver des Viewers](/fr/digital-signage/windows-applications/system-management/managing-destinations/reactivate-viewers).</td>
+    </tr>
+  </tbody>
+</table>
+
+## Filtrer la liste {#filter-the-list}
+
+Utilisez le groupe **Filter** de l'onglet **Home** pour trouver des destinations :
+
+- Sélectionnez le bouton du type de destination (**None** lorsqu'il n'y a pas de filtre), puis choisissez **Viewer**, **HTML5 Viewer**, **Desktop Viewer** ou **Group**. Sélectionnez **None** pour afficher de nouveau toutes les destinations.
+- Saisissez du texte dans la zone pour n'afficher que les destinations qui contiennent ce texte. Sélectionnez **Case Sensitive** pour respecter exactement les majuscules et les minuscules.
+
+## Fonctions {#functions}
+
+Vous trouvez ces fonctions dans le groupe **Manage Destinations** de l'onglet **Home**. Vous les trouvez aussi dans le menu qui s'ouvre lorsque vous faites un clic droit dans la liste.
+
+<table>
+  <colgroup>
+    <col width="200" />
+    <col width="519" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Fonction</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**New Group**</td>
+      <td>[Ajouter un groupe de Viewers](/fr/digital-signage/windows-applications/system-management/managing-destinations/add-a-viewer-group).</td>
+    </tr>
+    <tr>
+      <td>**New Viewer**</td>
+      <td>[Ajouter un Viewer](/fr/digital-signage/windows-applications/system-management/managing-destinations/add-a-viewer).</td>
+    </tr>
+    <tr>
+      <td>**New Zone Viewer**</td>
+      <td>[Ajouter un Zone Viewer](/fr/digital-signage/windows-applications/system-management/managing-destinations/add-a-zone-viewer).</td>
+    </tr>
+    <tr>
+      <td>**New HTML5 Viewer**</td>
+      <td>[Ajouter un HTML5 Viewer](/fr/digital-signage/windows-applications/system-management/managing-destinations/add-an-html5-viewer).</td>
+    </tr>
+    <tr>
+      <td>**Edit**</td>
+      <td>[Modifier une destination](/fr/digital-signage/windows-applications/system-management/managing-destinations/edit-a-destination).</td>
+    </tr>
+    <tr>
+      <td>**Delete**</td>
+      <td>[Supprimer une destination](/fr/digital-signage/windows-applications/system-management/managing-destinations/remove-a-destination).</td>
+    </tr>
+    <tr>
+      <td>**Viewer reactivation**</td>
+      <td>[Réactiver des Viewers](/fr/digital-signage/windows-applications/system-management/managing-destinations/reactivate-viewers) après un changement de matériel.</td>
+    </tr>
+  </tbody>
+</table>

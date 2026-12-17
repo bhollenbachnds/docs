@@ -1,37 +1,106 @@
 ---
 title: "Connection settings"
-description: "Set the ports, certificates, TLS and HTTP/HTTPS settings for connections between the PADS4 Server and the PADS4 applications."
+description: "Set the ports, certificates and encryption for connections between the PADS4 Server and the PADS4 applications, and see the HTTP settings."
 ---
 
-The **Connection Settings** control how the PADS4 applications and Viewers connect to the PADS4 Server: which port they use, how the connection is encrypted, and how long the server keeps an inactive connection open.
+The **Connection** > **Settings** page controls how the PADS4 applications and Viewers connect to the PADS4 Server: which port they use, how the connection is encrypted, and how long the server keeps an inactive connection open.
 
-## Server connection
+## Server Connection
 
-| Setting | Description |
-| --- | --- |
-| **Server Port Number** | The port that the PADS4 Server uses to communicate with the applications. The default is `7237`. The applications must use the same port. |
-| **Trusted Server Certificate** | The certificate that the server uses for encrypted connections. To select a certificate, select **Browse**. Buy a trusted certificate from a certificate authority. |
-| **SSL encryption** | Select this option to encrypt the connection between the applications and the server with SSL. |
-| **TLS (via PADS System Management global certificate)** | Select this option to make all PADS4 components communicate over TLS. |
+<table>
+  <colgroup>
+    <col width="220" />
+    <col width="499" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Setting</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Server Port Number**</td>
+      <td>The port that the PADS4 Server uses to communicate with the applications. The default is `7237`. To go back to the default, select **Default**. The applications must use the same port.</td>
+    </tr>
+    <tr>
+      <td>**Trusted Server Certificate**</td>
+      <td>The certificate that the server uses for encrypted connections. To select a certificate, select **Browse...**. Use a trusted certificate from a certificate authority.</td>
+    </tr>
+    <tr>
+      <td>**SSL encryption**</td>
+      <td>Select **Enabled** to encrypt the connection between the applications and the server.</td>
+    </tr>
+  </tbody>
+</table>
 
 <Note>
   If you use a firewall, it must allow the server port. If you change the port, also change it in the connection settings of the applications and in the [server role settings](/digital-signage/windows-applications/system-management/server-settings/server-role-settings) of your Sub Servers and Backup Servers.
 </Note>
 
-<Warning>
-  Upgrade the PADS4 Server and all Viewers before you turn on TLS.
-</Warning>
+## Server Options
 
-## Server options
-
-| Setting | Description |
-| --- | --- |
-| **Keep Alive Interval** | How often an application, such as PADS4 Designer or PADS4 Scheduler, sends a signal to the server to keep the connection active. |
-| **Connection Timeout** | How long the server waits for a keep-alive signal. If no signal arrives in this time, the server closes the connection with the application. |
+<table>
+  <colgroup>
+    <col width="220" />
+    <col width="499" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Setting</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Keep Alive Interval**</td>
+      <td>How often an application, such as PADS4 Designer or PADS4 Scheduler, sends a signal to the server to keep the connection active.</td>
+    </tr>
+    <tr>
+      <td>**Connection Timeout**</td>
+      <td>How long the server waits for a keep-alive signal. If no signal arrives in this time, the server closes the connection with the application.</td>
+    </tr>
+  </tbody>
+</table>
 
 ## HTTP settings
 
-In PADS4 System Management, the HTTP settings are read-only. You set the HTTP and HTTPS ports and the TLS version in PADS4 Configuration, during the installation of the PADS4 Server.
+Most HTTP settings are managed by PADS4. In System Management they are read-only. To change them, use PADS4 Configuration.
+
+<table>
+  <colgroup>
+    <col width="220" />
+    <col width="499" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Setting</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Host Path**</td>
+      <td>The path on the web server where the PADS4 Server is available.</td>
+    </tr>
+    <tr>
+      <td>**Trusted Server Certificate**</td>
+      <td>The certificate for HTTPS connections.</td>
+    </tr>
+    <tr>
+      <td>**Directory browsing**</td>
+      <td>Shows whether directory browsing on the web server is enabled.</td>
+    </tr>
+    <tr>
+      <td>**HTTPS Port Number**</td>
+      <td>The port for HTTPS connections, and whether HTTPS is enabled.</td>
+    </tr>
+    <tr>
+      <td>**HTTP Port Number**</td>
+      <td>The port for HTTP connections, and whether HTTP is enabled.</td>
+    </tr>
+  </tbody>
+</table>
 
 - To set them for the first time, see [Configure PADS4 Server for the first time](/getting-started/install-pads4/configure-pads4-server).
 - For a description of all settings, see [PADS4 Configuration](/install-pads4/install-pads4-server/PADS4-Configuration).
