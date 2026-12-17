@@ -1,0 +1,37 @@
+---
+title: "Avant d'installer Nexmosphere Sensor Monitor"
+sidebarTitle: "Avant l'installation"
+description: "Vérifiez la configuration requise, les ports et l'accès réseau nécessaires avant d'installer Nexmosphere Sensor Monitor sur un ordinateur Windows."
+---
+
+Nexmosphere Sensor Monitor reçoit les messages de votre contrôleur Nexmosphere et les affiche dans un tableau de bord web. Vous l'installez comme service Windows sur un ordinateur que le contrôleur peut joindre par le réseau.
+
+Vous recevez un seul fichier : `NexmosphereMonitor.exe`. Il contient tout ce dont le moniteur a besoin. Vous n'avez besoin d'aucun autre logiciel ni d'une connexion Internet.
+
+## Configuration requise
+
+| Exigence | Détails |
+|---|---|
+| Système d'exploitation | Windows Server 2016 ou version ultérieure (64 bits), ou Windows 10 ou version ultérieure |
+| Droits | Un compte avec des droits d'administrateur sur l'ordinateur |
+| Espace disque | Environ 200 Mo |
+| Réseau | Le contrôleur Nexmosphere doit pouvoir joindre cet ordinateur par le réseau |
+| Ports | `5058` (TCP, tableau de bord) et `5000` (UDP, messages du contrôleur). Vous pouvez modifier les deux. |
+
+## Trouver l'adresse IP de l'ordinateur
+
+Vous avez besoin de l'adresse IP de l'ordinateur pour configurer le contrôleur.
+
+1. Ouvrez l'invite de commandes.
+2. Exécutez `ipconfig`.
+3. Notez l'adresse IPv4 de la carte réseau que le contrôleur peut joindre.
+
+## Sécuriser le tableau de bord
+
+<Warning>
+  Le tableau de bord n'a pas de connexion. Toute personne de votre réseau qui peut l'ouvrir peut consulter les données, modifier les paramètres et commander les LED des boutons. Installez le moniteur uniquement sur un réseau de confiance, ou limitez l'accès au port du tableau de bord dans votre pare-feu.
+</Warning>
+
+## Étape suivante
+
+[Installer Nexmosphere Sensor Monitor](/fr/plug-ins/nexmosphere/installation/install-the-sensor-monitor)

@@ -1,0 +1,89 @@
+---
+title: "Install the Nexmosphere Sensor Monitor"
+sidebarTitle: "Install the Sensor Monitor"
+description: "Install the Nexmosphere Sensor Monitor as a Windows service from the menu or from the command line, and choose the dashboard and controller ports."
+---
+
+You install the Nexmosphere Sensor Monitor as a Windows service. You can use the menu of the program or the command line. Both do the same installation.
+
+## Before you begin
+
+- Check the [requirements](/plug-ins/nexmosphere/installation/before-you-install).
+- Sign in with an account that has administrator rights on the computer.
+
+## Install from the menu
+
+<Steps>
+  <Step title="Copy the file to the computer">
+    Copy `NexmosphereMonitor.exe` to the computer, for example to your **Downloads** folder.
+  </Step>
+  <Step title="Start the program">
+    Double-click the file. A window with a menu opens.
+
+    The file is not code signed. If Windows shows **Windows protected your PC**, select **More info**, and then select **Run anyway**.
+  </Step>
+  <Step title="Start the installation">
+    Type `1` and press Enter.
+  </Step>
+  <Step title="Choose the ports">
+    Press Enter twice to accept the default ports, or type other port numbers.
+  </Step>
+  <Step title="Allow the changes">
+    When Windows asks for permission to make changes, select **Yes**. A second window shows the progress.
+  </Step>
+  <Step title="Finish the installation">
+    Wait for the line `Installed. The service starts automatically with Windows.` Then press Enter to close the windows.
+  </Step>
+</Steps>
+
+The menu looks like this:
+
+```text
+Nexmosphere Sensor Monitor
+
+1. Install or update the Windows service
+2. Uninstall the service
+3. Show status
+4. Run in this window (no service)
+0. Exit
+Choice:
+```
+
+## Install from the command line
+
+1. Open PowerShell as administrator in the folder that holds `NexmosphereMonitor.exe`.
+2. Run this command:
+
+   ```powershell
+   .\NexmosphereMonitor.exe install
+   ```
+
+To choose other ports, add `--web-port` for the dashboard and `--udp-port` for the controller messages:
+
+```powershell
+.\NexmosphereMonitor.exe install --web-port 8080 --udp-port 5000
+```
+
+## What the installation does
+
+- Copies the program to `C:\Program Files\PADS4Plugins\Nexmosphere`.
+- Creates the Windows service **Nexmosphere Sensor Monitor**. The service starts with Windows and runs as Local Service.
+- Adds two Windows Firewall rules: one for the dashboard port and one for the controller port.
+- Replaces an older version of the monitor that was installed with NSSM, and keeps its settings.
+- Starts the service and checks that the dashboard answers.
+
+## Manage the firewall yourself
+
+If you manage the firewall yourself, add `--no-firewall` to the install command:
+
+```powershell
+.\NexmosphereMonitor.exe install --no-firewall
+```
+
+<Note>
+  Without the firewall rules, Windows blocks the dashboard and the controller messages from other computers until you allow them.
+</Note>
+
+## Next step
+
+[Connect the controller and check the installation](/plug-ins/nexmosphere/installation/connect-the-controller)

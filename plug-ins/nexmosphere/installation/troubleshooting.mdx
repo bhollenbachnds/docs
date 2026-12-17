@@ -1,0 +1,39 @@
+---
+title: "Troubleshoot the Nexmosphere Sensor Monitor"
+sidebarTitle: "Troubleshooting"
+description: "Solve common problems with the Nexmosphere Sensor Monitor, such as ports in use, a dashboard that does not open, or a dashboard that stays empty."
+---
+
+Use this page when the Nexmosphere Sensor Monitor does not install, does not run, or does not show your sensors.
+
+The service log is `logs\service.log` in the settings folder `C:\ProgramData\PADS4Plugins\Nexmosphere`. It often states the reason for a problem.
+
+<AccordionGroup>
+  <Accordion title="TCP port 5058 is already in use, or UDP port 5000 is already in use">
+    Another program uses the port. Install with another port with `--web-port` or `--udp-port`, or close the program that uses the port.
+  </Accordion>
+  <Accordion title="Service is marked for deletion">
+    Close the Windows **Services** app and run the installation again.
+  </Accordion>
+  <Accordion title="The dashboard does not open on the computer itself">
+    1. Run `NexmosphereMonitor.exe status`.
+    2. If the service does not run, start it and read the service log.
+    3. Check that you use the right dashboard port.
+  </Accordion>
+  <Accordion title="The dashboard opens on the computer itself, but not from another computer">
+    Check the computer name or IP address that you use. Check that your network and firewall allow the dashboard port.
+  </Accordion>
+  <Accordion title="The dashboard stays empty">
+    Check that the controller sends its messages to the IP address and UDP port of this computer, and that no firewall blocks them. In the service log, search for `Received from`.
+  </Accordion>
+  <Accordion title="The service does not stay running">
+    Read `logs\service.log` in the settings folder. It states the reason.
+  </Accordion>
+</AccordionGroup>
+
+## Contact support
+
+When you ask for support, send:
+
+- The file `logs\service.log`.
+- The output of the `NexmosphereMonitor.exe status` command.

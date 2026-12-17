@@ -1,0 +1,42 @@
+---
+title: "Nexmosphere Sensor Monitor API"
+sidebarTitle: "API"
+description: "Read controllers, devices and RFID events, and send LED and sensor commands, through the JSON API of the Nexmosphere Sensor Monitor."
+---
+
+Other systems can read the data of the Nexmosphere Sensor Monitor and send commands through its API. The API returns data as JSON.
+
+The base address is `http://SERVERNAME:5058/api`. Replace `SERVERNAME` with the name or IP address of the computer that runs the monitor. The **API Docs** page in the dashboard shows examples.
+
+## Requests
+
+| Request | What it does |
+|---|---|
+| `GET /api/status` | Status, uptime, and the number of controllers and devices |
+| `GET /api/controllers` | All controllers |
+| `GET /api/controllers/{ip}` | One controller and its devices |
+| `POST /api/controllers/{ip}/name` | Renames a controller |
+| `POST /api/controllers/{ip}/scan` | Identifies the connected sensors again |
+| `POST /api/controllers/{ip}/channels/{channel}/type` | Sets a sensor type by hand |
+| `GET /api/types` | The sensor types that you can set |
+| `GET /api/devices` | All devices |
+| `GET /api/devices/{id}` | One device with its last 100 readings |
+| `GET /api/rfid` | All RFID tag events |
+| `GET /api/rfid/latest` | The last tag picked up, or `9` after the inactivity timeout |
+| `POST /api/buttons/led` | Sets button LEDs |
+| `POST /api/command` | Sends a sensor or output command |
+| `GET /api/config` | The inactivity timeout |
+| `POST /api/config` | Changes the inactivity timeout |
+| `GET /api/activity-log` | The last 500 events |
+
+## Example: set the LEDs on channel 1
+
+In the body, set each LED to `off`, `on`, `slow` or `fast`.
+
+```powershell
+Invoke-RestMethod http://localhost:5058/api/buttons/led -Method Post -ContentType application/json -Body '{"channel":1,"led1":"on","led2":"off","led3":"slow","led4":"fast"}'
+```
+
+## Call the API from a server or application
+
+Web pages hosted on another address cannot call the API directly from the browser. Call the API from a server or an application instead.

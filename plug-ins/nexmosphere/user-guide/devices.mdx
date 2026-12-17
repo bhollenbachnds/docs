@@ -1,0 +1,34 @@
+---
+title: "View devices in the Nexmosphere Sensor Monitor"
+sidebarTitle: "Devices"
+description: "See every Nexmosphere sensor the monitor knows, with its last value and status, and set the sensor type by hand when a controller cannot report it."
+---
+
+The **Devices** page lists every sensor that the monitor knows. A sensor appears here when the controller has identified it, or when the sensor sends its first message.
+
+<Frame caption="The Devices page">
+  <img src="/images/plug-ins/nexmosphere/nexmosphere-devices.png" alt="Devices page with a table of sensors, their type, channel, controller, last value, number of readings and status" />
+</Frame>
+
+| Column | Meaning |
+|---|---|
+| **Device Name** | The type and channel of the sensor. |
+| **Type** | The kind of sensor and, if known, its product code. |
+| **Channel** | The channel on the controller. |
+| **Controller** | The controller that the sensor is connected to. |
+| **Last Value** | What happened last, with the value that the sensor sent. |
+| **Readings** | The number of messages since the service started. |
+| **Status** | **identified** until the first message, then **active**. |
+
+To find a device, type its name in the search box. To show one type of sensor only, select the type in the list next to the search box.
+
+For the sensors that the monitor recognizes, see [Supported sensors](/plug-ins/nexmosphere/user-guide/supported-sensors).
+
+## Set a sensor type by hand
+
+If a controller cannot report what is connected to a channel, the device shows a **Set type** button. A sensor that is not identified shows as **Unidentified Sensor** with the raw value.
+
+1. Select **Set type**.
+2. Select the type of sensor, and then select **Save**.
+
+The monitor keeps the setting when the service restarts. To let the controller decide the type again, select **Automatic**.

@@ -1,0 +1,95 @@
+---
+title: "Open the Nexmosphere Sensor Monitor dashboard"
+sidebarTitle: "Open the dashboard"
+description: "Open the Nexmosphere Sensor Monitor dashboard in a web browser, read the connection status and use the Overview page."
+---
+
+The Nexmosphere Sensor Monitor receives messages from your Nexmosphere controllers and shows them in a web dashboard. Other systems can read the same data through its [API](/plug-ins/nexmosphere/user-guide/api).
+
+To install the monitor, see [Before you install](/plug-ins/nexmosphere/installation/before-you-install).
+
+## Open the dashboard
+
+Open a web browser and go to `http://SERVERNAME:5058`. Replace `SERVERNAME` with the name or IP address of the computer that runs the monitor.
+
+- On that computer, you can also use `http://localhost:5058`.
+- If another port was chosen during the installation, use that port.
+
+The menu on the left opens the pages of the dashboard.
+
+## Status and refresh
+
+At the top right of each page, you see:
+
+<table>
+  <colgroup>
+    <col width="100" />
+    <col width="609" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Item</th>
+      <th>Meaning</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Online**</td>
+      <td>A controller sent a message in the last 30 seconds.</td>
+    </tr>
+    <tr>
+      <td>**Offline**</td>
+      <td>No message arrived in the last 30 seconds. This is normal when nobody uses a sensor.</td>
+    </tr>
+    <tr>
+      <td>**Refresh**</td>
+      <td>Gets the latest data now. The pages also refresh automatically.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Overview page
+
+The **Overview** page gives a summary of the monitor.
+
+<Frame caption="The Overview page">
+  <img
+    src="/images/plug-ins/nexmosphere/nexmosphere-overview.png"
+    alt="Overview page of the Nexmosphere Sensor Monitor with connected controllers, total devices, last update, system uptime and the activity feed"
+  />
+</Frame>
+
+<table>
+  <colgroup>
+    <col width="194" />
+    <col width="556" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Item</th>
+      <th>Meaning</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Connected Controllers**</td>
+      <td>The controllers that the monitor knows, including controllers remembered from earlier.</td>
+    </tr>
+    <tr>
+      <td>**Total Devices**</td>
+      <td>The sensors that were identified or used since the service started.</td>
+    </tr>
+    <tr>
+      <td>**Last Update**</td>
+      <td>The time when the dashboard last got data.</td>
+    </tr>
+    <tr>
+      <td>**System Uptime**</td>
+      <td>How long the service has been running.</td>
+    </tr>
+    <tr>
+      <td>**Activity Feed**</td>
+      <td>The 10 newest events, newest first.</td>
+    </tr>
+  </tbody>
+</table>
