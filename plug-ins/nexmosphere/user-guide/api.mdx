@@ -10,24 +10,84 @@ The base address is `http://SERVERNAME:5058/api`. Replace `SERVERNAME` with the 
 
 ## Requests
 
-| Request | What it does |
-|---|---|
-| `GET /api/status` | Status, uptime, and the number of controllers and devices |
-| `GET /api/controllers` | All controllers |
-| `GET /api/controllers/{ip}` | One controller and its devices |
-| `POST /api/controllers/{ip}/name` | Renames a controller |
-| `POST /api/controllers/{ip}/scan` | Identifies the connected sensors again |
-| `POST /api/controllers/{ip}/channels/{channel}/type` | Sets a sensor type by hand |
-| `GET /api/types` | The sensor types that you can set |
-| `GET /api/devices` | All devices |
-| `GET /api/devices/{id}` | One device with its last 100 readings |
-| `GET /api/rfid` | All RFID tag events |
-| `GET /api/rfid/latest` | The last tag picked up, or `9` after the inactivity timeout |
-| `POST /api/buttons/led` | Sets button LEDs |
-| `POST /api/command` | Sends a sensor or output command |
-| `GET /api/config` | The inactivity timeout |
-| `POST /api/config` | Changes the inactivity timeout |
-| `GET /api/activity-log` | The last 500 events |
+<table>
+  <colgroup>
+    <col width="325" />
+    <col width="411" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Request</th>
+      <th>What it does</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>`GET /api/status`</td>
+      <td>Status, uptime, and the number of controllers and devices</td>
+    </tr>
+    <tr>
+      <td>`GET /api/controllers`</td>
+      <td>All controllers</td>
+    </tr>
+    <tr>
+      <td>`GET /api/controllers/{ip}`</td>
+      <td>One controller and its devices</td>
+    </tr>
+    <tr>
+      <td>`POST /api/controllers/{ip}/name`</td>
+      <td>Renames a controller</td>
+    </tr>
+    <tr>
+      <td>`POST /api/controllers/{ip}/scan`</td>
+      <td>Identifies the connected sensors again</td>
+    </tr>
+    <tr>
+      <td>`POST /api/controllers/{ip}/channels/{channel}/type`</td>
+      <td>Sets a sensor type by hand</td>
+    </tr>
+    <tr>
+      <td>`GET /api/types`</td>
+      <td>The sensor types that you can set</td>
+    </tr>
+    <tr>
+      <td>`GET /api/devices`</td>
+      <td>All devices</td>
+    </tr>
+    <tr>
+      <td>`GET /api/devices/{id}`</td>
+      <td>One device with its last 100 readings</td>
+    </tr>
+    <tr>
+      <td>`GET /api/rfid`</td>
+      <td>All RFID tag events</td>
+    </tr>
+    <tr>
+      <td>`GET /api/rfid/latest`</td>
+      <td>The last tag picked up, or `9` after the inactivity timeout</td>
+    </tr>
+    <tr>
+      <td>`POST /api/buttons/led`</td>
+      <td>Sets button LEDs</td>
+    </tr>
+    <tr>
+      <td>`POST /api/command`</td>
+      <td>Sends a sensor or output command</td>
+    </tr>
+    <tr>
+      <td>`GET /api/config`</td>
+      <td>The inactivity timeout</td>
+    </tr>
+    <tr>
+      <td>`POST /api/config`</td>
+      <td>Changes the inactivity timeout</td>
+    </tr>
+    <tr>
+      <td>`GET /api/activity-log`</td>
+      <td>The last 500 events</td>
+    </tr>
+  </tbody>
+</table>
 
 ## Example: set the LEDs on channel 1
 

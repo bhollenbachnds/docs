@@ -1,0 +1,78 @@
+---
+title: "Get started with the Reporting plug-in"
+sidebarTitle: "Getting started"
+description: "Sign in to the PADS4 Reporting plug-in as a PADS4 user or as an administrator, and learn what each account type can see and do."
+---
+
+The PADS4 Reporting plug-in shows the status, content synchronization, play history and licenses of your PADS4 devices, and creates reports from this data. This page explains the two account types, how to sign in, and what you need before you can use the plug-in.
+
+## Account types
+
+The plug-in has two types of account. Each type has its own sign-in page and its own menu.
+
+| | PADS4 user | Administrator |
+|:--|:--|:--|
+| **Sign-in page** | `/login` | `/admin/login` |
+| **Credentials** | Your PADS4 user name, password, and domain | A local account that exists only in the Reporting plug-in. It is not a PADS4 account. |
+| **Requirement** | The **Management / All** claim in PADS4 | None in PADS4 |
+| **Menu** | **Dashboard**, **Distribution**, **Synchronization**, **History**, **Proof of play**, **CMS 2.0**, **Licenses**, **Reports**, **Scheduled reports** | **Overview**, **Settings**, **License & activation** |
+| **Use for** | Daily monitoring and reporting | Configuration of the plug-in |
+
+Each sign-in page has a link to the other sign-in page.
+
+There is no combined view. If you are an administrator and you also want to use the reporting pages, sign out and sign in again as a PADS4 user.
+
+## Before you begin
+
+An administrator must activate the Reporting plug-in with a license key from Net Display Systems. This license is separate from your PADS4 licenses. Until the plug-in is activated:
+
+- Administrators go directly to **License & activation** after they sign in. They cannot open **Settings**.
+- PADS4 users cannot sign in. A message says that the installation is not activated, or that the license has expired.
+
+To activate the plug-in, see [License and activation](/plug-ins/reporting/administration/license-and-activation).
+
+An administrator must also configure the PADS4 connection in [Settings](/plug-ins/reporting/administration/settings). PADS4 users cannot sign in without it.
+
+## Sign in as a PADS4 user
+
+<Steps>
+  <Step title="Open the sign-in page">
+    In your browser, go to `https://<plug-in-address>/login`
+  </Step>
+  <Step title="Enter your PADS4 credentials">
+    Enter your PADS4 user name, password, and domain, and then sign in.
+  </Step>
+</Steps>
+
+The **Dashboard** opens.
+
+## Sign in as an administrator for the first time
+
+The default administrator account is `admin` with the password `changeme`.
+
+<Steps>
+  <Step title="Open the administrator sign-in page">
+    In your browser, go to `https://<plug-in-address>/admin/login`.
+  </Step>
+  <Step title="Sign in with the default account">
+    Enter the user name `admin` and the password `changeme`.
+  </Step>
+  <Step title="Change the password">
+    Enter a new password. You must change the default password the first time you sign in. You cannot skip this step.
+  </Step>
+</Steps>
+
+<Warning>
+  Store the new administrator password in a safe place. The plug-in has no way to reset it. To reset it, you need direct access to the server or the database.
+</Warning>
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Configure the plug-in" icon="gear" href="/plug-ins/reporting/administration/settings">
+    Connect the plug-in to PADS4 and set up monitoring and email.
+  </Card>
+  <Card title="Monitor your devices" icon="gauge" href="/plug-ins/reporting/user-guide/dashboard">
+    See which devices are online and offline.
+  </Card>
+</CardGroup>

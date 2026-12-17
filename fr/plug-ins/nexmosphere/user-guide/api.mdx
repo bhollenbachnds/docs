@@ -10,24 +10,84 @@ L'adresse de base est `http://SERVERNAME:5058/api`. Remplacez `SERVERNAME` par l
 
 ## Requêtes
 
-| Requête | Action |
-|---|---|
-| `GET /api/status` | État, durée de fonctionnement, et nombre de contrôleurs et d'appareils |
-| `GET /api/controllers` | Tous les contrôleurs |
-| `GET /api/controllers/{ip}` | Un contrôleur et ses appareils |
-| `POST /api/controllers/{ip}/name` | Renomme un contrôleur |
-| `POST /api/controllers/{ip}/scan` | Identifie à nouveau les capteurs connectés |
-| `POST /api/controllers/{ip}/channels/{channel}/type` | Définit manuellement un type de capteur |
-| `GET /api/types` | Les types de capteurs que vous pouvez définir |
-| `GET /api/devices` | Tous les appareils |
-| `GET /api/devices/{id}` | Un appareil avec ses 100 dernières lectures |
-| `GET /api/rfid` | Tous les événements de tag RFID |
-| `GET /api/rfid/latest` | Le dernier tag pris, ou `9` après le délai d'inactivité |
-| `POST /api/buttons/led` | Règle les LED des boutons |
-| `POST /api/command` | Envoie une commande de capteur ou de sortie |
-| `GET /api/config` | Le délai d'inactivité |
-| `POST /api/config` | Modifie le délai d'inactivité |
-| `GET /api/activity-log` | Les 500 derniers événements |
+<table>
+  <colgroup>
+    <col width="325" />
+    <col width="394" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Requête</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>`GET /api/status`</td>
+      <td>État, durée de fonctionnement, et nombre de contrôleurs et d'appareils</td>
+    </tr>
+    <tr>
+      <td>`GET /api/controllers`</td>
+      <td>Tous les contrôleurs</td>
+    </tr>
+    <tr>
+      <td>`GET /api/controllers/{ip}`</td>
+      <td>Un contrôleur et ses appareils</td>
+    </tr>
+    <tr>
+      <td>`POST /api/controllers/{ip}/name`</td>
+      <td>Renomme un contrôleur</td>
+    </tr>
+    <tr>
+      <td>`POST /api/controllers/{ip}/scan`</td>
+      <td>Identifie à nouveau les capteurs connectés</td>
+    </tr>
+    <tr>
+      <td>`POST /api/controllers/{ip}/channels/{channel}/type`</td>
+      <td>Définit manuellement un type de capteur</td>
+    </tr>
+    <tr>
+      <td>`GET /api/types`</td>
+      <td>Les types de capteurs que vous pouvez définir</td>
+    </tr>
+    <tr>
+      <td>`GET /api/devices`</td>
+      <td>Tous les appareils</td>
+    </tr>
+    <tr>
+      <td>`GET /api/devices/{id}`</td>
+      <td>Un appareil avec ses 100 dernières lectures</td>
+    </tr>
+    <tr>
+      <td>`GET /api/rfid`</td>
+      <td>Tous les événements de tag RFID</td>
+    </tr>
+    <tr>
+      <td>`GET /api/rfid/latest`</td>
+      <td>Le dernier tag pris, ou `9` après le délai d'inactivité</td>
+    </tr>
+    <tr>
+      <td>`POST /api/buttons/led`</td>
+      <td>Règle les LED des boutons</td>
+    </tr>
+    <tr>
+      <td>`POST /api/command`</td>
+      <td>Envoie une commande de capteur ou de sortie</td>
+    </tr>
+    <tr>
+      <td>`GET /api/config`</td>
+      <td>Le délai d'inactivité</td>
+    </tr>
+    <tr>
+      <td>`POST /api/config`</td>
+      <td>Modifie le délai d'inactivité</td>
+    </tr>
+    <tr>
+      <td>`GET /api/activity-log`</td>
+      <td>Les 500 derniers événements</td>
+    </tr>
+  </tbody>
+</table>
 
 ## Exemple : régler les LED du canal 1
 
