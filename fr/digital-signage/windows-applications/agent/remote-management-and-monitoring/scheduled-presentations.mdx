@@ -1,0 +1,42 @@
+---
+- title: Scheduled presentations
+- description: Consultez les présentations planifiées pour un Viewer dans son
+    calendrier stocké localement, et vérifiez que votre présentation est bien
+    arrivée sur le Viewer.
+---
+
+Avec les présentations planifiées, vous voyez quelles présentations sont planifiées pour un Viewer. Utilisez-les pour vérifier que votre présentation planifiée est bien arrivée sur le Viewer et que le Viewer lit ce que vous attendez.
+
+## Ouvrir les présentations planifiées
+
+1. Dans le volet de navigation, sélectionnez l'onglet **Viewer**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Viewertab.png" alt="Viewer tab in the navigation pane of PADS4 Agent" />
+2. Sélectionnez un Viewer dans la liste.
+3. Sélectionnez **Scheduled presentations**.
+
+PADS4 Agent obtient les informations du Viewer via le PADS4 Server. Il ne les obtient qu'après avoir sélectionné à la fois un Viewer et une catégorie.
+
+## Fenêtre Scheduled presentations
+
+La fenêtre affiche le calendrier des présentations planifiées que le Viewer stocke localement.
+
+![Scheduled presentations window with start dates, end dates, and presentations](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Scheduledpresentations.png)
+
+| Colonne          | Description                                                                                                |
+| :--------------- | :--------------------------------------------------------------------------------------------------------- |
+| **Start Date**   | La date et l'heure de début calculées de la présentation planifiée.                                        |
+| **End Date**     | La date et l'heure de fin calculées de la présentation planifiée.                                          |
+| **Presentation** | Le nom de la présentation. Pour une playlist, il s'agit du nom de la première présentation de la playlist. |
+| **Type**         | Si la présentation fait partie d'un planning récurrent ou non (**Ad-hoc**).                                |
+
+## Comment le Viewer stocke les plannings
+
+Lorsque vous planifiez une présentation dans PADS4 Scheduler, PADS4 envoie immédiatement la présentation et le planning aux Viewers. Les Viewers les stockent localement, afin de pouvoir lire la présentation même lorsqu'ils sont hors ligne pendant une courte période. Un Viewer peut fonctionner sans connexion à son PADS4 Server pendant une durée maximale d'une semaine.
+
+<Note>
+  La fenêtre affiche les *plannings opérationnels* du Viewer. Le Viewer les crée à partir des plannings qu'il reçoit, sous forme d'un calendrier de ce qu'il lit réellement :
+
+  * Lorsque des plannings se chevauchent partiellement, le Viewer ajuste leurs périodes d'affichage. Pour chaque période, il ne conserve que le planning avec la priorité la plus élevée.
+  * Lorsqu'un planning de priorité supérieure couvre complètement un autre planning, le Viewer exclut l'autre planning.
+
+  Ainsi, cette fenêtre peut afficher quelque chose de différent de PADS4 Scheduler.
+</Note>

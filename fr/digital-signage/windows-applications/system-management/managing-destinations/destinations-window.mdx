@@ -1,144 +1,169 @@
 ---
-title: "Fenêtre Destinations"
-description: "Référence de la fenêtre Destinations de PADS4 System Management : les colonnes, le filtre, les fonctions et l'état de licence de chaque destination."
+- title: Fenêtre Destinations
+- description: "Référence pour la fenêtre Destinations dans PADS4 System
+    Management : les colonnes, le filtre, les fonctions et le statut de licence
+    de chaque destination."
 ---
 
-La fenêtre **Destinations** liste toutes les destinations de votre installation PADS4 : groupes de Viewers, Viewers, HTML5 Viewers, Desktop Viewers et Zone Viewers. Depuis cette fenêtre, vous ajoutez, modifiez et supprimez des destinations.
+La fenêtre **Destinations** répertorie toutes les destinations de votre installation PADS4 : groupes de Viewers, Viewers, HTML5 Viewers, Desktop Viewers et Zone Viewers. À partir de cette fenêtre, vous ajoutez, modifiez et supprimez des destinations.
 
 Pour ouvrir la fenêtre, sélectionnez **Destinations** dans le volet de navigation de la fenêtre principale.
 
-![Fenêtre Destinations de System Management](/images/digital-signage/windows-applications/system-management/managing-destinations/EN-SystemManagement-Destinationswindow.png)
+{/* SCREENSHOT: System Management main window with Destinations selected in the navigation pane, showing a list with Viewer groups, Viewers and HTML5 Viewers. */}
 
 <Note>
-  La fenêtre affiche toutes les destinations de l'ensemble de l'installation, même lorsque votre installation comporte des Sub Servers.
+  La fenêtre affiche toutes les destinations de l'ensemble de l'installation, même si votre installation comporte des Sub Servers.
 </Note>
 
-## Colonnes {#columns}
+## Colonnes
 
 <table>
   <colgroup>
     <col width="200" />
+
     <col width="519" />
   </colgroup>
+
   <thead>
     <tr>
       <th>Colonne</th>
       <th>Description</th>
     </tr>
   </thead>
+
   <tbody>
     <tr>
       <td>**Name**</td>
       <td>Le nom unique de la destination. Un nouveau Viewer reçoit généralement le nom de son ordinateur.</td>
     </tr>
+
     <tr>
       <td>**Description**</td>
-      <td>(Facultatif) Des informations supplémentaires sur la destination, par exemple son emplacement.</td>
+      <td>(Facultatif) Informations supplémentaires sur la destination, par exemple son emplacement.</td>
     </tr>
+
     <tr>
       <td>**Type**</td>
-      <td>Le type de destination : **Group**, **Viewer**, **HTML5 Viewer**, **Desktop Viewer** ou **Zone Viewer**. Consultez [Types de destinations](/fr/digital-signage/windows-applications/system-management/managing-destinations/about-destinations#destination-types).</td>
+      <td>Le type de destination : **Group**, **Viewer**, **HTML5 Viewer**, **Desktop Viewer** ou **Zone Viewer**. Voir [Destination types](/fr/digital-signage/windows-applications/system-management/managing-destinations/about-destinations#destination-types).</td>
     </tr>
+
     <tr>
       <td>**License**</td>
       <td>La licence attribuée à la destination, par exemple **Full License**. Les groupes de Viewers et les Zone Viewers n'ont pas besoin de licence.</td>
     </tr>
+
     <tr>
       <td>**License Type**</td>
-      <td>Le type de la licence Viewer attribuée, par exemple **PADS4 XPERT Viewer**. Le type de licence détermine ce que le Viewer peut diffuser.</td>
+      <td>Le type de la licence Viewer attribuée, par exemple **PADS4 XPERT Viewer**. Le type de licence définit ce que le Viewer peut lire.</td>
     </tr>
+
     <tr>
       <td>**License Status**</td>
-      <td>L'état de la licence. Consultez [État de la licence](#license-status).</td>
+      <td>Le statut de la licence. Voir [License status](#license-status).</td>
     </tr>
   </tbody>
 </table>
 
 Pour trier la liste, sélectionnez un en-tête de colonne.
 
-## État de la licence {#license-status}
+## License status
 
 <table>
   <colgroup>
     <col width="200" />
+
     <col width="519" />
   </colgroup>
+
   <thead>
     <tr>
-      <th>État</th>
+      <th>Statut</th>
       <th>Description</th>
     </tr>
   </thead>
+
   <tbody>
     <tr>
       <td>(vide)</td>
       <td>La destination n'a pas besoin de licence, par exemple un groupe de Viewers.</td>
     </tr>
+
     <tr>
       <td>**No License**</td>
-      <td>La destination a besoin d'une licence, mais n'en a pas. Elle ne peut pas diffuser de présentations.</td>
+      <td>La destination nécessite une licence, mais n'en a pas. Elle ne peut pas lire de présentations.</td>
     </tr>
+
     <tr>
       <td>**License assigned**</td>
-      <td>La destination a une licence, mais celle-ci n'est pas encore activée. PADS4 active la licence lorsque le Viewer se connecte au PADS4 Server.</td>
+      <td>La destination possède une licence, mais celle-ci n'est pas encore activée. PADS4 active la licence lorsque le Viewer se connecte au PADS4 Server.</td>
     </tr>
+
     <tr>
       <td>**License activated**</td>
-      <td>La licence est attribuée et activée. Elle reste activée tant que le matériel du Viewer ne change pas. Consultez [Réactiver des Viewers](/fr/digital-signage/windows-applications/system-management/managing-destinations/reactivate-viewers).</td>
+      <td>La licence est attribuée et activée. Elle reste activée tant que le matériel du Viewer ne change pas. Voir [Reactivate Viewers](/fr/digital-signage/windows-applications/system-management/managing-destinations/reactivate-viewers).</td>
     </tr>
   </tbody>
 </table>
 
-## Filtrer la liste {#filter-the-list}
+## Filtrer la liste
 
 Utilisez le groupe **Filter** de l'onglet **Home** pour trouver des destinations :
 
-- Sélectionnez le bouton du type de destination (**None** lorsqu'il n'y a pas de filtre), puis choisissez **Viewer**, **HTML5 Viewer**, **Desktop Viewer** ou **Group**. Sélectionnez **None** pour afficher de nouveau toutes les destinations.
-- Saisissez du texte dans la zone pour n'afficher que les destinations qui contiennent ce texte. Sélectionnez **Case Sensitive** pour respecter exactement les majuscules et les minuscules.
+* Sélectionnez le bouton avec le type de destination (**None** lorsqu'il n'y a pas de filtre), et choisissez **Viewer**, **HTML5 Viewer**, **Desktop Viewer** ou **Group**. Sélectionnez **None** pour afficher à nouveau toutes les destinations.
+* Saisissez du texte dans le champ pour afficher uniquement les destinations contenant ce texte. Sélectionnez **Case Sensitive** pour faire correspondre exactement les majuscules et les minuscules.
 
-## Fonctions {#functions}
+## Fonctions
 
-Vous trouvez ces fonctions dans le groupe **Manage Destinations** de l'onglet **Home**. Vous les trouvez aussi dans le menu qui s'ouvre lorsque vous faites un clic droit dans la liste.
+Ces fonctions se trouvent dans le groupe **Manage Destinations** de l'onglet **Home**. Vous les trouvez également dans le menu qui s'ouvre lorsque vous faites un clic droit dans la liste.
 
 <table>
   <colgroup>
     <col width="200" />
+
     <col width="519" />
   </colgroup>
+
   <thead>
     <tr>
       <th>Fonction</th>
       <th>Description</th>
     </tr>
   </thead>
+
   <tbody>
     <tr>
       <td>**New Group**</td>
-      <td>[Ajouter un groupe de Viewers](/fr/digital-signage/windows-applications/system-management/managing-destinations/add-a-viewer-group).</td>
+      <td>[Ajouter un groupe Viewer](/fr/digital-signage/windows-applications/system-management/managing-destinations/add-a-viewer-group).</td>
     </tr>
+
     <tr>
       <td>**New Viewer**</td>
       <td>[Ajouter un Viewer](/fr/digital-signage/windows-applications/system-management/managing-destinations/add-a-viewer).</td>
     </tr>
+
     <tr>
       <td>**New Zone Viewer**</td>
       <td>[Ajouter un Zone Viewer](/fr/digital-signage/windows-applications/system-management/managing-destinations/add-a-zone-viewer).</td>
     </tr>
+
     <tr>
       <td>**New HTML5 Viewer**</td>
       <td>[Ajouter un HTML5 Viewer](/fr/digital-signage/windows-applications/system-management/managing-destinations/add-an-html5-viewer).</td>
     </tr>
+
     <tr>
       <td>**Edit**</td>
       <td>[Modifier une destination](/fr/digital-signage/windows-applications/system-management/managing-destinations/edit-a-destination).</td>
     </tr>
+
     <tr>
       <td>**Delete**</td>
       <td>[Supprimer une destination](/fr/digital-signage/windows-applications/system-management/managing-destinations/remove-a-destination).</td>
     </tr>
+
     <tr>
-      <td>**Viewer reactivation**</td>
-      <td>[Réactiver des Viewers](/fr/digital-signage/windows-applications/system-management/managing-destinations/reactivate-viewers) après un changement de matériel.</td>
+      <td>**Réactivation du Viewer**</td>
+      <td>[Réactiver les Viewers](/fr/digital-signage/windows-applications/system-management/managing-destinations/reactivate-viewers) après un changement de matériel.</td>
     </tr>
   </tbody>
 </table>

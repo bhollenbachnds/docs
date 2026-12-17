@@ -1,75 +1,89 @@
 ---
-title: "Ajouter un Sub Server"
-description: "Ajoutez un Sub Server à votre installation PADS4 dans PADS4 System Management et attribuez-lui une licence de serveur."
+- title: Ajouter un sous-serveur
+- description: Ajoutez un sous-serveur à votre installation PADS4 dans PADS4
+    System Management et attribuez une licence serveur.
 ---
 
-Un Sub Server dessert une partie de vos Viewers, généralement ceux d'un site. Ajoutez le Sub Server à votre installation dans PADS4 System Management sur le Main Server. Installez ensuite PADS4 Server sur le PC serveur et connectez-le au Main Server. Pour l'installation, consultez [Installer un PADS4 Sub Server](/fr/install-pads4/install-pads4-server/installer-le-serveur-secondaire-PADS4).
+Un Sub Server dessert une partie de vos Viewers, généralement les Viewers d'un même emplacement. Ajoutez le Sub Server à votre installation dans PADS4 System Management sur le Main Server. Installez ensuite PADS4 Server sur le PC serveur et connectez-le au Main Server. Pour l'installation, voir [Installer un PADS4 Sub Server](/fr/install-pads4/install-pads4-server/How-to-install-PADS4-Sub-Server).
 
-Avant de commencer, vérifiez que vous disposez d'une licence de serveur libre. Consultez [À propos des licences](/fr/digital-signage/windows-applications/system-management/licenses/about-licenses).
+Avant de commencer, assurez-vous de disposer d'une licence serveur disponible. Voir [À propos des licences](/fr/digital-signage/windows-applications/system-management/licenses/about-licenses).
 
 <Tip>
-  Par défaut, le Main Server ajoute automatiquement un Sub Server lors de sa première connexion. Consultez [Paramètres des connexions entrantes](/fr/digital-signage/windows-applications/system-management/server-settings/incoming-connection-settings).
+  Par défaut, le Main Server ajoute automatiquement un Sub Server lors de sa première connexion. Voir [Paramètres de connexion entrante](/fr/digital-signage/windows-applications/system-management/server-settings/incoming-connection-settings).
 </Tip>
 
-## Ajouter un Sub Server {#add-a-sub-server}
+## Ajouter un Sub Server
 
 <Steps>
   <Step title="Ouvrir la fenêtre Servers">
     Dans le volet de navigation, sélectionnez **Servers**.
   </Step>
-  <Step title="Créer un Sub Server">
+
+  <Step title="Démarrer un nouveau Sub Server">
     Dans l'onglet **Home**, sélectionnez **New Sub Server**. La fenêtre **New Sub Server** s'ouvre.
   </Step>
+
   <Step title="Saisir les paramètres généraux">
-    Dans l'onglet **General**, saisissez les paramètres. Consultez [Paramètres généraux](#general-settings).
+    Dans l'onglet **General**, saisissez les paramètres. Voir [Paramètres généraux](#general-settings).
   </Step>
+
   <Step title="Attribuer une licence">
-    Dans l'onglet **License**, sélectionnez **Assign...**. Dans la fenêtre **Assign License**, sélectionnez une licence, puis **Assign**.
+    Dans l'onglet **Licence** onglet, sélectionnez **Attribuer...**. Dans la **Attribuer une licence** fenêtre, sélectionnez une licence puis sélectionnez **Attribuer**.
 
-    Vous ne pouvez attribuer une licence que si sa valeur **Left** est supérieure à 0.
+    Vous ne pouvez attribuer une licence que lorsque sa valeur **Restant** est supérieure à 0.
   </Step>
+
   <Step title="Configurer la journalisation des alertes (facultatif)">
-    Dans l'onglet **Alert**, sélectionnez **Write alerts to the system Event Log** et saisissez l'**Eventlog name**. La valeur par défaut est `Application`. Ce paramètre n'est nécessaire que si PADS4 Agent écrit les alertes dans le journal des événements Windows.
+    Dans l' **Alerte** onglet, sélectionnez **Écrire les alertes dans le journal d'événements système** et entrez le **Nom du journal d'événements**. La valeur par défaut est `Application`. Vous n'avez besoin de ce paramètre que si PADS4 Agent écrit des alertes dans le journal d'événements Windows.
 
-    S'il n'existe aucun journal des événements portant ce nom, PADS4 crée un journal personnalisé.
+    Si aucun journal d'événements portant ce nom n'existe, PADS4 crée un journal d'événements personnalisé.
   </Step>
+
   <Step title="Définir les autorisations">
-    Dans l'onglet **Permissions**, sélectionnez les autorisations sur le contenu de ce Sub Server.
+    Dans l' **Autorisations** onglet, sélectionnez les autorisations de contenu pour ce sous-serveur.
   </Step>
-  <Step title="Enregistrer le Sub Server">
+
+  <Step title="Enregistrer le sous-serveur">
     Sélectionnez **OK**.
   </Step>
 </Steps>
 
-## Paramètres généraux {#general-settings}
+{/* SCREENSHOT: New Sub Server window, General tab */}
+
+## Paramètres généraux
 
 <table>
   <colgroup>
     <col width="240" />
+
     <col width="479" />
   </colgroup>
+
   <thead>
     <tr>
       <th>Paramètre</th>
       <th>Description</th>
     </tr>
   </thead>
+
   <tbody>
     <tr>
-      <td>**Name**</td>
-      <td>Un nom unique pour le serveur. Il doit être identique au **Name** des [paramètres du rôle du serveur](/fr/digital-signage/windows-applications/system-management/server-settings/server-role-settings) du Sub Server.</td>
+      <td>**Nom**</td>
+      <td>Un nom unique pour le serveur. Il doit être identique au **Nom** dans les [paramètres du rôle serveur](/fr/digital-signage/windows-applications/system-management/server-settings/server-role-settings) du sous-serveur.</td>
     </tr>
+
     <tr>
       <td>**Description**</td>
-      <td>(Facultatif) Des informations supplémentaires sur le serveur, par exemple son emplacement.</td>
+      <td>(Facultatif) Informations supplémentaires sur le serveur, par exemple son emplacement.</td>
     </tr>
+
     <tr>
-      <td>**Requires a password to logon**</td>
-      <td>(Facultatif) Pour plus de sécurité, le serveur doit se connecter avec un mot de passe. Saisissez le **Password**. Saisissez le même mot de passe dans les paramètres du rôle du serveur du Sub Server.</td>
+      <td>**Nécessite un mot de passe pour se connecter**</td>
+      <td>(Facultatif) Pour une sécurité renforcée, le serveur doit se connecter avec un mot de passe. Entrez le **Mot de passe**. Entrez le même mot de passe dans les paramètres du rôle serveur du sous-serveur.</td>
     </tr>
   </tbody>
 </table>
 
 <Tip>
-  Pour ajouter un serveur qui prend le relais en cas de panne d'un serveur, consultez [Ajouter un Backup Server](/fr/digital-signage/windows-applications/system-management/servers/add-a-backup-server).
+  Pour ajouter un serveur qui prend le relais en cas de défaillance d'un serveur, consultez [Ajouter un serveur de sauvegarde](/fr/digital-signage/windows-applications/system-management/servers/add-a-backup-server).
 </Tip>

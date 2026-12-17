@@ -1,65 +1,67 @@
 ---
-title: "Dépannage"
-description: "Résolvez les problèmes courants du plug-in PADS4 Reporting : erreurs de connexion et de licence, pages vides, échecs de synchronisation, rapports planifiés manquants et fichiers CSV."
+- title: Dépannage
+- description: "Résoudre les problèmes courants avec le plug-in PADS4 Reporting :
+    erreurs de connexion et de licence, pages vides, messages d'échec de
+    synchronisation, rapports planifiés manquants et fichiers CSV."
 ---
 
-Cette page décrit les problèmes courants du plug-in Reporting et comment les résoudre.
+Cette page décrit les problèmes courants liés au plug-in Reporting et comment les résoudre.
 
 <AccordionGroup>
-  <Accordion title="Les utilisateurs PADS4 voient « This installation has not been activated » ou un message de licence expirée">
-    La licence du plug-in Reporting n'est pas active. Connectez-vous en tant qu'administrateur et vérifiez [Licence et activation](/fr/plug-ins/reporting/administration/license-and-activation).
+  <Accordion title="Les utilisateurs PADS4 voient « This installation has not been activated » ou que la licence a expiré">
+    La licence du plug-in Reporting n'est pas active. Connectez-vous en tant qu'administrateur et vérifiez [License and activation](/fr/plug-ins/reporting/administration/license-and-activation).
   </Accordion>
 
   <Accordion title="Je dois changer le mot de passe administrateur, mais j'ai oublié le mot de passe actuel">
-    La page de connexion ne permet pas de réinitialiser le mot de passe du compte administrateur local. Pour le réinitialiser, vous avez besoin d'un accès direct au serveur ou à la base de données. Contactez la personne qui a installé le plug-in.
+    La page de connexion ne peut pas réinitialiser le mot de passe du compte administrateur local. Pour le réinitialiser, vous devez avoir un accès direct au serveur ou à la base de données. Contactez la personne qui a installé le plug-in.
   </Accordion>
 
-  <Accordion title="Un utilisateur PADS4 ne peut pas se connecter (Not authorized ou erreur de claims)">
-    L'utilisateur PADS4 a besoin du claim **Management / All**. Attribuez ce claim à l'utilisateur dans PADS4. Vous ne pouvez pas le modifier dans le plug-in Reporting.
+  <Accordion title="Un utilisateur PADS4 ne peut pas se connecter (Non autorisé ou erreur de revendications)">
+    L'utilisateur PADS4 a besoin de la revendication **Management / All**. Accordez cette revendication à l'utilisateur dans PADS4. Vous ne pouvez pas la modifier dans le plug-in Reporting.
   </Accordion>
 
-  <Accordion title="Dashboard, Distribution ou Synchronization est vide ou ne se charge pas">
+  <Accordion title="Le tableau de bord, la distribution ou la synchronisation est vide ou ne se charge pas">
     Ces pages récupèrent leurs données directement depuis PADS4. En tant qu'administrateur :
 
     1. Dans **Settings**, sélectionnez **Test PADS4 connection**.
-    2. Dans PADS4, vérifiez que le mot de passe du compte de service n'a pas expiré et que le compte n'est pas verrouillé.
+    2. Dans PADS4, vérifiez que le mot de passe du compte de service n'est pas expiré et que le compte n'est pas verrouillé.
   </Accordion>
 
   <Accordion title="History, CMS 2.0 ou Proof of play affiche peu ou pas de données">
-    Des moniteurs en arrière-plan collectent les données de ces pages. Dans **Settings**, vérifiez :
+    Des moniteurs en arrière-plan collectent les données pour ces pages. Dans **Settings**, vérifiez :
 
-    - Pour **History** et **CMS 2.0** : la connexion PADS4.
-    - Pour **Proof of play** : la section **Proof of play**.
+    * Pour **History** et **CMS 2.0** : la **connexion PADS4**.
+    * Pour **Proof of play** : la **section Proof of play**.
 
-    Après une nouvelle installation, le plug-in collecte l'historique progressivement. Patientez. La page **Proof of play** affiche la progression.
+    Après une nouvelle installation, le plug-in collecte l'historique étape par étape. Laissez-lui le temps. La page **Proof of play** affiche la progression.
   </Accordion>
 
   <Accordion title="Un message indique que la dernière synchronisation ou collecte a échoué">
-    La dernière tentative d'un moniteur en arrière-plan a échoué. La page affiche les dernières données collectées. Le moniteur réessaie à l'intervalle suivant.
+    La dernière tentative d'un moniteur en arrière-plan a échoué. La page affiche les dernières données collectées par le plug-in. Le moniteur réessaiera au prochain intervalle.
 
     Si le message persiste après plusieurs intervalles, vérifiez la connexion PADS4 dans **Settings**.
   </Accordion>
 
   <Accordion title="L'aperçu du rapport indique « Select at least one device »">
-    Vous avez sélectionné des appareils dans **Fine-tune individual devices**, puis vous les avez tous désélectionnés. Le plug-in ne revient pas automatiquement à tous les appareils. Faites l'une des actions suivantes :
+    Vous avez sélectionné des appareils dans **Fine-tune individual devices** puis les avez tous désélectionnés. Le plug-in ne revient pas à tous les appareils. Effectuez l'une des actions suivantes :
 
-    - Sélectionnez de nouveau un ou plusieurs appareils.
-    - Sélectionnez **Clear device selection** pour revenir aux filtres de groupe et de marque.
+    * Sélectionnez à nouveau un ou plusieurs appareils.
+    * Sélectionnez **Clear device selection** pour utiliser à nouveau les filtres de groupe et de marque.
   </Accordion>
 
   <Accordion title="Les rapports planifiés n'arrivent pas">
     Vérifiez que :
 
-    - L'envoi des e-mails est configuré et testé dans **Settings**.
-    - La planification est **Enabled**.
-    - Les adresses e-mail des destinataires sont correctes.
+    * La livraison par e-mail est configurée et testée dans **Settings**.
+    * La planification est **activée (Enabled)**.
+    * Les adresses e-mail des destinataires sont correctes.
 
-    Vous n'avez rien à redémarrer après la modification d'une planification. Le plug-in envoie le rapport à la prochaine échéance.
+    Vous n'avez pas besoin de redémarrer quoi que ce soit après avoir modifié une planification. Le plug-in envoie le rapport à la prochaine heure planifiée.
   </Accordion>
 
   <Accordion title="Un fichier CSV affiche des caractères étranges, ou une cellule commence par une apostrophe">
-    L'apostrophe (`'`) au début de certaines cellules est voulue. Elle empêche les tableurs d'exécuter comme une formule du texte provenant de PADS4, comme les noms d'appareils ou de contenus. Les données ne changent pas.
+    L'apostrophe (`'`) au début de certaines cellules est intentionnelle. Elle empêche les applications de tableur d'exécuter du texte provenant de PADS4, comme des noms d'appareils ou de contenus, comme une formule. Les données ne changent pas.
 
-    [TODO: la page d'origine mentionne des caractères illisibles sans solution. Confirmer la cause, par exemple l'encodage du fichier, et la solution]
+    \[TODO: la page originale mentionne des caractères illisibles mais ne propose aucune solution. Confirmer la cause, par exemple l'encodage du fichier, et la solution]
   </Accordion>
 </AccordionGroup>

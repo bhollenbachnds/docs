@@ -1,51 +1,57 @@
-Le type de fournisseur PADS4FIDS vous permet d'accéder aux données du système d'affichage des informations de vol (FIDS) stockées dans le produit PADS4FIDS. PADS4FIDS est un produit complémentaire de PADS4, vendu séparément. Il permet de gérer et d'afficher les informations de vol de votre aéroport exactement comme vous le souhaitez.
+Le type de fournisseur PADS4FIDS vous permet d'accéder aux données du système d'affichage des informations de vol (FIDS), stockées dans le produit PADS4FIDS. Le PADS4FIDS est un produit complémentaire de PADS4 qui peut être acheté séparément. Il peut être utilisé pour gérer et afficher les informations de vol dans votre aéroport, exactement comme vous le souhaitez.
 
-Après avoir choisi PADS4FIDS comme type de fournisseur dans l'assistant de fournisseur de données de PADS4, vous devez indiquer les paramètres de connexion au système PADS4FIDS.
+Après avoir choisi PADS4FIDS comme type de fournisseur dans l'assistant de fournisseur de données de PADS4, vous devez spécifier les paramètres appropriés pour vous connecter au système PADS4FIDS.
 
-Pour ajouter ou modifier les paramètres de connexion PADS4FIDS de votre fournisseur de données :
-1. Démarrez l'assistant de fournisseur de données comme décrit dans Ajouter un fournisseur de données ou Modifier un fournisseur de données.
-2. Suivez les instructions de l'assistant jusqu'à la page où vous indiquez les paramètres de connexion PADS4FIDS.
+Pour ajouter/modifier les paramètres de connexion PADS4FIDS de votre fournisseur de données :
 
-Indiquez les paramètres nécessaires pour vous connecter à votre serveur PADS4FIDS :
-- Saisissez le nom du serveur sur lequel le serveur PADS4FIDS est installé.
-- Si l'URI est plus complexe, utilisez FIDS Server URI pour saisir l'URI complet de connexion au serveur PADS4FIDS. L'URI par défaut est : `http://<Server>/PADS4/FIDS/Database`
+1. Démarrez l'assistant de fournisseur de données tel que décrit dans Ajout d'un fournisseur de données ou Modification d'un fournisseur de données.
+2. Suivez les instructions de l'assistant jusqu'à la page où vous commencez à spécifier les paramètres de connexion PADS4FIDS.
 
-Sélectionnez dans la liste déroulante les informations de vol que vous souhaitez recevoir :
-- Arrivals : tous les vols à l'arrivée
-- Departures : tous les vols au départ
-- Check-in : comptoirs d'enregistrement
-- Gates : toutes les portes d'embarquement du terminal
-- Baggage belts : zone de livraison des bagages
-- Flights (all) : tous les vols à l'arrivée et au départ, souvent utilisés pour l'information du personnel
+Spécifiez les paramètres requis pour vous connecter à votre serveur PADS4FIDS :
 
-Indiquez les paramètres du serveur proxy si la connexion passe par un serveur proxy qui exige une authentification.
+* Entrez le nom du serveur sur lequel le serveur PADS4FIDS est installé.
+* Si l'URI est plus complexe, utilisez l'URI du serveur FIDS pour entrer l'URI complète afin de vous connecter au serveur PADS4FIDS. L'URI par défaut est : `http://<Server>/PADS4/FIDS/Database`
 
-Cliquez ensuite sur Next pour continuer.
+Sélectionnez les informations de vol que vous souhaitez recevoir dans la liste déroulante :
 
-Selon les informations de vol sélectionnées, l'une des pages suivantes s'affiche :
-- Arrivals
-- Departures
-- Check-Ins
-- Gates
-- Baggage belts
-- Flights (staff)
+* Arrivals: All arriving flights
+* Departures: All departing flights
+* Check-in: Service counters
+* Gates: All exits in the terminal for boarding the plane
+* Tapis à bagages : Zone de récupération des bagages
+* Vols (tous) : Tous les vols à l'arrivée et au départ, souvent utilisés pour les informations du personnel
 
-Cliquez sur Next pour continuer.
+Spécifiez les paramètres du serveur proxy si la connexion passe par un serveur proxy nécessitant une authentification.
+
+Ensuite, cliquez sur Suivant pour continuer.
+
+En fonction de votre sélection d'informations de vol, l'une des pages suivantes s'affichera :
+
+* Arrivées
+* Départs
+* Enregistrements
+* Portes
+* Tapis à bagages
+* Vols (personnel)
+
+Cliquez sur Suivant pour continuer.
 
 Sélectionnez une période :
-- Vous pouvez sélectionner l'un des filtres de vol prédéfinis pour filtrer les vols renvoyés. Cochez la case de la catégorie et choisissez de masquer ou d'afficher selon vos besoins.
-- Ces filtres s'appliquent côté serveur et réduisent la quantité de données envoyées sur le réseau.
-- Indiquez la période à utiliser. Par défaut, toutes les données du jour sont sélectionnées. Les options permettent d'obtenir les données de plusieurs façons. Par exemple, si vous voulez uniquement les données à partir de l'heure actuelle, sélectionnez « now » dans la partie « from » et « today » dans la partie « until ».
 
-Pour limiter les données selon un statut :
-- Cochez la case « Show flights with status » et sélectionnez le statut dans la liste déroulante. Les statuts disponibles sont récupérés depuis le serveur FIDS.
-- Si les informations de vol d'enregistrement sont sélectionnées, une option permet aussi d'afficher les enregistrements selon leur statut.
-- Si les informations de vol à l'arrivée sont sélectionnées, une option permet aussi d'afficher uniquement les vols arrivés.
+* Vous pouvez sélectionner l'un des filtres de vol prédéfinis pour filtrer les vols retournés. Activez la case à cocher pour la catégorie et sélectionnez masquer ou afficher selon vos besoins.
+* Ces filtres sont définis côté serveur et réduiront la quantité de données envoyées sur le réseau.
+* Spécifiez la période que vous souhaitez utiliser. Par défaut, toutes les données du jour sont sélectionnées. En utilisant les options, vous pouvez sélectionner plusieurs façons d'obtenir des données. Par exemple, si vous souhaitez uniquement les données à partir de l'heure actuelle et ultérieurement, sélectionnez « maintenant » dans la partie « de », et « aujourd'hui » pour « jusqu'à ».
 
-Pour retirer automatiquement un vol après un certain temps, utilisez le paramètre « Hide flights x minutes after actual time of arrival/departure ».
+Pour limiter les données en fonction d'un certain statut :
 
-Cliquez sur Preview pour afficher les données qui seront lues dans la base de données avec les options sélectionnées.
+* Activez la case à cocher « Afficher les vols avec statut » et sélectionnez le statut dans la liste déroulante. Les statuts disponibles sont récupérés depuis le serveur FIDS.
+* Si les informations de vol pour les enregistrements sont sélectionnées, vous aurez également la possibilité d'afficher les enregistrements avec statut.
+* Si les informations de vol pour les arrivées sont sélectionnées, vous aurez également la possibilité d'afficher uniquement les vols arrivés.
 
-Cliquez ensuite sur Next pour continuer.
+Pour supprimer automatiquement le vol après une période, utilisez le paramètre « Masquer les vols x minutes après l'heure réelle d'arrivée/de départ ».
 
-Terminez l'assistant comme décrit dans Ajouter un fournisseur de données.
+Cliquez sur Aperçu pour afficher les données qui seront lues depuis la base de données avec les options sélectionnées.
+
+Ensuite, cliquez sur Suivant pour continuer.
+
+Terminez l'assistant tel que décrit dans Ajout d'un fournisseur de données.

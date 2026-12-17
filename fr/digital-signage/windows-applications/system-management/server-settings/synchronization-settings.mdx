@@ -1,93 +1,106 @@
 ---
-title: "Paramètres de synchronisation"
-description: "Activez ou désactivez la synchronisation du contenu et limitez les sessions, le délai d'expiration, la bande passante et les fichiers que le PADS4 Server utilise pour synchroniser le contenu."
+- title: Paramètres de synchronisation
+- description: Activez ou désactivez la synchronisation du contenu et limitez les
+    sessions, le délai d'expiration, la bande passante et les fichiers que le
+    PADS4 Server utilise pour synchroniser le contenu.
 ---
 
-La page **Synchronization** contrôle la façon dont le PADS4 Server synchronise la bibliothèque de contenu avec les applications connectées. Pour en savoir plus sur la synchronisation dans les applications, consultez [Synchronisation](/fr/digital-signage/windows-applications/scheduler/tools/synchronization) dans le manuel de PADS4 Scheduler.
+La **Synchronisation** page contrôle la façon dont le PADS4 Server synchronise la bibliothèque de contenu avec les applications connectées. Pour plus d'informations sur la synchronisation dans les applications, voir [Synchronisation](/fr/digital-signage/windows-applications/scheduler/tools/synchronization) dans le manuel PADS4 Scheduler.
 
-## Content Library Synchronization {#content-library-synchronization}
+## Synchronisation de la bibliothèque de contenu
 
 <table>
   <colgroup>
     <col width="240" />
+
     <col width="479" />
   </colgroup>
+
   <thead>
     <tr>
       <th>Paramètre</th>
       <th>Description</th>
     </tr>
   </thead>
+
   <tbody>
     <tr>
-      <td>**Synchronize Content**</td>
+      <td>**Synchroniser le contenu**</td>
       <td>Sélectionnez cette option pour activer la synchronisation du contenu.</td>
     </tr>
   </tbody>
 </table>
 
-## Synchronization Server Options {#synchronization-server-options}
+## Options du serveur de synchronisation
 
 <table>
   <colgroup>
     <col width="240" />
+
     <col width="479" />
   </colgroup>
+
   <thead>
     <tr>
       <th>Paramètre</th>
       <th>Description</th>
     </tr>
   </thead>
+
   <tbody>
     <tr>
-      <td>**Maximum number of Concurrent Sessions**</td>
-      <td>Le nombre maximal d'applications qui peuvent télécharger du contenu en même temps. Un nombre plus faible réduit le trafic réseau.</td>
+      <td>**Nombre maximum de sessions simultanées**</td>
+      <td>Le nombre maximum d'applications pouvant télécharger du contenu en même temps. Un nombre plus faible réduit le trafic réseau.</td>
     </tr>
+
     <tr>
-      <td>**Synchronization Timeout**</td>
+      <td>**Délai d'expiration de la synchronisation**</td>
       <td>Le délai après lequel le serveur ferme une connexion lorsqu'il ne peut pas envoyer de données. Sur un réseau lent ou instable, vous pouvez allonger ce délai.</td>
     </tr>
   </tbody>
 </table>
 
-## Server Capacity {#server-capacity}
+## Capacité du serveur
 
-**Bandwidth Limitations** limite la bande passante utilisée par la synchronisation. Vous pouvez définir une limite plus basse en journée, lorsque le réseau est chargé, et une limite plus élevée la nuit.
+**Limitations de bande passante** limite la bande passante utilisée par la synchronisation. Vous pouvez définir une limite plus basse pendant la journée, lorsque le réseau est chargé, et une limite plus élevée la nuit.
 
-La liste a deux colonnes :
+La liste comporte deux colonnes :
 
 <table>
   <colgroup>
     <col width="240" />
+
     <col width="479" />
   </colgroup>
+
   <thead>
     <tr>
       <th>Colonne</th>
       <th>Description</th>
     </tr>
   </thead>
+
   <tbody>
     <tr>
-      <td>**From**</td>
+      <td>**De**</td>
       <td>L'heure à partir de laquelle la limite s'applique.</td>
     </tr>
+
     <tr>
-      <td>**Available Bandwidth**</td>
+      <td>**Bande passante disponible**</td>
       <td>La bande passante que la synchronisation peut utiliser à partir de cette heure.</td>
     </tr>
   </tbody>
 </table>
 
-Pour modifier la liste, sélectionnez **Add...**, **Edit...** ou **Remove**.
+Pour modifier la liste, sélectionnez **Ajouter...**, **Modifier...** ou **Supprimer**.
 
-## Exclusion Filters {#exclusion-filters}
+## Filtres d'exclusion
 
-**Files to Exclude** liste les fichiers que PADS4 ne synchronise pas. Pour modifier la liste, sélectionnez **Add...**, **Edit...** ou **Remove**.
+**Fichiers à exclure** répertorie les fichiers que PADS4 ne synchronise pas. Pour modifier la liste, sélectionnez **Ajouter...**, **Modifier...** ou **Supprimer**.
 
-Par défaut, la liste contient ces filtres : `*.tmp`, `*.ldb`, `*.lnk`, `*.ini`, `*.sys`, `*.exe`, `*.bat`, `*.db`, `*.laccdb`, `~$*`, `*\~$*`, `*.pendingoverwrite` et `.pendingoverwrite`. [TODO: confirmer qu'il s'agit de la liste par défaut d'une nouvelle installation]
+Par défaut, la liste contient ces filtres : `*.tmp`, `*.ldb`, `*.lnk`, `*.ini`, `*.sys`, `*.exe`, `*.bat`, `*.db`, `*.laccdb`, `~$*`, `*\~$*`, `*.pendingoverwrite` et `.pendingoverwrite`.
 
 <Tip>
-  Pour suivre la progression de la synchronisation, utilisez la [file de synchronisation](/fr/digital-signage/windows-applications/agent/remote-management-and-monitoring/synchronization-queue) de PADS4 Agent.
+  Pour vérifier la progression de la synchronisation, utilisez la [File d'attente de synchronisation](/fr/digital-signage/windows-applications/agent/remote-management-and-monitoring/synchronization-queue) dans PADS4 Agent.
 </Tip>
