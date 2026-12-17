@@ -1,54 +1,62 @@
 ---
-title: "Présentation de Nexmosphere Sensor Monitor"
-sidebarTitle: "Introduction"
-description: "Découvrez ce que fait Nexmosphere Sensor Monitor, comment il fonctionne avec vos contrôleurs et capteurs Nexmosphere, et par où commencer."
+- title: Introduction au Nexmosphere Sensor Monitor
+- sidebarTitle: Introduction
+- description: Découvrez ce que fait le Nexmosphere Sensor Monitor, comment il
+    fonctionne avec vos contrôleurs et capteurs Nexmosphere, et par où
+    commencer.
 ---
 
-Nexmosphere Sensor Monitor reçoit les messages de vos contrôleurs Nexmosphere et les affiche dans un tableau de bord web. Vous voyez quels capteurs sont connectés, ce qu'ils détectent et à quel moment. D'autres systèmes peuvent lire les mêmes données et envoyer des commandes avec son API.
+Le Nexmosphere Sensor Monitor reçoit les messages de vos contrôleurs Nexmosphere et les affiche dans un tableau de bord web. Vous voyez quels capteurs sont connectés, ce qu'ils détectent et quand. D'autres systèmes peuvent lire les mêmes données et envoyer des commandes via son API.
 
 ## Ce que vous pouvez faire
 
-- Consulter vos contrôleurs et le capteur de chaque canal.
-- Suivre les événements des capteurs en temps réel, comme les appuis sur des boutons, les prises en main, les tags RFID et la présence.
-- Donner des noms clairs aux contrôleurs, par exemple l'emplacement de l'écran.
-- Définir manuellement un type de capteur quand un contrôleur ne peut pas l'indiquer.
-- Commander les LED des boutons et envoyer des commandes aux capteurs et aux sorties.
-- Lire les données depuis d'autres systèmes avec une API JSON.
+* Voir vos contrôleurs et le capteur sur chaque canal.
+* Suivre les événements des capteurs au fur et à mesure qu'ils se produisent, tels que les pressions de boutons, les soulèvements, les tags RFID et la présence.
+* Donner aux contrôleurs des noms clairs, par exemple l'emplacement de l'écran.
+* Définir manuellement un type de capteur lorsqu'un contrôleur ne peut pas le signaler.
+* Contrôler les LED des boutons et envoyer des commandes aux capteurs et aux sorties.
+* Lire les données depuis d'autres systèmes via une API JSON.
 
-## Fonctionnement
+## Comment ça fonctionne
 
-Sensor Monitor s'exécute comme service Windows sur un ordinateur de votre réseau.
+Le Sensor Monitor s'exécute en tant que service Windows sur un ordinateur de votre réseau.
 
-1. Votre contrôleur Nexmosphere envoie ses messages en UDP à l'ordinateur où Sensor Monitor est installé.
-2. Sensor Monitor reconnaît les événements des capteurs et conserve les données les plus récentes.
-3. Vous ouvrez le tableau de bord dans un navigateur web. D'autres systèmes utilisent l'API sur le même port.
+1. Votre contrôleur Nexmosphere envoie ses messages par UDP à l'ordinateur équipé du Sensor Monitor.
+2. Le Sensor Monitor reconnaît les événements des capteurs et conserve les dernières données.
+3. Vous ouvrez le tableau de bord dans un navigateur web. Les autres systèmes utilisent l'API sur le même port.
 
-Sensor Monitor envoie aussi des messages au contrôleur, pour identifier ses capteurs et commander les sorties comme les LED.
+Le Sensor Monitor envoie également des messages au contrôleur, pour identifier ses capteurs et contrôler les sorties telles que les LED.
 
 <table>
   <colgroup>
-    <col width="200" />
-    <col width="519" />
+    <col width="176" />
+
+    <col width="549" />
   </colgroup>
+
   <thead>
     <tr>
-      <th>Élément</th>
+      <th>Composant</th>
       <th>Détails</th>
     </tr>
   </thead>
+
   <tbody>
     <tr>
       <td>Programme</td>
-      <td>Un seul fichier, `NexmosphereMonitor.exe`, qui s'installe comme service Windows. Vous n'avez besoin d'aucun autre logiciel ni d'une connexion Internet.</td>
+      <td>Un seul fichier, `NexmosphereMonitor.exe`, qui s'installe lui-même en tant que service Windows. Vous n'avez pas besoin d'autres logiciels ni d'une connexion Internet.</td>
     </tr>
+
     <tr>
       <td>Tableau de bord</td>
       <td>Une page web sur le port `5058` (TCP) par défaut.</td>
     </tr>
+
     <tr>
       <td>API</td>
-      <td>Des requêtes JSON à la même adresse que le tableau de bord, sous `/api`.</td>
+      <td>Requêtes JSON à la même adresse que le tableau de bord, sous `/api`.</td>
     </tr>
+
     <tr>
       <td>Messages du contrôleur</td>
       <td>Reçus sur le port `5000` (UDP) par défaut.</td>
@@ -57,17 +65,17 @@ Sensor Monitor envoie aussi des messages au contrôleur, pour identifier ses cap
 </table>
 
 <Warning>
-  Le tableau de bord n'a pas de connexion. Toute personne de votre réseau qui peut l'ouvrir peut consulter les données, modifier les paramètres et commander les LED des boutons. Utilisez Sensor Monitor uniquement sur un réseau de confiance, ou limitez l'accès au port du tableau de bord dans votre pare-feu.
+  Le tableau de bord ne nécessite pas de connexion. Toute personne sur votre réseau pouvant l'ouvrir peut afficher les données, modifier les paramètres et contrôler les LED des boutons. Utilisez le Sensor Monitor uniquement sur un réseau de confiance, ou limitez l'accès au port du tableau de bord dans votre pare-feu.
 </Warning>
 
-## Pour commencer
+## Démarrer
 
 <CardGroup cols={2}>
   <Card title="Installation" icon="download" href="/fr/plug-ins/nexmosphere/installation/before-you-install">
-    Vérifiez la configuration requise, installez le service et connectez votre contrôleur.
+    Vérifiez les prérequis, installez le service et connectez votre contrôleur.
   </Card>
 
-  <Card title="Guide de l'utilisateur" icon="book-open" href="/fr/plug-ins/nexmosphere/user-guide/open-the-dashboard">
-    Utilisez le tableau de bord pour consulter les contrôleurs et les appareils, commander les LED et utiliser l'API.
+  <Card title="Guide utilisateur" icon="book-open" href="/fr/plug-ins/nexmosphere/user-guide/open-the-dashboard">
+    Utilisez le tableau de bord pour afficher les contrôleurs et les appareils, contrôler les LED et utiliser l'API.
   </Card>
 </CardGroup>

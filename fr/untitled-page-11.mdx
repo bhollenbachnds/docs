@@ -1,0 +1,124 @@
+---
+- title: Démarrer avec PADS4 Workspace
+- sidebarTitle: Prise en main
+- description: Configurer votre premier bâtiment, vos premières salles et votre
+    premier utilisateur dans PADS4 Workspace, et effectuer une première
+    réservation dans l'application web Workspace.
+---
+
+Ce guide vous accompagne depuis un PADS4 Workspace vide jusqu'à une première réservation. À la fin, vous disposerez d'une salle à un étage d'un bâtiment, d'un utilisateur pouvant la réserver, et d'une réservation dans l'application web Workspace.
+
+## Ce dont vous avez besoin
+
+* Accès à l'interface d'administration de Workspace, avec un rôle vous permettant de gérer Workspace. \[TODO: confirm the required role]
+* L'adresse de votre serveur PADS4.
+* Un calendrier connecté (Microsoft ou Google) si vous souhaitez importer des salles. Sans calendrier, vous pouvez créer des salles manuellement.
+* Une adresse e-mail pour la salle, si vous créez la salle manuellement. \[TODO: confirm whether the email address is required for a manually created room]
+
+<Steps>
+  <Step title="Ouvrir l'interface d'administration">
+    1. Dans un navigateur web, accédez à `http://<server-ip>:<port>`.
+    2. Connectez-vous. Dans la plupart des cas, vous pouvez utiliser l'authentification unique (SSO) avec vos identifiants Windows.
+    3. Si vous y êtes invité, sélectionnez le module Workspace.
+  </Step>
+
+  <Step title="Connecter votre calendrier">
+    Connectez le calendrier qui contient vos ressources de salles. Ignorez cette étape si vous créez toutes les salles manuellement.
+
+    Dans **Configuration Administrateur**, configurez la section **Calendrier** pour Microsoft ou Google. Pour la procédure complète, consultez les pages d'intégration du calendrier pour votre plateforme.
+
+    {/* TODO: confirm the menu path to the Administrator Setup > Calendar section and add links to the Microsoft Graph, Exchange Online, and Google Calendar pages. */}
+  </Step>
+
+  <Step title="Ajouter des salles">
+    <Tabs>
+      <Tab title="Importer depuis votre calendrier">
+        1. Aller à **Rooms**, puis sélectionner **Import Rooms**.
+        2. Sélectionner la source du calendrier : **Microsoft** ou **Google**.
+        3. Sélectionner les salles à importer.
+        4. Sélectionner **Save**.
+      </Tab>
+
+      <Tab title="Créer une salle manuellement">
+        1. Aller à **Rooms**, puis créer une salle.
+        2. Dans l'onglet **General**, saisir le **Room Name**, **Room Type**, **E-mail Address**, et **Capacity**.
+        3. Enregistrer la salle.
+      </Tab>
+    </Tabs>
+
+    {/* TODO: confirm the name of the button for manual room creation. */}
+
+    {/* SCREENSHOT: Workspace admin interface > Rooms, the room list after an import. */}
+  </Step>
+
+  <Step title="Créer un emplacement et affecter des salles">
+    Les utilisateurs trouvent les salles par pays, ville, bâtiment et étage. Vous avez donc besoin d'une structure d'emplacement.
+
+    1. Aller à **Buildings**, puis sélectionner **Create new location**.
+    2. Saisir le pays.
+    3. Faire un clic droit sur le pays, sélectionner **Create**, et saisir la ville.
+    4. Faire un clic droit sur la ville, sélectionner **Create**, et saisir le nom du bâtiment.
+    5. Faire un clic droit sur le bâtiment, sélectionner **Create**, et saisir le nom ou le numéro de l'étage.
+    6. Sélectionner l'étage, puis sélectionner **Import Rooms** ou l'icône **+**.
+    7. Sélectionner les salles pour cet étage, puis sélectionner **Save**.
+
+    <Tip>
+      Pour afficher les salles sur un plan d'étage interactif, ajouter un plan d'étage à l'étage. Voir [Buildings](/fr/modules/workspace/workspace-admin/buildings).
+    </Tip>
+  </Step>
+
+  <Step title="Vérifier le profil de salle">
+    Un profil de salle définit le comportement d'une salle, par exemple si les utilisateurs doivent s'enregistrer. Workspace inclut deux profils par défaut : **Bookable rooms** et **Non-bookable rooms**. Pour une première réservation, le profil par défaut est suffisant.
+
+    Pour modifier le comportement ultérieurement, aller à **Room Profiles**. Voir [Room profiles](/fr/modules/workspace/workspace-admin/room-profiles).
+
+    {/* TODO: confirm how a room is assigned to a room profile and which profile a new room gets by default. */}
+  </Step>
+
+  <Step title="Ajouter un utilisateur">
+    Si vos utilisateurs se connectent avec SSO, ils peuvent se connecter à l'application web Workspace sans compte séparé. \[TODO: confirm]
+
+    Pour ajouter un utilisateur manuellement :
+
+    1. Aller à **Room Users**, puis ajouter un utilisateur de salle.
+    2. Saisir le **Name**, **Password**, et **Confirm password**.
+    3. Sélectionner un **Profile**.
+    4. Enregistrer l'utilisateur.
+
+    Par défaut, les utilisateurs peuvent voir et réserver toutes les salles disponibles. Pour limiter les salles pour un utilisateur, utiliser un profil d'utilisateur de salle. Voir [Room user profile](/fr/modules/workspace/workspace-admin/room-user-profile).
+  </Step>
+
+  <Step title="Effectuer une première réservation">
+    1. Ouvrir l'application web Workspace et se connecter. \[TODO: confirm the URL of the Workspace web application]
+    2. Rechercher la salle. Vous pouvez filtrer par nom, capacité, bâtiment, étage et équipement.
+    3. Sélectionner le bouton **+** dans le coin inférieur droit.
+    4. Saisir un **Subject**, sélectionner la **Date**, et vérifier l'**Space**.
+    5. Enregistrer la réservation.
+
+    {/* TODO: confirm the name of the button that saves a booking. */}
+  </Step>
+</Steps>
+
+<Check>
+  La réservation apparaît dans votre calendrier dans l'application web Workspace. Si la salle est connectée à un calendrier, la réservation apparaît également dans ce calendrier. \[TODO: confirm]
+</Check>
+
+## Prochaines étapes
+
+<CardGroup cols={2}>
+  <Card title="Room profiles" icon="sliders" href="/fr/modules/workspace/workspace-admin/room-profiles">
+    Configurer l'enregistrement, le temps de nettoyage et la réservation par capteur d'occupation pour les salles.
+  </Card>
+
+  <Card title="Equipment and additional services" icon="box" href="/fr/modules/workspace/workspace-admin/equipment">
+    Décrire ce que chaque salle propose et permettre aux utilisateurs de demander des services.
+  </Card>
+
+  <Card title="Booking a space" icon="calendar-plus" href="/fr/modules/workspace/workspace-web-application/booking-a-space">
+    Ajouter des participants, des visiteurs externes, des rappels et des services à une réservation.
+  </Card>
+
+  <Card title="Outlook add-in" icon="envelope" href="/fr/modules/workspace/workspace-outlook-plugin/introduction">
+    Permettre aux utilisateurs de réserver des salles depuis Outlook Calendar.
+  </Card>
+</CardGroup>
