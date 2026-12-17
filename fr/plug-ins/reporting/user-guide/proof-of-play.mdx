@@ -1,43 +1,71 @@
 ---
-title: "Proof of play"
-description: "Voyez quel contenu a été diffusé sur quels appareils PADS4, combien de fois et pendant combien de temps, et créez un rapport à partir de la vue actuelle."
+- title: Proof of play
+- description: Consultez quel contenu a été diffusé sur quels appareils PADS4,
+    combien de fois et pendant combien de temps, et créez un rapport à partir de
+    la vue actuelle.
 ---
 
-La page **Proof of play** montre ce qui a été diffusé, où et combien de fois.
+La page **Proof of play** affiche ce qui a été diffusé, où cela a été diffusé et combien de fois.
 
-Les données proviennent des journaux de diffusion de PADS4. Le plug-in copie ces journaux dans sa propre base de données en arrière-plan, ce qui permet à la page de se charger rapidement. Un administrateur configure cette copie dans [Settings](/fr/plug-ins/reporting/administration/settings#proof-of-play).
+Les données proviennent des journaux de lecture de PADS4. Le plug-in copie ces journaux dans sa propre base de données en arrière-plan, afin que la page se charge rapidement. Un administrateur configure cette copie dans [Settings](/fr/plug-ins/reporting/administration/settings#proof-of-play).
 
 Si la connexion PADS4 n'est pas encore configurée, la page affiche un message demandant à un administrateur de compléter les paramètres.
 
 ## Messages en haut de la page
 
-| Message | Signification |
-|:--|:--|
-| **Collecting proof-of-play history — X of Y days synced.** | Le plug-in copie encore d'anciens journaux de diffusion depuis PADS4. Cela se produit après la première configuration, et après qu'un administrateur a modifié la durée de conservation des données. Le message se met à jour toutes les 10 secondes. Les tableaux affichent chaque jour dès qu'il est copié : vous n'avez pas besoin de recharger la page. |
-| **The last sync from PADS4 failed. Showing the most recently collected data.** | La dernière tentative de copie des nouveaux journaux a échoué. La page affiche les données copiées auparavant. Le plug-in réessaie à l'intervalle suivant. |
+| Message                                                                        | Signification                                                                                                                                                                                                                                                                                                                                                                    |
+| :----------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Collecting proof-of-play history — X of Y days synced.**                     | Le plug-in est encore en train de copier les anciens journaux de lecture depuis PADS4. Cela se produit après la première configuration, et après qu'un administrateur a modifié la durée de conservation des données. Le message se met à jour toutes les 10 secondes. Les tableaux affichent chaque jour dès qu'il est copié, vous n'avez donc pas besoin de recharger la page. |
+| **The last sync from PADS4 failed. Showing the most recently collected data.** | La dernière tentative de copie des nouveaux journaux de lecture a échoué. La page affiche les données copiées précédemment. Le plug-in réessaie à l'intervalle suivant.                                                                                                                                                                                                          |
 
 ## Filtrer les données
 
 Vous pouvez combiner ces filtres :
 
-- **Date range** : la date de début et la date de fin sont toutes deux incluses.
-- **From** et **To** : (facultatif) affichez uniquement les diffusions entre ces heures de la journée.
-- **Device** : affichez un seul appareil.
-- **Element** : affichez un seul élément de page.
-- **Search** : saisissez un texte qui correspond au contenu, à l'élément ou au nom de l'appareil. La recherche démarre lorsque vous arrêtez de taper.
+* **Plage de dates** : La date de début et la date de fin sont toutes deux incluses.
+* **From** et **To** : (Facultatif) Afficher uniquement les lectures effectuées entre ces heures de la journée.
+* **Device** : Afficher un seul appareil.
+* **Element** : Afficher un seul élément de page.
+* **Search** : Saisissez un texte correspondant au contenu, à l'élément ou au nom de l'appareil. La recherche démarre lorsque vous arrêtez de taper.
 
-Un graphique à barres **Plays per day** au-dessus des tableaux affiche le nombre de diffusions par jour pour vos filtres.
+Un graphique à barres **Plays per day** au-dessus des tableaux affiche le nombre de lectures par jour selon vos filtres.
 
 ## Vues
 
-La page propose trois vues.
+La page comporte trois vues.
 
-| Vue | Contenu |
-|:--|:--|
-| **Summary** | Une ligne par combinaison d'appareil, d'élément et de contenu, avec le nombre de diffusions, la durée totale à l'écran, le taux moyen de diffusion complète, et la première et la dernière diffusion. Vous pouvez trier par **Plays** ou **Duration**. |
-| **By media** | Une ligne par contenu. Utilisez cette vue pour voir combien de fois un contenu a été diffusé et sur quels appareils. Développez une ligne pour voir les chiffres par appareil. Vous pouvez trier par **Plays**, **Duration** ou par nombre de **Devices**. |
-| **Event log** | Chaque diffusion, avec l'heure de début, l'appareil, l'élément, le contenu, la durée, si la diffusion est allée jusqu'au bout, et si l'appareil a signalé le statut de son écran. Si l'heure de début a un décalage UTC, il s'affiche à côté. |
+<table>
+  <colgroup>
+    <col width="100" />
+
+    <col width="626" />
+  </colgroup>
+
+  <thead>
+    <tr>
+      <th>Vue</th>
+      <th>Ce qu'elle affiche</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>**Summary**</td>
+      <td>Une ligne pour chaque combinaison d'appareil, d'élément et de contenu, avec le nombre de lectures, le temps total à l'écran, la complétion moyenne, ainsi que la première et la dernière lecture. Vous pouvez trier par **Plays** ou **Duration**.</td>
+    </tr>
+
+    <tr>
+      <td>**By media**</td>
+      <td>Une ligne pour chaque élément de contenu. Utilisez cette vue pour voir combien de fois un élément de contenu a été diffusé et sur quels appareils. Développez une ligne pour voir les chiffres par appareil. Vous pouvez trier par **Plays**, **Duration** ou le nombre de **Devices**.</td>
+    </tr>
+
+    <tr>
+      <td>**Event log**</td>
+      <td>Chaque lecture individuelle, avec l'heure de début, l'appareil, l'élément, le contenu, la durée, si la lecture est allée jusqu'au bout, et si l'appareil a signalé l'état de son moniteur. Si l'heure de début comporte un décalage UTC, le décalage est affiché à côté.</td>
+    </tr>
+  </tbody>
+</table>
 
 ## Créer un rapport à partir de la vue actuelle
 
-Pour exporter les données affichées, sélectionnez **Create report from this view**. La page [Reports](/fr/plug-ins/reporting/user-guide/reports) s'ouvre avec votre plage de dates, votre appareil, votre élément et votre texte de recherche déjà renseignés.
+Pour exporter les données que vous voyez, sélectionnez **Create report from this view**. La page [Reports](/fr/plug-ins/reporting/user-guide/reports) s'ouvre avec votre plage de dates, votre appareil, votre élément et votre texte de recherche déjà renseignés.

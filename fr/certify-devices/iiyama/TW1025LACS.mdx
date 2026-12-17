@@ -1,67 +1,61 @@
----
-title: "Iiyama TW1025LASC"
-sidebarTitle: "TW1025LASC"
-description: "Installez et configurez le PADS4 Viewer sur l'écran tactile Android Iiyama TW1025LASC : réinitialisation d'usine, installation de l'application et connexion au serveur."
----
+The Iiyama TW1025LASC is an Android touchscreen. You install the PADS4 Viewer app on the display to show PADS4 presentations. This page explains how to reset the display, install the app, and connect it to your PADS4 Server.
 
-L'Iiyama TW1025LASC est un écran tactile Android. Vous installez l'application PADS4 Viewer sur l'écran pour afficher les présentations PADS4. Cette page explique comment réinitialiser l'écran, installer l'application et la connecter à votre PADS4 Server.
+## Before you begin
 
-## Avant de commencer {#before-you-begin}
+### Supported devices
 
-### Appareils pris en charge {#supported-devices}
+* TW1025LASC-B1PRN (Android 12)
+* TW1025LASC-B3PRN (Android 13)
 
-- TW1025LASC-B1PRN (Android 12)
-- TW1025LASC-B3PRN (Android 13)
+### Minimum requirements
 
-### Configuration minimale requise {#minimum-requirements}
+| Requirement     | Minimum                                              |
+| --------------- | ---------------------------------------------------- |
+| PADS4 Server    | PADS4 2025.1 or later                                |
+| Android version | 12 (TW1025LASC-B1PRN) or <br />13 (TW1025LASC-B3PRN) |
 
-| Exigence | Minimum |
-| --- | --- |
-| PADS4 Server | PADS4 2025.1 ou version ultérieure |
-| Version d'Android | 12 (TW1025LASC-B1PRN) ou <br />13 (TW1025LASC-B3PRN) |
+### Other prerequisites
 
-### Autres prérequis {#other-prerequisites}
+* A PADS4 Server that is fully running.
+* A USB flash drive. You use it to install the app.
 
-- Un PADS4 Server entièrement opérationnel.
-- Une clé USB. Vous l'utilisez pour installer l'application.
+## Prepare the device
 
-## Préparer l'appareil {#prepare-the-device}
+When you turn on the display for the first time, the Android home screen appears. If it does not appear, or if someone used the display before, reset the display.
 
-Lorsque vous allumez l'écran pour la première fois, l'écran d'accueil Android s'affiche. S'il ne s'affiche pas, ou si l'écran a déjà été utilisé, réinitialisez l'écran.
-
-### Réinitialiser l'appareil {#reset-the-device}
+### Reset the device
 
 <Warning>
-  Une réinitialisation d'usine supprime toutes les données et tous les paramètres de l'écran.
+  A factory reset removes all data and settings from the display.
 </Warning>
 
-1. Ouvrez **Settings**.
-2. Accédez à **System** > **Reset options**.
-3. Sélectionnez **Erase all data (factory reset)**.
-4. Confirmez la réinitialisation.
+1. Open **Settings**.
+2. Go to **System** > **Reset options**.
+3. Select **Erase all data (factory reset)**.
+4. Confirm the reset.
 
-## Installer le PADS4 Viewer {#install-pads4-viewer}
+## Install PADS4 Viewer
 
-Récupérez `PADS4IiyamaTouch.apk` dans le dossier Apps de votre PADS4 Server. Le dossier Apps se trouve à l'adresse `http(s)://<server>/<domain>/apps`. Utilisez le fichier de votre propre serveur afin que la version de l'application corresponde à celle du serveur.
+Get `PADS4IiyamaTouch.apk` from the Apps folder of your PADS4 Server. You find the Apps folder at `http(s)://<server>/<domain>/apps`. Use the file from your own server so that the app version matches the server.
 
-1. Copiez `PADS4IiyamaTouch.apk` sur une clé USB.
-2. Insérez la clé USB dans l'écran.
-3. Ouvrez l'application **File Manager**.
-4. Accédez à la clé USB, puis sélectionnez `PADS4IiyamaTouch.apk`.
-5. Si Android bloque l'installation, sélectionnez **Settings** dans le message, activez **Allow from this source** pour File Manager, puis revenez en arrière.
-6. Sélectionnez **Install**, puis ouvrez l'application **PADS4 IIyama Touch**.
+1. Copy `PADS4IiyamaTouch.apk` to a USB flash drive.
+2. Insert the USB flash drive into the display.
+3. Open the **File Manager** app.
+4. Go to the USB flash drive, and then select `PADS4IiyamaTouch.apk`.
+5. If Android blocks the installation, select **Settings** in the message, turn on **Allow from this source** for File Manager, and then go back.
+6. Select **Install**, and then open the **PADS4 IIyama Touch** app.
 
-## Connecter le Viewer au PADS4 Server {#connect-the-viewer-to-the-pads4-server}
+## Connect the Viewer to the PADS4 Server
 
-L'emplacement du serveur a ce format : `http(s)://<server>/<domain>`. Remplacez `<server>` par l'adresse IP ou le nom d'hôte de votre PADS4 Server. Remplacez `<domain>` par votre domaine PADS4. Le domaine par défaut est `PADS4`.
+The server location has this format: `http(s)://<server>/<domain>`. Replace `<server>` with the IP address or host name of your PADS4 Server. Replace `<domain>` with your PADS4 domain. The default domain is `PADS4`.
 
-1. Saisissez l'emplacement du PADS4 Server.
-2. (Facultatif) Saisissez un nom pour le Viewer. Si vous laissez le champ vide, le PADS4 Server génère un nom.
-3. Sélectionnez **Start**.
-4. Définissez **PADS4 IIyama Touch** comme application d'accueil, puis sélectionnez **Always**.
+1. Enter the PADS4 Server location.
+2. (Optional) Enter a name for the Viewer. If you leave the field empty, the PADS4 Server generates a name.
+3. Select **Start**.
+4. Set **PADS4 IIyama Touch** as the Home app, and then select **Always**.
 
 <Check>
-  Le Viewer affiche un voyant vert et le nom du Viewer. Cela signifie que la connexion fonctionne.
+  The Viewer shows a green LED and the name of the Viewer. This means that the connection works.
 </Check>
 
-Pour modifier l'orientation de l'écran et d'autres options, ouvrez **Viewer Settings**.
+To change the screen orientation and other options, open **Viewer Settings**.

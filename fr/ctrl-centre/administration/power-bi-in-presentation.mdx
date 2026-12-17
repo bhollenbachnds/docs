@@ -1,18 +1,20 @@
 ---
-title: "PowerBI dans une présentation"
-description: "Intégrez un rapport ou un tableau de bord Power BI dans une présentation PADS4 en pointant un élément Web vers l'URL du jeton générée dans le gestionnaire d'identifiants de CTRL Center."
+- title: PowerBI in Presentation
+- description: Intégrez un rapport ou un tableau de bord Power BI dans une
+    présentation PADS4 en pointant un Web element vers l'URL de token générée
+    dans le gestionnaire de credentials du CTRL Center.
 ---
 
-Une fois que vous disposez d'un ID de jeton pour un rapport ou un tableau de bord Power BI, vous pouvez afficher le contenu sur un PADS4 Viewer en pointant un **élément Web** vers une URL dédiée.
+Une fois que vous disposez d'un token ID pour un rapport ou un tableau de bord Power BI, vous pouvez afficher le contenu sur un PADS4 Viewer en pointant un **Web element** vers une URL dédiée.
 
-## Avant de commencer {#before-you-begin}
+## Avant de commencer
 
-Assurez-vous :
+Assurez-vous d'avoir :
 
-- Effectué l'étape [PowerBI dans CTRL Center](/fr/ctrl-centre/administration/power-bi-in-ctrl-center) et copié l'**ID du jeton** du rapport ou du tableau de bord.
-- Une présentation PADS4 ouverte dans Designer avec un **élément Web** configurable.
+* Complété l'étape [PowerBI in CTRL Center](/fr/ctrl-centre/administration/power-bi-in-ctrl-center) et copié le **token ID** pour le rapport ou le tableau de bord.
+* Une présentation PADS4 ouverte dans Designer avec un **Web element** que vous pouvez configurer.
 
-## Construire l'URL Power BI {#build-the-power-bi-url}
+## Construire l'URL Power BI
 
 Utilisez le format suivant :
 
@@ -20,10 +22,10 @@ Utilisez le format suivant :
 <protocol>://<host>:<port>/PowerBI/<token id>
 ```
 
-- **protocol** : `http` ou `https`. Utilisez `https` lorsque le PADS4 Server dispose d'un certificat SSL public valide.
-- **host** : nom DNS ou adresse IP du **PADS4 Server**.
-- **port** : facultatif. Indiquez-le uniquement si le PADS4 Server n'utilise pas les ports HTTP/HTTPS par défaut.
-- **token id** : la valeur générée dans **Credential Manager** pour le rapport ou le tableau de bord.
+* **protocol** — `http` ou `https`. Utilisez `https` lorsque le PADS4 Server dispose d'un certificat SSL public valide.
+* **host** — nom DNS ou adresse IP du **PADS4 Server**.
+* **port** — optionnel. À inclure uniquement si le PADS4 Server n'utilise pas les ports HTTP/HTTPS par défaut.
+* **token id** — la valeur générée dans **Credential Manager** pour le rapport ou le tableau de bord.
 
 **Exemple**
 
@@ -31,22 +33,22 @@ Utilisez le format suivant :
 https://test.pads4.com/PowerBI/fb7090-5904-4931-962e-a02c4af39
 ```
 
-## Afficher le rapport ou le tableau de bord {#display-the-report-or-dashboard}
+## Afficher le rapport ou le tableau de bord
 
-1. Dans PADS4 Designer, placez un **élément Web** sur la page de la présentation.
-2. Définissez l'URL de l'élément sur la valeur construite ci-dessus.
+1. Dans PADS4 Designer, placez un **Web element** sur la page de présentation.
+2. Définissez l'URL de l'élément sur la valeur que vous avez construite ci-dessus.
 3. Enregistrez la présentation et publiez-la sur le Viewer cible.
 
-Le Viewer charge le rapport ou le tableau de bord Power BI avec les identifiants associés au jeton.
+Le Viewer chargera le rapport ou le tableau de bord Power BI en utilisant les identifiants associés au token.
 
-## Vérifications finales {#final-checks}
+## Vérifications finales
 
-Avant d'utiliser l'intégration en production, vérifiez que :
+Avant de vous appuyer sur l'intégration en production, confirmez :
 
-- Le **principal de service** a été ajouté à chaque **espace de travail** Power BI dont vous souhaitez intégrer le contenu.
-- Les **autorisations d'API** requises sont activées dans les **tenant settings** de l'administration Power BI.
-- Une **capacité Power BI** est attribuée aux **espaces de travail** cibles, afin que les rapports n'affichent pas de bannière d'avertissement et s'affichent correctement dans le Viewer.
+* Le **service principal** a été ajouté à chaque **workspace** Power BI dont vous souhaitez intégrer le contenu.
+* Les **API permissions** requises sont activées dans les **tenant settings** de l'administration Power BI.
+* Le **workspaces have a Power BI capacity** assignée aux espaces de travail cibles, afin que les rapports n'affichent pas de bannière d'avertissement ou n'échouent pas à s'afficher dans le Viewer.
 
 <Check>
-  Une fois ces vérifications réussies, PADS4 est entièrement intégré à Power BI et prêt à afficher des rapports et tableaux de bord sur n'importe quel Viewer.
+  Une fois ces vérifications effectuées, PADS4 est entièrement intégré à Power BI et prêt à afficher des rapports et des tableaux de bord sur n'importe quel Viewer.
 </Check>

@@ -1,53 +1,59 @@
 ---
-title: "Scheduled reports"
-description: "Envoyez un rapport Connectivity, Offline devices ou Device distribution en PDF par e-mail chaque jour, semaine ou mois, et suspendez ou supprimez une planification."
+- title: Rapports planifiés
+- description: Envoyez un rapport de Connectivité, d'Appareils hors ligne ou de
+    Distribution des appareils en PDF par e-mail chaque jour, semaine ou mois,
+    et mettez en pause ou supprimez un planning.
 ---
 
-Sur la page **Scheduled reports**, vous configurez un rapport que le plug-in envoie par e-mail au format PDF chaque jour, chaque semaine ou chaque mois.
+Sur la page **Rapports planifiés**, vous configurez un rapport que le plug-in envoie par e-mail sous forme de fichier PDF chaque jour, semaine ou mois.
 
-Vous pouvez planifier ces types de rapport :
+Vous pouvez planifier ces types de rapports :
 
-- **Connectivity**
-- **Offline devices**
-- **Device distribution**
+* **Connectivité**
+* **Appareils hors ligne**
+* **Distribution des appareils**
 
-Vous ne pouvez pas planifier un rapport **Proof of play**. Pour en créer un, utilisez [Reports](/fr/plug-ins/reporting/user-guide/reports).
+Vous ne pouvez pas planifier un rapport **Proof of play**. Pour en créer un, utilisez [Rapports](/fr/plug-ins/reporting/user-guide/reports).
 
 ## Avant de commencer
 
-Un administrateur doit configurer l'envoi d'e-mails dans [Settings](/fr/plug-ins/reporting/administration/settings#envoi-des-e-mails-smtp). Si l'envoi d'e-mails n'est pas configuré, un bandeau sur la page vous l'indique. Vous pouvez créer des planifications, mais le plug-in ne les envoie pas tant que l'envoi d'e-mails n'est pas configuré.
+Un administrateur doit configurer la remise des e-mails dans [Paramètres](/fr/plug-ins/reporting/administration/settings#email-delivery-smtp). Si la remise des e-mails n'est pas configurée, une bannière sur la page vous en informe. Vous pouvez créer des planifications, mais le plug-in ne les envoie pas tant que la remise des e-mails n'est pas configurée.
 
 ## Créer une planification
 
 <Steps>
   <Step title="Ajouter une planification">
-    Sélectionnez **Add schedule**.
+    Sélectionnez **Ajouter une planification**.
   </Step>
-  <Step title="Sélectionner le rapport et la fréquence">
-    Sélectionnez le **Report type** et la **Cadence** : **Daily**, **Weekly** ou **Monthly**.
+
+  <Step title="Sélectionnez le rapport et la fréquence d'envoi">
+    Sélectionnez le **Type de rapport** et la **Cadence** : **Quotidien**, **Hebdomadaire**, ou **Mensuel**.
   </Step>
-  <Step title="Saisir les destinataires">
-    Dans **Recipients**, saisissez une ou plusieurs adresses e-mail. Séparez-les par une virgule ou un point-virgule. Le plug-in vérifie les adresses avant que vous puissiez continuer.
+
+  <Step title="Saisissez les destinataires">
+    Dans **Destinataires**, saisissez une ou plusieurs adresses e-mail. Séparez-les par une virgule ou un point-virgule. Le plug-in vérifie les adresses avant que vous puissiez continuer.
   </Step>
-  <Step title="Sélectionner les appareils">
-    Définissez le **Device scope**. Il fonctionne comme sur la page Reports. Consultez [Choisir les appareils du rapport](/fr/plug-ins/reporting/user-guide/reports#choisir-les-appareils-du-rapport).
+
+  <Step title="Sélectionnez les appareils">
+    Définissez la **Portée des appareils**. Elle fonctionne de la même manière que sur la page Rapports. Voir [Sélectionner les appareils pour un rapport](/fr/plug-ins/reporting/user-guide/reports#select-the-devices-for-a-report).
   </Step>
-  <Step title="Enregistrer la planification">
-    Sélectionnez **Create schedule**.
+
+  <Step title="Enregistrez la planification">
+    Sélectionnez **Créer une planification**.
   </Step>
 </Steps>
 
-La planification démarre immédiatement. Vous n'avez pas besoin de redémarrer le serveur. Le plug-in envoie le premier rapport à la prochaine échéance. [TODO: confirmer l'heure, le jour de la semaine et le jour du mois d'envoi des rapports]
+La planification démarre immédiatement. Vous n'avez pas besoin de redémarrer le serveur. Le plug-in envoie le premier rapport à la prochaine heure planifiée.
 
 ## Gérer les planifications
 
-Le tableau **Active schedules** affiche toutes les planifications. Chaque ligne contient une colonne avec un résumé du périmètre des appareils.
+Le **Planifications actives** le tableau affiche tous les plannings. Chaque ligne comporte une colonne avec un résumé de la portée des appareils.
 
-- Pour suspendre une planification, désactivez son interrupteur **Enabled**. La planification reste dans la liste. Pour reprendre l'envoi, réactivez l'interrupteur.
-- Pour supprimer une planification, sélectionnez **Delete**, puis confirmez.
+* Pour mettre en pause un planning, désactivez son **Enabled** bouton. Le planning reste dans la liste. Pour recommencer à envoyer, activez le bouton.
+* Pour supprimer un planning, sélectionnez **Delete**, puis confirmez.
 
 <Warning>
-  Vous ne pouvez pas annuler la suppression d'une planification.
+  Vous ne pouvez pas annuler la suppression d'un planning.
 </Warning>
 
-Les modifications des planifications s'appliquent immédiatement.
+Les modifications apportées aux plannings s'appliquent immédiatement.

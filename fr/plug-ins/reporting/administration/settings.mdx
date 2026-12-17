@@ -1,32 +1,62 @@
 ---
-title: "Settings"
-description: "Configurez la connexion PADS4, les moniteurs de statut et CMS, le proof of play, le cache Distribution, l'envoi des e-mails SMTP et les cookies sécurisés du plug-in Reporting."
+- title: Paramètres
+- description: Configurez la connexion PADS4, les moniteurs de statut et CMS, la
+    preuve de diffusion, le cache de distribution, la remise par e-mail SMTP et
+    les cookies sécurisés du plug-in Reporting.
 ---
 
-Sur la page **Settings**, vous connectez le plug-in Reporting à PADS4 et vous configurez les moniteurs en arrière-plan et l'envoi des e-mails.
+Sur la page **Paramètres** vous connectez le plug-in Reporting à PADS4 et configurez les moniteurs d'arrière-plan et la remise par e-mail.
 
-Seuls les administrateurs peuvent ouvrir cette page, et uniquement une fois le plug-in activé. Consultez [Licence et activation](/fr/plug-ins/reporting/administration/license-and-activation).
+Seuls les administrateurs peuvent ouvrir cette page, et uniquement après l'activation du plug-in. Voir [Licence et activation](/fr/plug-ins/reporting/administration/license-and-activation).
 
-La plupart des modifications s'appliquent dès l'enregistrement. Seul **Secure session cookies** nécessite un redémarrage du service.
+La plupart des modifications s'appliquent dès que vous les enregistrez. Seul **Cookies de session sécurisés** nécessite un redémarrage du service.
 
 ## Connexion PADS4
 
-Le plug-in a besoin de cette connexion pour chaque moniteur en arrière-plan et pour la connexion des utilisateurs PADS4. Configurez-la en premier.
+Le plug-in a besoin de cette connexion pour chaque moniteur d'arrière-plan, et pour que les utilisateurs PADS4 puissent se connecter. Configurez-la en premier.
 
-| Paramètre | Description |
-|:--|:--|
-| URL de base | L'adresse de votre PADS4 Server. |
-| Nom d'utilisateur et mot de passe | Le compte de service PADS4 utilisé par le plug-in. |
-| Domaine | Le domaine PADS4 du compte de service. Si vous le laissez vide, le plug-in utilise `PADS`. |
-| Taille de lot des informations système | Le nombre d'appareils que le plug-in interroge en même temps dans PADS4 pour obtenir les détails des appareils de la page **Distribution**. |
+<table>
+  <colgroup>
+    <col width="212" />
 
-[TODO: confirmer les libellés exacts des champs et une taille de lot recommandée]
+    <col width="518" />
+  </colgroup>
 
-Pour vérifier la connexion avant d'enregistrer, sélectionnez **Test PADS4 connection**.
+  <thead>
+    <tr>
+      <th>Paramètre</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>URL de base</td>
+      <td>L'adresse de votre PADS4 Server.</td>
+    </tr>
+
+    <tr>
+      <td>Nom d'utilisateur et mot de passe</td>
+      <td>Le compte de service PADS4 utilisé par le plug-in.</td>
+    </tr>
+
+    <tr>
+      <td>Domaine</td>
+      <td>Le domaine PADS4 du compte de service. Si vous le laissez vide, le plug-in utilise `PADS`.</td>
+    </tr>
+
+    <tr>
+      <td>Taille du lot d'informations système</td>
+      <td>Le nombre d'appareils sur lesquels le plug-in interroge PADS4 simultanément lorsqu'il récupère les détails des appareils pour la page **Distribution**.</td>
+    </tr>
+  </tbody>
+</table>
+
+Pour vérifier la connexion avant d'enregistrer, sélectionnez **Tester la connexion PADS4**.
 
 ## Moniteur de statut
 
-Définit la fréquence à laquelle le plug-in vérifie le statut de tous les appareils. Ces vérifications alimentent la page **History**.
+Définit la fréquence à laquelle le plug-in vérifie le statut de tous les appareils. Ces vérifications constituent les données de la page **Historique**.
 
 Saisissez l'intervalle en secondes ou en minutes. Le minimum est de 10 secondes.
 
@@ -34,53 +64,121 @@ Saisissez l'intervalle en secondes ou en minutes. Le minimum est de 10 secondes.
 
 Définit la fréquence, en minutes, à laquelle le plug-in collecte les messages PADS4 CMS 2.0 pour la page **CMS 2.0**. Le minimum est de 1 minute. La valeur par défaut est de 5 minutes.
 
-Le plug-in conserve l'historique CMS 2.0 pendant 3 mois. L'intervalle ne change pas cette durée.
+Le plug-in conserve l'historique CMS 2.0 pendant 3 mois. L'intervalle ne modifie pas cette durée.
 
-## Proof of play
+## Preuve de diffusion
 
-Ces paramètres contrôlent la copie des journaux de diffusion depuis PADS4 pour la page **Proof of play** et les rapports Proof of play.
+Ces paramètres contrôlent la façon dont le plug-in copie les journaux de diffusion depuis PADS4 pour la page **Preuve de diffusion** et les rapports de preuve de diffusion.
 
-| Paramètre | Description |
-|:--|:--|
-| **API base path** | Le chemin OData dans PADS4 où se trouvent les journaux de diffusion. |
-| **Sync interval (minutes)** | La fréquence à laquelle le plug-in recherche dans PADS4 des jours nouveaux ou modifiés. |
-| **Keep history for (days)** | Le nombre de jours de journaux de diffusion que le plug-in conserve. Il supprime automatiquement les journaux plus anciens. Une fois cette période remplie, la quantité de données stockées reste à peu près stable. |
-| **Max query range (days)** | La plus grande plage de dates qu'un utilisateur peut demander en une fois sur une page ou dans un rapport. Cela garde les pages rapides, quelle que soit la quantité d'historique conservée. |
-| **Sync concurrency** | Le nombre de jours que le plug-in copie en même temps depuis PADS4. |
-| **Earliest selectable date** | La première date que les utilisateurs peuvent sélectionner sur les pages **Proof of play** et **Reports**. |
+<table>
+  <colgroup>
+    <col width="203" />
 
-[TODO: confirmer les valeurs par défaut des paramètres Proof of play]
+    <col width="523" />
+  </colgroup>
 
-Si vous modifiez **Keep history for (days)**, le plug-in copie de nouveau l'historique manquant. La page **Proof of play** affiche la progression.
+  <thead>
+    <tr>
+      <th>Paramètre</th>
+      <th>Description</th>
+    </tr>
+  </thead>
 
-## Cache Distribution
+  <tbody>
+    <tr>
+      <td>**Chemin de base de l'API**</td>
+      <td>Le chemin OData dans PADS4 où se trouvent les journaux de diffusion.</td>
+    </tr>
 
-Définit l'âge maximal, en minutes, des données **Distribution** stockées. Au-delà, le plug-in récupère de nouvelles données depuis PADS4.
+    <tr>
+      <td>**Intervalle de synchronisation (minutes)**</td>
+      <td>La fréquence à laquelle le plug-in vérifie dans PADS4 les jours nouveaux ou modifiés.</td>
+    </tr>
 
-## Envoi des e-mails (SMTP)
+    <tr>
+      <td>**Conserver l'historique pendant (jours)**</td>
+      <td>Le nombre de jours de journaux de diffusion conservés par le plug-in. Il supprime automatiquement les journaux plus anciens. Une fois cette période remplie, la quantité de données stockées reste à peu près constante.</td>
+    </tr>
 
-Le plug-in a besoin de l'envoi des e-mails pour envoyer les [rapports planifiés](/fr/plug-ins/reporting/user-guide/scheduled-reports).
+    <tr>
+      <td>**Plage de requête maximale (jours)**</td>
+      <td>La plus grande plage de dates qu'un utilisateur peut demander à la fois sur une page ou dans un rapport. Cela permet de maintenir la rapidité des pages, quelle que soit la quantité d'historique conservé.</td>
+    </tr>
 
-| Paramètre | Description |
-|:--|:--|
-| Hôte et port | L'adresse et le port de votre serveur SMTP. |
-| Nom d'utilisateur et mot de passe | Le compte du serveur SMTP. |
-| Adresse d'expéditeur | L'adresse d'expéditeur des e-mails. |
-| Sécurité | **Secure** utilise TLS dès le début de la connexion, généralement sur le port 465. **STARTTLS** démarre TLS une fois la connexion établie. |
-| Accepter les certificats auto-signés | Accepte les certificats de serveur SMTP qui ne sont pas signés par une autorité de confiance. |
+    <tr>
+      <td>**Simultanéité de synchronisation**</td>
+      <td>Le nombre de jours que le plug-in copie simultanément depuis PADS4.</td>
+    </tr>
 
-[TODO: confirmer les libellés exacts des champs d'envoi des e-mails]
+    <tr>
+      <td>**Date sélectionnable la plus ancienne**</td>
+      <td>La première date que les utilisateurs peuvent sélectionner sur les pages **Preuve de diffusion** et **Rapports**.</td>
+    </tr>
+  </tbody>
+</table>
+
+Si vous modifiez **Conserver l'historique pendant (jours)**, le plug-in recopie l'historique manquant. La page **Preuve de diffusion** affiche la progression.
+
+## Cache de distribution
+
+Définit l'âge maximum, en minutes, des données **Distribution** stockées. Lorsque les données sont plus anciennes, le plug-in récupère de nouvelles données depuis PADS4.
+
+## Remise par e-mail (SMTP)
+
+Le plug-in a besoin de la remise par e-mail pour envoyer des [rapports planifiés](/fr/plug-ins/reporting/user-guide/scheduled-reports).
+
+<table>
+  <colgroup>
+    <col width="249" />
+
+    <col width="488" />
+  </colgroup>
+
+  <thead>
+    <tr>
+      <th>Paramètre</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>Hôte et port</td>
+      <td>L'adresse et le port de votre serveur SMTP.</td>
+    </tr>
+
+    <tr>
+      <td>Nom d'utilisateur et mot de passe</td>
+      <td>Le compte pour le serveur SMTP.</td>
+    </tr>
+
+    <tr>
+      <td>Adresse d'expédition</td>
+      <td>L'adresse d'expéditeur des e-mails.</td>
+    </tr>
+
+    <tr>
+      <td>Sécurité</td>
+      <td>**Sécurisé** utilise TLS dès le début de la connexion, généralement sur le port 465. **STARTTLS** démarre TLS après l'établissement de la connexion.</td>
+    </tr>
+
+    <tr>
+      <td>Accepter les certificats auto-signés</td>
+      <td>Accepte les certificats de serveur SMTP qui ne sont pas signés par une autorité de confiance.</td>
+    </tr>
+  </tbody>
+</table>
 
 <Warning>
-  L'acceptation des certificats auto-signés désactive la vérification du certificat du serveur SMTP. Utilisez-la uniquement sur un réseau interne de confiance.
+  **Accepter les certificats auto-signés** désactive la vérification du certificat du serveur SMTP. À utiliser uniquement sur un réseau interne de confiance.
 </Warning>
 
-Pour tester les paramètres, sélectionnez **Send test email** et saisissez une adresse e-mail. Le plug-in envoie un véritable e-mail avec les valeurs du formulaire, y compris les valeurs non encore enregistrées, comme un nouveau mot de passe.
+Pour tester les paramètres, sélectionnez **Envoyer un e-mail de test** et saisissez une adresse e-mail. Le plug-in envoie un vrai e-mail avec les valeurs du formulaire, y compris les valeurs non encore enregistrées, comme un nouveau mot de passe.
 
 ## Déploiement
 
-**Secure session cookies (HTTPS only)** est activé par défaut. Laissez-le activé lorsque les utilisateurs ouvrent le plug-in en HTTPS. Désactivez-le uniquement pour des tests en HTTP simple. [TODO: ajouter un lien vers le guide d'installation lorsqu'il sera disponible]
+**Cookies de session sécurisés (HTTPS uniquement)** est activé par défaut. Gardez-le activé lorsque les utilisateurs ouvrent le plug-in via HTTPS. Désactivez-le uniquement pour tester via HTTP simple.
 
 <Note>
-  Une modification de **Secure session cookies (HTTPS only)** ne s'applique qu'après un redémarrage du service. [TODO: confirmer le nom du service et comment le redémarrer]
+  Une modification de **Cookies de session sécurisés (HTTPS uniquement)** ne s'applique qu'après le redémarrage du service.
 </Note>

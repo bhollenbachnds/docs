@@ -1,10 +1,12 @@
 ---
-title: "API de Nexmosphere Sensor Monitor"
-sidebarTitle: "API"
-description: "Lisez les contrôleurs, les appareils et les événements RFID, et envoyez des commandes de LED et de capteur, avec l'API JSON de Nexmosphere Sensor Monitor."
+- title: API du Nexmosphere Sensor Monitor
+- sidebarTitle: API
+- description: Lisez les contrôleurs, les appareils et les événements RFID, et
+    envoyez des commandes LED et de capteur, via l'API JSON du Nexmosphere
+    Sensor Monitor.
 ---
 
-D'autres systèmes peuvent lire les données de Nexmosphere Sensor Monitor et envoyer des commandes avec son API. L'API renvoie les données au format JSON.
+D'autres systèmes peuvent lire les données du Nexmosphere Sensor Monitor et envoyer des commandes via son API. L'API retourne les données au format JSON.
 
 L'adresse de base est `http://SERVERNAME:5058/api`. Remplacez `SERVERNAME` par le nom ou l'adresse IP de l'ordinateur qui exécute le moniteur. La page **API Docs** du tableau de bord affiche des exemples.
 
@@ -13,75 +15,93 @@ L'adresse de base est `http://SERVERNAME:5058/api`. Remplacez `SERVERNAME` par l
 <table>
   <colgroup>
     <col width="325" />
-    <col width="394" />
+
+    <col width="411" />
   </colgroup>
+
   <thead>
     <tr>
       <th>Requête</th>
-      <th>Action</th>
+      <th>Ce qu'elle fait</th>
     </tr>
   </thead>
+
   <tbody>
     <tr>
       <td>`GET /api/status`</td>
-      <td>État, durée de fonctionnement, et nombre de contrôleurs et d'appareils</td>
+      <td>Statut, temps de fonctionnement, et le nombre de contrôleurs et d'appareils</td>
     </tr>
+
     <tr>
       <td>`GET /api/controllers`</td>
       <td>Tous les contrôleurs</td>
     </tr>
+
     <tr>
       <td>`GET /api/controllers/{ip}`</td>
       <td>Un contrôleur et ses appareils</td>
     </tr>
+
     <tr>
       <td>`POST /api/controllers/{ip}/name`</td>
       <td>Renomme un contrôleur</td>
     </tr>
+
     <tr>
       <td>`POST /api/controllers/{ip}/scan`</td>
       <td>Identifie à nouveau les capteurs connectés</td>
     </tr>
+
     <tr>
       <td>`POST /api/controllers/{ip}/channels/{channel}/type`</td>
       <td>Définit manuellement un type de capteur</td>
     </tr>
+
     <tr>
       <td>`GET /api/types`</td>
       <td>Les types de capteurs que vous pouvez définir</td>
     </tr>
+
     <tr>
       <td>`GET /api/devices`</td>
       <td>Tous les appareils</td>
     </tr>
+
     <tr>
       <td>`GET /api/devices/{id}`</td>
       <td>Un appareil avec ses 100 dernières lectures</td>
     </tr>
+
     <tr>
       <td>`GET /api/rfid`</td>
-      <td>Tous les événements de tag RFID</td>
+      <td>Tous les événements de tags RFID</td>
     </tr>
+
     <tr>
       <td>`GET /api/rfid/latest`</td>
-      <td>Le dernier tag pris, ou `9` après le délai d'inactivité</td>
+      <td>Le dernier tag récupéré, ou `9` après le délai d'inactivité</td>
     </tr>
+
     <tr>
       <td>`POST /api/buttons/led`</td>
-      <td>Règle les LED des boutons</td>
+      <td>Définit les LEDs des boutons</td>
     </tr>
+
     <tr>
       <td>`POST /api/command`</td>
       <td>Envoie une commande de capteur ou de sortie</td>
     </tr>
+
     <tr>
       <td>`GET /api/config`</td>
       <td>Le délai d'inactivité</td>
     </tr>
+
     <tr>
       <td>`POST /api/config`</td>
       <td>Modifie le délai d'inactivité</td>
     </tr>
+
     <tr>
       <td>`GET /api/activity-log`</td>
       <td>Les 500 derniers événements</td>
@@ -89,14 +109,14 @@ L'adresse de base est `http://SERVERNAME:5058/api`. Remplacez `SERVERNAME` par l
   </tbody>
 </table>
 
-## Exemple : régler les LED du canal 1
+## Example: set the LEDs on channel 1
 
-Dans le corps de la requête, réglez chaque LED sur `off`, `on`, `slow` ou `fast`.
+Dans le corps, définissez chaque LED sur `off`, `on`, `slow` ou `fast`.
 
 ```powershell
 Invoke-RestMethod http://localhost:5058/api/buttons/led -Method Post -ContentType application/json -Body '{"channel":1,"led1":"on","led2":"off","led3":"slow","led4":"fast"}'
 ```
 
-## Appeler l'API depuis un serveur ou une application
+## Appelez l'API depuis un serveur ou une application
 
-Les pages web hébergées à une autre adresse ne peuvent pas appeler l'API directement depuis le navigateur. Appelez l'API depuis un serveur ou une application.
+Les pages web hébergées sur une autre adresse ne peuvent pas appeler l'API directement depuis le navigateur. Appelez l'API depuis un serveur ou une application à la place.

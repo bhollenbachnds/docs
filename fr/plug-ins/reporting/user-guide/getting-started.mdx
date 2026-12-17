@@ -1,78 +1,84 @@
 ---
-title: "Prise en main du plug-in Reporting"
-sidebarTitle: "Prise en main"
-description: "Connectez-vous au plug-in PADS4 Reporting en tant qu'utilisateur PADS4 ou administrateur, et découvrez ce que chaque type de compte peut voir et faire."
+- title: Démarrer avec le plug-in Reporting
+- sidebarTitle: Mise en route
+- description: Connectez-vous au plug-in PADS4 Reporting en tant qu'utilisateur
+    PADS4 ou en tant qu'administrateur, et découvrez ce que chaque type de
+    compte peut voir et faire.
 ---
 
-Le plug-in PADS4 Reporting affiche le statut, la synchronisation du contenu, l'historique de diffusion et les licences de vos appareils PADS4, et crée des rapports à partir de ces données. Cette page explique les deux types de compte, comment vous connecter et ce dont vous avez besoin avant d'utiliser le plug-in.
+Le plug-in PADS4 Reporting affiche l'état, la synchronisation du contenu, l'historique de lecture et les licences de vos appareils PADS4, et crée des rapports à partir de ces données. Cette page explique les deux types de compte, comment se connecter et ce dont vous avez besoin avant de pouvoir utiliser le plug-in.
 
 ## Types de compte
 
-Le plug-in possède deux types de compte. Chaque type a sa propre page de connexion et son propre menu.
+Le plug-in possède deux types de compte. Chaque type dispose de sa propre page de connexion et de son propre menu.
 
-| | Utilisateur PADS4 | Administrateur |
-|:--|:--|:--|
-| **Page de connexion** | `/login` | `/admin/login` |
-| **Identifiants** | Votre nom d'utilisateur, votre mot de passe et votre domaine PADS4 | Un compte local qui existe uniquement dans le plug-in Reporting. Ce n'est pas un compte PADS4. |
-| **Prérequis** | Le claim **Management / All** dans PADS4 | Aucun dans PADS4 |
-| **Menu** | **Dashboard**, **Distribution**, **Synchronization**, **History**, **Proof of play**, **CMS 2.0**, **Licenses**, **Reports**, **Scheduled reports** | **Overview**, **Settings**, **License & activation** |
-| **Utilisation** | Supervision et reporting au quotidien | Configuration du plug-in |
+|                       | Utilisateur PADS4                                                                                                                                   | Administrateur                                                                                 |
+| :-------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------- |
+| **Page de connexion** | `/login`                                                                                                                                            | `/admin/login`                                                                                 |
+| **Identifiants**      | Votre nom d'utilisateur, mot de passe et domaine PADS4                                                                                              | Un compte local qui existe uniquement dans le plug-in Reporting. Ce n'est pas un compte PADS4. |
+| **Prérequis**         | Le **Management / All** claim dans PADS4                                                                                                            | Aucun dans PADS4                                                                               |
+| **Menu**              | **Dashboard**, **Distribution**, **Synchronization**, **History**, **Proof of play**, **CMS 2.0**, **Licenses**, **Reports**, **Scheduled reports** | **Overview**, **Settings**, **License & activation**                                           |
+| **Utilisation pour**  | Surveillance et rapports quotidiens                                                                                                                 | Configuration du plug-in                                                                       |
 
 Chaque page de connexion contient un lien vers l'autre page de connexion.
 
-Il n'existe pas de vue combinée. Si vous êtes administrateur et que vous souhaitez aussi utiliser les pages de reporting, déconnectez-vous et reconnectez-vous en tant qu'utilisateur PADS4.
+Il n'existe pas de vue combinée. Si vous êtes administrateur et souhaitez également utiliser les pages de rapports, déconnectez-vous et reconnectez-vous en tant qu'utilisateur PADS4.
 
 ## Avant de commencer
 
-Un administrateur doit activer le plug-in Reporting avec une clé de licence de Net Display Systems. Cette licence est distincte de vos licences PADS4. Tant que le plug-in n'est pas activé :
+Un administrateur doit activer le plug-in Reporting avec une clé de licence fournie par Net Display Systems. Cette licence est distincte de vos licences PADS4. Tant que le plug-in n'est pas activé :
 
-- Les administrateurs arrivent directement sur **License & activation** après la connexion. Ils ne peuvent pas ouvrir **Settings**.
-- Les utilisateurs PADS4 ne peuvent pas se connecter. Un message indique que l'installation n'est pas activée ou que la licence a expiré.
+* Les administrateurs accèdent directement à **Licence et activation** après leur connexion. Ils ne peuvent pas ouvrir **Paramètres**.
+* Les utilisateurs PADS4 ne peuvent pas se connecter. Un message indique que l'installation n'est pas activée, ou que la licence a expiré.
 
-Pour activer le plug-in, consultez [Licence et activation](/fr/plug-ins/reporting/administration/license-and-activation).
+Pour activer le plug-in, voir [Licence et activation](/fr/plug-ins/reporting/administration/license-and-activation).
 
-Un administrateur doit aussi configurer la connexion PADS4 dans [Settings](/fr/plug-ins/reporting/administration/settings). Sans elle, les utilisateurs PADS4 ne peuvent pas se connecter.
+Un administrateur doit également configurer la connexion PADS4 dans [Paramètres](/fr/plug-ins/reporting/administration/settings). Les utilisateurs PADS4 ne peuvent pas se connecter sans elle.
 
 ## Se connecter en tant qu'utilisateur PADS4
 
 <Steps>
   <Step title="Ouvrir la page de connexion">
-    Dans votre navigateur, accédez à `https://<adresse-du-plug-in>/login`. [TODO: confirmer l'adresse du plug-in Reporting]
+    Dans votre navigateur, accédez à `https://<plug-in-address>/login`
   </Step>
+
   <Step title="Saisir vos identifiants PADS4">
-    Saisissez votre nom d'utilisateur, votre mot de passe et votre domaine PADS4, puis connectez-vous.
+    Saisissez votre nom d'utilisateur, mot de passe et domaine PADS4, puis connectez-vous.
   </Step>
 </Steps>
 
-Le **Dashboard** s'ouvre.
+Le **Tableau de bord** s'ouvre.
 
 ## Se connecter en tant qu'administrateur pour la première fois
 
-Le compte administrateur par défaut est `admin`, avec le mot de passe `changeme`.
+Le compte administrateur par défaut est `admin` avec le mot de passe `changeme`.
 
 <Steps>
   <Step title="Ouvrir la page de connexion administrateur">
-    Dans votre navigateur, accédez à `https://<adresse-du-plug-in>/admin/login`.
+    Dans votre navigateur, accédez à `https://<plug-in-address>/admin/login`.
   </Step>
+
   <Step title="Se connecter avec le compte par défaut">
     Saisissez le nom d'utilisateur `admin` et le mot de passe `changeme`.
   </Step>
+
   <Step title="Changer le mot de passe">
-    Saisissez un nouveau mot de passe. Vous devez changer le mot de passe par défaut lors de la première connexion. Vous ne pouvez pas ignorer cette étape.
+    Saisissez un nouveau mot de passe. Vous devez changer le mot de passe par défaut lors de votre première connexion. Vous ne pouvez pas ignorer cette étape.
   </Step>
 </Steps>
 
 <Warning>
-  Conservez le nouveau mot de passe administrateur en lieu sûr. Le plug-in ne permet pas de le réinitialiser. Pour le réinitialiser, vous avez besoin d'un accès direct au serveur ou à la base de données.
+  Conservez le nouveau mot de passe administrateur dans un endroit sûr. Le plug-in n'a aucun moyen de le réinitialiser. Pour le réinitialiser, vous avez besoin d'un accès direct au serveur ou à la base de données.
 </Warning>
 
 ## Étapes suivantes
 
 <CardGroup cols={2}>
   <Card title="Configurer le plug-in" icon="gear" href="/fr/plug-ins/reporting/administration/settings">
-    Connectez le plug-in à PADS4 et configurez la supervision et l'e-mail.
+    Connectez le plug-in à PADS4 et configurez la surveillance et les e-mails.
   </Card>
-  <Card title="Superviser vos appareils" icon="gauge" href="/fr/plug-ins/reporting/user-guide/dashboard">
-    Voyez quels appareils sont en ligne et hors ligne.
+
+  <Card title="Surveiller vos appareils" icon="gauge" href="/fr/plug-ins/reporting/user-guide/dashboard">
+    Voir quels appareils sont en ligne et hors ligne.
   </Card>
 </CardGroup>
