@@ -1,95 +1,106 @@
 ---
-title: "Introduction au plug-in Reporting"
-sidebarTitle: "Introduction"
-description: "Découvrez ce que fait le plug-in PADS4 Reporting, d'où viennent ses données et par où commencer en tant qu'utilisateur ou administrateur."
+- title: Introduction au plug-in Reporting
+- sidebarTitle: Introduction
+- description: Découvrez ce que fait le plug-in PADS4 Reporting, d'où proviennent
+    ses données et par où commencer en tant qu'utilisateur ou administrateur.
 ---
 
-Le plug-in PADS4 Reporting vous donne une vue d'ensemble de vos appareils et de votre contenu PADS4 dans une application web. Vous voyez quels appareils sont en ligne, comment le contenu leur parvient, ce qui a été diffusé et où, et comment vos licences sont utilisées. Vous pouvez exporter ces informations dans un rapport, ou les envoyer par e-mail à intervalles réguliers.
+Le plug-in PADS4 Reporting vous donne un aperçu de vos appareils et contenus PADS4 dans une application web. Vous voyez quels appareils sont en ligne, comment le contenu leur parvient, ce qui a été diffusé où, et comment vos licences sont utilisées. Vous pouvez exporter ces informations sous forme de rapport, ou les envoyer par e-mail à intervalles réguliers.
 
 ## Ce que vous pouvez faire
 
-- Voir quels appareils sont en ligne et hors ligne en ce moment.
-- Voir comment vos appareils se répartissent par marque et par groupe.
-- Savoir pourquoi un appareil ne reçoit pas de nouveau contenu, grâce à ses journaux de synchronisation.
-- Consulter la disponibilité et les interruptions de chaque appareil sur les 3 derniers mois.
-- Voir quel contenu a été diffusé sur quels appareils, combien de fois et pendant combien de temps.
-- Voir quels messages PADS4 CMS 2.0 sont planifiés, maintenant et à un moment antérieur.
-- Vérifier l'utilisation, la capacité et l'expiration de vos licences PADS4.
-- Télécharger des rapports en CSV ou PDF, et envoyer des rapports PDF par e-mail chaque jour, semaine ou mois.
+* Voir quels appareils sont en ligne et hors ligne en ce moment.
+* Voir comment vos appareils sont répartis entre les marques et les groupes.
+* Découvrir pourquoi un appareil ne reçoit pas de nouveau contenu, à partir de ses journaux de synchronisation.
+* Consulter le temps de fonctionnement et les pannes de chaque appareil au cours des 3 derniers mois.
+* Voir quel contenu a été diffusé sur quels appareils, à quelle fréquence et pendant combien de temps.
+* Voir quels messages PADS4 CMS 2.0 sont planifiés, maintenant et à un moment antérieur.
+* Vérifier l'utilisation, la capacité et l'expiration de vos licences PADS4.
+* Télécharger des rapports en CSV ou PDF, et envoyer des rapports PDF par e-mail chaque jour, semaine ou mois.
 
-## Fonctionnement
+## Comment ça fonctionne
 
-Le plug-in se connecte à votre PADS4 Server avec un compte de service PADS4. Il obtient ses données de deux façons :
+Le plug-in se connecte à votre PADS4 Server avec un compte de service PADS4. Il obtient ses données de deux manières :
 
-- **En direct depuis PADS4** : le plug-in demande les données à PADS4 lorsque vous ouvrez la page.
-- **Depuis son propre historique** : des moniteurs en arrière-plan collectent les données de PADS4 à intervalles réguliers et les stockent dans la base de données du plug-in. Cela conserve un historique et rend les pages rapides.
+* **En direct depuis PADS4**: Le plug-in demande les données à PADS4 lorsque vous ouvrez la page.
+* **Depuis son propre historique**: Des moniteurs en arrière-plan collectent des données depuis PADS4 à intervalles réguliers et les stockent dans la propre base de données du plug-in. Cela conserve un historique et rend les pages rapides.
 
 <table>
   <colgroup>
     <col width="180" />
+
     <col width="545" />
   </colgroup>
+
   <thead>
     <tr>
       <th>Page</th>
       <th>Origine des données</th>
     </tr>
   </thead>
+
   <tbody>
     <tr>
       <td>**Dashboard**</td>
       <td>En direct depuis PADS4.</td>
     </tr>
+
     <tr>
       <td>**Distribution**</td>
       <td>Depuis PADS4, avec une copie de votre dernière visite stockée dans votre navigateur.</td>
     </tr>
+
     <tr>
-      <td>**Synchronization**</td>
+      <td>**Synchronisation**</td>
       <td>En direct depuis PADS4.</td>
     </tr>
+
     <tr>
-      <td>**History**</td>
+      <td>**Historique**</td>
       <td>Depuis le moniteur de statut. Le plug-in conserve 3 mois d'historique.</td>
     </tr>
+
     <tr>
-      <td>**Proof of play**</td>
-      <td>Depuis les journaux de diffusion que le plug-in copie depuis PADS4. Un administrateur définit leur durée de conservation.</td>
+      <td>**Preuve de diffusion**</td>
+      <td>Depuis les journaux de diffusion que le plug-in copie depuis PADS4. Un administrateur définit la durée de conservation.</td>
     </tr>
+
     <tr>
       <td>**CMS 2.0**</td>
       <td>Depuis le moniteur CMS. Le plug-in conserve 3 mois d'historique.</td>
     </tr>
+
     <tr>
-      <td>**Licenses**</td>
+      <td>**Licences**</td>
       <td>En direct depuis PADS4.</td>
     </tr>
+
     <tr>
-      <td>**Reports** et **Scheduled reports**</td>
-      <td>En direct depuis PADS4, ou depuis l'historique du plug-in lorsque vous sélectionnez une plage de dates.</td>
+      <td>**Rapports** et **Rapports planifiés**</td>
+      <td>En direct depuis PADS4, ou depuis l'historique propre au plug-in lorsque vous sélectionnez une plage de dates.</td>
     </tr>
   </tbody>
 </table>
 
 ## Utilisateurs et administrateurs
 
-Le plug-in possède deux types de compte :
+Le plug-in dispose de deux types de compte :
 
-- Les **utilisateurs PADS4** se connectent avec leurs identifiants PADS4 et utilisent les pages de reporting. Ils ont besoin du claim **Management / All** dans PADS4.
-- Les **administrateurs** se connectent avec un compte local du plug-in. Ils activent la licence du plug-in et configurent la connexion à PADS4, les moniteurs en arrière-plan et l'envoi des e-mails.
+* **Utilisateurs PADS4** se connectent avec leurs identifiants PADS4 et utilisent les pages de reporting. Ils ont besoin du **Management / All** claim dans PADS4.
+* **Administrateurs** se connectent avec un compte local du plug-in. Ils activent la licence du plug-in et configurent la connexion à PADS4, les moniteurs en arrière-plan et l'envoi d'e-mails.
 
 <Note>
   Le plug-in Reporting a besoin de sa propre licence PADS4. Tant qu'un administrateur ne l'a pas activée, les utilisateurs PADS4 ne peuvent pas se connecter.
 </Note>
 
-## Pour commencer
+## Démarrer
 
 <CardGroup cols={2}>
-  <Card title="Guide de l'utilisateur" icon="book-open" href="/fr/plug-ins/reporting/user-guide/getting-started">
-    Connectez-vous et utilisez le dashboard, l'historique, le proof of play et les rapports.
+  <Card title="Guide utilisateur" icon="book-open" href="/fr/plug-ins/reporting/user-guide/getting-started">
+    Se connecter et utiliser le tableau de bord, l'historique, la preuve de diffusion et les rapports.
   </Card>
 
   <Card title="Administration" icon="gear" href="/fr/plug-ins/reporting/administration/overview">
-    Activez le plug-in et configurez la connexion à PADS4 et l'envoi des e-mails.
+    Activer le plug-in et configurer la connexion à PADS4 et l'envoi d'e-mails.
   </Card>
 </CardGroup>
