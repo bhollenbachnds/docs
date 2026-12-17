@@ -1,29 +1,30 @@
 ---
-title: "Paramètres de PADS4 FIDS"
-description: "Définissez la base de données SQL Server de PADS4 FIDS et choisissez quand le PADS4 Server supprime et archive les anciens vols."
+- title: Paramètres PADS4 FIDS
+- description: Définissez la base de données SQL Server pour PADS4 FIDS et
+    choisissez quand le serveur PADS4 supprime et archive les anciens vols.
 ---
 
-Les paramètres de PADS4 FIDS définissent la base de données utilisée par PADS4 FIDS et la façon dont le serveur supprime les anciens vols.
+Les paramètres PADS4 FIDS définissent la base de données utilisée par PADS4 FIDS et la manière dont le serveur supprime les anciens vols.
 
 <Note>
-  Ces paramètres ne s'affichent que si votre installation dispose d'une licence PADS4 FIDS valide.
+  Vous ne voyez ces paramètres que si votre installation possède une licence PADS4 FIDS valide.
 </Note>
 
-## Microsoft SQL Server {#microsoft-sql-server}
+## Microsoft SQL Server
 
 <Warning>
-  Si vous sélectionnez une base de données qui n'est pas une base PADS4 FIDS, PADS4 modifie sa structure et supprime la base d'origine, y compris toutes ses données. Vérifiez toujours que vous sélectionnez la bonne base de données.
+  Si vous sélectionnez une base de données qui n'est pas une base de données PADS4 FIDS, PADS4 modifie sa structure et supprime la base de données d'origine, y compris toutes ses données. Vérifiez toujours que vous sélectionnez la bonne base de données.
 </Warning>
 
-| Paramètre | Description |
-|---|---|
-| **Server Name** | Le serveur SQL Server. L'affichage des serveurs disponibles dans la liste peut prendre quelques secondes. |
-| **Authentication** | La méthode d'authentification. Si vous sélectionnez SQL Server Authentication, saisissez un **User Name** et un **Password**. |
-| **Database Name** | La base de données de PADS4 FIDS. Si elle n'existe pas, le PADS4 Server tente de la créer après l'enregistrement. |
+| Paramètre                     | Description                                                                                                                        |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| **Nom du serveur**            | Le serveur SQL. Quelques secondes peuvent s'écouler avant que la liste affiche les serveurs disponibles.                           |
+| **Authentification**          | La méthode d'authentification. Si vous sélectionnez SQL Server Authentication, entrez un **User Name** et **Password**.            |
+| **Nom de la base de données** | La base de données pour PADS4 FIDS. Si la base de données n'existe pas, le serveur PADS4 tente de la créer après l'enregistrement. |
 
-## Paramètres de suppression des vols {#flight-remover-settings}
+## Paramètres du suppresseur de vols
 
-| Paramètre | Description |
-|---|---|
-| **Remove flights after x days** | Le nombre de jours au bout duquel PADS4 supprime les vols opérationnels de la base de données opérationnelle. |
-| **Archive flights on removal** | Facultatif. Le nom d'une base de données d'archive. PADS4 déplace les vols supprimés dans cette base. Si vous n'indiquez aucune base d'archive, les vols supprimés ne sont plus disponibles. |
+| Paramètre                                    | Description                                                                                                                                                                                                          |
+| -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Supprimer les vols après x jours**         | Le nombre de jours après lesquels PADS4 supprime les vols opérationnels de la base de données opérationnelle.                                                                                                        |
+| **Archiver les vols lors de la suppression** | Facultatif. Le nom d'une base de données d'archive. PADS4 déplace les vols supprimés vers cette base de données. Si vous ne saisissez pas de base de données d'archive, les vols supprimés ne sont plus disponibles. |

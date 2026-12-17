@@ -1,63 +1,62 @@
 ---
-title: "Profils de salle"
-description: "Définissez dans PADS4 Workspace des profils de salle réutilisables : paramètres généraux, réservation via l'application, réservation par capteur d'occupation, services, propriétés et licence."
+- title: Profils de salle
 ---
 
-L'onglet **Room Profiles** vous permet de définir des paramètres de configuration et des règles de fonctionnement réutilisables pour les salles. En attribuant le même profil à plusieurs salles, vous simplifiez leur configuration et garantissez un comportement cohérent.
+Le **Room Profiles** vous permet de définir des paramètres de configuration réutilisables et des règles opérationnelles pour les salles. En attribuant le même profil à plusieurs salles, vous pouvez simplifier la configuration des salles et maintenir un comportement cohérent.
 
-## Vue d'ensemble {#overview}
+## Vue d'ensemble
 
 Lorsque vous ouvrez **Room Profiles**, le tableau de bord affiche deux profils par défaut :
 
-- **Bookable rooms**
-- **Non-bookable rooms**
+* **Salles réservables**
+* **Salles non réservables**
 
-PADS4 Workspace fournit ces profils standard. Vous pouvez aussi créer des profils de salle personnalisés selon les besoins de votre organisation.
+PADS4 Workspace fournit ces profils standard. Vous pouvez également créer des profils de salle personnalisés pour répondre aux besoins de votre organisation.
 
-Par défaut, les utilisateurs peuvent voir et réserver toutes les salles disponibles. Pour limiter l'accès à certaines salles, configurez les autorisations de salle correspondantes dans le profil utilisateur.
+Par défaut, les utilisateurs peuvent consulter et réserver toutes les salles disponibles. Pour limiter l'accès à des salles spécifiques, configurez les autorisations de salle applicables dans le profil utilisateur.
 
-## General {#general}
+## Général
 
-- **Name :** saisissez un nom pour le profil de salle.
-- **Description :** saisissez une description du profil et de son usage prévu.
-- **Use External Booking System :** permet de réserver les salles associées à ce profil via un système de réservation externe, comme Microsoft Outlook.
-- **Is a sharing desk profile :** sélectionnez cette option lorsque le profil est utilisé pour des bureaux ou espaces de travail partagés.
-- **Is default assigned to user :** sélectionnez cette option lorsque l'espace de travail est normalement attribué à un utilisateur précis.
-- **Inactive :** sélectionnez cette option pour désactiver le profil. Désélectionnez-la pour rendre le profil à nouveau disponible.
-- **Limit capacity :** sélectionnez cette option pour ne rendre disponible qu'une partie de la capacité de la salle. Indiquez le pourcentage de capacité disponible pour les réservations.
-- **Enable Cleanup :** empêche la réservation des salles associées à ce profil pendant 30 minutes après la fin d'une réunion.
+* **Name:** Entrez un nom pour le profil de salle.
+* **Description:** Entrez une description du profil et de son utilisation prévue.
+* **Use External Booking System :** Permet aux salles associées à ce profil d'être réservées via un système de réservation externe, tel que Microsoft Outlook.
+* **Is a sharing desk profile :** Sélectionnez cette option lorsque le profil est utilisé pour des bureaux ou espaces de travail partagés.
+* **Is default assigned to user :** Sélectionnez cette option lorsque l'espace de travail est normalement attribué à un utilisateur spécifique.
+* **Inactive:** Sélectionnez cette option pour désactiver le profil. Décochez l'option pour rendre le profil à nouveau disponible.
+* **Limit capacity :** Sélectionnez cette option pour ne rendre disponible qu'une partie de la capacité de la salle. Indiquez le pourcentage de capacité disponible pour les réservations.
+* **Enable Cleanup :** Empêche les salles associées à ce profil d'être réservées pendant 30 minutes après la fin d'une réunion.
 
-### App booking {#app-booking}
+### Réservation via l'application
 
-Les paramètres **App Booking** déterminent si les salles associées à ce profil peuvent être réservées via l'application PADS4 Workspace.
+Le **App Booking** Les paramètres contrôlent si les salles associées à ce profil peuvent être réservées via l'application PADS4 Workspace.
 
-- **Booking type :** sélectionnez **Calendar** pour les réservations via le plug-in Outlook, ou **Impulse** pour les réservations directes depuis un écran.
-- **Use authentication :** active ou désactive l'authentification des utilisateurs dans l'application Workspace.
-- **Use check in :** active ou désactive l'enregistrement de présence pour les réservations dans l'application Workspace.
-- **Anonymous check in :** permet aux utilisateurs de s'enregistrer sans authentification.
-- **Check in time :** indique le délai dont disposent les utilisateurs pour s'enregistrer avant qu'une réservation non confirmée soit supprimée.
-- **Check in time before meeting :** indique combien de temps avant la réunion les utilisateurs peuvent s'enregistrer.
-- **Daily schedule :** définit les jours et heures pendant lesquels la réservation via l'application est disponible. Sélectionnez les jours disponibles et configurez les heures de début et de fin.
+* **Booking type :** Sélectionnez **Calendar** pour les réservations via le plug-in Outlook, ou **Impulse** pour les réservations directes depuis un écran.
+* **Use authentication :** Active ou désactive l'authentification des utilisateurs dans l'application Workspace.
+* **Use check in :** Active ou désactive l'enregistrement pour les réservations dans l'application Workspace.
+* **Anonymous check in :** Permet aux utilisateurs de s'enregistrer sans authentification.
+* **Check in time :** Indique le délai dont disposent les utilisateurs pour s'enregistrer avant qu'une réservation non confirmée soit supprimée.
+* **Check in time before meeting :** Indique combien de temps avant la réunion les utilisateurs peuvent s'enregistrer.
+* **Daily schedule :** Définit les jours et les horaires pendant lesquels la réservation via l'application est disponible. Sélectionnez les jours disponibles et configurez les heures de début et de fin.
 
-### Occupancy sensor booking {#occupancy-sensor-booking}
+### Réservation par capteur d'occupation
 
-Les paramètres **Occupancy Sensor Booking** permettent des réservations automatiques de salles à partir des données d'un capteur d'occupation. Lorsque le capteur détecte une présence dans l'espace, il peut créer automatiquement une réservation.
+Le **Occupancy Sensor Booking** Les paramètres permettent des réservations automatiques de salle basées sur les données d'un capteur d'occupation. Lorsque le capteur détecte une présence dans l'espace de travail, il peut créer automatiquement une réservation.
 
-- **Disable automatic booking :** empêche la réservation automatique lorsqu'une présence est détectée. Les réservations par capteur peuvent toujours être supprimées manuellement, et les réunions non confirmées sont supprimées automatiquement.
-- **Time of presence before start :** indique le nombre de minutes de présence détectée avant qu'une réservation soit créée.
-- **Booking period :** indique la durée, en minutes, de la réservation créée après la détection d'une présence.
-- **Lunch break schedule :** définit l'heure de début et de fin de la pause déjeuner.
-- **Time without presence before release :** indique le nombre de minutes sans présence détectée avant que la salle soit automatiquement libérée.
+* **Disable automatic booking :** Empêche la réservation automatique lorsqu'une présence est détectée. Les réservations par capteur peuvent toujours être supprimées manuellement, et les réunions non confirmées sont supprimées automatiquement.
+* **Time of presence before start :** Indique le nombre de minutes pendant lesquelles une présence doit être détectée avant qu'une réservation soit créée.
+* **Booking period :** Indique la durée, en minutes, de la réservation créée après la détection d'une présence.
+* **Lunch break schedule :** Définit l'heure de début et de fin de la pause déjeuner.
+* **Time without presence before release :** Indique le nombre de minutes sans présence détectée avant que la salle soit libérée automatiquement.
 
-## Additional service {#additional-service}
+## Service supplémentaire
 
-Utilisez **Additional Service** pour proposer des services facultatifs lors d'une réservation, comme la commande de nourriture ou de boissons.
+Utilisez **Additional Service** pour proposer des services optionnels lors d'une réservation, tels que la commande de nourriture ou de boissons.
 
-## Extended property {#extended-property}
+## Propriété étendue
 
-Utilisez **Extended Property** pour définir des caractéristiques supplémentaires de la salle, comme des fauteuils confortables. 
+Utilisez **Extended Property** pour définir des caractéristiques supplémentaires de la salle, telles que des chaises confortables.
 
-## License {#license}
+## Licence
 
-- **Use this space in the Outlook plug-in :** rend les salles associées à ce profil disponibles dans le plug-in Outlook.
-- **Make the QR code available for this space :** génère un QR code pour l'espace. Les utilisateurs peuvent scanner ce code pour ouvrir l'application Workspace, s'authentifier avec leur compte de domaine et réserver la salle.
+* **Use this space in the Outlook plug-in :** Rend les salles associées à ce profil disponibles dans le plug-in Outlook.
+* **Make the QR code available for this space :** Génère un code QR pour l'espace. Les utilisateurs peuvent scanner le code pour ouvrir l'application Workspace, s'authentifier avec leur compte de domaine et réserver la salle.

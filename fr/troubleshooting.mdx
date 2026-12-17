@@ -1,51 +1,54 @@
 ---
-title: "Dépannage"
-description: "Résolvez les erreurs courantes de connexion PADS4, de licence et d'authentification, les tableaux de bord vides, les bannières d'échec de synchronisation, les rapports planifiés manquants et les exports CSV illisibles."
+- title: Dépannage
+- description: Résolvez les erreurs courantes de connexion, de licence et
+    d'authentification PADS4, les tableaux de bord vides, les bannières de
+    synchronisation échouée, les rapports planifiés manquants et les exports CSV
+    illisibles.
 ---
 
-### "This installation has not been activated" / "...license has expired" à la connexion PADS4 {#“this-installation-has-not-been-activated”-/-“…license-has-expired”-at-pads4-login}
+### "Cette installation n'a pas été activée" / "...la licence a expiré" lors de la connexion à PADS4
 
-La licence produit nécessite votre attention. Connectez-vous en tant qu'administrateur et vérifiez [License & Activation](/fr/license-and-activation).
+La licence du produit nécessite une attention. Connectez-vous en tant qu'administrateur et vérifiez [Licence et activation](/fr/license-and-activation).
 
-### Obligé de changer le mot de passe administrateur sans se souvenir de l'original {#forced-to-change-the-admin-password-and-can’t-remember-the-original}
+### Obligé de changer le mot de passe administrateur et impossible de se souvenir de l'original
 
-La page de connexion ne propose aucune réinitialisation en libre-service pour le compte administrateur local. Sa réinitialisation nécessite un accès direct au serveur ou à la base de données. Contactez la personne qui a déployé l'instance.
+La page de connexion ne propose pas de réinitialisation en libre-service pour le compte administrateur local. Sa réinitialisation nécessite un accès direct au serveur ou à la base de données. Contactez la personne qui a déployé l'instance.
 
-### Un utilisateur PADS4 ne peut pas se connecter ("Not authorized" / erreur de claims) {#pads4-user-can’t-sign-in-“not-authorized”-/-claims-error}
+### L'utilisateur PADS4 ne peut pas se connecter ("Non autorisé" / erreur de revendications)
 
-Le compte doit disposer de **Management / All** dans ses claims PADS4. Ce réglage se fait dans PADS4 lui-même, et non dans ce plug-in.
+Le compte nécessite **Management / All** dans ses revendications PADS4. Vous configurez cela dans PADS4 lui-même, et non dans ce plugin.
 
-### Dashboard/Distribution/Synchronization n'affichent rien ou ne se chargent pas {#dashboard/distribution/synchronization-show-nothing-or-fail-to-load}
+### Le tableau de bord / La distribution / La synchronisation n'affiche rien ou ne se charge pas
 
-Ces pages interrogent PADS4 en direct. En tant qu'administrateur, vérifiez la connexion PADS4 dans **Settings** avec **Test PADS4 connection**. Vérifiez ensuite que les identifiants du compte de service n'ont pas expiré et ne sont pas verrouillés dans PADS4.
+Ces pages appellent PADS4 en direct. En tant qu'administrateur, vérifiez la connexion PADS4 dans **Paramètres** en utilisant **Tester la connexion PADS4**. Vérifiez ensuite que les identifiants du compte de service n'ont pas expiré ou n'ont pas été verrouillés dans PADS4.
 
-### History / CMS 2.0 / Proof of Play affichent peu ou pas de données {#history-/-cms-2-0-/-proof-of-play-show-little-or-no-data}
+### Historique / CMS 2.0 / Preuve de diffusion affichent peu ou pas de données
 
-Ces pages sont alimentées par des moniteurs en arrière-plan, et non par des appels en direct. Dans **Settings**, vérifiez que vous avez configuré le moniteur concerné :
+Des moniteurs en arrière-plan alimentent ces pages, et non des appels en direct. Dans **Paramètres**, confirmez que vous avez configuré le moniteur approprié :
 
-- **History/CMS** : la connexion PADS4.
-- **Proof of Play** : la section Proof of play.
+* **Historique/CMS** : la connexion PADS4.
+* **Preuve de diffusion** : la section Preuve de diffusion.
 
-Laissez ensuite le temps au moniteur d'agir. Une nouvelle installation récupère l'historique progressivement, et non en une seule fois. Proof of Play affiche une bannière de progression pendant cette opération.
+Laissez ensuite du temps au moniteur. Une nouvelle installation reconstitue l'historique progressivement plutôt que tout à la fois. La Preuve de diffusion affiche une bannière de progression pendant ce processus.
 
-### Bannières "The last sync/collection failed" {#“the-last-sync/collection-failed”-banners}
+### Bannières "La dernière synchronisation/collecte a échoué"
 
-La dernière tentative du moniteur en arrière-plan a rencontré une erreur. Vous consultez toujours le dernier instantané valide, et le moniteur réessaie automatiquement à l'intervalle suivant. Si l'erreur persiste sur plusieurs intervalles, vérifiez à nouveau la connexion PADS4 dans **Settings**.
+La tentative la plus récente du moniteur en arrière-plan a rencontré une erreur. Vous consultez toujours le dernier instantané valide, et le moniteur réessaie automatiquement à l'intervalle suivant. Si l'erreur persiste sur plusieurs intervalles, vérifiez à nouveau la connexion PADS4 dans **Paramètres**.
 
-### L'aperçu de Reports indique "Select at least one device" et ne va pas plus loin {#reports-preview-says-“select-at-least-one-device”-and-won’t-proceed}
+### L'aperçu des rapports indique "Sélectionnez au moins un appareil" et ne continue pas
 
-Cela se produit lorsque vous sélectionnez des appareils individuels dans le panneau "Fine-tune individual devices", puis videz la sélection. L'application considère alors le périmètre comme incomplet au lieu de revenir silencieusement à « tous les appareils ». Pour corriger ce problème, sélectionnez à nouveau des appareils ou cliquez sur **Clear device selection**. Vider la sélection quitte le mode de sélection d'appareils et vous ramène au périmètre par groupe/marque.
+Cela se produit lorsque vous sélectionnez des appareils individuels dans le panneau "Affiner les appareils individuels" puis désélectionnez tout pour revenir à zéro. L'application considère cela comme une portée incomplète plutôt que de revenir silencieusement à "tous les appareils". Pour corriger cela, sélectionnez à nouveau des appareils ou cliquez sur **Effacer la sélection d'appareils**. Effacer la sélection quitte le mode de sélection d'appareils et vous ramène à la portée groupe/marque.
 
-### Les rapports planifiés n'arrivent pas {#scheduled-reports-aren’t-arriving}
+### Les rapports planifiés n'arrivent pas
 
 Vérifiez les points suivants :
 
-- SMTP est configuré et testé dans **Settings**.
-- La planification est sur **Enabled**.
-- Les adresses des destinataires de la ligne de planification sont correctes.
+* SMTP est configuré et testé dans **Paramètres**.
+* La planification est activée sur **Activé**.
+* Les adresses des destinataires sur la ligne de planification sont correctes.
 
-Les modifications des planifications s'appliquent immédiatement : une planification nouvelle ou réactivée ne nécessite pas de redémarrage. Elle est envoyée à la prochaine échéance.
+Les modifications de planification s'appliquent immédiatement, donc une planification nouvelle ou réactivée ne nécessite pas de redémarrage. Elle s'envoie à la prochaine occurrence planifiée.
 
-### Le CSV s'ouvre avec des caractères illisibles, ou une cellule commence par une apostrophe {#csv-opens-with-garbled-characters-or-a-cell-shows-a-leading-apostrophe}
+### Le CSV s'ouvre avec des caractères illisibles, ou une cellule affiche une apostrophe en début
 
-L'apostrophe au début de certaines cellules est intentionnelle. Elle empêche les tableurs de traiter du texte issu de PADS4, comme les noms d'appareils ou de contenus, comme une formule. Elle n'a aucun effet sur les données sous-jacentes.
+L'apostrophe en début de certaines cellules est intentionnelle. Elle empêche les tableurs de traiter le texte provenant de PADS4, comme les noms d'appareils ou de contenus, comme une formule. Elle n'a aucun effet sur les données sous-jacentes.

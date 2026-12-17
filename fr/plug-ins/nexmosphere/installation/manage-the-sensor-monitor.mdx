@@ -1,45 +1,89 @@
 ---
-title: "Gérer Nexmosphere Sensor Monitor"
-sidebarTitle: "Gérer Sensor Monitor"
-description: "Démarrez, arrêtez et mettez à jour le service Nexmosphere Sensor Monitor, sauvegardez ses paramètres et désinstallez-le de l'ordinateur Windows."
+- title: Gérer le Nexmosphere Sensor Monitor
+- sidebarTitle: Gérer le Sensor Monitor
+- description: Démarrez, arrêtez et mettez à jour le service Nexmosphere Sensor
+    Monitor, sauvegardez ses paramètres et désinstallez-le de l'ordinateur
+    Windows.
 ---
 
-Après l'installation, vous gérez le service Nexmosphere Sensor Monitor avec `NexmosphereMonitor.exe` ou avec l'application **Services** de Windows.
+Après l'installation, vous gérez le service Nexmosphere Sensor Monitor avec `NexmosphereMonitor.exe` ou avec l'application Windows **Services**.
 
 ## Commandes du service
 
-Exécutez ces commandes dans PowerShell, depuis le dossier qui contient `NexmosphereMonitor.exe`. Une copie du fichier se trouve aussi dans le dossier du programme `C:\Program Files\PADS4Plugins\Nexmosphere`. Windows demande l'autorisation d'administrateur si nécessaire.
+Exécutez ces commandes dans PowerShell, depuis le dossier contenant `NexmosphereMonitor.exe`. Une copie du fichier se trouve également dans le dossier du programme `C:\Program Files\PADS4Plugins\Nexmosphere`. Windows demande une autorisation administrateur si nécessaire.
 
-| Commande | Action |
-|---|---|
-| `NexmosphereMonitor.exe status` | Indique si le service est en cours d'exécution, et ses ports. |
-| `NexmosphereMonitor.exe start` | Démarre le service. |
-| `NexmosphereMonitor.exe stop` | Arrête le service. |
-| `NexmosphereMonitor.exe restart` | Arrête puis redémarre le service. |
-| `NexmosphereMonitor.exe install --web-port 8080` | Modifie le port du tableau de bord. |
-| `NexmosphereMonitor.exe uninstall` | Supprime le service. |
-| `NexmosphereMonitor.exe run` | Exécute le moniteur dans la fenêtre sans service, pour le dépannage. Arrêtez d'abord le service. |
+<table>
+  <colgroup>
+    <col width="325" />
 
-Vous pouvez aussi démarrer et arrêter **Nexmosphere Sensor Monitor** dans l'application **Services** de Windows (`services.msc`). Si le programme s'arrête de façon inattendue, il redémarre automatiquement.
+    <col width="379" />
+  </colgroup>
+
+  <thead>
+    <tr>
+      <th>Commande</th>
+      <th>Ce qu'elle fait</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>`NexmosphereMonitor.exe status`</td>
+      <td>Indique si le service est en cours d'exécution, ainsi que ses ports.</td>
+    </tr>
+
+    <tr>
+      <td>`NexmosphereMonitor.exe start`</td>
+      <td>Démarre le service.</td>
+    </tr>
+
+    <tr>
+      <td>`NexmosphereMonitor.exe stop`</td>
+      <td>Arrête le service.</td>
+    </tr>
+
+    <tr>
+      <td>`NexmosphereMonitor.exe restart`</td>
+      <td>Arrête et redémarre le service.</td>
+    </tr>
+
+    <tr>
+      <td>`NexmosphereMonitor.exe install --web-port 8080`</td>
+      <td>Modifie le port du tableau de bord.</td>
+    </tr>
+
+    <tr>
+      <td>`NexmosphereMonitor.exe uninstall`</td>
+      <td>Supprime le service.</td>
+    </tr>
+
+    <tr>
+      <td>`NexmosphereMonitor.exe run`</td>
+      <td>Exécute le moniteur dans la fenêtre sans service, pour le dépannage. Arrêtez d'abord le service.</td>
+    </tr>
+  </tbody>
+</table>
+
+Vous pouvez également démarrer et arrêter **Nexmosphere Sensor Monitor** dans l'application Windows **Services** (`services.msc`). Si le programme s'arrête de façon inattendue, il redémarre automatiquement.
 
 ## Mettre à jour vers une nouvelle version
 
-1. Copiez le nouveau fichier `NexmosphereMonitor.exe` sur l'ordinateur.
+1. Copiez le nouveau `NexmosphereMonitor.exe` sur l'ordinateur.
 2. Exécutez le fichier et choisissez `1`, ou exécutez `install` depuis la ligne de commande.
 
-La mise à jour conserve vos ports, les noms des contrôleurs et les paramètres. La liste des appareils et le journal d'activité du tableau de bord repartent à vide.
+La mise à jour conserve vos ports, noms de contrôleurs et paramètres. La liste des appareils et le journal d'activité du tableau de bord recommencent vides.
 
 ## Sauvegarder vos paramètres
 
 Pour sauvegarder vos paramètres, copiez le dossier `C:\ProgramData\PADS4Plugins\Nexmosphere`. Il contient ces fichiers :
 
-| Fichier | Contenu |
-|---|---|
-| `config.json` | Noms des contrôleurs, types de capteurs et délai d'inactivité |
-| `settings.ini` | Les ports du tableau de bord et UDP |
-| `logs\service.log` | Le journal du service. Quand le journal atteint 5 Mo, un nouveau fichier démarre. Un fichier plus ancien est conservé. |
+| Fichier            | Contenu                                                                                                                  |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| `config.json`      | Noms des contrôleurs, types de sensors et délai d'inactivité                                                             |
+| `settings.ini`     | Les ports du tableau de bord et UDP                                                                                      |
+| `logs\service.log` | Le journal du service. Lorsque le journal atteint 5 Mo, un nouveau fichier démarre. Un fichier plus ancien est conservé. |
 
-## Désinstaller Sensor Monitor
+## Désinstaller le Sensor Monitor
 
 Exécutez `NexmosphereMonitor.exe` et choisissez `2`, ou exécutez cette commande :
 
@@ -47,10 +91,10 @@ Exécutez `NexmosphereMonitor.exe` et choisissez `2`, ou exécutez cette command
 .\NexmosphereMonitor.exe uninstall
 ```
 
-La désinstallation conserve vos paramètres et journaux. Une installation ultérieure reprend là où vous vous êtes arrêté.
+La désinstallation conserve vos paramètres et journaux. Une installation ultérieure reprend là où vous vous étiez arrêté.
 
 <Warning>
-  Pour supprimer aussi les paramètres et les journaux, ajoutez `--purge`. Cette action est irréversible.
+  Pour supprimer également les paramètres et les journaux, ajoutez `--purge`. Cette action est irréversible.
 
   ```powershell
   .\NexmosphereMonitor.exe uninstall --purge

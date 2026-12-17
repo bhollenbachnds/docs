@@ -1,0 +1,74 @@
+---
+- title: Google Calendar
+---
+
+<Card title="Vérifier si c'est correct" type="warning">
+  Ajouter une capture d'écran
+
+  ([https://developers.google.com/workspace/guides/create-credentials#service-account](https://developers.google.com/workspace/guides/create-credentials#service-account)
+
+  [https://medium.com/product-monday/accessing-google-calendar-api-with-service-account-a99aa0f7f743](https://medium.com/product-monday/accessing-google-calendar-api-with-service-account-a99aa0f7f743))&#x20;
+</Card>
+
+Utilisez cette section pour configurer le service Google Calendar lorsque vous utilisez PADS4 CMS avec le module Workspace. Les étapes suivantes vous montrent comment générer un fichier JSON de configuration et configurer le compte Google Workspace.
+
+ 
+
+**Configuration du compte de service**
+
+Le compte de service est le compte Google Workspace que PADS4 CMS utilise pour :
+
+• Récupérer une liste de salles
+
+• Gérer les réservations
+
+Effectuez les étapes suivantes :
+
+Depuis le site d'administration Google Workspace : [<u>https://console.developers.google.com/cloud-resource-manager</u>](https://console.developers.google.com/cloud-resource-manager)
+
+* Créer un projet pour l'application PADS4 CMS.
+* Après avoir créé le projet, le sélectionner dans la console pour activer les API.
+
+Les API à activer sont :
+
+• Google Calendar
+
+• Admin SDK
+
+* Créer un compte de service avec la configuration suivante.
+
+* Créer une clé privée pour le compte de service.
+
+* Télécharger le fichier de clé au format JSON. Vous en aurez besoin ultérieurement lors de la configuration de PADS4 CMS.
+
+* Autoriser les actions que PADS4 CMS requiert pour le compte de service.
+
+Récupérer le numéro d'identifiant du compte de service.
+
+Puis accéder à la console d'administration, [https://admin.google.com](https://admin.google.com), et ouvrir l'onglet "Sécurité" et "Gérer l'accès au client API".
+
+Puis ajouter votre identifiant et les URL suivantes :
+
+[https://www.googleapis.com/auth/admin.directory.resource.calendar](https://www.googleapis.com/auth/admin.directory.resource.calendar)
+
+[https://www.googleapis.com/auth/admin.directory.resource.calendar.readonly](https://www.googleapis.com/auth/admin.directory.resource.calendar.readonly)
+
+[https://www.googleapis.com/auth/calendar](https://www.googleapis.com/auth/calendar)
+
+Créer et configurer des ressources dans la console d'administration : [https://admin.google.com](https://admin.google.com)
+
+Accéder à "Applications" puis à "GSuite".
+
+Puis sélectionner l'application "Calendar".
+
+#### Activer Google Calendar dans PADS4 CMS
+
+Une fois cette étape terminée, retourner dans la section administrateur de PADS4 CMS et accéder aux Plugins.<br /><br />Sélectionner l'option Calendar.<br /><br />Régler le curseur dans le coin supérieur droit sur "<u>ON</u>" et renseigner les informations suivantes :<br /><br />Sélectionner l'option Google Calendar sous Type d'authentification.
+
+Clé du compte de service : *Téléverser votre fichier JSON ici*.
+
+Username: *Renseigner votre adresse e-mail.*
+
+Désactiver les notifications de réservation : *Sélectionner si vous souhaitez désactiver les notifications oui/non.*
+
+Enregistrer les options et vérifier que la connexion est valide en important des salles dans le module Workspace.
