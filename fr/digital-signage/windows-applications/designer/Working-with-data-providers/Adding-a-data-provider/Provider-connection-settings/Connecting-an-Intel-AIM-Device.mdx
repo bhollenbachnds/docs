@@ -1,73 +1,82 @@
-Le fournisseur **Intel AIM (Audience Impression Metric)** de **PADS4** permet de collecter des **analyses d'audience** en temps réel grâce à une **technologie de reconnaissance faciale par caméra**. Les entreprises peuvent ainsi obtenir des informations sur le **genre, la tranche d'âge, la durée de visionnage et l'engagement du public**.
+Le **Intel AIM (Audience Impression Metric)** fournisseur dans **PADS4** permet la collecte en temps réel de **données analytiques d'audience** à l'aide de **la technologie de reconnaissance faciale par caméra**. Cela permet aux entreprises de recueillir des informations sur **le genre, le groupe d'âge, la durée de visionnage et l'engagement de l'audience**.
 
----
+***
 
-## **Ajouter ou modifier une connexion Intel AIM dans PADS4** {#steps-to-add/modify-an-intel-aim-connection-in-pads4}
+## **Étapes pour ajouter/modifier une connexion Intel AIM dans PADS4**
 
-### **1. Démarrer le Data Provider Wizard** {#1-start-the-data-provider-wizard}
-- Ouvrez le **Data Provider Wizard** en suivant les étapes de **Ajouter un fournisseur de données** ou **Modifier un fournisseur de données**.
-- Sélectionnez **Intel AIM** comme **type de fournisseur**.
+### **1. Démarrer le Data Provider Wizard**
 
----
+* Ouvrez le **Data Provider Wizard** en suivant les étapes dans **Ajout d'un Data Provider** ou **Modification d'un Data Provider**.
+* Sélectionnez **Intel AIM** comme **type de fournisseur**.
 
-### **2. Configurer les paramètres de connexion Intel AIM** {#2-configure-intel-aim-connection-settings}
-#### **Indiquer l'emplacement du logiciel AIM** {#specify-the-aim-software-location}
-- **Version :** seule la **version 1** est actuellement prise en charge.
-- **Server :** saisissez l'**adresse réseau** (adresse IP ou nom d'hôte) du PC sur lequel le logiciel AIM s'exécute.
-- **Port Number :** le **port par défaut** pour la communication AIM est **12500**.
+***
+
+### **2. Configurer les paramètres de connexion Intel AIM**
+
+#### **Spécifiez l'emplacement du logiciel AIM**
+
+* **Version:** Actuellement, seule la **version 1** est prise en charge.
+* **Server:** Entrez l'**adresse réseau** (adresse IP ou nom d'hôte) du PC sur lequel le logiciel AIM est en cours d'exécution.
+* **Numéro de port :** Le **port par défaut** pour la communication AIM est **12500**.
 
 Cliquez sur **Test** pour vérifier la connexion.
 
----
+***
 
-### **3. Sélectionner le mode de collecte des données** {#3-select-data-collection-mode}
-Choisissez comment le **fournisseur AIM** collecte et traite les données :
+### **3. Sélectionner le mode de collecte des données**
 
-- **Real-time Audience :**
-  - Récupère uniquement les données de l'**instant présent**.
-- **Real-time Audience and History :**
-  - Récupère les données **en temps réel et historiques**.
-- **Remove Audience Information After a Specific Period :**
-  - **Supprime automatiquement les données** après une **période** définie.
-  - La **table de données** reste ainsi centrée sur les interactions récentes.
+Choisissez la façon dont le **fournisseur AIM** collecte et traite les données :
 
-⚠ **Remarque :**
-Si une période est définie, les **totaux d'audience** (par exemple le nombre total de spectateurs masculins) ne reflètent que les spectateurs de la **période définie**.
+* **Audience en temps réel :**
+  * Récupère les données uniquement pour le **moment actuel**.
+* **Audience en temps réel et historique :**
+  * Récupère les données **à la fois en temps réel et historiques**.
+* **Supprimer les informations sur l'audience après une période spécifique :**
+  * Automatiquement **supprime les données** après une **période de temps** spécifiée.
+  * Cela garantit que la **table de données** reste axée sur les interactions récentes.
 
-Cliquez sur **Next** pour continuer.
+⚠ **Note:**\
+Si une période de temps est définie, **les totaux de l'audience** (par ex., nombre total de spectateurs masculins) ne refléteront que les spectateurs dans la **période spécifiée**.
 
----
+Cliquez sur **Suivant** pour continuer.
 
-### **4. Terminer la configuration** {#4-complete-the-setup}
-- Cliquez sur **Finish** pour finaliser la connexion Intel AIM.
-- Le **PADS4 Viewer** affiche désormais les **analyses d'audience** en temps réel.
+***
 
----
+### **4. Terminer la configuration**
 
-## **Points importants** {#important-considerations}
-### **Fréquence d'actualisation des données élevée** {#high-data-refresh-frequency}
-- Pour **détecter précisément** les spectateurs, définissez une **fréquence d'actualisation élevée**.
-- Une **fréquence d'actualisation faible** peut entraîner des **détections manquées**.
+* Cliquez sur **Terminer** pour finaliser la connexion Intel AIM.
+* Le **PADS4 Viewer** affichera désormais en temps réel les **données analytiques d'audience**.
 
-### **Vue d'ensemble de la structure des données** {#data-structure-overview}
-Chaque ligne de la **table de données Intel AIM** représente un spectateur détecté. Le système enregistre des informations comme le **genre, la tranche d'âge, l'horodatage, la durée de visionnage et la position**.
+***
 
-| Colonne | Type de données | Description |
-|------------------------|------------|------------|
-| **ID** | Long | ID unique de chaque spectateur. |
-| **Gender** | Integer | 0 = inconnu, 1 = homme, 2 = femme |
-| **Age Group** | Integer | 0 = inconnu, 1 = enfant (\<16), 2 = adolescent (16-19), 3 = jeune adulte (19-34), 4 = adulte (34-64), 5 = senior (\>65) |
-| **Timestamp** | Date | Date et heure de la détection. |
-| **Viewing Time (s)** | Long | Temps passé devant la caméra (en secondes). |
-| **Face Width/Height** | Long | Taille du visage détecté. |
-| **Total Male Viewers** | Long | Nombre total d'hommes détectés. |
-| **Total Female Viewers** | Long | Nombre total de femmes détectées. |
+## **Considérations importantes**
 
-Le **spectateur le plus récent** figure sur la **première ligne**.
+### **Fréquence élevée de rafraîchissement des données**
 
----
+* Pour **détecter avec précision** les spectateurs, définissez une **fréquence de rafraîchissement élevée**.
+* Un **faible taux de rafraîchissement** peut entraîner des **détections manquées**.
 
-## **Cas d'utilisation** {#use-cases}
-- **Commerce et publicité :** mesurez l'**engagement du public** pour l'affichage dynamique.
-- **Événements et salons :** comprenez la **démographie** des participants.
-- **Sécurité et analyse :** améliorez la **surveillance des foules** dans les espaces publics.
+### **Aperçu de la structure des données**
+
+Chaque ligne de la **table de données Intel AIM** représente un spectateur détecté individuellement. Le système capture des détails tels que **le genre, la tranche d'âge, l'horodatage, la durée de visionnage et la position**.
+
+| Colonne                             | Type de données | Description                                                                                                                     |
+| ----------------------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| **ID**                              | Long            | Identifiant unique pour chaque spectateur.                                                                                      |
+| **Genre**                           | Entier          | 0 = Inconnu, 1 = Masculin, 2 = Féminin                                                                                          |
+| **Groupe d'âge**                    | Entier          | 0 = Inconnu, 1 = Enfant (\<16), 2 = Adolescent (16-19), 3 = Jeune adulte (19-34), 4 = Adulte plus âgé (34-64), 5 = Senior (>65) |
+| **Horodatage**                      | Date            | Date et heure de détection.                                                                                                     |
+| **Temps de visionnage (s)**         | Long            | Temps passé devant la caméra (secondes).                                                                                        |
+| **Largeur/Hauteur du visage**       | Long            | Taille du visage détecté.                                                                                                       |
+| **Total des spectateurs masculins** | Long            | Total des hommes détectés.                                                                                                      |
+| **Total des spectatrices**          | Long            | Total des femmes détectées.                                                                                                     |
+
+Le **spectateur le plus récent** est répertorié dans la **première ligne**.
+
+***
+
+## **Cas d'utilisation**
+
+* **Commerce de détail et publicité :** Mesurer l'**engagement de l'audience** pour la signalétique numérique.
+* **Événements et expositions :** Comprendre les **données démographiques** des participants.
+* **Sécurité et analytique :** Améliorer la **surveillance des foules** dans les espaces publics.

@@ -1,128 +1,151 @@
 ---
-title: "À propos des serveurs"
-description: "Découvrez le Main Server, les Sub Servers et les Backup Servers d'une installation PADS4, et comment les gérer avec leurs licences dans PADS4 System Management."
+- title: À propos des serveurs
+- description: Découvrez le Main Server, les Sub Servers et les Backup Servers
+    dans une installation PADS4, et comment les gérer ainsi que leurs licences
+    dans PADS4 System Management.
 ---
 
-Dans la fenêtre **Servers**, vous gérez tous les serveurs de votre installation PADS4. Vous ajoutez des Sub Servers et des Backup Servers, attribuez des licences de serveur, définissez le mode de point de terminaison et le comportement de chaque serveur en matière d'alertes et de journaux d'audit.
+Dans la fenêtre **Servers** vous gérez tous les serveurs de votre installation PADS4. Vous ajoutez des Sub Servers et des Backup Servers, attribuez des licences serveur, définissez le mode de point de terminaison, et configurez le comportement des alertes et du journal d'audit de chaque serveur.
 
-## Rôles des serveurs {#server-roles}
+## Rôles des serveurs
 
-Chaque installation PADS4 comporte un PADS4 Server : le Main Server. Pour les installations plus importantes, par exemple sur plusieurs sites, vous pouvez ajouter des Sub Servers et des Backup Servers.
+Chaque installation PADS4 dispose d'un PADS4 Server : le Main Server. Pour les installations plus importantes, par exemple avec plusieurs sites, vous pouvez ajouter des Sub Servers et des Backup Servers.
 
 <table>
   <colgroup>
     <col width="180" />
+
     <col width="539" />
   </colgroup>
+
   <thead>
     <tr>
       <th>Rôle</th>
       <th>Description</th>
     </tr>
   </thead>
+
   <tbody>
     <tr>
       <td>**Main Server**</td>
-      <td>Le serveur central de l'installation. Il stocke toutes les informations, gère les licences et distribue les plannings, les fichiers de contenu et les données en temps réel. Chaque installation comporte exactement un Main Server.</td>
+      <td>Le serveur central de l'installation. Il stocke toutes les informations, gère les licences et distribue les plannings, les fichiers de contenu et les données en temps réel. Chaque installation possède exactement un Main Server.</td>
     </tr>
+
     <tr>
       <td>**Sub Server**</td>
-      <td>Se réplique depuis le Main Server ou depuis un autre Sub Server. Un Sub Server dessert une partie des Viewers, généralement ceux d'un site. Cela réduit la charge du Main Server et le trafic réseau. Vous pouvez imbriquer des Sub Servers.</td>
+      <td>Se réplique à partir du Main Server ou d'un autre Sub Server. Un Sub Server dessert une partie des Viewers, généralement les Viewers d'un même emplacement. Cela réduit la charge sur le Main Server et le trafic réseau. Vous pouvez imbriquer des Sub Servers.</td>
     </tr>
+
     <tr>
       <td>**Backup Server**</td>
-      <td>Se réplique depuis un serveur parent (le Main Server ou un Sub Server). Si le serveur parent tombe en panne, le Backup Server prend le relais auprès des Viewers. Un Backup Server utilise les autorisations de son serveur parent. Vous ne pouvez pas les modifier.</td>
+      <td>Se réplique à partir d'un serveur parent (le Main Server ou un Sub Server). Si le serveur parent tombe en panne, le Backup Server prend en charge son rôle pour les Viewers. Un Backup Server utilise les autorisations de son serveur parent. Vous ne pouvez pas les modifier.</td>
     </tr>
   </tbody>
 </table>
 
 <Warning>
-  Tant que le serveur parent est hors service, vous ne pouvez pas effectuer de mises à jour. Un Backup Server se contente de maintenir les Viewers en fonctionnement.
+  Pendant que le serveur parent est hors ligne, vous ne pouvez pas effectuer de mises à jour. Un Backup Server maintient uniquement les Viewers en fonctionnement.
 </Warning>
 
-Pour en savoir plus sur la réplication des données entre les serveurs, consultez [Installer un PADS4 Sub Server](/fr/install-pads4/install-pads4-server/installer-le-serveur-secondaire-PADS4).
+Pour plus d'informations sur la façon dont les données se répliquent entre les serveurs, voir [Installer un PADS4 Sub Server](/fr/install-pads4/install-pads4-server/How-to-install-PADS4-Sub-Server).
 
-## Fenêtre Servers {#the-servers-window}
+## La fenêtre Servers
 
 Pour ouvrir la fenêtre **Servers**, sélectionnez **Servers** dans le volet de navigation.
 
-La fenêtre affiche toujours tous les serveurs de l'installation, quel que soit le serveur auquel vous êtes connecté. Sous chaque serveur, la fenêtre liste les licences de ce serveur : la licence **PADS4 Server** et, pour le Main Server, les licences des modules PADS4, par exemple **PADS4 Digital Signage Module** ou **PADS4 Workspace Module**.
+La fenêtre affiche toujours tous les serveurs de l'installation. Peu importe le serveur auquel vous êtes connecté. Sous chaque serveur, la fenêtre répertorie les licences de ce serveur : la licence **PADS4 Server** et, pour le Main Server, les licences des modules PADS4, par exemple **PADS4 Digital Signage Module** ou **PADS4 Workspace Module**.
+
+{/* SCREENSHOT: Servers window with a Main Server and a Sub Server */}
 
 <table>
   <colgroup>
     <col width="180" />
+
     <col width="539" />
   </colgroup>
+
   <thead>
     <tr>
       <th>Colonne</th>
       <th>Description</th>
     </tr>
   </thead>
+
   <tbody>
     <tr>
-      <td>**Name**</td>
-      <td>Le nom unique du serveur, avec ses licences en dessous. Par défaut, un nouveau serveur reçoit le nom de l'ordinateur.</td>
+      <td>**Nom**</td>
+      <td>Le nom unique du serveur, avec ses licences en dessous. Un nouveau serveur prend le nom de l'ordinateur par défaut.</td>
     </tr>
+
     <tr>
       <td>**Description**</td>
       <td>Une description facultative du serveur. Pour une licence, le type de licence, par exemple **Full License**.</td>
     </tr>
+
     <tr>
-      <td>**Role**</td>
+      <td>**Rôle**</td>
       <td>Le rôle du serveur : **Main Server**, **Sub Server** ou **Backup Server**.</td>
     </tr>
+
     <tr>
-      <td>**Activated**</td>
-      <td>**Yes** lorsque la licence du serveur est activée.</td>
+      <td>**Activée**</td>
+      <td>**Oui** lorsque la licence du serveur est activée.</td>
     </tr>
+
     <tr>
-      <td>**Endpoint Mode**</td>
-      <td>**Automatic** ou **Manual**, avec l'adresse du serveur. Consultez [Définir le mode de point de terminaison d'un serveur](/fr/digital-signage/windows-applications/system-management/servers/set-the-endpoint-mode).</td>
+      <td>**Mode de point de terminaison**</td>
+      <td>**Automatique** ou **Manuel**, avec l'adresse du serveur. Voir [Définir le mode de point de terminaison d'un serveur](/fr/digital-signage/windows-applications/system-management/servers/set-the-endpoint-mode).</td>
     </tr>
   </tbody>
 </table>
 
 <Warning>
-  Chaque serveur de votre installation doit figurer dans cette liste et disposer d'une licence valide. Un Sub Server ou un Backup Server sans licence ne fonctionne pas. S'il manque un serveur, ajoutez-le vous-même.
+  Chaque serveur de votre installation doit figurer dans cette liste et disposer d'une licence valide. Un Sub Server ou un Backup Server sans licence ne fonctionne pas. Si un serveur est manquant, ajoutez-le vous-même.
 </Warning>
 
 <Note>
-  La fenêtre **Servers** est différente de la fenêtre **Server Settings**. La fenêtre **Servers** affiche tous les serveurs et sert surtout à attribuer des licences. La fenêtre **Server Settings** affiche les paramètres détaillés du serveur auquel vous êtes connecté.
+  La fenêtre **Servers** n'est pas la même que la fenêtre **Server Settings**. La fenêtre **Servers** affiche tous les serveurs et vous l'utilisez principalement pour attribuer des licences. La fenêtre **Server Settings** affiche les paramètres détaillés du serveur auquel vous êtes connecté.
 </Note>
 
-## Fonctions {#functions}
+## Fonctions
 
-Vous trouvez ces fonctions dans le groupe **Manage Servers** de l'onglet **Home**. Vous trouvez aussi la plupart d'entre elles en faisant un clic droit sur un serveur.
+Ces fonctions se trouvent dans le groupe **Manage Servers** sous l'onglet **Home**. Vous les trouvez également pour la plupart en faisant un clic droit sur un serveur.
 
 <table>
   <colgroup>
     <col width="180" />
+
     <col width="539" />
   </colgroup>
+
   <thead>
     <tr>
       <th>Fonction</th>
       <th>Description</th>
     </tr>
   </thead>
+
   <tbody>
     <tr>
       <td>**New Sub Server**</td>
       <td>[Ajouter un Sub Server](/fr/digital-signage/windows-applications/system-management/servers/add-a-sub-server).</td>
     </tr>
+
     <tr>
       <td>**New Backup Server**</td>
       <td>[Ajouter un Backup Server](/fr/digital-signage/windows-applications/system-management/servers/add-a-backup-server).</td>
     </tr>
+
     <tr>
-      <td>**Edit**</td>
+      <td>**Modifier**</td>
       <td>[Modifier un serveur](/fr/digital-signage/windows-applications/system-management/servers/edit-a-server).</td>
     </tr>
+
     <tr>
-      <td>**Delete**</td>
+      <td>**Supprimer**</td>
       <td>[Supprimer un serveur](/fr/digital-signage/windows-applications/system-management/servers/remove-a-server).</td>
     </tr>
+
     <tr>
       <td>**Set Endpoint Mode**</td>
       <td>[Définir le mode de point de terminaison d'un serveur](/fr/digital-signage/windows-applications/system-management/servers/set-the-endpoint-mode).</td>
@@ -130,30 +153,35 @@ Vous trouvez ces fonctions dans le groupe **Manage Servers** de l'onglet **Home*
   </tbody>
 </table>
 
-## État de la licence {#license-status}
+## Statut de la licence
 
-Vous voyez l'état de la licence de chaque serveur dans l'onglet **License** du serveur, et dans la vue **Server Licenses** de la fenêtre [Licenses](/fr/digital-signage/windows-applications/system-management/licenses/about-licenses).
+Vous voyez le statut de la licence de chaque serveur dans l'onglet **License** du serveur, et dans la vue **Server Licenses** de la fenêtre [Licenses](/fr/digital-signage/windows-applications/system-management/licenses/about-licenses).
 
 <table>
   <colgroup>
     <col width="180" />
+
     <col width="539" />
   </colgroup>
+
   <thead>
     <tr>
-      <th>État</th>
+      <th>Statut</th>
       <th>Description</th>
     </tr>
   </thead>
+
   <tbody>
     <tr>
       <td>**No License**</td>
       <td>Le serveur n'a pas de licence. Il ne fonctionne pas correctement.</td>
     </tr>
+
     <tr>
       <td>**License assigned**</td>
-      <td>Le serveur a une licence, mais elle n'est pas encore active. Elle devient active lorsque le serveur se connecte au Main Server.</td>
+      <td>Le serveur dispose d'une licence, mais celle-ci n'est pas encore active. La licence devient active lorsque le serveur se connecte au Main Server.</td>
     </tr>
+
     <tr>
       <td>**License activated**</td>
       <td>La licence est attribuée et active. Elle reste active tant que le matériel du PC serveur ne change pas.</td>
@@ -165,26 +193,26 @@ Vous voyez l'état de la licence de chaque serveur dans l'onglet **License** du 
   Si le matériel du PC serveur change, vous devez attribuer à nouveau la licence.
 </Note>
 
-## Gérer les serveurs {#manage-servers}
+## Gérer les serveurs
 
 <CardGroup cols={2}>
   <Card title="Ajouter un Sub Server" icon="plus" href="/fr/digital-signage/windows-applications/system-management/servers/add-a-sub-server">
-    Ajoutez un Sub Server pour un site et attribuez-lui une licence.
+    Ajouter un Sub Server pour un emplacement et attribuer une licence.
   </Card>
 
   <Card title="Ajouter un Backup Server" icon="server" href="/fr/digital-signage/windows-applications/system-management/servers/add-a-backup-server">
-    Ajoutez un Backup Server qui prend le relais en cas de panne de son serveur parent.
+    Ajouter un Backup Server qui prend le relais lorsque son serveur parent tombe en panne.
   </Card>
 
   <Card title="Modifier un serveur" icon="pen" href="/fr/digital-signage/windows-applications/system-management/servers/edit-a-server">
-    Modifiez le nom, la licence et les paramètres d'alerte et de journal d'audit d'un serveur.
+    Modifier le nom, la licence, les alertes et les paramètres du journal d'audit d'un serveur.
   </Card>
 
   <Card title="Définir le mode de point de terminaison" icon="link" href="/fr/digital-signage/windows-applications/system-management/servers/set-the-endpoint-mode">
-    Définissez l'adresse d'un serveur automatiquement ou manuellement.
+    Définir l'adresse d'un serveur automatiquement ou manuellement.
   </Card>
 
   <Card title="Supprimer un serveur" icon="trash" href="/fr/digital-signage/windows-applications/system-management/servers/remove-a-server">
-    Supprimez un Sub Server ou un Backup Server.
+    Supprimer un Sub Server ou un Backup Server.
   </Card>
 </CardGroup>

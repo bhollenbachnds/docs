@@ -1,49 +1,49 @@
 ---
-title: "History"
-description: "Consultez la disponibilité, les interruptions et la chronologie en ligne et hors ligne de chaque appareil PADS4 sur une période allant jusqu'à 3 mois."
+- title: History
+- description: Consultez le temps de disponibilité, les pannes et la chronologie
+    en ligne et hors ligne de chaque appareil PADS4 sur une période allant
+    jusqu'à 3 mois.
 ---
 
-La page **History** montre la fiabilité de la connexion de chaque appareil sur une période : la disponibilité, les interruptions et une chronologie par appareil.
+La **History** page indique la fiabilité de la connexion de chaque appareil sur une période donnée : la disponibilité, les pannes et une chronologie par appareil.
 
-Les données proviennent de la base de données du plug-in, et non directement de PADS4. Un moniteur de statut vérifie en arrière-plan le statut de chaque appareil à intervalle régulier et enregistre le résultat. Un administrateur définit cet intervalle dans [Settings](/fr/plug-ins/reporting/administration/settings#moniteur-de-statut).
+Les données proviennent de la base de données propre au plug-in, et non directement de PADS4. Un moniteur de statut en arrière-plan vérifie l'état de chaque appareil à intervalle régulier et enregistre le résultat. Un administrateur définit cet intervalle dans [Settings](/fr/plug-ins/reporting/administration/settings#status-monitor).
 
 Le plug-in conserve ces données pendant 3 mois. Vous ne pouvez pas sélectionner une date antérieure.
 
 ## Sélectionner une période
 
-Par défaut, la page affiche les 30 derniers jours. Pour changer la période, sélectionnez une date de début et une date de fin.
+Par défaut, la page affiche les 30 derniers jours. Pour modifier la période, sélectionnez une date de début et une date de fin.
 
 ## Cartes récapitulatives
 
 Les cartes en haut de la page affichent, pour la période sélectionnée :
 
-- Le nombre d'appareils pour lesquels des données existent.
-- Le nombre total d'interruptions, et combien sont encore en cours.
-- La durée totale pendant laquelle les appareils étaient hors ligne.
+* Le nombre d'appareils avec des données.
+* Le nombre total de pannes, et combien d'entre elles sont toujours en cours.
+* Le temps total pendant lequel les appareils étaient hors ligne.
 
 ## Tableau des appareils
 
-Le tableau contient une ligne par appareil.
+Le tableau comporte une ligne pour chaque appareil.
 
-| Colonne | Description |
-|:--|:--|
-| Disponibilité | Le pourcentage de vérifications de statut qui ont trouvé l'appareil en ligne. |
-| Vérifications | Le nombre de vérifications de statut. |
-| Incidents | Le nombre d'interruptions. |
-| Temps hors ligne | La durée totale pendant laquelle l'appareil était hors ligne. |
+| Colonne          | Description                                                                   |
+| :--------------- | :---------------------------------------------------------------------------- |
+| Disponibilité    | Le pourcentage de vérifications de statut qui ont trouvé l'appareil en ligne. |
+| Vérifications    | Le nombre de vérifications de statut.                                         |
+| Incidents        | Le nombre de pannes.                                                          |
+| Temps hors ligne | Le temps total pendant lequel l'appareil était hors ligne.                    |
 
-[TODO: confirmer les noms exacts des colonnes de la page History]
-
-Pour trouver un appareil, saisissez son nom ou son ID dans la zone de recherche. Pour trier le tableau, sélectionnez un en-tête de colonne.
+Pour trouver un appareil, saisissez son nom ou son identifiant d'appareil dans la zone de recherche. Pour trier le tableau, sélectionnez un en-tête de colonne.
 
 ## Afficher la chronologie d'un appareil
 
-Pour voir quand un appareil était en ligne et hors ligne, sélectionnez **View chart** sur la ligne de l'appareil. Un graphique affiche le statut de l'appareil sur la période sélectionnée, ainsi que le pourcentage de vérifications qui ont trouvé l'appareil en ligne.
+Pour voir quand un appareil était en ligne et hors ligne, sélectionnez **Afficher le graphique** sur la ligne de l'appareil. Un graphique affiche l'état de l'appareil sur la période sélectionnée, ainsi que le pourcentage de vérifications qui ont trouvé l'appareil en ligne.
 
-Pour les longues périodes, le graphique affiche moins de points afin de rester lisible. Le graphique vous l'indique lorsque c'est le cas.
+Pour les longues périodes, le graphique affiche moins de points de données afin de rester lisible. Le graphique vous indique quand cela se produit.
 
-## Calcul de la disponibilité et du temps hors ligne
+## Comment le temps de disponibilité et le temps hors ligne sont calculés
 
-- La **disponibilité** est le pourcentage de vérifications de statut qui ont trouvé l'appareil en ligne. Ce n'est pas un pourcentage du temps réel.
-- Le **temps hors ligne** ne compte que les interruptions terminées, c'est-à-dire celles qui ont une heure de début et une heure de fin.
-- Une interruption encore en cours est indiquée comme **ongoing**. Sa durée n'est pas incluse dans le temps hors ligne.
+* **Uptime** est le pourcentage de vérifications d'état qui ont détecté l'appareil en ligne. Ce n'est pas le pourcentage du temps d'horloge.
+* **Offline time** ne comptabilise que les pannes terminées, c'est-à-dire les pannes ayant une heure de début et une heure de fin.
+* Une panne encore en cours s'affiche comme **ongoing**. Sa durée n'est pas incluse dans le temps hors ligne.

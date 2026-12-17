@@ -1,68 +1,72 @@
 ---
-title: "Connecter le contrôleur Nexmosphere"
-sidebarTitle: "Connecter le contrôleur"
-description: "Configurez votre contrôleur Nexmosphere pour envoyer ses messages à Sensor Monitor, et vérifiez que le tableau de bord affiche le contrôleur et ses capteurs."
+- title: Connecter le contrôleur Nexmosphere
+- sidebarTitle: Connecter le contrôleur
+- description: Configurez votre contrôleur Nexmosphere pour qu'il envoie ses
+    messages au Sensor Monitor, et vérifiez que le tableau de bord affiche le
+    contrôleur et ses capteurs.
 ---
 
-Après avoir installé Nexmosphere Sensor Monitor, configurez votre contrôleur Nexmosphere pour qu'il envoie ses messages au moniteur. Vérifiez ensuite que le tableau de bord les reçoit.
+Après avoir installé le Nexmosphere Sensor Monitor, configurez votre contrôleur Nexmosphere pour qu'il envoie ses messages au monitor. Vérifiez ensuite que le tableau de bord les reçoit.
 
 ## Configurer le contrôleur
 
-Configurez votre contrôleur Nexmosphere pour qu'il envoie ses messages en UDP à :
+Configurez votre contrôleur Nexmosphere pour qu'il envoie ses messages par UDP à :
 
 <table>
   <colgroup>
-    <col width="130" />
-    <col width="589" />
+    <col width="101" />
+
+    <col width="615" />
   </colgroup>
+
   <thead>
     <tr>
       <th>Paramètre</th>
       <th>Valeur</th>
     </tr>
   </thead>
+
   <tbody>
     <tr>
       <td>Adresse IP</td>
-      <td>L'adresse IP de l'ordinateur sur lequel Sensor Monitor est installé</td>
+      <td>L'adresse IP de l'ordinateur hébergeant le Sensor Monitor</td>
     </tr>
+
     <tr>
       <td>Port</td>
-      <td>`5000`, ou le port UDP choisi pendant l'installation</td>
+      <td>`5000`, ou le port UDP que vous avez choisi lors de l'installation</td>
     </tr>
   </tbody>
 </table>
 
-Le moniteur envoie aussi des messages au contrôleur, pour identifier ses capteurs et commander les sorties. Il utilise le port entrant du contrôleur. Le réglage d'usine de ce port est `5000`.
+Le monitor envoie également des messages au contrôleur, pour identifier ses capteurs et contrôler les sorties. Il utilise le port entrant du contrôleur. Le réglage d'usine de ce port est `5000`.
 
-Pour modifier ces paramètres sur le contrôleur, consultez la documentation Nexmosphere de votre modèle de contrôleur.
+Pour modifier ces paramètres sur le contrôleur, consultez la documentation Nexmosphere correspondant à votre modèle de contrôleur.
 
 ## Vérifier l'installation
 
 <Steps>
   <Step title="Ouvrir le tableau de bord">
-    - Sur l'ordinateur où Sensor Monitor est installé, ouvrez un navigateur web et allez à `http://localhost:5058`.
-    - Depuis un autre ordinateur, allez à `http://SERVERNAME:5058`. Remplacez `SERVERNAME` par le nom ou l'adresse IP de l'ordinateur où Sensor Monitor est installé.
+    * Sur l'ordinateur hébergeant le Sensor Monitor, ouvrez un navigateur web et accédez à `http://localhost:5058`.
+    * Depuis un autre ordinateur, accédez à `http://SERVERNAME:5058`. Remplacez `SERVERNAME` par le nom ou l'adresse IP de l'ordinateur hébergeant le Sensor Monitor.
 
     Si vous avez choisi un autre port pour le tableau de bord, utilisez ce port à la place de `5058`.
   </Step>
+
   <Step title="Utiliser un capteur">
     Utilisez l'un des capteurs connectés au contrôleur.
   </Step>
 </Steps>
 
 <Check>
-  En quelques secondes, l'état en haut à droite du tableau de bord affiche **Online**, et le capteur apparaît sous **Devices**.
+  En quelques secondes, le statut en haut à droite du tableau de bord affiche **En ligne**, et le capteur apparaît sous **Appareils**.
 </Check>
 
-<Frame caption="La page Devices avec l'état Online">
-  <img
-    src="/images/plug-ins/nexmosphere/nexmosphere-devices.png"
-    alt="Page Devices de Nexmosphere Sensor Monitor avec l'état Online en haut à droite et une liste de capteurs"
-  />
+<Frame caption="La page Appareils avec le statut En ligne">
+  <img src="/images/plug-ins/nexmosphere/nexmosphere-devices.png" alt="Devices page of the Nexmosphere Sensor Monitor with the status Online at the top right and a list of sensors" />
 </Frame>
 
-Vous pouvez aussi vérifier le service dans PowerShell, depuis le dossier qui contient `NexmosphereMonitor.exe` :
+Vous pouvez également vérifier le service dans PowerShell, depuis le dossier contenant `NexmosphereMonitor.exe` :
 
 ```powershell
 .\NexmosphereMonitor.exe status

@@ -1,29 +1,31 @@
 ---
-title: "Azure Communication Services"
-description: "Créez une ressource Azure Communication Services et copiez la chaîne de connexion principale dont PADS4 CTRL Center a besoin pour l'intégration Microsoft Teams."
+- title: Azure Communication Services
+- description: Créez une ressource Azure Communication Services et copiez la
+    chaîne de connexion principale dont PADS4 CTRL Center a besoin pour
+    l'intégration Microsoft Teams.
 ---
 
-L'intégration Microsoft Teams de PADS4 s'appuie sur **Azure Communication Services** pour rejoindre et gérer les réunions Teams. Ce guide vous accompagne dans la création de la ressource et la récupération de la chaîne de connexion dont PADS4 CTRL Center a besoin.
+L'intégration PADS4 Microsoft Teams repose sur **Azure Communication Services** pour rejoindre et gérer les réunions Teams. Ce guide vous explique comment créer la ressource et récupérer la chaîne de connexion dont PADS4 CTRL Center a besoin.
 
-## Avant de commencer {#before-you-begin}
+## Avant de commencer
 
-Assurez-vous de disposer de :
+Assurez-vous de disposer des éléments suivants :
 
-- Un **abonnement Azure** avec l'autorisation de créer des ressources.
-- L'inscription d'application de la [configuration d'Azure](/fr/ctrl-centre/administration/azure-set-up) pour l'intégration Teams, déjà effectuée.
+* Un **abonnement Azure** avec l'autorisation de créer des ressources.
+* Avoir effectué l'[Azure Set-up](/fr/ctrl-centre/administration/azure-set-up) d'enregistrement de l'application pour l'intégration Teams.
 
-## Étape 1 : créer une ressource Communication Services {#step-1-create-a-communication-services-resource}
+## Étape 1 : Créer une ressource Communication Services
 
-1. Connectez-vous au [portail Microsoft Azure](https://portal.azure.com).
+1. Connectez-vous au [Microsoft Azure Portal](https://portal.azure.com).
 2. Accédez à **Azure Communication Services** et sélectionnez **Create**.
 3. Configurez la ressource :
-   - **Subscription** : sélectionnez votre abonnement Azure.
-   - **Resource group** : sélectionnez un groupe existant ou créez-en un.
-   - **Name** : un nom de référence pour la ressource.
-   - **Geography** : sélectionnez la région la plus proche de vos utilisateurs.
-4. Sélectionnez **Review \+ create**, puis **Create**.
+   * **Subscription** — sélectionnez votre abonnement Azure.
+   * **Resource group** — sélectionnez un groupe existant ou créez-en un nouveau.
+   * **Name** — tout nom de référence pour la ressource.
+   * **Geography** — sélectionnez la région la plus proche de vos utilisateurs.
+4. Sélectionnez **Review + create**, puis **Create**.
 
-## Étape 2 : récupérer la chaîne de connexion principale {#step-2-retrieve-the-primary-connection-string}
+## Étape 2 : Récupérer la chaîne de connexion principale
 
 PADS4 CTRL Center a besoin de la **Primary Connection String** de la ressource.
 
@@ -32,7 +34,7 @@ PADS4 CTRL Center a besoin de la **Primary Connection String** de la ressource.
 3. Copiez la **Primary key connection string**.
 
 <Warning>
-  Traitez la chaîne de connexion comme un mot de passe. Stockez-la en lieu sûr et renouvelez-la si elle a pu être exposée.
+  Traitez la chaîne de connexion comme un mot de passe. Stockez-la de manière sécurisée et renouvelez-la si elle a pu être exposée.
 </Warning>
 
-Vous pouvez maintenant saisir cette valeur dans PADS4 CTRL Center pour terminer l'intégration Microsoft Teams.
+Vous pouvez maintenant saisir cette valeur dans PADS4 CTRL Center pour finaliser l'intégration Microsoft Teams.

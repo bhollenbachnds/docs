@@ -1,46 +1,48 @@
 ---
-title: "Conditions"
-description: "Référence de tous les types de conditions disponibles dans l'éditeur de règles de PADS4 Designer, y compris les valeurs de fournisseurs de données, du système et des Data Vaults."
+- title: Conditions
+- description: Référence de tous les types de conditions disponibles dans
+    l'éditeur de règles PADS4 Designer, incluant les valeurs du fournisseur de
+    données, les valeurs système et les valeurs du Data Vault.
 ---
 
-Lorsque vous créez une règle dans PADS4, la **condition** (la clause IF) définit la valeur que PADS4 évalue pendant la diffusion. Vous pouvez comparer avec des valeurs fixes, des informations système ou des données provenant d'un fournisseur de données ou d'un Data Vault.
+Lorsque vous créez une règle dans PADS4, la **condition** (la clause IF) définit la valeur que PADS4 évalue lors de la lecture. Vous pouvez comparer avec des valeurs fixes, des informations système, ou des données provenant d'un fournisseur de données ou d'un Data Vault.
 
-Les sections ci-dessous listent tous les types de conditions disponibles dans l'éditeur de règles, regroupés par source.
+Les sections ci-dessous répertorient tous les types de conditions disponibles dans l'éditeur de règles, regroupés par source.
 
-## Valeurs statiques et d'exécution {#static-and-runtime-values}
+## Valeurs statiques et d'exécution
 
-- **Constant** : utilise une valeur statique. Indiquez manuellement la **Value** à utiliser comme constante.
-- **Viewer variable** : une Viewer Variable remplacée par sa valeur réelle à l'exécution.
+* **Constant** — Utilisez une valeur statique. Spécifiez manuellement la **Value** à utiliser comme constante.
+* **Viewer variable** — Une variable de viewer qui est remplacée par sa valeur réelle à l'exécution.
 
-## Valeurs des fournisseurs de données {#data-provider-values}
+## Valeurs du fournisseur de données
 
 Utilisez ces conditions pour réagir aux données provenant d'un fournisseur de données ou d'un Data Vault.
 
-- **Current Data** : utilise la colonne et la ligne actuelles du Data Vault actif.
-- **Previous Data** : utilise la colonne actuelle et la ligne précédente du fournisseur de données actif. Permet de comparer deux valeurs de données consécutives.
-- **Other Column** : utilise la ligne actuelle mais une autre colonne du fournisseur de données actif. Sélectionnez manuellement la **Column** à utiliser.
-- **Other Data** : utilise un fournisseur de données, une colonne et une ligne précis. Sélectionnez manuellement le **Data Provider**, la **Column** et la **Row** à utiliser.
-- **Row Count** : utilise le nombre de lignes d'un fournisseur de données précis. Sélectionnez manuellement le **Data Provider** à utiliser.
-- **Current Row Number** : utilise le numéro de la ligne actuelle du fournisseur de données actif. S'applique uniquement aux éléments de page.
+* **Current Data** — Utilise la colonne actuelle et la ligne actuelle du Data Vault actif.
+* **Previous Data** — Utilise la colonne actuelle et la ligne précédente du fournisseur de données actif. Vous permet de comparer deux valeurs de données consécutives.
+* **Other Column** — Utilise la ligne actuelle mais une colonne différente du fournisseur de données actif. Sélectionnez manuellement la **Column** à utiliser.
+* **Other Data** — Utilise un fournisseur de données, une colonne et une ligne spécifiques. Sélectionnez manuellement le **Data Provider**, **Column**, et **Row** à utiliser.
+* **Row Count** — Utilise le nombre de lignes d'un fournisseur de données spécifique. Sélectionnez manuellement le **Data Provider** à utiliser.
+* **Current Row Number** — Utilise le numéro de ligne actuel du fournisseur de données actif. Applicable uniquement aux éléments de page.
 
-## Date et heure système {#system-date-and-time}
+## Date et heure système
 
-Utilisez ces conditions pour déclencher des règles selon l'horloge du PC de diffusion.
+Utilisez ces conditions pour déclencher des règles en fonction de l'horloge du PC de lecture.
 
-- **System Date** : la date système du PC de diffusion.
-- **System Date Time** : la date et l'heure système combinées du PC de diffusion.
-- **System Time** : l'heure système du PC de diffusion.
-- **System Time (UTC)** : l'heure système du PC de diffusion en UTC.
-- **System Long Time** : l'heure système du PC de diffusion au format long.
-- **System Long Time (UTC)** : l'heure système du PC de diffusion au format long et en UTC.
+* **System Date** — La date système du PC de lecture.
+* **System Date Time** — La date et l'heure système combinées du PC de lecture.
+* **System Time** — L'heure système du PC de lecture.
+* **System Time (UTC)** — L'heure système du PC de lecture en UTC.
+* **System Long Time** — L'heure système du PC de lecture au format heure longue.
+* **System Long Time (UTC)** — L'heure système du PC de lecture au format heure longue et en UTC.
 
-## Contexte de la présentation {#presentation-context}
+## Contexte de présentation
 
-- **Page Name** : le nom de la page actuelle de la présentation. S'applique uniquement aux pages et aux éléments de page.
-- **Page Number** : le numéro d'ordre de la page actuelle dans la présentation. S'applique uniquement aux pages et aux éléments de page.
+* **Page Name** — Le nom de la page actuelle dans la présentation. Applicable uniquement aux pages et aux éléments de page.
+* **Page Number** — Le numéro de séquence de la page actuelle dans la présentation. Applicable uniquement aux pages et aux éléments de page.
 
-## Viewer {#viewer}
+## Viewer
 
-- **Viewer Name** : le nom unique du Viewer qui diffuse la présentation.
-- **Computer Name** : le nom de l'ordinateur sur lequel la présentation est diffusée.
-- **Computer Language Name** : le nom de la langue Microsoft Windows du PC sur lequel la présentation est diffusée.
+* **Viewer Name** — Le nom de viewer unique du viewer qui lit la présentation.
+* **Computer Name** — Le nom de l'ordinateur sur lequel la présentation est lue.
+* **Computer Language Name** — Le nom de langue Microsoft Windows du PC sur lequel la présentation est lue.

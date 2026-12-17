@@ -1,29 +1,78 @@
 ---
-title: "Paramètres de PADS4 FIDS"
-description: "Définissez la base de données SQL Server de PADS4 FIDS et choisissez quand le PADS4 Server supprime et archive les anciens vols."
+- title: PADS4 FIDS settings
+- description: Définissez la base de données SQL Server pour PADS4 FIDS et
+    choisissez quand le serveur PADS4 supprime et archive les anciens vols.
 ---
 
-Les paramètres de PADS4 FIDS définissent la base de données utilisée par PADS4 FIDS et la façon dont le serveur supprime les anciens vols.
+Les paramètres PADS4 FIDS définissent la base de données utilisée par PADS4 FIDS et la manière dont le serveur supprime les anciens vols.
 
 <Note>
-  Ces paramètres ne s'affichent que si votre installation dispose d'une licence PADS4 FIDS valide. [TODO: confirmer, ces paramètres n'étaient pas visibles dans une installation de System Management 2026.1 sans PADS4 FIDS]
+  Vous ne verrez ces paramètres que si votre installation dispose d'une licence PADS4 FIDS valide.
 </Note>
 
-## Microsoft SQL Server {#microsoft-sql-server}
+## Microsoft SQL Server
 
 <Warning>
-  Si vous sélectionnez une base de données qui n'est pas une base PADS4 FIDS, PADS4 modifie sa structure et supprime la base d'origine, y compris toutes ses données. Vérifiez toujours que vous sélectionnez la bonne base de données.
+  Si vous sélectionnez une base de données qui n'est pas une base de données PADS4 FIDS, PADS4 modifie sa structure et supprime la base de données d'origine, y compris toutes ses données. Vérifiez toujours que vous sélectionnez la bonne base de données.
 </Warning>
 
-| Paramètre | Description |
-|---|---|
-| **Server Name** | Le serveur SQL Server. L'affichage des serveurs disponibles dans la liste peut prendre quelques secondes. |
-| **Authentication** | La méthode d'authentification. Si vous sélectionnez SQL Server Authentication, saisissez un **User Name** et un **Password**. |
-| **Database Name** | La base de données de PADS4 FIDS. Si elle n'existe pas, le PADS4 Server tente de la créer après l'enregistrement. |
+<table>
+  <colgroup>
+    <col width="144" />
 
-## Paramètres de suppression des vols {#flight-remover-settings}
+    <col width="575" />
+  </colgroup>
 
-| Paramètre | Description |
-|---|---|
-| **Remove flights after x days** | Le nombre de jours au bout duquel PADS4 supprime les vols opérationnels de la base de données opérationnelle. |
-| **Archive flights on removal** | Facultatif. Le nom d'une base de données d'archive. PADS4 déplace les vols supprimés dans cette base. Si vous n'indiquez aucune base d'archive, les vols supprimés ne sont plus disponibles. |
+  <thead>
+    <tr>
+      <th>Paramètre</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>**Server Name**</td>
+      <td>Le SQL Server. Quelques secondes peuvent être nécessaires avant que la liste n'affiche les serveurs disponibles.</td>
+    </tr>
+
+    <tr>
+      <td>**Authentication**</td>
+      <td>La méthode d'authentification. Si vous sélectionnez SQL Server Authentication, saisissez un **User Name** et **Password**.</td>
+    </tr>
+
+    <tr>
+      <td>**Database Name**</td>
+      <td>La base de données pour PADS4 FIDS. Si la base de données n'existe pas, le serveur PADS4 tente de la créer après l'enregistrement.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Paramètres du suppresseur de vols
+
+<table>
+  <colgroup>
+    <col width="227" />
+
+    <col width="485" />
+  </colgroup>
+
+  <thead>
+    <tr>
+      <th>Paramètre</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>**Remove flights after x days**</td>
+      <td>Le nombre de jours après lequel PADS4 supprime les vols opérationnels de la base de données opérationnelle.</td>
+    </tr>
+
+    <tr>
+      <td>**Archive flights on removal**</td>
+      <td>Facultatif. Le nom d'une base de données d'archivage. PADS4 déplace les vols supprimés vers cette base de données. Si vous ne saisissez pas de base de données d'archivage, les vols supprimés ne seront plus disponibles.</td>
+    </tr>
+  </tbody>
+</table>

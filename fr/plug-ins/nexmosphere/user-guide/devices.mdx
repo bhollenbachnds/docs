@@ -1,70 +1,78 @@
 ---
-title: "Consulter les appareils dans Nexmosphere Sensor Monitor"
-sidebarTitle: "Appareils"
-description: "Consultez chaque capteur Nexmosphere connu du moniteur, avec sa dernière valeur et son état, et définissez le type de capteur manuellement si un contrôleur ne peut pas l'indiquer."
+- title: Afficher les appareils dans le Nexmosphere Sensor Monitor
+- sidebarTitle: Devices
+- description: Consultez chaque capteur Nexmosphere que le moniteur connaît, avec
+    sa dernière valeur et son état, et définissez manuellement le type de
+    capteur lorsqu'un contrôleur ne peut pas le signaler.
 ---
 
-La page **Devices** liste chaque capteur que le moniteur connaît. Un capteur apparaît ici quand le contrôleur l'a identifié, ou quand le capteur envoie son premier message.
+La **page Appareils** répertorie tous les capteurs que le moniteur connaît. Un capteur apparaît ici lorsque le contrôleur l'a identifié, ou lorsque le capteur envoie son premier message.
 
-<Frame caption="La page Devices">
-  <img
-    src="/images/plug-ins/nexmosphere/nexmosphere-devices.png"
-    alt="Page Devices avec un tableau des capteurs, leur type, canal, contrôleur, dernière valeur, nombre de lectures et état"
-  />
+<Frame caption="La page Appareils">
+  <img src="/images/plug-ins/nexmosphere/nexmosphere-devices.png" alt="Devices page with a table of sensors, their type, channel, controller, last value, number of readings and status" />
 </Frame>
 
 <table>
   <colgroup>
     <col width="180" />
+
     <col width="539" />
   </colgroup>
+
   <thead>
     <tr>
       <th>Colonne</th>
       <th>Signification</th>
     </tr>
   </thead>
+
   <tbody>
     <tr>
-      <td>**Device Name**</td>
+      <td>**Nom de l'appareil**</td>
       <td>Le type et le canal du capteur.</td>
     </tr>
+
     <tr>
       <td>**Type**</td>
-      <td>Le type de capteur et, s'il est connu, son code produit.</td>
+      <td>Le type de capteur et, si connu, son code produit.</td>
     </tr>
+
     <tr>
-      <td>**Channel**</td>
+      <td>**Canal**</td>
       <td>Le canal sur le contrôleur.</td>
     </tr>
+
     <tr>
-      <td>**Controller**</td>
+      <td>**Contrôleur**</td>
       <td>Le contrôleur auquel le capteur est connecté.</td>
     </tr>
+
     <tr>
-      <td>**Last Value**</td>
-      <td>Le dernier événement, avec la valeur envoyée par le capteur.</td>
+      <td>**Dernière valeur**</td>
+      <td>Ce qui s'est passé en dernier, avec la valeur envoyée par le capteur.</td>
     </tr>
+
     <tr>
-      <td>**Readings**</td>
+      <td>**Lectures**</td>
       <td>Le nombre de messages depuis le démarrage du service.</td>
     </tr>
+
     <tr>
-      <td>**Status**</td>
-      <td>**identified** jusqu'au premier message, puis **active**.</td>
+      <td>**Statut**</td>
+      <td>**identifié** jusqu'au premier message, puis **actif**.</td>
     </tr>
   </tbody>
 </table>
 
 Pour trouver un appareil, tapez son nom dans la zone de recherche. Pour afficher un seul type de capteur, sélectionnez le type dans la liste à côté de la zone de recherche.
 
-Pour les capteurs que le moniteur reconnaît, consultez [Capteurs pris en charge](/fr/plug-ins/nexmosphere/user-guide/supported-sensors).
+Pour les capteurs que le moniteur reconnaît, voir [Capteurs pris en charge](/fr/plug-ins/nexmosphere/user-guide/supported-sensors).
 
-## Définir manuellement le type de capteur
+## Définir manuellement un type de capteur
 
-Si un contrôleur ne peut pas indiquer ce qui est connecté à un canal, l'appareil affiche un bouton **Set type**. Un capteur non identifié apparaît comme **Unidentified Sensor** avec la valeur brute.
+Si un contrôleur ne peut pas signaler ce qui est connecté à un canal, l'appareil affiche un bouton **Définir le type**. Un capteur non identifié s'affiche comme **Capteur non identifié** avec la valeur brute.
 
-1. Sélectionnez **Set type**.
+1. Sélectionnez **Définir le type**.
 2. Sélectionnez le type de capteur, puis sélectionnez **Save**.
 
-Le moniteur conserve ce réglage quand le service redémarre. Pour laisser le contrôleur déterminer à nouveau le type, sélectionnez **Automatic**.
+Le moniteur conserve le paramètre au redémarrage du service. Pour laisser le contrôleur décider à nouveau du type, sélectionnez **Automatic**.

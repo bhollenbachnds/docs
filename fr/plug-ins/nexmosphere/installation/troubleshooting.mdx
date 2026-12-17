@@ -1,32 +1,39 @@
 ---
-title: "Dépanner Nexmosphere Sensor Monitor"
-sidebarTitle: "Dépannage"
-description: "Résolvez les problèmes courants de Nexmosphere Sensor Monitor : port déjà utilisé, tableau de bord qui ne s'ouvre pas ou qui reste vide."
+- title: Résoudre les problèmes du Nexmosphere Sensor Monitor
+- sidebarTitle: Résolution des problèmes
+- description: Résolvez les problèmes courants avec le Nexmosphere Sensor Monitor,
+    tels que les ports déjà utilisés, un tableau de bord qui ne s'ouvre pas ou
+    un tableau de bord qui reste vide.
 ---
 
-Utilisez cette page quand Nexmosphere Sensor Monitor ne s'installe pas, ne s'exécute pas ou n'affiche pas vos capteurs.
+Utilisez cette page lorsque le Nexmosphere Sensor Monitor ne s'installe pas, ne s'exécute pas ou n'affiche pas vos capteurs.
 
-Le journal du service est `logs\service.log` dans le dossier des paramètres `C:\ProgramData\PADS4Plugins\Nexmosphere`. Il indique souvent la cause d'un problème.
+Le journal de service se trouve `logs\service.log` dans le dossier de paramètres `C:\ProgramData\PADS4Plugins\Nexmosphere`. Il indique souvent la raison d'un problème.
 
 <AccordionGroup>
-  <Accordion title="TCP port 5058 is already in use, ou UDP port 5000 is already in use">
+  <Accordion title="Le port TCP 5058 est déjà utilisé, ou le port UDP 5000 est déjà utilisé">
     Un autre programme utilise le port. Installez avec un autre port avec `--web-port` ou `--udp-port`, ou fermez le programme qui utilise le port.
   </Accordion>
-  <Accordion title="Service is marked for deletion">
-    Fermez l'application **Services** de Windows et relancez l'installation.
+
+  <Accordion title="Le service est marqué pour suppression">
+    Fermez l'application Windows **Services** et relancez l'installation.
   </Accordion>
+
   <Accordion title="Le tableau de bord ne s'ouvre pas sur l'ordinateur lui-même">
     1. Exécutez `NexmosphereMonitor.exe status`.
-    2. Si le service ne s'exécute pas, démarrez-le et lisez le journal du service.
-    3. Vérifiez que vous utilisez le bon port pour le tableau de bord.
+    2. Si le service ne s'exécute pas, démarrez-le et lisez le journal de service.
+    3. Vérifiez que vous utilisez le bon port du tableau de bord.
   </Accordion>
+
   <Accordion title="Le tableau de bord s'ouvre sur l'ordinateur lui-même, mais pas depuis un autre ordinateur">
-    Vérifiez le nom ou l'adresse IP de l'ordinateur que vous utilisez. Vérifiez que votre réseau et votre pare-feu autorisent le port du tableau de bord.
+    Vérifiez le nom d'ordinateur ou l'adresse IP que vous utilisez. Vérifiez que votre réseau et votre pare-feu autorisent le port du tableau de bord.
   </Accordion>
+
   <Accordion title="Le tableau de bord reste vide">
-    Vérifiez que le contrôleur envoie ses messages à l'adresse IP et au port UDP de cet ordinateur, et qu'aucun pare-feu ne les bloque. Dans le journal du service, recherchez `Received from`.
+    Vérifiez que le contrôleur envoie ses messages à l'adresse IP et au port UDP de cet ordinateur, et qu'aucun pare-feu ne les bloque. Dans le journal de service, recherchez `Received from`.
   </Accordion>
+
   <Accordion title="Le service ne reste pas en cours d'exécution">
-    Lisez `logs\service.log` dans le dossier des paramètres. Il indique la cause.
+    Lisez `logs\service.log` dans le dossier de paramètres. Il indique la raison.
   </Accordion>
 </AccordionGroup>
