@@ -1,0 +1,56 @@
+---
+title: "Fournisseur d'identité Custom SAML 2.0"
+description: "Connectez PADS4 CTRL Center à n'importe quel fournisseur d'identité SAML 2.0 personnalisé pour activer l'authentification unique et centraliser l'authentification de vos utilisateurs."
+---
+
+PADS4 peut se connecter à n'importe quel fournisseur d'identité qui prend en charge le protocole SAML 2.0.
+
+Pour configurer un fournisseur d'identité (IdP) personnalisé autre que Microsoft Entra ou Okta, recueillez d'abord les informations suivantes dans votre application IdP :
+
+- L'URL des métadonnées de l'application IdP
+- L'URL de connexion de l'application IdP
+- L'identifiant de l'application IdP
+- Le certificat de signature de l'application IdP
+
+Vous utiliserez ces informations pour configurer le fournisseur d'identité dans PADS4.
+
+## Configurer un fournisseur Custom SAML 2.0 {#configure-a-custom-saml-2-0-provider}
+
+Pour créer le fournisseur d'identité :
+
+1. Connectez-vous à PADS4 et accédez à **Administration**.
+2. Dans le menu de gauche, cliquez sur **Credentials**.
+3. Cliquez sur **Providers**.
+4. Cliquez sur **New** et sélectionnez **Identity**, puis **Custom SAML 2.0**.
+
+### Renseigner les informations du fournisseur {#fill-in-provider-details}
+
+1. **Name** : saisissez le nom d'affichage du fournisseur dans PADS4.
+2. **Identifier** : saisissez l'identifiant de l'application IdP.
+3. **Reply URL** : saisissez l'URL de votre application PADS4 locale (par exemple `https://pads4.mycompany.com`).
+4. **Metadata URL** : saisissez l'URL des métadonnées de l'IdP.
+
+### Téléverser les certificats {#upload-certificates}
+
+1. **Provider Signing Certificate** : téléversez le fichier **Certificate (Raw)** (`.cer`).
+2. **PADS4 Identity Provider Certificate** : téléversez un certificat (`.pfx`).
+3. **Password** : saisissez le mot de passe du certificat `.pfx` téléversé.
+
+Si vous n'avez pas besoin d'activer le provisionnement SCIM, cliquez sur **Create** pour terminer la configuration du fournisseur d'identité.
+
+### Activer le provisionnement SCIM (facultatif) {#enable-scim-provisioning-optional}
+
+Vous pouvez activer le provisionnement SCIM lors de la création du fournisseur d'identité. Cette fonctionnalité synchronise les utilisateurs entre le fournisseur Custom SAML 2.0 et PADS4. Elle crée, met à jour ou supprime automatiquement les utilisateurs liés à l'application.
+
+Après avoir activé le provisionnement SCIM, conservez ces valeurs pour les utiliser plus tard dans votre configuration SCIM Custom SAML 2.0 :
+
+1. **SCIM URL**
+2. **SCIM Access Token**
+
+Cliquez sur **Create** pour terminer la configuration du fournisseur d'identité.
+
+## Finaliser la configuration Custom SAML 2.0 {#finalize-your-custom-saml-2-0-setup}
+
+1. **Déconnectez-vous** et **actualisez** le portail PADS4.
+2. Le bouton **SSO Login** doit maintenant être visible.
+3. **Connectez-vous** avec votre fournisseur **Custom SAML 2.0**.

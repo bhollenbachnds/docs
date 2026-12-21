@@ -1,0 +1,82 @@
+---
+title: "Reports"
+description: "Créez un rapport de connectivité, d'appareils hors ligne, de répartition des appareils ou de proof of play pour des appareils PADS4, prévisualisez-le et téléchargez-le en CSV ou PDF."
+---
+
+Sur la page **Reports**, vous créez un rapport quand vous en avez besoin. Vous voyez un aperçu avant de télécharger le rapport au format CSV ou PDF.
+
+Pour envoyer un rapport par e-mail à intervalles réguliers, utilisez [Scheduled reports](/fr/plug-ins/reporting/user-guide/scheduled-reports).
+
+## Types de rapport
+
+| Type de rapport | Contenu |
+|:--|:--|
+| **Connectivity** | Le statut en ligne ou hors ligne de chaque appareil du périmètre, avec les durées hors ligne. |
+| **Offline devices** | Les appareils hors ligne en ce moment, ou les interruptions sur une plage de dates. |
+| **Device distribution** | La répartition des appareils par marque et par groupe. |
+| **Proof of play** | Ce qui a été diffusé, le nombre de diffusions, les durées et les événements de diffusion. |
+
+## Créer un rapport
+
+<Steps>
+  <Step title="Sélectionner le type de rapport">
+    En haut de la page, sélectionnez l'onglet du type de rapport.
+  </Step>
+  <Step title="Sélectionner la période">
+    Pour **Connectivity**, **Offline devices** et **Device distribution** :
+
+    - Pour un rapport sur le statut actuel dans PADS4, laissez **Use historical date range** désélectionné.
+    - Pour un rapport sur une période, sélectionnez **Use historical date range**, puis sélectionnez les dates. Les données proviennent de l'historique du plug-in, qui remonte à 3 mois.
+
+    Pour **Proof of play**, sélectionnez toujours une plage de dates. Ce type de rapport utilise uniquement des jours entiers.
+  </Step>
+  <Step title="Sélectionner les appareils">
+    Définissez le **Device scope**. Consultez [Choisir les appareils du rapport](#choisir-les-appareils-du-rapport).
+  </Step>
+  <Step title="Vérifier l'aperçu">
+    Le panneau de droite affiche un aperçu du rapport. Consultez la section Aperçu plus bas.
+  </Step>
+  <Step title="Télécharger le rapport">
+    Sélectionnez **CSV** ou **PDF**, puis sélectionnez **Download**.
+  </Step>
+</Steps>
+
+Pour savoir comment la plage de dates et le périmètre influencent le type de rapport sélectionné, développez **How this report works**.
+
+## Choisir les appareils du rapport
+
+Pour **Connectivity**, **Offline devices** et **Device distribution**, vous sélectionnez les appareils dans le panneau **Device scope**.
+
+- **Arborescence des groupes** : sélectionnez un groupe pour inclure le groupe et tous ses sous-groupes. Pour exclure un sous-groupe, sélectionnez le groupe parent, puis désélectionnez le sous-groupe. Le sous-groupe affiche alors l'étiquette **Excluded**.
+- **Brand** : sélectionnez une marque. Vous pouvez la combiner avec l'arborescence des groupes.
+- **Fine-tune individual devices** : développez cette section pour rechercher des appareils et les sélectionner un par un.
+
+<Note>
+  Lorsque vous sélectionnez un ou plusieurs appareils dans **Fine-tune individual devices**, le rapport contient uniquement ces appareils. Les filtres de groupe et de marque ne s'appliquent plus.
+</Note>
+
+La barre **Active scope** en bas du panneau indique ce que contient le rapport, par exemple : `12 of 40 devices · Group: Region A (except Store 5) · Brand: Samsung`.
+
+Si vous sélectionnez des appareils dans **Fine-tune individual devices** puis les désélectionnez tous, vous ne pouvez pas créer le rapport. L'aperçu affiche **Select at least one device**. Pour continuer, sélectionnez de nouveau des appareils, ou sélectionnez **Clear device selection** pour revenir aux filtres de groupe et de marque.
+
+### Périmètre des rapports Proof of play
+
+Un rapport **Proof of play** a un périmètre différent. Vous pouvez saisir un nom d'élément et un texte de recherche. Les deux sont facultatifs.
+
+Si vous venez de la page [Proof of play](/fr/plug-ins/reporting/user-guide/proof-of-play) avec **Create report from this view**, ces champs sont déjà renseignés.
+
+## Aperçu
+
+L'aperçu affiche :
+
+- Un bandeau avec le périmètre et la période du rapport.
+- Des cartes avec les chiffres clés.
+- Des graphiques adaptés au type de rapport.
+- Les 15 à 20 premières lignes du rapport.
+
+Le fichier téléchargé contient toutes les lignes.
+
+## À propos des fichiers téléchargés
+
+- Les fichiers PDF utilisent le même style que le plug-in.
+- Dans les fichiers CSV, le plug-in ajoute une apostrophe (`'`) devant une valeur de cellule qu'un tableur pourrait interpréter comme une formule. Cela vous protège des formules dangereuses dans les noms d'appareils ou de contenus. Les données ne changent pas.

@@ -1,0 +1,70 @@
+---
+title: "View devices in the Nexmosphere Sensor Monitor"
+sidebarTitle: "Devices"
+description: "See every Nexmosphere sensor the monitor knows, with its last value and status, and set the sensor type by hand when a controller cannot report it."
+---
+
+The **Devices** page lists every sensor that the monitor knows. A sensor appears here when the controller has identified it, or when the sensor sends its first message.
+
+<Frame caption="The Devices page">
+  <img
+    src="/images/plug-ins/nexmosphere/nexmosphere-devices.png"
+    alt="Devices page with a table of sensors, their type, channel, controller, last value, number of readings and status"
+  />
+</Frame>
+
+<table>
+  <colgroup>
+    <col width="180" />
+    <col width="539" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Column</th>
+      <th>Meaning</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Device Name**</td>
+      <td>The type and channel of the sensor.</td>
+    </tr>
+    <tr>
+      <td>**Type**</td>
+      <td>The kind of sensor and, if known, its product code.</td>
+    </tr>
+    <tr>
+      <td>**Channel**</td>
+      <td>The channel on the controller.</td>
+    </tr>
+    <tr>
+      <td>**Controller**</td>
+      <td>The controller that the sensor is connected to.</td>
+    </tr>
+    <tr>
+      <td>**Last Value**</td>
+      <td>What happened last, with the value that the sensor sent.</td>
+    </tr>
+    <tr>
+      <td>**Readings**</td>
+      <td>The number of messages since the service started.</td>
+    </tr>
+    <tr>
+      <td>**Status**</td>
+      <td>**identified** until the first message, then **active**.</td>
+    </tr>
+  </tbody>
+</table>
+
+To find a device, type its name in the search box. To show one type of sensor only, select the type in the list next to the search box.
+
+For the sensors that the monitor recognizes, see [Supported sensors](/plug-ins/nexmosphere/user-guide/supported-sensors).
+
+## Set a sensor type by hand
+
+If a controller cannot report what is connected to a channel, the device shows a **Set type** button. A sensor that is not identified shows as **Unidentified Sensor** with the raw value.
+
+1. Select **Set type**.
+2. Select the type of sensor, and then select **Save**.
+
+The monitor keeps the setting when the service restarts. To let the controller decide the type again, select **Automatic**.

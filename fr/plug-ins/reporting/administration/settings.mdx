@@ -1,0 +1,86 @@
+---
+title: "Settings"
+description: "Configurez la connexion PADS4, les moniteurs de statut et CMS, le proof of play, le cache Distribution, l'envoi des e-mails SMTP et les cookies sécurisés du plug-in Reporting."
+---
+
+Sur la page **Settings**, vous connectez le plug-in Reporting à PADS4 et vous configurez les moniteurs en arrière-plan et l'envoi des e-mails.
+
+Seuls les administrateurs peuvent ouvrir cette page, et uniquement une fois le plug-in activé. Consultez [Licence et activation](/fr/plug-ins/reporting/administration/license-and-activation).
+
+La plupart des modifications s'appliquent dès l'enregistrement. Seul **Secure session cookies** nécessite un redémarrage du service.
+
+## Connexion PADS4
+
+Le plug-in a besoin de cette connexion pour chaque moniteur en arrière-plan et pour la connexion des utilisateurs PADS4. Configurez-la en premier.
+
+| Paramètre | Description |
+|:--|:--|
+| URL de base | L'adresse de votre PADS4 Server. |
+| Nom d'utilisateur et mot de passe | Le compte de service PADS4 utilisé par le plug-in. |
+| Domaine | Le domaine PADS4 du compte de service. Si vous le laissez vide, le plug-in utilise `PADS`. |
+| Taille de lot des informations système | Le nombre d'appareils que le plug-in interroge en même temps dans PADS4 pour obtenir les détails des appareils de la page **Distribution**. |
+
+[TODO: confirmer les libellés exacts des champs et une taille de lot recommandée]
+
+Pour vérifier la connexion avant d'enregistrer, sélectionnez **Test PADS4 connection**.
+
+## Moniteur de statut
+
+Définit la fréquence à laquelle le plug-in vérifie le statut de tous les appareils. Ces vérifications alimentent la page **History**.
+
+Saisissez l'intervalle en secondes ou en minutes. Le minimum est de 10 secondes.
+
+## Moniteur CMS
+
+Définit la fréquence, en minutes, à laquelle le plug-in collecte les messages PADS4 CMS 2.0 pour la page **CMS 2.0**. Le minimum est de 1 minute. La valeur par défaut est de 5 minutes.
+
+Le plug-in conserve l'historique CMS 2.0 pendant 3 mois. L'intervalle ne change pas cette durée.
+
+## Proof of play
+
+Ces paramètres contrôlent la copie des journaux de diffusion depuis PADS4 pour la page **Proof of play** et les rapports Proof of play.
+
+| Paramètre | Description |
+|:--|:--|
+| **API base path** | Le chemin OData dans PADS4 où se trouvent les journaux de diffusion. |
+| **Sync interval (minutes)** | La fréquence à laquelle le plug-in recherche dans PADS4 des jours nouveaux ou modifiés. |
+| **Keep history for (days)** | Le nombre de jours de journaux de diffusion que le plug-in conserve. Il supprime automatiquement les journaux plus anciens. Une fois cette période remplie, la quantité de données stockées reste à peu près stable. |
+| **Max query range (days)** | La plus grande plage de dates qu'un utilisateur peut demander en une fois sur une page ou dans un rapport. Cela garde les pages rapides, quelle que soit la quantité d'historique conservée. |
+| **Sync concurrency** | Le nombre de jours que le plug-in copie en même temps depuis PADS4. |
+| **Earliest selectable date** | La première date que les utilisateurs peuvent sélectionner sur les pages **Proof of play** et **Reports**. |
+
+[TODO: confirmer les valeurs par défaut des paramètres Proof of play]
+
+Si vous modifiez **Keep history for (days)**, le plug-in copie de nouveau l'historique manquant. La page **Proof of play** affiche la progression.
+
+## Cache Distribution
+
+Définit l'âge maximal, en minutes, des données **Distribution** stockées. Au-delà, le plug-in récupère de nouvelles données depuis PADS4.
+
+## Envoi des e-mails (SMTP)
+
+Le plug-in a besoin de l'envoi des e-mails pour envoyer les [rapports planifiés](/fr/plug-ins/reporting/user-guide/scheduled-reports).
+
+| Paramètre | Description |
+|:--|:--|
+| Hôte et port | L'adresse et le port de votre serveur SMTP. |
+| Nom d'utilisateur et mot de passe | Le compte du serveur SMTP. |
+| Adresse d'expéditeur | L'adresse d'expéditeur des e-mails. |
+| Sécurité | **Secure** utilise TLS dès le début de la connexion, généralement sur le port 465. **STARTTLS** démarre TLS une fois la connexion établie. |
+| Accepter les certificats auto-signés | Accepte les certificats de serveur SMTP qui ne sont pas signés par une autorité de confiance. |
+
+[TODO: confirmer les libellés exacts des champs d'envoi des e-mails]
+
+<Warning>
+  L'acceptation des certificats auto-signés désactive la vérification du certificat du serveur SMTP. Utilisez-la uniquement sur un réseau interne de confiance.
+</Warning>
+
+Pour tester les paramètres, sélectionnez **Send test email** et saisissez une adresse e-mail. Le plug-in envoie un véritable e-mail avec les valeurs du formulaire, y compris les valeurs non encore enregistrées, comme un nouveau mot de passe.
+
+## Déploiement
+
+**Secure session cookies (HTTPS only)** est activé par défaut. Laissez-le activé lorsque les utilisateurs ouvrent le plug-in en HTTPS. Désactivez-le uniquement pour des tests en HTTP simple. [TODO: ajouter un lien vers le guide d'installation lorsqu'il sera disponible]
+
+<Note>
+  Une modification de **Secure session cookies (HTTPS only)** ne s'applique qu'après un redémarrage du service. [TODO: confirmer le nom du service et comment le redémarrer]
+</Note>

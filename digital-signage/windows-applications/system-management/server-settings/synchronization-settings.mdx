@@ -1,29 +1,92 @@
 ---
 title: "Synchronization settings"
-description: "Turn content synchronization on or off and limit the sessions, timeout and bandwidth that the PADS4 Server uses to synchronize content."
+description: "Turn content synchronization on or off and limit the sessions, timeout, bandwidth and files that the PADS4 Server uses to synchronize content."
 ---
 
-The synchronization settings control how the PADS4 Server synchronizes the content library with the connected applications. For more information about synchronization in the applications, see [Synchronization](/digital-signage/windows-applications/scheduler/tools/synchronization) in the PADS4 Scheduler manual.
+The **Synchronization** page controls how the PADS4 Server synchronizes the content library with the connected applications. For more information about synchronization in the applications, see [Synchronization](/digital-signage/windows-applications/scheduler/tools/synchronization) in the PADS4 Scheduler manual.
 
-## Content library synchronization
+## Content Library Synchronization
 
-| Setting | Description |
-|---|---|
-| **Synchronize content** | Select this option to turn on content synchronization. |
+<table>
+  <colgroup>
+    <col width="240" />
+    <col width="479" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Setting</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Synchronize Content**</td>
+      <td>Select this option to turn on content synchronization.</td>
+    </tr>
+  </tbody>
+</table>
 
-## Synchronization server options
+## Synchronization Server Options
 
-| Setting | Description |
-|---|---|
-| **Maximum number of concurrent sessions** | The maximum number of applications that can download content at the same time. A lower number reduces the network traffic. |
-| **Synchronization timeout** | The time after which the server closes a connection when it can't send data. On a slow or unstable network, you can make this time longer. |
+<table>
+  <colgroup>
+    <col width="240" />
+    <col width="479" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Setting</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Maximum number of Concurrent Sessions**</td>
+      <td>The maximum number of applications that can download content at the same time. A lower number reduces the network traffic.</td>
+    </tr>
+    <tr>
+      <td>**Synchronization Timeout**</td>
+      <td>The time after which the server closes a connection when it can't send data. On a slow or unstable network, you can make this time longer.</td>
+    </tr>
+  </tbody>
+</table>
 
-## Server capacity
+## Server Capacity
 
-| Setting | Description |
-|---|---|
-| **Bandwidth limitations** | Limits the bandwidth that synchronization uses. You can set a lower limit during the day, when the network is busy, and a higher limit at night. |
-| **Exclusion filter** | File extensions that PADS4 doesn't synchronize. |
+**Bandwidth Limitations** limits the bandwidth that synchronization uses. You can set a lower limit during the day, when the network is busy, and a higher limit at night.
+
+The list has two columns:
+
+<table>
+  <colgroup>
+    <col width="240" />
+    <col width="479" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Column</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**From**</td>
+      <td>The time from which the limit applies.</td>
+    </tr>
+    <tr>
+      <td>**Available Bandwidth**</td>
+      <td>The bandwidth that synchronization can use from that time.</td>
+    </tr>
+  </tbody>
+</table>
+
+To change the list, select **Add...**, **Edit...** or **Remove**.
+
+## Exclusion Filters
+
+**Files to Exclude** lists the files that PADS4 doesn't synchronize. To change the list, select **Add...**, **Edit...** or **Remove**.
+
+By default, the list contains these filters: `*.tmp`, `*.ldb`, `*.lnk`, `*.ini`, `*.sys`, `*.exe`, `*.bat`, `*.db`, `*.laccdb`, `~$*`, `*\~$*`, `*.pendingoverwrite` and `.pendingoverwrite`. 
 
 <Tip>
   To check the progress of the synchronization, use the [Synchronization queue](/digital-signage/windows-applications/agent/remote-management-and-monitoring/synchronization-queue) in PADS4 Agent.

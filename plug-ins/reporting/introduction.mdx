@@ -1,0 +1,95 @@
+---
+title: "Introduction to the Reporting plug-in"
+sidebarTitle: "Introduction"
+description: "Learn what the PADS4 Reporting plug-in does, where its data comes from, and where to start as a user or as an administrator."
+---
+
+The PADS4 Reporting plug-in gives you an overview of your PADS4 devices and content in a web application. You see which devices are online, how content reaches them, what played where, and how your licenses are used. You can export this information as a report, or send it by email at regular times.
+
+## What you can do
+
+- See which devices are online and offline right now.
+- See how your devices are divided across brands and groups.
+- Find out why a device does not get new content, from its synchronization logs.
+- Review the uptime and outages of each device over the last 3 months.
+- See which content played on which devices, how often and for how long.
+- See which PADS4 CMS 2.0 messages are scheduled, now and at an earlier moment.
+- Check the use, capacity, and expiration of your PADS4 licenses.
+- Download reports as CSV or PDF, and send PDF reports by email every day, week, or month.
+
+## How it works
+
+The plug-in connects to your PADS4 Server with a PADS4 service account. It gets its data in two ways:
+
+- **Live from PADS4**: The plug-in asks PADS4 for the data when you open the page.
+- **From its own history**: Background monitors collect data from PADS4 at regular intervals and store it in the plug-in's own database. This keeps a history and makes the pages fast.
+
+<table>
+  <colgroup>
+    <col width="180" />
+    <col width="545" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Page</th>
+      <th>Where the data comes from</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Dashboard**</td>
+      <td>Live from PADS4.</td>
+    </tr>
+    <tr>
+      <td>**Distribution**</td>
+      <td>From PADS4, with a copy of your last visit stored in your browser.</td>
+    </tr>
+    <tr>
+      <td>**Synchronization**</td>
+      <td>Live from PADS4.</td>
+    </tr>
+    <tr>
+      <td>**History**</td>
+      <td>From the status monitor. The plug-in keeps 3 months of history.</td>
+    </tr>
+    <tr>
+      <td>**Proof of play**</td>
+      <td>From the play logs that the plug-in copies from PADS4. An administrator sets how long they are kept.</td>
+    </tr>
+    <tr>
+      <td>**CMS 2.0**</td>
+      <td>From the CMS monitor. The plug-in keeps 3 months of history.</td>
+    </tr>
+    <tr>
+      <td>**Licenses**</td>
+      <td>Live from PADS4.</td>
+    </tr>
+    <tr>
+      <td>**Reports** and **Scheduled reports**</td>
+      <td>Live from PADS4, or from the plug-in's own history when you select a date range.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Users and administrators
+
+The plug-in has two types of account:
+
+- **PADS4 users** sign in with their PADS4 credentials and use the reporting pages. They need the **Management / All** claim in PADS4.
+- **Administrators** sign in with a local account of the plug-in. They activate the plug-in's license and configure the connection to PADS4, the background monitors, and email delivery.
+
+<Note>
+  The Reporting plug-in needs its own license from PADS4. Until an administrator activates it, PADS4 users cannot sign in.
+</Note>
+
+## Get started
+
+<CardGroup cols={2}>
+  <Card title="User guide" icon="book-open" href="/plug-ins/reporting/user-guide/getting-started">
+    Sign in and use the dashboard, history, proof of play, and reports.
+  </Card>
+
+  <Card title="Administration" icon="gear" href="/plug-ins/reporting/administration/overview">
+    Activate the plug-in and configure the connection to PADS4 and email delivery.
+  </Card>
+</CardGroup>

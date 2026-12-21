@@ -1,0 +1,112 @@
+---
+title: "Manage the Nexmosphere Sensor Monitor"
+sidebarTitle: "Manage the Sensor Monitor"
+description: "Start, stop and update the Nexmosphere Sensor Monitor service, back up its settings, and uninstall it from the Windows computer."
+---
+
+After the installation, you manage the Nexmosphere Sensor Monitor service with `NexmosphereMonitor.exe` or with the Windows **Services** app.
+
+## Service commands
+
+Run these commands in PowerShell, from the folder that holds `NexmosphereMonitor.exe`. A copy of the file is also in the program folder `C:\Program Files\PADS4Plugins\Nexmosphere`. Windows asks for administrator permission where needed.
+
+<table>
+  <colgroup>
+    <col width="325" />
+    <col width="379" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Command</th>
+      <th>What it does</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>`NexmosphereMonitor.exe status`</td>
+      <td>Shows whether the service runs, and its ports.</td>
+    </tr>
+    <tr>
+      <td>`NexmosphereMonitor.exe start`</td>
+      <td>Starts the service.</td>
+    </tr>
+    <tr>
+      <td>`NexmosphereMonitor.exe stop`</td>
+      <td>Stops the service.</td>
+    </tr>
+    <tr>
+      <td>`NexmosphereMonitor.exe restart`</td>
+      <td>Stops and starts the service.</td>
+    </tr>
+    <tr>
+      <td>`NexmosphereMonitor.exe install --web-port 8080`</td>
+      <td>Changes the dashboard port.</td>
+    </tr>
+    <tr>
+      <td>`NexmosphereMonitor.exe uninstall`</td>
+      <td>Removes the service.</td>
+    </tr>
+    <tr>
+      <td>`NexmosphereMonitor.exe run`</td>
+      <td>Runs the monitor in the window without a service, for troubleshooting. Stop the service first.</td>
+    </tr>
+  </tbody>
+</table>
+
+You can also start and stop **Nexmosphere Sensor Monitor** in the Windows **Services** app (`services.msc`). If the program stops unexpectedly, it restarts automatically.
+
+## Update to a new version
+
+1. Copy the new `NexmosphereMonitor.exe` to the computer.
+2. Run the file and choose `1`, or run `install` from the command line.
+
+The update keeps your ports, controller names and settings. The list of devices and the activity log on the dashboard start empty again.
+
+## Back up your settings
+
+To back up your settings, copy the folder `C:\ProgramData\PADS4Plugins\Nexmosphere`. It holds these files:
+
+<table>
+  <colgroup>
+    <col width="180" />
+    <col width="539" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>File</th>
+      <th>Contents</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>`config.json`</td>
+      <td>Controller names, sensor types and the inactivity timeout</td>
+    </tr>
+    <tr>
+      <td>`settings.ini`</td>
+      <td>The dashboard and UDP ports</td>
+    </tr>
+    <tr>
+      <td>`logs\service.log`</td>
+      <td>The service log. When the log reaches 5 MB, a new file starts. One older file is kept.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Uninstall the Sensor Monitor
+
+Run `NexmosphereMonitor.exe` and choose `2`, or run this command:
+
+```powershell
+.\NexmosphereMonitor.exe uninstall
+```
+
+The uninstall keeps your settings and logs. A later installation continues where you left off.
+
+<Warning>
+  To remove the settings and logs as well, add `--purge`. You cannot undo this.
+
+  ```powershell
+  .\NexmosphereMonitor.exe uninstall --purge
+  ```
+</Warning>

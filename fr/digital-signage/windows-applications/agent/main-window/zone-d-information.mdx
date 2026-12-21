@@ -1,19 +1,31 @@
-Après avoir sélectionné une catégorie d'information d'un serveur, visualiseur ou black box dans le [navigation pane](https://pads4documentation.blob.core.windows.net/agent/Content/Main%20Window/Navigation%20pane.htm), les informations seront récupérées et les résultats seront affichés dans une fenêtre dans la zone d'information. La façon dont les résultats sont affichés dans la fenêtre d'information dépend de la catégorie choisie.
+---
+title: "Zone d'informations"
+description: "Découvrez comment PADS4 Agent affiche les résultats d'une catégorie serveur, Viewer ou black box dans la zone d'informations, et comment actualiser les informations."
+---
 
-![EN Agent Viewerconnections Pn](/images/digital-signage/windows-applications/agent/main-window/EN-Agent-Viewerconnections.png)
+Lorsque vous sélectionnez une catégorie d'informations dans le [volet de navigation](/fr/digital-signage/windows-applications/agent/main-window/volet-de-navigation), PADS4 Agent obtient les informations et les affiche dans une fenêtre de la zone d'informations. La présentation des informations dépend de la catégorie.
 
-Pour la plupart des catégories, un certain nombre de fonctions contextuelles deviendront disponibles dans la ribbon bar. Les mêmes fonctions contextuelles peuvent également être appelées en faisant un clic droit sur la fenêtre d'information.
+![Zone d'informations de PADS4 Agent affichant la fenêtre des connexions des Viewers](/images/digital-signage/windows-applications/agent/main-window/EN-Agent-Viewerconnections.png)
 
-Par défaut, l'application PADS4 utilise une fenêtre d'information pour afficher tous les résultats. Cela signifie que lorsque vous passez à une autre catégorie d'information, la même fenêtre sera réutilisée pour afficher les résultats. Vous pouvez éventuellement ouvrir manuellement des fenêtres d'information supplémentaires comme décrit dans [Working with multiple windows](https://pads4documentation.blob.core.windows.net/agent/Content/Advanced%20features/Working%20with%20multiple%20windows.htm) ou utiliser les [View options](https://pads4documentation.blob.core.windows.net/agent/Content/Tools/Options/View%20options.htm) de l'application pour que le système ouvre automatiquement de nouvelles fenêtres d'information.
+Pour la plupart des catégories, la barre de ruban affiche des fonctions supplémentaires propres à cette catégorie. Vous pouvez aussi cliquer avec le bouton droit dans la fenêtre d'informations pour utiliser les mêmes fonctions.
 
- 
+## Fenêtres d'informations {#information-windows}
 
-#### **Actualisation des données**
+Par défaut, PADS4 Agent utilise une seule fenêtre d'informations pour tous les résultats. Lorsque vous sélectionnez une autre catégorie, la même fenêtre affiche les nouveaux résultats.
 
-La première fois que vous sélectionnez une certaine catégorie d'information, l'information est toujours récupérée à partir du serveur ou visualiseur distant. Lorsque plus tard vous sélectionnez à nouveau la même catégorie d'information dans le volet de navigation, la réponse du système dépend de la catégorie sélectionnée. Pour des raisons de performance, les catégories contenant des informations qui ne changeront presque jamais afficheront les résultats précédents mis en cache localement. Les catégories avec des informations dynamiques récupéreront toujours leurs informations à partir du serveur ou visualiseur distant. Si les informations sont récupérées à partir du serveur ou visualiseur distant, vous verrez une nouvelle tâche apparaître dans la [tasks window.](https://pads4documentation.blob.core.windows.net/agent/Content/Main%20Window/Tasks.htm) Si aucune nouvelle tâche n'apparaît dans la fenêtre des tâches, cela signifie que l'information est récupérée à partir du cache local.
+Pour afficher plusieurs catégories en même temps, ouvrez d'autres fenêtres d'informations. Consultez [Travailler avec plusieurs fenêtres](/fr/digital-signage/windows-applications/agent/advanced-features/utilisation-avec-plusieurs-fenetres). Vous pouvez aussi configurer PADS4 Agent pour qu'il ouvre une nouvelle fenêtre pour chaque catégorie dans les [options d'affichage](/fr/digital-signage/windows-applications/agent/tools/options-d-affichage).
+
+## Actualiser les informations {#refresh-the-information}
+
+La première fois que vous sélectionnez une catégorie, PADS4 Agent obtient toujours les informations du PADS4 Server ou du Viewer. Lorsque vous sélectionnez à nouveau la même catégorie, cela dépend de la catégorie :
+
+- Pour les informations qui ne changent presque jamais, PADS4 Agent affiche les résultats précédents depuis son cache.
+- Pour les informations qui changent souvent, PADS4 Agent obtient à nouveau les informations.
+
+Lorsque PADS4 Agent obtient à nouveau les informations, une nouvelle tâche apparaît dans la [fenêtre des tâches](/fr/digital-signage/windows-applications/agent/main-window/taches). Si aucune nouvelle tâche n'apparaît, les informations proviennent du cache.
+
+Pour toujours obtenir les informations les plus récentes, dans l'onglet **Home** de la barre de ruban, sélectionnez **Refresh** ou appuyez sur **F5**.
 
 <Note>
-  Pour forcer l'application PADS4 Agent à récupérer les informations demandées à partir du serveur ou visualiseur connecté, vous devez cliquer sur **Refresh** dans l'onglet **Home** de la ribbon bar ou utiliser la touche de raccourci F5.
+  **Refresh** n'est pas disponible pour certaines catégories, par exemple toutes les catégories black box. Ces informations sont toujours disponibles : vous n'avez donc pas besoin de les actualiser.
 </Note>
-
-Pour certaines catégories d'information (comme toutes les catégories de black box), la fonction **Refresh** n'est pas disponible, car l'information de la catégorie est toujours disponible et il n'est pas nécessaire d'actualiser l'information.

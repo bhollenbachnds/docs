@@ -1,0 +1,53 @@
+---
+title: "Scheduled reports"
+description: "Send a Connectivity, Offline devices, or Device distribution report as a PDF by email every day, week, or month, and pause or delete a schedule."
+---
+
+On the **Scheduled reports** page, you set up a report that the plug-in sends by email as a PDF file every day, week, or month.
+
+You can schedule these report types:
+
+- **Connectivity**
+- **Offline devices**
+- **Device distribution**
+
+You cannot schedule a **Proof of play** report. To create one, use [Reports](/plug-ins/reporting/user-guide/reports).
+
+## Before you begin
+
+An administrator must configure email delivery in [Settings](/plug-ins/reporting/administration/settings#email-delivery-smtp). If email delivery is not configured, a banner on the page tells you. You can create schedules, but the plug-in does not send them until email delivery is configured.
+
+## Create a schedule
+
+<Steps>
+  <Step title="Add a schedule">
+    Select **Add schedule**.
+  </Step>
+  <Step title="Select the report and how often to send it">
+    Select the **Report type** and the **Cadence**: **Daily**, **Weekly**, or **Monthly**.
+  </Step>
+  <Step title="Enter the recipients">
+    In **Recipients**, enter one or more email addresses. Separate them with a comma or a semicolon. The plug-in checks the addresses before you can continue.
+  </Step>
+  <Step title="Select the devices">
+    Set the **Device scope**. It works the same as on the Reports page. See [Select the devices for a report](/plug-ins/reporting/user-guide/reports#select-the-devices-for-a-report).
+  </Step>
+  <Step title="Save the schedule">
+    Select **Create schedule**.
+  </Step>
+</Steps>
+
+The schedule starts immediately. You do not need to restart the server. The plug-in sends the first report at the next scheduled time. 
+
+## Manage schedules
+
+The **Active schedules** table shows all schedules. Each row has a column with a summary of the device scope.
+
+- To pause a schedule, turn off its **Enabled** toggle. The schedule stays in the list. To start sending again, turn the toggle on.
+- To delete a schedule, select **Delete**, and then confirm.
+
+<Warning>
+  You cannot undo the deletion of a schedule.
+</Warning>
+
+Changes to schedules apply immediately.
