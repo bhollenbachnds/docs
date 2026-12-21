@@ -1,0 +1,102 @@
+---
+title: "Nexmosphere Sensor Monitor API"
+sidebarTitle: "API"
+description: "Read controllers, devices and RFID events, and send LED and sensor commands, through the JSON API of the Nexmosphere Sensor Monitor."
+---
+
+Other systems can read the data of the Nexmosphere Sensor Monitor and send commands through its API. The API returns data as JSON.
+
+The base address is `http://SERVERNAME:5058/api`. Replace `SERVERNAME` with the name or IP address of the computer that runs the monitor. The **API Docs** page in the dashboard shows examples.
+
+## Requests
+
+<table>
+  <colgroup>
+    <col width="325" />
+    <col width="411" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Request</th>
+      <th>What it does</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>`GET /api/status`</td>
+      <td>Status, uptime, and the number of controllers and devices</td>
+    </tr>
+    <tr>
+      <td>`GET /api/controllers`</td>
+      <td>All controllers</td>
+    </tr>
+    <tr>
+      <td>`GET /api/controllers/{ip}`</td>
+      <td>One controller and its devices</td>
+    </tr>
+    <tr>
+      <td>`POST /api/controllers/{ip}/name`</td>
+      <td>Renames a controller</td>
+    </tr>
+    <tr>
+      <td>`POST /api/controllers/{ip}/scan`</td>
+      <td>Identifies the connected sensors again</td>
+    </tr>
+    <tr>
+      <td>`POST /api/controllers/{ip}/channels/{channel}/type`</td>
+      <td>Sets a sensor type by hand</td>
+    </tr>
+    <tr>
+      <td>`GET /api/types`</td>
+      <td>The sensor types that you can set</td>
+    </tr>
+    <tr>
+      <td>`GET /api/devices`</td>
+      <td>All devices</td>
+    </tr>
+    <tr>
+      <td>`GET /api/devices/{id}`</td>
+      <td>One device with its last 100 readings</td>
+    </tr>
+    <tr>
+      <td>`GET /api/rfid`</td>
+      <td>All RFID tag events</td>
+    </tr>
+    <tr>
+      <td>`GET /api/rfid/latest`</td>
+      <td>The last tag picked up, or `9` after the inactivity timeout</td>
+    </tr>
+    <tr>
+      <td>`POST /api/buttons/led`</td>
+      <td>Sets button LEDs</td>
+    </tr>
+    <tr>
+      <td>`POST /api/command`</td>
+      <td>Sends a sensor or output command</td>
+    </tr>
+    <tr>
+      <td>`GET /api/config`</td>
+      <td>The inactivity timeout</td>
+    </tr>
+    <tr>
+      <td>`POST /api/config`</td>
+      <td>Changes the inactivity timeout</td>
+    </tr>
+    <tr>
+      <td>`GET /api/activity-log`</td>
+      <td>The last 500 events</td>
+    </tr>
+  </tbody>
+</table>
+
+## Example: set the LEDs on channel 1
+
+In the body, set each LED to `off`, `on`, `slow` or `fast`.
+
+```powershell
+Invoke-RestMethod http://localhost:5058/api/buttons/led -Method Post -ContentType application/json -Body '{"channel":1,"led1":"on","led2":"off","led3":"slow","led4":"fast"}'
+```
+
+## Call the API from a server or application
+
+Web pages hosted on another address cannot call the API directly from the browser. Call the API from a server or an application instead.

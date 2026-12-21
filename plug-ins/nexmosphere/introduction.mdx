@@ -1,0 +1,73 @@
+---
+title: "Introduction to the Nexmosphere Sensor Monitor"
+sidebarTitle: "Introduction"
+description: "Learn what the Nexmosphere Sensor Monitor does, how it works with your Nexmosphere controllers and sensors, and where to start."
+---
+
+The Nexmosphere Sensor Monitor receives the messages from your Nexmosphere controllers and shows them in a web dashboard. You see which sensors are connected, what they detect, and when. Other systems can read the same data and send commands through its API.
+
+## What you can do
+
+- See your controllers and the sensor on each channel.
+- Follow sensor events as they happen, such as button presses, pick-ups, RFID tags and presence.
+- Give controllers clear names, for example the location of the display.
+- Set a sensor type by hand when a controller cannot report it.
+- Control button LEDs and send commands to sensors and outputs.
+- Read the data from other systems through a JSON API.
+
+## How it works
+
+The Sensor Monitor runs as a Windows service on a computer in your network.
+
+1. Your Nexmosphere controller sends its messages by UDP to the computer with the Sensor Monitor.
+2. The Sensor Monitor recognizes the sensor events and keeps the latest data.
+3. You open the dashboard in a web browser. Other systems use the API on the same port.
+
+The Sensor Monitor also sends messages to the controller, to identify its sensors and to control outputs such as LEDs.
+
+<table>
+  <colgroup>
+    <col width="176" />
+    <col width="549" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Part</th>
+      <th>Details</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Program</td>
+      <td>One file, `NexmosphereMonitor.exe`, that installs itself as a Windows service. You do not need other software or an internet connection.</td>
+    </tr>
+    <tr>
+      <td>Dashboard</td>
+      <td>A web page on port `5058` (TCP) by default.</td>
+    </tr>
+    <tr>
+      <td>API</td>
+      <td>JSON requests on the same address as the dashboard, under `/api`.</td>
+    </tr>
+    <tr>
+      <td>Controller messages</td>
+      <td>Received on port `5000` (UDP) by default.</td>
+    </tr>
+  </tbody>
+</table>
+
+<Warning>
+  The dashboard has no sign-in. Anyone on your network who can open it can view data, change settings and control button LEDs. Use the Sensor Monitor only on a trusted network, or limit access to the dashboard port in your firewall.
+</Warning>
+
+## Get started
+
+<CardGroup cols={2}>
+  <Card title="Installation" icon="download" href="/plug-ins/nexmosphere/installation/before-you-install">
+    Check the requirements, install the service and connect your controller.
+  </Card>
+
+  <Card title="User guide" icon="book-open" href="/plug-ins/nexmosphere/user-guide/open-the-dashboard">
+    Use the dashboard to view controllers and devices, control LEDs and use the API.
+  </Card>
+</CardGroup>

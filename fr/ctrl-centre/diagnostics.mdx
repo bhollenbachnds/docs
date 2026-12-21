@@ -1,0 +1,54 @@
+---
+title: "Diagnostics"
+description: "Vérifiez l'état du système PADS4 avec Diagnostics : état des serveurs, graphiques de synchronisation multi-serveurs, indicateurs de service et dépannage à l'aide des journaux."
+---
+
+La section Diagnostics fournit des outils pour surveiller l'état de votre système PADS4. La page Overview offre un résumé visuel rapide de l'état de votre environnement PADS4.
+
+### **Vue d'ensemble des diagnostics** {#diagnostics-overview}
+
+Utilisez cette page pour vérifier d'un coup d'œil que votre installation PADS4 est opérationnelle. Dans une configuration à serveur unique, l'état du serveur s'affiche avec un point vert à côté du nom du serveur s'il est en ligne.
+
+<Frame>
+  <img
+    src="/images/RootAccess/SingleServerOverview.png"
+    alt="Vue d'ensemble d'un serveur unique"
+    title="Vue d'ensemble d'un serveur unique"
+    className="mx-auto"
+    style={{ width:"56%" }}
+  />
+</Frame>
+
+### **Configurations multi-serveurs** {#multi-server-setups}
+
+Dans les environnements distribués, plusieurs serveurs et leur état de synchronisation s'affichent de la même façon, ce qui aide à identifier les problèmes au plus tôt. Les indicateurs verts confirment la connectivité. Les autres couleurs signalent des problèmes à traiter.
+
+La page de configuration multi-serveurs comprend des graphiques qui représentent les indicateurs de synchronisation. Ces graphiques affichent le nombre de modifications en attente de traitement sur les serveurs.
+
+<Frame>
+  ![Vue d'ensemble de plusieurs serveurs](/images/RootAccess/MultipleServerOverview.png)
+</Frame>
+
+Les graphiques suivent la quantité de modifications (par exemple des mises à jour de contenu ou des tâches) qui doivent être synchronisées et traitées entre le serveur principal et les serveurs secondaires. Des volumes élevés peuvent indiquer des retards. Surveillez-les pour garantir une distribution rapide et la bonne santé du système.
+
+<Frame>
+  ![Vue d'ensemble de plusieurs serveurs occupés](/images/RootAccess/MultipleServerOverviewBusy.png)
+</Frame>
+
+## Services {#services}
+
+Sur le côté gauche de la page, tous les services PADS4 sont répertoriés avec des indicateurs d'état. Une coche verte indique que le service fonctionne correctement. Un point d'exclamation rouge signale un problème.
+
+<Frame>
+  <img
+    src="/images/RootAccess/ServicesOverview.png"
+    alt="Vue d'ensemble des services"
+    title="Vue d'ensemble des services"
+    className="mr-auto"
+    style={{ width:"58%" }}
+  />
+</Frame>
+
+### **État des services** {#service-status}
+
+Cliquez sur un service pour afficher son fichier journal et obtenir des diagnostics détaillés. Cela aide à résoudre des erreurs telles que des échecs de démarrage ou des problèmes de connectivité dans les services Foundation ou les microservices. Les journaux indiquent les horodatages, les erreurs et les événements pour une résolution rapide.

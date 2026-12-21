@@ -1,38 +1,64 @@
+---
+title: "Créer votre premier utilisateur"
+description: "Créez votre premier utilisateur PADS4 dans le portail web, sélectionnez un domaine, attribuez des rôles et des licences, et gérez les comptes et les autorisations des utilisateurs."
+---
+
 <Info>
-  À partir de la version 2025.1 de PADS4 et au-delà, les utilisateurs et (la plupart) des permissions ont été déplacés vers le Portail Web PADS4. Alors qu'il était auparavant nécessaire d'avoir l'application System Management installée, vous pouvez désormais effectuer votre administration de gestion des utilisateurs depuis votre navigateur web.
+  Depuis PADS4 version 2025.1, les utilisateurs et (la plupart des) autorisations ont été déplacés vers le portail web PADS4. Auparavant, l'application System Management devait être installée. Vous pouvez désormais gérer les utilisateurs depuis votre navigateur web.
 </Info>
 
-La section utilisateurs et rôles dans PADS4 vous permet de créer des comptes utilisateurs avec la possibilité de définir exactement les accès dont ils ont besoin.
+La section des utilisateurs et des rôles de PADS4 vous permet de créer des comptes utilisateurs en définissant précisément les accès dont ils ont besoin.
 
-## **Comment créer un utilisateur**
+## **Créer votre premier utilisateur** {#how-to-create-your-first-user}
 
-1. Connectez-vous au Portail Web PADS4 en naviguant vers l'emplacement où votre serveur PADS4 est situé / hébergé : http(s)://servername:portnumber
-   * HTTPS est utilisé dans les environnements sécurisés, sinon utilisez http.
-   * Servername spécifie sur quel serveur PADS4 CTRL Center est installé.
-   * Portnumber est optionnel lorsqu'il est hébergé sur le port 80
+1. Connectez-vous au portail web PADS4 en accédant à l'emplacement où votre serveur PADS4 est installé ou hébergé : http(s)://servername:portnumber
+   - HTTPS est utilisé dans les environnements sécurisés. Sinon, utilisez http.
+   - Servername indique le serveur sur lequel PADS4 CTRL Center est installé.
+   - Portnumber est facultatif si le serveur est hébergé sur le port 80 ou 443.
+   - Connectez-vous avec le compte **su\\root** créé pendant l'installation.
 
-<Warning>
-  Seuls Google Chrome et Microsoft Edge sont pris en charge
-</Warning>
+2. En haut, à côté du logo PADS4, cliquez sur le menu déroulant **SU**.
+3. Dans la liste déroulante, sélectionnez l'option correspondant à votre domaine. Le domaine par défaut est **pads**.
 
-2. En haut à côté du logo PADS4, cliquez sur le menu déroulant **SU**
-3. Puis sélectionnez l'option **pads** dans la liste
+   Si vous hébergez un environnement multidomaine, cliquez sur le domaine pour lequel vous souhaitez créer un utilisateur.
 
-   1. Si vous hébergez un environnement multi-domaines, cliquez sur le domaine pour lequel vous souhaitez créer un utilisateur.
+   <img
+     src="/images/ctrl-centre/accountcreation/Selectdomain.png"
+     alt="Sélection du domaine"
+     style={{ width:"54%" }}
+   />
+1. Accédez à Users.
 
-   ![Selectdomain Pn](/images/ctrl-centre/accountcreation/Selectdomain.png)
-4. Naviguez vers utilisateurs
+   <img
+     src="/images/ctrl-centre/accountcreation/Users.png"
+     alt="Utilisateurs"
+     style={{ width:"52%" }}
+   />
+1. Cliquez sur **\+New** et sélectionnez User.
 
-   ![Users Pn](/images/ctrl-centre/accountcreation/Users.png)
-5. Cliquez sur **+Nouveau** et sélectionnez Utilisateur.
+   <img
+     src="/images/ctrl-centre/accountcreation/Addusers.png"
+     alt="Ajout d'utilisateurs"
+     style={{ width:"51%" }}
+   />
+4. Renseignez les **informations détaillées de l'utilisateur (nom d'utilisateur, e-mail, etc.).**
 
-   ![Addusers Pn](/images/ctrl-centre/accountcreation/Addusers.png)
-6. Remplissez les **informations détaillées de l'utilisateur (nom d'utilisateur, email, etc.).**
+   <img
+     src="/images/ctrl-centre/accountcreation/Credentials.png"
+     alt="Identifiants"
+     style={{ width:"53%" }}
+   />
+5. Sélectionnez un **rôle** à attribuer à l'utilisateur, ou créez une nouvelle catégorie de rôle en cliquant sur **\+ Create role.**
 
-   ![Credentials Pn](/images/ctrl-centre/accountcreation/Credentials.png)
-7. Sélectionnez un **rôle** à attribuer à l'utilisateur ou créez une nouvelle catégorie de rôle en cliquant sur **+ Créer un rôle.**
+   <img
+     src="/images/ctrl-centre/accountcreation/Selectroles.png"
+     alt="Sélection des rôles"
+     style={{ width:"51%" }}
+   />
+6. Attribuez une ou plusieurs **licences** à l'utilisateur.
 
-   ![Selectroles Pn](/images/ctrl-centre/accountcreation/Selectroles.png)
-8. Attribuez une ou plusieurs **licences** à l'utilisateur.
-
-   ![Selectlicenses Pn](/images/ctrl-centre/accountcreation/Selectlicenses.png)
+   <img
+     src="/images/ctrl-centre/accountcreation/Selectlicenses.png"
+     alt="Sélection des licences"
+     style={{ width:"53%" }}
+   />

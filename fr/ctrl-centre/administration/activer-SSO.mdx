@@ -1,173 +1,217 @@
-Ce manuel fournit des instructions étape par étape pour configurer **Single Sign-On** (SSO) pour **PADS4** en utilisant **Microsoft Entra ID** (anciennement Azure Active Directory).
+---
+title: "Authentification unique SAML avec Microsoft Entra ID"
+sidebarTitle: "Microsoft Entra ID"
+description: "Configurez l'authentification unique SAML Microsoft Entra ID pour PADS4 : créez une application d'entreprise Azure, mappez les revendications de groupe et configurez le fournisseur d'identité."
+---
 
-***
+Ce guide explique comment configurer l'**authentification unique** (SSO) pour **PADS4** avec **Microsoft Entra ID**.
 
-## **1. Configuration Azure (Microsoft Entra ID)**
+## Configurer plusieurs tenants SSO {#configure-multiple-sso-tenants}
 
-Pour permettre l'accès à PADS4 via Microsoft Entra :
+PADS4 prend en charge **plusieurs configurations de tenants SSO**. Pour connecter plusieurs **tenants Microsoft Entra ID**, créez un **fournisseur d'identité** distinct dans PADS4 pour chaque tenant.
 
-### **Étape par étape**
+Suivez les étapes de ce guide pour chaque tenant, avec ses propres informations d'application Microsoft Entra et son propre certificat de signature. Dans PADS4, accédez à **Administration** > **Credentials** > **Providers**, cliquez sur **New** et sélectionnez **Identity** > **Microsoft Entra**. Saisissez un **Name** distinct pour identifier facilement chaque fournisseur.
 
-1. Allez sur [https://portal.azure.com](https://portal.azure.com) et connectez-vous en tant qu'administrateur.
-2. Dans le menu de gauche, sélectionnez **Microsoft Entra ID**.
+## Créer une application d'entreprise Microsoft Azure {#create-a-microsoft-azure-enterprise-application}
 
-<img height="200" src="/images/ctrl-centre/sso/1.png" />
+Pour configurer un fournisseur d'identité Microsoft Entra, connectez-vous à Azure en tant qu'administrateur et créez une nouvelle application d'entreprise.
 
-3. Sélectionnez **Enterprise Applications**.
+1. Accédez à [**https://portal.azure.com**](https://portal.azure.com) et connectez-vous en tant qu'administrateur.
+2. Dans Azure, accédez à la page **Enterprise applications**.
+3. Cliquez sur **New application**.
 
-<img height="200" src="/images/ctrl-centre/sso/2.png" />
+   ![Nouvelle application Azure](/images/ctrl-centre/identity/AzureNewApplication.png)
+4. Cliquez sur **Create your own Application**.
 
-4. Cliquez sur **+ New Application**.
+   <img
+     src="/images/ctrl-centre/identity/AzureCreateOwnApp.png"
+     alt="Créer votre propre application dans Azure"
+     title="Créer votre propre application dans Azure"
+     style={{ width:"82%" }}
+   />
+5. Renseignez les informations demandées dans le formulaire. Vous pouvez par exemple utiliser PADS4.
 
-<img height="200" src="/images/ctrl-centre/sso/3.png" />
+   <img
+     src="/images/ctrl-centre/identity/AzureCreateYourOwnApp.png"
+     alt="Formulaire de création de votre propre application Azure"
+     title="Formulaire de création de votre propre application Azure"
+     style={{ width:"73%" }}
+   />
+6. Cliquez sur **Create**.
+7. Azure crée votre application.
 
-5. Sélectionnez **"Create your own application"**.
+## Configurer l'authentification unique {#set-up-single-sign-on-configuration}
 
-<img height="200" src="/images/ctrl-centre/sso/4.png" />
+Une fois l'application créée par Azure, activez et configurez l'authentification unique.
 
-6. Remplissez les informations du formulaire.
+- Dans le menu de gauche, cliquez sur **Single sign-on**.
 
-<img height="200" src="/images/ctrl-centre/sso/5.png" />
+  <img
+    src="/images/ctrl-centre/identity/AzureSelectSSO.png"
+    alt="Sélection du SSO dans Azure"
+    title="Sélection du SSO dans Azure"
+    style={{ width:"31%" }}
+  />
+- Sélectionnez **SAML** comme méthode d'authentification unique.
 
-<img height="200" src="/images/ctrl-centre/sso/6.png" />
+  ![Sélection de SAML dans Azure](/images/ctrl-centre/identity/AzureSelectSAML.png)
 
-7. Cliquez sur **Create**.
+Pour modifier la configuration SAML de base, cliquez sur **Edit**.
 
-### **Attribuer des utilisateurs et des groupes**
+![Étape SAML 1 dans Azure](/images/ctrl-centre/identity/AzureSAMLStep1.png)
 
-8. Ouvrez votre application nouvellement créée en retournant à **Enterprise Applications** et en la recherchant.
+Modifiez la **Basic SAML configuration**.
 
-<img height="200" src="/images/ctrl-centre/sso/8.png" />
+- Pour l'Identifier, utilisez l'adresse du serveur PADS4 suivie de **/saml** (par exemple https://pads4.mycompany.com/saml).
+- Pour la Reply URL, utilisez l'adresse du serveur PADS4 suivie de **/rdx/nds.services.authentication.integration/api/v1/pads/Saml2/Acs** (par exemple https://pads4.mycompany.com/rdx/nds.services.authentication.integration/api/v1/pads/Saml2/Acs).
 
-9. Sélectionnez **Users and Groups**.
-   a. Cliquez sur **Add user/group**.
-   <img height="200" src="/images/ctrl-centre/sso/9.png" />
-   b. Sélectionnez **None Selected**, puis recherchez et sélectionnez les utilisateurs ou les groupes.
-   <img height="200" src="/images/ctrl-centre/sso/10.png" />
-   c. Cliquez sur **Select**, puis **Assign**.
-   <img height="200" src="/images/ctrl-centre/sso/11.png" />
+![Configuration SAML de base dans Azure](/images/ctrl-centre/identity/AzureSAMLBasicConfiguration.png)
 
-> 💡 Astuce : Créez un **PADS4 CMS group** dans Windows Server AD et assignez-le ici.
+<Warning>
+  Si votre serveur PADS4 utilise un domaine autre que « pads », remplacez-le par le nom réel de votre domaine dans l'URL \
+  (par exemple, pour un domaine nommé « domainone », utilisez https://pads4.mycompany.com/rdx/nds.services.authentication.integration/api/v1/domainone/Saml2/Acs).
+</Warning>
 
-### **Configurer SAML SSO**
+- Cliquez sur **Save** pour appliquer les modifications.
 
-10. Allez à **Single sign-on** dans le volet de gauche.
-11. Sélectionnez **SAML**.
+## Modifier les attributs et revendications {#edit-attributes-&-claims}
 
-<img height="200" src="/images/ctrl-centre/sso/14.png" />
+1. Pour modifier les **Attributes & Claims**, cliquez sur **Edit**.
 
-12. Sous **Basic SAML Configuration**, cliquez sur **Edit** et ajoutez :
+   ![Attributs et revendications](/images/download-10.png)
+2. Modifiez les **Attributes & Claims**.
 
-* **Identifier (Entity ID)**:
+   ![Modification des attributs et revendications](/images/download-11.png)
 
-  `https://romy.pads365.com/saml`
-* **Reply URL**:
+## Créer la revendication de groupe {#create-the-group-claim}
 
-  `https://romy.pads365.com/rdx/nds.services.authentication.integration/api/v1/Saml2/Acs`
+Pour mapper les groupes Microsoft Entra aux rôles PADS4, configurez la revendication de groupe :
 
-Cliquez sur **Save**.
+1. Cliquez sur **Add new group claim**.
+2. Sélectionnez **Groups assigned to the application** (bouton radio).
+3. Sélectionnez **Group ID** comme attribut source.
+4. Cliquez sur **Save**.
 
-<img height="200" src="/images/ctrl-centre/sso/15.png" />
+<img
+  src="/images/ctrl-centre/identity/AzureSAMLGroupClaims.png"
+  alt="Revendications de groupe SAML dans Azure"
+  title="Revendications de groupe SAML dans Azure"
+  style={{ width:"69%" }}
+/>
 
-***
+| **Nom** | **Type** | **Valeur** |
+| :------------------------------------------------------------------------------------------------------------------------------------------- | :---------- | :--------------------- |
+| [**http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress**](http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress) | Claim | user.mail |
+| [**http://schemas.xmlsoap.org/ws/2005/05/identity/claims/givenname**](http://schemas.xmlsoap.org/ws/2005/05/identity/claims/givenname) | Claim | user.givenname |
+| [**http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name**](http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name) | Claim | user.userprincipalname |
+| [**http://schemas.xmlsoap.org/ws/2005/05/identity/claims/surname**](http://schemas.xmlsoap.org/ws/2005/05/identity/claims/surname) | Claim | user.surname |
+| [**http://schemas.microsoft.com/ws/2008/06/identity/claims/groups**](http://schemas.microsoft.com/ws/2008/06/identity/claims/groups) | Group claim | user.groups |
 
-## **2. Configuration des attributs et réclamations**
+## Attribuer des utilisateurs et des groupes {#assign-users-and-groups}
 
-1. Toujours dans **Single sign-on**, allez à **Attributes & Claims** et cliquez sur **Edit**.
+Pour définir quels groupes d'utilisateurs peuvent accéder à l'application, attribuez-lui les groupes d'utilisateurs appropriés.
 
-<img height="200" src="/images/ctrl-centre/sso/16.png" />
+1. Dans le menu de gauche, cliquez sur **Users and groups**.
+2. Cliquez sur **Add user/group** pour ajouter un nouveau groupe.
 
-2. Assurez-vous que les réclamations correspondent à la structure requise pour une connexion réussie.
+   <img
+     src="/images/ctrl-centre/identity/AzureAddPADS4UsersAndGroups.png"
+     alt="Ajout d'utilisateurs et de groupes PADS4 dans Azure"
+     title="Ajout d'utilisateurs et de groupes PADS4 dans Azure"
+     style={{ width:"83%" }}
+   />
+3. Cliquez sur **Users and groups**, sélectionnez le groupe à attribuer, puis cliquez sur **Select**.
 
-<img height="200" src="/images/ctrl-centre/sso/17.png" />
+   <img
+     src="/images/ctrl-centre/identity/AzureSearchGroup.png"
+     alt="Recherche de groupe dans Azure"
+     title="Recherche de groupe dans Azure"
+     style={{ width:"85%" }}
+   />
+4. Cliquez sur **Assign**.
 
-3. Plus précisément, configurez correctement la **group claim** :
+Vous pouvez répéter cette action pour chaque groupe d'utilisateurs à attribuer à l'application.
 
-> ⚠️ Si la réclamation de groupe est mal configurée, la connexion sera redirigée avec cette erreur :
->
-> `No account is defined for your authentication request`
+## Recueillir les données de configuration pour le fournisseur d'identité PADS4 {#collect-configuration-data-for-the-pads4-identity-provider}
 
-<img height="200" src="/images/ctrl-centre/sso/18.png" />
+Pour créer le fournisseur d'identité dans PADS4, recueillez ces informations dans votre configuration Microsoft Entra. Ouvrez la page **Single sign-on** et notez :
 
-***
+1. **App Federation Metadata URL** (par exemple `https://login.microsoftonline.com/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/federationmetadata/2007-06/federationmetadata.xml?appid=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx`)
+2. **Certificate (Raw)** : cliquez sur le lien pour le télécharger (par exemple `your-application-name.cer`)
+3. **Login URL** (par exemple `https://login.microsoftonline.com/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/saml2`)
+4. **Microsoft Entra Identifier** (par exemple `https://sts.windows.net/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/`)
 
-## **3. Configurer SSO dans PADS4 Portal**
+![Configuration dans Azure](/images/ctrl-centre/identity/AzureSetUp.png)
 
-### **Accéder à PADS4**
+Vous utiliserez ces informations plus tard pour configurer le fournisseur d'identité dans PADS4.
 
-1. Connectez-vous à votre **PADS4 Dashboard** dans un navigateur web.
-2. Sélectionnez **Credentials** dans le menu de gauche.
+## Configurer le fournisseur d'identité dans PADS4 {#set-up-the-identity-provider-in-pads4}
 
-<img height="200" src="/images/ctrl-centre/sso/19.png" />
+Après avoir créé l'application du fournisseur d'identité, vous devez aussi configurer le fournisseur d'identité correspondant dans PADS4.
 
-3. Allez à **Providers > Identity > Microsoft Entra**.
+## Créer le fournisseur d'identité {#create-the-identity-provider}
 
-<img height="200" src="/images/ctrl-centre/sso/20.png" />
+Pour créer le fournisseur d'identité :
 
-### **Saisir les informations du fournisseur**
+1. Connectez-vous à PADS4 et accédez à **Administration**.
+2. Dans le menu de gauche, cliquez sur **Credentials**.
+3. Cliquez sur **Providers**.
+4. Cliquez sur **New** et sélectionnez **Identity**, puis **Microsoft Entra**.
 
-Remplissez les champs suivants en utilisant les valeurs d'Azure :
+   ![Sélection de Microsoft Entra dans PADS4](/images/ctrl-centre/identity/PADS4SelectMicrosftEntra.png)
 
-* **Name** : Étiquette conviviale affichée sur la page de connexion
+### Renseigner les informations du fournisseur {#fill-in-provider-details}
 
-* **Federation Service Identifier** :
+1. **Name** : saisissez le nom d'affichage du fournisseur dans PADS4.
+2. **Identifier** : saisissez le **Microsoft Entra Identifier** recueilli précédemment.
+3. **Reply URL** : saisissez l'URL de votre application PADS4 locale (par exemple `https://pads4.mycompany.com`).
+4. **Metadata URL** : saisissez l'**App Federation Metadata URL** de Microsoft Entra recueillie précédemment.
 
-  * Depuis **Single sign-on** > **Set up your\_app** section
-  * Copiez l'**Azure AD Identifier**
+   <img
+     src="/images/ctrl-centre/identity/PADS4CreateMicrosoftEntraIdProvider.png"
+     alt="Création d'un fournisseur Microsoft Entra ID dans PADS4"
+     title="Création d'un fournisseur Microsoft Entra ID dans PADS4"
+     style={{ width:"65%" }}
+   />
+5. PADS4 renseigne l'**Identifier** et l'**Assertion Consumer Service URL**.
 
-* **Reply URL** :
-  Votre environnement PADS (par exemple, `https://pads4serverip`)
+### Téléverser les certificats {#upload-certificates}
 
-* **Metadata URL** :
+1. **Provider Signing Certificate** : téléversez le fichier **Certificate (Raw)** (`.cer`) téléchargé depuis la configuration de votre fournisseur d'identité Microsoft Entra.
+2. **PADS4 Identity Provider Certificate** : téléversez un certificat (`.pfx`) pour signer les assertions SAML envoyées par PADS4 à Microsoft Entra.
+3. **Password** : saisissez le mot de passe du certificat `.pfx` téléversé (sous le champ du certificat).
 
-  * Trouvé sous **SAML Certificates**
-  * Copiez l'**App Federation Metadata URL**
+   <img
+     src="/images/ctrl-centre/identity/PADS4UploadCertificateEntra.png"
+     alt="Téléversement du certificat Entra dans PADS4"
+     title="Téléversement du certificat Entra dans PADS4"
+     style={{ width:"53%" }}
+   />
 
-* **Certificates** :
+Si vous n'avez pas besoin d'activer le provisionnement SCIM, cliquez sur **Create** pour terminer la configuration du fournisseur d'identité.
 
-  * Téléchargez le **Microsoft Entra certificate** (.cer)
-  * Téléchargez le certificat de **private key** (.pfx) utilisé pour HTTPS
+### Activer le provisionnement SCIM (facultatif) {#enable-scim-provisioning-optional}
 
-  <img height="200" src="/images/ctrl-centre/sso/21.png" />
+Vous pouvez activer le provisionnement SCIM lors de la création du fournisseur d'identité. Cette fonctionnalité synchronise les utilisateurs entre Microsoft Entra et PADS4, et crée, met à jour ou supprime automatiquement les utilisateurs liés à l'application.
 
-Cliquez sur **Create** pour sauvegarder.
+Après avoir activé le provisionnement SCIM, conservez ces valeurs pour les utiliser plus tard dans votre configuration SCIM de Microsoft Entra :
 
-***
+1. **SCIM URL**
+2. **SCIM Access Token**
 
-## **4. Mappages et gestion des groupes**
+   <img
+     src="/images/ctrl-centre/identity/PADS4CreateScimProvisioning.png"
+     alt="Création du provisionnement SCIM dans PADS4"
+     title="Création du provisionnement SCIM dans PADS4"
+     style={{ width:"67%" }}
+   />
 
-1. Allez à **Overview** sous **Credentials**.
-2. Cliquez sur **Connect**, puis **New** pour créer **mappings and groups** pour ce fournisseur.
+Cliquez sur **Create** pour terminer la configuration du fournisseur d'identité.
 
-### **Trouver l'ID de groupe dans Azure**
+## Finaliser la configuration de Microsoft Entra ID {#finalize-microsoft-entra-id-setup}
 
-3. Dans [portal.azure.com](https://portal.azure.com) :
-   a. Allez à **Microsoft Entra ID**
-   b. Sélectionnez **Groups**
-   c. Recherchez votre groupe
-   d. Copiez l'**Object ID** (c'est l'ID de groupe)
-   <img height="200" src="/images/ctrl-centre/sso/28.png" />
+1. **Déconnectez-vous** et **actualisez** le portail PADS4.
+2. Le bouton **SSO Login** doit maintenant être visible.
+3. **Connectez-vous** avec vos identifiants Microsoft Entra.
 
-### **Créer un mappage de groupe**
-
-4. Dans PADS4, cliquez sur **New Group**.
-
-<img height="200" src="/images/ctrl-centre/sso/29.png" />
-
-5. Entrez le **Group ID**.
-6. Attribuez des rôles à partir de la liste déroulante.
-
-<img height="200" src="/images/ctrl-centre/sso/30.png" />
-
-7. Sauvegardez le groupe. Vous pouvez ajouter **multiple roles per group**.
-
-***
-
-## **5. Finalisation du SSO**
-
-* **Déconnectez-vous et actualisez** le PADS4 Portal
-* Le **SSO Login button** devrait maintenant être visible
-
-<img height="200" src="/images/ctrl-centre/sso/32.png" />
-
-* Vous pouvez maintenant **vous connecter en utilisant les identifiants Azure**
+   ![Connexion à PADS4 avec Entra](/images/ctrl-centre/identity/PADS4LogInWithEntra.png)

@@ -1,0 +1,52 @@
+---
+title: "PowerBI dans une présentation"
+description: "Intégrez un rapport ou un tableau de bord Power BI dans une présentation PADS4 en pointant un élément Web vers l'URL du jeton générée dans le gestionnaire d'identifiants de CTRL Center."
+---
+
+Une fois que vous disposez d'un ID de jeton pour un rapport ou un tableau de bord Power BI, vous pouvez afficher le contenu sur un PADS4 Viewer en pointant un **élément Web** vers une URL dédiée.
+
+## Avant de commencer {#before-you-begin}
+
+Assurez-vous :
+
+- Effectué l'étape [PowerBI dans CTRL Center](/fr/ctrl-centre/administration/power-bi-in-ctrl-center) et copié l'**ID du jeton** du rapport ou du tableau de bord.
+- Une présentation PADS4 ouverte dans Designer avec un **élément Web** configurable.
+
+## Construire l'URL Power BI {#build-the-power-bi-url}
+
+Utilisez le format suivant :
+
+```text
+<protocol>://<host>:<port>/PowerBI/<token id>
+```
+
+- **protocol** : `http` ou `https`. Utilisez `https` lorsque le PADS4 Server dispose d'un certificat SSL public valide.
+- **host** : nom DNS ou adresse IP du **PADS4 Server**.
+- **port** : facultatif. Indiquez-le uniquement si le PADS4 Server n'utilise pas les ports HTTP/HTTPS par défaut.
+- **token id** : la valeur générée dans **Credential Manager** pour le rapport ou le tableau de bord.
+
+**Exemple**
+
+```text
+https://test.pads4.com/PowerBI/fb7090-5904-4931-962e-a02c4af39
+```
+
+## Afficher le rapport ou le tableau de bord {#display-the-report-or-dashboard}
+
+1. Dans PADS4 Designer, placez un **élément Web** sur la page de la présentation.
+2. Définissez l'URL de l'élément sur la valeur construite ci-dessus.
+3. Enregistrez la présentation et publiez-la sur le Viewer cible.
+
+Le Viewer charge le rapport ou le tableau de bord Power BI avec les identifiants associés au jeton.
+
+## Vérifications finales {#final-checks}
+
+Avant d'utiliser l'intégration en production, vérifiez que :
+
+- Le **principal de service** a été ajouté à chaque **espace de travail** Power BI dont vous souhaitez intégrer le contenu.
+- Les **autorisations d'API** requises sont activées dans les **tenant settings** de l'administration Power BI.
+- Une **capacité Power BI** est attribuée aux **espaces de travail** cibles, afin que les rapports n'affichent pas de bannière d'avertissement et s'affichent correctement dans le Viewer.
+
+<Check>
+  Une fois ces vérifications réussies, PADS4 est entièrement intégré à Power BI et prêt à afficher des rapports et tableaux de bord sur n'importe quel Viewer.
+</Check>
