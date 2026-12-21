@@ -1,0 +1,106 @@
+---
+title: "Reports"
+description: "Create a connectivity, offline devices, device distribution, or proof of play report for selected PADS4 devices, preview it, and download it as CSV or PDF."
+---
+
+On the **Reports** page, you create a report when you need it. You see a preview before you download the report as a CSV or PDF file.
+
+To send a report by email at regular times, use [Scheduled reports](/plug-ins/reporting/user-guide/scheduled-reports).
+
+## Report types
+
+<table>
+  <colgroup>
+    <col width="166" />
+    <col width="537" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Report type</th>
+      <th>Content</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Connectivity**</td>
+      <td>The online or offline status of every device in the scope, with the offline durations.</td>
+    </tr>
+    <tr>
+      <td>**Offline devices**</td>
+      <td>The devices that are offline now, or the outages in a date range.</td>
+    </tr>
+    <tr>
+      <td>**Device distribution**</td>
+      <td>How the devices are divided across brands and groups.</td>
+    </tr>
+    <tr>
+      <td>**Proof of play**</td>
+      <td>What played, the number of plays, the durations, and the play events.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Create a report
+
+<Steps>
+  <Step title="Select the report type">
+    At the top of the page, select the tab of the report type.
+  </Step>
+  <Step title="Select the period">
+    For **Connectivity**, **Offline devices**, and **Device distribution**:
+
+    - To report on the current status in PADS4, leave **Use historical date range** cleared.
+    - To report on a period, select **Use historical date range**, and then select the dates. The data comes from the plug-in's own history, which goes back 3 months.
+
+    For **Proof of play**, always select a date range. This report type uses whole days only.
+  </Step>
+  <Step title="Select the devices">
+    Set the **Device scope**. See [Select the devices for a report](#select-the-devices-for-a-report).
+  </Step>
+  <Step title="Check the preview">
+    The panel on the right shows a preview of the report. See [Preview](#preview).
+  </Step>
+  <Step title="Download the report">
+    Select **CSV** or **PDF**, and then select **Download**.
+  </Step>
+</Steps>
+
+To read how the date range and the scope affect the selected report type, expand **How this report works**.
+
+## Select the devices for a report
+
+For **Connectivity**, **Offline devices**, and **Device distribution**, you select the devices in the **Device scope** panel.
+
+- **Group tree**: Select a group to include the group and all its subgroups. To leave out a subgroup, select the parent group and then clear the subgroup. The subgroup then shows the label **Excluded**.
+- **Brand**: Select one brand. You can combine this with the group tree.
+- **Fine-tune individual devices**: Expand this section to search for devices and select them one by one.
+
+<Note>
+  When you select one or more devices in **Fine-tune individual devices**, the report contains only those devices. The group and brand filters no longer apply.
+</Note>
+
+The **Active scope** bar at the bottom of the panel shows what the report includes, for example: `12 of 40 devices · Group: Region A (except Store 5) · Brand: Samsung`.
+
+If you select devices in **Fine-tune individual devices** and then clear all of them, you cannot create the report. The preview shows **Select at least one device**. To continue, select devices again, or select **Clear device selection** to go back to the group and brand filters.
+
+### Scope for proof of play reports
+
+A **Proof of play** report has a different scope. You can enter an element name and a search text. Both are optional.
+
+If you came from the [Proof of play](/plug-ins/reporting/user-guide/proof-of-play) page with **Create report from this view**, these fields are already filled in.
+
+## Preview
+
+The preview shows:
+
+- A banner with the scope and the period of the report.
+- Cards with the key numbers.
+- Charts for the report type.
+- The first 15 to 20 rows of the report.
+
+The downloaded file contains all rows.
+
+## About the downloaded files
+
+- PDF files use the same style as the plug-in.
+- In CSV files, the plug-in adds an apostrophe (`'`) before a cell value that a spreadsheet app could read as a formula. This protects you from unsafe formulas in device or content names. It does not change the data.

@@ -1,0 +1,71 @@
+---
+title: "Connect the Nexmosphere controller"
+sidebarTitle: "Connect the controller"
+description: "Set up your Nexmosphere controller to send its messages to the Sensor Monitor, and check that the dashboard shows the controller and its sensors."
+---
+
+After you install the Nexmosphere Sensor Monitor, set up your Nexmosphere controller to send its messages to the monitor. Then check that the dashboard receives them.
+
+## Set up the controller
+
+Set up your Nexmosphere controller to send its messages by UDP to:
+
+<table>
+  <colgroup>
+    <col width="101" />
+    <col width="615" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Setting</th>
+      <th>Value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>IP address</td>
+      <td>The IP address of the computer with the Sensor Monitor</td>
+    </tr>
+    <tr>
+      <td>Port</td>
+      <td>`5000`, or the UDP port you chose during the installation</td>
+    </tr>
+  </tbody>
+</table>
+
+The monitor also sends messages to the controller, to identify its sensors and to control outputs. It uses the incoming port of the controller. The factory setting of this port is `5000`.
+
+To change these settings on the controller, see the Nexmosphere documentation for your controller model.
+
+## Check the installation
+
+<Steps>
+  <Step title="Open the dashboard">
+    - On the computer with the Sensor Monitor, open a web browser and go to `http://localhost:5058`.
+    - From another computer, go to `http://SERVERNAME:5058`. Replace `SERVERNAME` with the name or IP address of the computer with the Sensor Monitor.
+
+    If you chose another dashboard port, use that port instead of `5058`.
+  </Step>
+  <Step title="Use a sensor">
+    Use one of the sensors that is connected to the controller.
+  </Step>
+</Steps>
+
+<Check>
+  Within a few seconds, the status at the top right of the dashboard shows **Online**, and the sensor appears under **Devices**.
+</Check>
+
+<Frame caption="The Devices page with the status Online">
+  <img
+    src="/images/plug-ins/nexmosphere/nexmosphere-devices.png"
+    alt="Devices page of the Nexmosphere Sensor Monitor with the status Online at the top right and a list of sensors"
+  />
+</Frame>
+
+You can also check the service in PowerShell, from the folder that holds `NexmosphereMonitor.exe`:
+
+```powershell
+.\NexmosphereMonitor.exe status
+```
+
+If the dashboard stays empty, see [Troubleshooting](/plug-ins/nexmosphere/installation/troubleshooting).

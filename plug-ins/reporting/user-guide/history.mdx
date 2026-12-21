@@ -1,0 +1,47 @@
+---
+title: "History"
+description: "Review the uptime, outages, and online and offline timeline of each PADS4 device over a period of up to 3 months."
+---
+
+The **History** page shows how reliable the connection of each device was over a period: the uptime, the outages, and a timeline per device.
+
+The data comes from the plug-in's own database, not directly from PADS4. A status monitor in the background checks the status of each device at a regular interval and stores the result. An administrator sets this interval in [Settings](/plug-ins/reporting/administration/settings#status-monitor).
+
+The plug-in keeps this data for 3 months. You cannot select an earlier date.
+
+## Select a period
+
+By default, the page shows the last 30 days. To change the period, select a start date and an end date.
+
+## Summary cards
+
+The cards at the top of the page show, for the selected period:
+
+- The number of devices with data.
+- The total number of outages, and how many of them are still ongoing.
+- The total time that devices were offline.
+
+## Device table
+
+The table has one row for each device.
+
+| Column | Description |
+|:--|:--|
+| Uptime | The percentage of status checks that found the device online. |
+| Checks | The number of status checks. |
+| Incidents | The number of outages. |
+| Offline time | The total time that the device was offline. |
+
+To find a device, enter its name or device ID in the search box. To sort the table, select a column header.
+
+## View the timeline of a device
+
+To see when a device was online and offline, select **View chart** on the row of the device. A chart shows the status of the device over the selected period, and the percentage of checks that found the device online.
+
+For long periods, the chart shows fewer data points so that it stays readable. The chart tells you when this happens.
+
+## How uptime and offline time are calculated
+
+- **Uptime** is the percentage of status checks that found the device online. It is not the percentage of clock time.
+- **Offline time** counts only outages that have ended, that is, outages with a start time and an end time.
+- An outage that is still going on shows as **ongoing**. Its duration is not included in the offline time.

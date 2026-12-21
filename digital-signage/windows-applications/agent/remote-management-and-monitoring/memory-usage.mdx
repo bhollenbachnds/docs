@@ -1,90 +1,65 @@
 ---
 title: "Memory usage"
-description: "View the memory usage of a PADS4 Viewer or black box file in PADS4 Agent, switch between system and process views, and clear or save the memory usage log."
+description: "Analyze the memory usage of a Viewer or a black box file in PADS4 Agent, for the whole computer or per PADS4 process, and clear or save the log."
 ---
 
-With the memory usage functions, you can analyze the memory usage of a PADS4 Viewer or the memory usage logged in a black box file. You can view the memory usage of the entire system or the individual PADS4 processes. You can also clear the memory usage log of a PADS4 Viewer or save it to a file, together with other black box information.
+With memory usage, you analyze how much memory a Viewer uses, or the memory usage stored in a black box file. You can see the memory usage of the whole computer or of each PADS4 process. You can also clear the memory usage log of a Viewer, or save it with the other black box information.
 
- 
+## Open the memory usage
 
-#### **To view the memory usage log of a PADS4 Viewer**
+<Tabs>
+  <Tab title="From a Viewer">
+    1. In the navigation pane, select the **Viewer** tab.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Viewertab.png" alt="Viewer tab in the navigation pane of PADS4 Agent" />
+    2. Select a Viewer in the list.
+    3. Select **Memory usage**.
 
-1. Click on the **Viewer** tab in the navigation pane.
+    PADS4 Agent gets the information from the Viewer through the PADS4 Server. It only gets the information after you select both a Viewer and a category.
+  </Tab>
+  <Tab title="From a black box file">
+    1. Make sure that you [added the black box file](/digital-signage/windows-applications/agent/main-window/navigation-pane#add-a-black-box-file).
+    2. In the navigation pane, select the **Black Box** tab.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Blackboxtab.png" alt="Black Box tab in the navigation pane of PADS4 Agent" />
+    3. Select the black box in the list.
+    4. Select **Memory usage**.
+  </Tab>
+</Tabs>
 
-   ![EN Agent Navigationpane Viewertab Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Viewertab.png)
-2. Select a Viewer from the list of available destinations.
-3. Click **Memory usage** in the list of available viewer information categories.
+## Memory usage window
 
-After this, the system will automatically connect to the connected PADS4 Server to retrieve the requested information from the selected Viewer. It then displays the results in the memory usage window.
+The window shows the memory usage of the Viewer over the recent past. PADS4 logs the memory usage on the Viewer computer every 15 minutes.
 
-<Warning>
-  The PADS4 application will only be able to start retrieving the requested viewer information when you have selected <u>both</u> a Viewer and a Category in the navigation pane.
-</Warning>
+![Memory usage window with a chart and a table of memory usage values](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Memoryusage.png)
 
- 
+Use it to see whether the used memory grows over time. Memory usage that keeps growing usually means a memory leak in one of the processes on the computer. After some time, this can make the computer stop responding.
 
-#### **To view the memory usage log of a black box file**
+When you select an item in the table, PADS4 Agent marks the matching point in the chart. When you select a point in the chart, PADS4 Agent selects the matching item in the table.
 
-1. Make sure the black box has been [added](https://pads4documentation.blob.core.windows.net/agent/Content/Main%20Window/Navigation%20pane.htm) to the application.
-2. Click on the **Black Box** tab in the navigation pane.
+## Switch between system and process view
 
-   ![EN Agent Navigationpane Blackboxtab Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Blackboxtab.png)
-3. Select the black box item in the list of available black boxes.
-4. Click **Memory usage** in the list of available black box information categories.
+On the **Home** tab of the ribbon bar, select one of these buttons:
 
-After this, the system will automatically open the black box file to retrieve the requested information and display the results in the memory usage window.
+| Button | Shows |
+| :-- | :-- |
+| <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-SystemMemoryUsage.png" alt="System memory usage button" /> **System Memory Usage** | The memory usage of the whole Viewer computer, for all processes, not only PADS4. |
+| <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-ProcessMemoryUsage.png" alt="Process memory usage button" /> **Process Memory Usage** | The memory usage of each PADS4 process. In the window, select the **Process** that you want to see. |
 
- 
+The **Process Memory Usage** view also shows the number of handles and threads. If these numbers keep growing, this can also cause problems, for example a Viewer that stops responding.
 
-#### **Memory usage window**
+## Clear the memory usage log
 
-The memory usage window shows the memory usage of your PADS4 Viewer during the recent past. This enables you to quickly see if there is an increase of the used memory over time. A permanent increase of the memory used is usually an indication of a memory leak in one of the running processes of your PC. After a certain period of time, this may cause your PC to hang.
+Clear the log to start logging again from an empty log.
 
-![EN Agent Memoryusage Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Memoryusage.png)
+1. On the **Home** tab, select **Clear Log**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-ClearLog.png" alt="Clear Log button on the Home tab" />
+2. Select **Yes** to confirm.
 
-The PADS4 system automatically logs the memory usage on your Viewer PC every 15 minutes.
+PADS4 Agent removes both the system and the process memory usage log from the Viewer computer.
 
-When you select one of the listed memory usage items in the table, the system will automatically mark the corresponding point in the displayed chart. The other way around, if you click a point in the displayed chart, the system will automatically select the listed item in the table that belongs to this point.
+## Save the memory usage log
 
- 
+You save the memory usage log as part of the [black box](/digital-signage/windows-applications/agent/main-window/navigation-pane#black-boxes) of the Viewer.
 
-#### **Views**
-
-You can either view the memory usage of the entire Viewer PC or the memory usage of individual PADS4 processes. To change the view of the memory usage window, click one of the following buttons on the **Home** menu of the ribbon bar:
-
-![EN Agent Ribbon System Memory Usage Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-SystemMemoryUsage.png)
-
-- Shows the memory usage of the entire Viewer PC. This includes not only PADS4 processes, but all running processes on your Viewer PC.
-
-  ![EN Agent Ribbon Process Memory Usage Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-ProcessMemoryUsage.png)
-- Shows the memory usage of the individual PADS4 processes on the Viewer PC. In the memory usage window, select the **Process** for which you want to view the memory usage.
-
-The **Process Memory Usage** view shows not only the used memory, but also the number of handles and threads used. Same as with the used memory, if the number of handles or threads permanently increases this may lead to problems like a Viewer no longer to respond.
-
- 
-
-#### **Clearing the memory usage log**
-
-By clearing the memory usage log you can restart the logging process of your PADS4 Viewer. To clear the memory usage log:
-
-1. Click **Clear Log** on the **Home** menu.
-
-   ![EN Agent Ribbon Clear Log Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-ClearLog.png)
-2. Click **Yes** to confirm that you want to clear the memory usage log.
-
-After this, all log messages for both the system memory usage and the process memory usage will be removed from the log on the PADS4 Viewer PC.
-
- 
-
-#### **Saving the memory usage log**
-
-To save the memory usage log for analyzing or comparing it offline at a later moment, you can save it together with other [black box](https://pads4documentation.blob.core.windows.net/agent/Content/Main%20Window/Navigation%20pane.htm) information of your Viewer. To save the memory usage log:
-
-1. Click **Save Black Box** on the **Home** menu.
-2. Enter a **File name** and click **Save** to save the information.
-
-After this, the black box file will be saved on your computer.
+1. On the **Home** tab, select **Save Black Box**.
+2. Enter a **File name**, and select **Save**.
 
 <Tip>
-  Each PADS4 Viewer automatically creates a so-called black box in which valuable information about PADS4 is stored. This includes system information and various logs. When you encounter a problem with a PADS4 Viewer, the black box is the ideal source of information to analyze the situation and trace the problem. So, when you contact support for a problem with a PADS4 Viewer it's suggested always to send the black box file.
+  When you contact support about a problem with a Viewer, always send the black box file.
 </Tip>

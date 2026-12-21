@@ -1,0 +1,76 @@
+---
+title: "À propos des autorisations"
+description: "Découvrez comment les autorisations de PADS4 System Management contrôlent le contenu que les Viewers et les serveurs peuvent télécharger, et comment les attribuer."
+---
+
+Les autorisations contrôlent ce à quoi les Viewers et les serveurs ont accès dans PADS4. Vous créez les autorisations dans System Management, puis vous les attribuez à des groupes de Viewers ou à des Sub Servers. Une autorisation n'a aucun effet tant qu'elle n'est pas attribuée.
+
+<Note>
+  Vous gérez les utilisateurs et leur accès aux applications PADS4 dans PADS4 CTRL Center, pas dans System Management.
+</Note>
+
+## Types d'autorisations {#permission-types}
+
+<table>
+  <colgroup>
+    <col width="140" />
+    <col width="399" />
+    <col width="180" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Type</th>
+      <th>Donne accès à</th>
+      <th>Attribuée à</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Content**</td>
+      <td>Certaines parties de la bibliothèque de contenu PADS4, définies par des catégories de contenu. Utilisez-la pour donner aux Viewers un accès limité au contenu.</td>
+      <td>Groupes de Viewers, Sub Servers</td>
+    </tr>
+    <tr>
+      <td>**FIDS**</td>
+      <td>Check-in et Gate dans PADS4 FIDS, uniquement pour certains codes de compagnies aériennes. Utilisez-la pour limiter les rôles utilisateur aux compagnies pour lesquelles ils travaillent.</td>
+      <td>Rôles utilisateur</td>
+    </tr>
+  </tbody>
+</table>
+
+{/* TODO: confirmer quand la fonction New FIDS Permission est disponible. Dans System Management 2026.1 sans PADS4 FIDS, l'onglet Home affiche uniquement New Content Permission. */}
+
+## Fonctionnement des autorisations {#how-permissions-work}
+
+- Les autorisations sur le contenu s'appliquent uniquement aux Viewers. Dans l'autorisation sur le contenu, vous sélectionnez les groupes de Viewers concernés. Elle filtre le contenu que ces Viewers téléchargent.
+- Vous pouvez aussi sélectionner des autorisations sur le contenu lorsque vous ajoutez un groupe de Viewers ou un Sub Server.
+- Si un groupe a plusieurs autorisations, ses membres obtiennent les autorisations combinées : l'accès le plus large accordé par l'une d'elles.
+- La colonne **System Defined** indique les autorisations créées par PADS4. Vous ne pouvez ni les modifier ni les supprimer.
+
+<Warning>
+  Les Viewers n'héritent pas des autorisations des groupes de Viewers de niveau supérieur. Un Viewer pouvant être membre de plusieurs groupes, cela pourrait créer des autorisations contradictoires. Attribuez l'autorisation au groupe dont le Viewer est membre direct.
+</Warning>
+
+## Gérer les autorisations {#manage-permissions}
+
+<CardGroup cols={2}>
+  <Card title="Fenêtre Permissions" href="/fr/digital-signage/windows-applications/system-management/permissions/permissions-window">
+    Affichez toutes les autorisations de votre installation.
+  </Card>
+
+  <Card title="Ajouter une autorisation sur le contenu" href="/fr/digital-signage/windows-applications/system-management/permissions/add-a-content-permission">
+    Limitez l'accès à certaines parties de la bibliothèque de contenu.
+  </Card>
+
+  <Card title="Ajouter une autorisation FIDS" href="/fr/digital-signage/windows-applications/system-management/permissions/add-a-fids-permission">
+    Limitez les rôles utilisateur à certains codes de compagnies aériennes.
+  </Card>
+
+  <Card title="Modifier une autorisation" href="/fr/digital-signage/windows-applications/system-management/permissions/edit-a-permission">
+    Modifiez une autorisation.
+  </Card>
+
+  <Card title="Supprimer une autorisation" href="/fr/digital-signage/windows-applications/system-management/permissions/remove-a-permission">
+    Supprimez une autorisation.
+  </Card>
+</CardGroup>

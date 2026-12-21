@@ -1,64 +1,56 @@
-Avec les fonctions de variables Viewer, vous pouvez afficher et modifier les variables Viewer actuellement disponibles dans le système PADS4.
+---
+title: "Viewer variables"
+description: "Consultez et modifiez les Viewer variables de votre système PADS4, réinitialisez-les, copiez-les vers d'autres Viewers, et exportez-les ou importez-les avec Microsoft Excel."
+---
 
- 
+La fonction Viewer variables vous permet de consulter et de modifier les Viewer variables disponibles dans votre système PADS4.
 
-#### **Pour afficher les informations des variables Viewer stockées sur votre serveur PADS4**
+<Note>
+  Vous ajoutez et supprimez les Viewer variables dans PADS4 System Management. Dans PADS4 Agent, vous modifiez leurs valeurs. 
+</Note>
 
-1. Cliquez sur l'onglet **Server** dans le volet de navigation.
+## Ouvrir les Viewer variables {#open-the-viewer-variables}
 
-   ![EN Agent Navigationpane Servertab Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Servertab.png)
-2. Cliquez sur **Viewer variables** dans la liste des catégories d'informations de serveur disponibles.
+1. Dans le volet de navigation, sélectionnez l'onglet **Server**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Servertab.png" alt="Onglet Server du volet de navigation de PADS4 Agent" />
+2. Sélectionnez **Viewer variables**.
 
-Après cela, le système récupérera automatiquement les informations demandées depuis le serveur PADS4 connecté et affichera les résultats dans la fenêtre Viewer variables.
+PADS4 Agent obtient les informations du PADS4 Server et affiche la fenêtre Viewer variables avec toutes les Viewer variables.
 
- 
+## Modifier une valeur {#change-a-value}
 
-#### **Fenêtre Viewer variables**
+1. Dans la fenêtre Viewer variables, sélectionnez la colonne **Value** de la Viewer variable à modifier.
+2. Dans l'onglet **Home**, sélectionnez **Edit**.
+3. Saisissez la nouvelle valeur.
 
-La fenêtre Viewer variables affiche toutes les entrées qui ont été stockées sur votre serveur PADS4.\
-Les variables Viewer sont créées en utilisant l'application PADS4 System Management.
+## Réinitialiser une valeur {#reset-a-value}
 
- 
+1. Sélectionnez la Viewer variable.
+2. Dans l'onglet **Home**, sélectionnez **Reset**.
 
-**Edit**\
-Modifier la valeur d'une variable Viewer. Cliquez sur le bouton **Edit** dans la barre de ruban.
+PADS4 rétablit la valeur par défaut pour ce Viewer.
 
-![En Agent Viewervariablesdocedit Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/en_agent_viewervariablesdocedit.png)
+## Copier une valeur vers d'autres Viewers {#copy-a-value-to-other-viewers}
 
-\
-Cliquez sur la colonne Value pour la variable Viewer que vous souhaitez modifier manuellement.
+1. Sélectionnez la Viewer variable.
+2. Dans l'onglet **Home**, sélectionnez **Duplicate**.
+3. Sélectionnez les Viewers qui doivent recevoir la même valeur.
 
-**Reset**\
-Cliquez sur le bouton Reset dans la barre de ruban pour réinitialiser les valeurs à la valeur par défaut pour ce Viewer.
+## Exporter et importer avec Excel {#export-and-import-with-excel}
 
- 
+Exportez les Viewer variables pour les copier vers un autre système PADS4, ou pour modifier les valeurs dans Excel grâce aux fonctions avancées de copier-coller.
 
-**Duplicate**\
-Cliquez sur le bouton **Duplicate** dans la barre de ruban pour dupliquer cette valeur vers un ou plusieurs Viewers.\
-Il vous sera demandé de spécifier les destinations.\
-\
-Cela vous permet de définir la valeur pour plusieurs viewers en même temps.
+1. Dans l'onglet **Home**, sélectionnez **Export**.
+2. Enregistrez le fichier Excel.
 
- 
+Dans le fichier Excel, seules les cellules modifiables sont déverrouillées.
 
-**Export**\
-Exporter toutes les variables viewer vers Microsoft Excel. Lorsque vous souhaitez dupliquer des variables viewer vers un autre système PADS4, ou lorsque vous souhaitez modifier les valeurs des variables viewer dans Excel, ce qui permet des actions copier/coller plus avancées, l'exportation crée une feuille Excel avec toutes les variables viewer. Seules les cellules modifiables sont déverrouillées.
+Pour importer le fichier, dans l'onglet **Home**, sélectionnez **Import**. PADS4 Agent affiche un aperçu du résultat. Sélectionnez l'une des options suivantes.
 
- 
+| Option | Résultat |
+| :-- | :-- |
+| **Replace** | PADS4 remplace toutes les Viewer variables. |
+| **Merge** | PADS4 met à jour les Viewer variables existantes et ajoute les nouvelles. |
 
-**Import**\
-Importer des variables viewer depuis Microsoft Excel.
-
-Pendant l'importation, une fenêtre d'aperçu s'affiche montrant les résultats après importation. Il existe deux options pour l'importation. L'une est un remplacement où toutes les variables viewer sont remplacées, et une fusion où les variables viewer existantes sont mises à jour et de nouvelles variables viewer sont ajoutées.
-
-* Il est possible d'importer de nouvelles variables viewer dans le document Excel
-* Il n'est pas possible d'importer de nouveaux noms de viewer dans le document Excel
-* Les cellules qui ne sont pas modifiables sont verrouillées
-* Utilisez le modèle de document Excel de l'exportation
-* Les documents Excel qui ne correspondent pas au modèle seront ignorés
-
- 
-
-<Warning>
-  L'ajout/suppression de variables Viewer s'effectue avec l'application PADS4 System Management.
-</Warning>
+- Vous pouvez importer de nouvelles Viewer variables avec le fichier Excel. Vous ne pouvez pas importer de nouveaux noms de Viewers.
+- Utilisez le modèle Excel créé par l'export. PADS4 ignore les fichiers Excel qui ne correspondent pas au modèle.
+- Vous ne pouvez pas modifier les cellules verrouillées.

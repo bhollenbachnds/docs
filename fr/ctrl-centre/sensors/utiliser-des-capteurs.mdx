@@ -1,84 +1,77 @@
-PADS4 vous permet d'intégrer **cameras, camera management software, and other sensor devices** pour collecter et traiter des données en temps réel. Ces capteurs fournissent **audience measurement**, **facial recognition**, **people counting**, et **environmental monitoring** capacités.
+---
+title: "Utiliser les capteurs"
+description: "Intégrez des caméras et des capteurs dans PADS4 CTRL Center : ajoutez des appareils, regroupez-les en zones, définissez des règles d'incident et utilisez les données dans PADS4 Designer."
+---
 
-Pour une liste des **certified sensors**, consultez la **Certified Sensors Page**.
+PADS4 vous permet d'intégrer des **caméras, des logiciels de gestion de caméras et d'autres capteurs** pour collecter et traiter des données en temps réel. Ces capteurs offrent des capacités de **mesure d'audience**, de **reconnaissance faciale**, de **comptage de personnes** et de **surveillance de l'environnement**.
 
-***
+Pour la liste des **capteurs certifiés**, consultez la **page Capteurs certifiés**.
 
-## **Aperçu**
+## **Vue d'ensemble** {#overview}
 
-La section **Sensors Overview** affiche tous les capteurs ajoutés. Un **green dot** indique que PADS4 a une **active connection** au capteur.
+La section **Sensors Overview** affiche tous les capteurs ajoutés. Un **point vert** indique que PADS4 dispose d'une **connexion active** au capteur.
 
-### **Ajout d'un nouveau capteur**
+### **Ajouter un capteur** {#adding-a-new-sensor}
 
-Pour ajouter un nouveau capteur, suivez ces étapes :
+Pour ajouter un capteur, suivez ces étapes :
 
-1. **Allez à la Sensors Overview Page** dans PADS4.
-2. **Cliquez sur le bouton "New"** dans l'en-tête.
-3. **Sélectionnez le Sensor Type** – Camera ou Sensor Management Software.
-4. **Spécifiez le Model/Type** de l'appareil.
-5. **Ajoutez éventuellement une Description & Location** pour aider à identifier le capteur.
-6. **Entrez les Credentials et Hostname** où se trouve le capteur.
-7. **Enregistrez la Configuration** – PADS4 tentera d'établir une connexion.
+1. **Accédez à la page Sensors Overview** dans PADS4.
+2. **Cliquez sur le bouton « New »** dans l'en-tête.
+3. **Sélectionnez le type de capteur** : Camera ou Sensor Management Software.
+4. **Indiquez le modèle ou le type** de l'appareil.
+5. **Ajoutez éventuellement une description et un emplacement** pour identifier le capteur.
+6. **Saisissez les identifiants et le nom d'hôte** du capteur.
+7. **Enregistrez la configuration** : PADS4 tente d'établir une connexion.
 
-***
+## **Regrouper les capteurs en zones** {#grouping-sensors-into-areas}
 
-## **Regroupement des capteurs en zones**
+Une **zone** (Area) est un regroupement logique de capteurs. Elle permet une **collecte et une analyse agrégées des données**.
 
-Une **Area** est un regroupement logique de capteurs. Cela permet **aggregated data collection and analysis**.
+### **Comptage de personnes** {#people-counting}
 
-### **People Counting**
+- Si plusieurs **caméras de comptage de personnes** se trouvent dans une zone, leurs données sont **combinées**.
+- Utile pour **suivre l'occupation totale** lorsqu'il existe plusieurs points d'entrée.
 
-* Si plusieurs **people-counting cameras** sont dans une Area, leurs données sont **combined**.
-* Utile pour **tracking total occupancy** lorsqu'il y a plusieurs points d'entrée.
+### **Créer une zone** {#creating-a-new-area}
 
-### **Création d'une nouvelle zone**
+1. **Accédez à la page Areas** dans PADS4.
+2. **Cliquez sur « New »** dans l'en-tête.
+3. **Saisissez un nom de zone** et (facultatif) une description.
+4. **Sélectionnez les capteurs** qui appartiennent à cette zone.
+5. **Attribuez des règles** pour automatiser la détection des incidents.
+6. **Enregistrez la configuration**.
 
-1. **Allez à la Areas Page** dans PADS4.
-2. **Cliquez sur "New"** dans l'en-tête.
-3. **Entrez un Area Name** et une description (facultative).
-4. **Sélectionnez les Sensors** qui appartiennent à cette zone.
-5. **Assignez des Rules** pour automatiser la détection d'incidents.
-6. **Enregistrez la Configuration**.
+## **Définir des règles d'incident** {#defining-incident-rules}
 
-***
+Les règles définissent **les conditions qui déclenchent un incident** et permettent des réponses automatisées.
 
-## **Définition des règles d'incident**
+### **Règles disponibles** {#available-rules}
 
-Les règles définissent **what conditions trigger an incident**, permettant des réponses automatisées.
+| **Règle** | **Description** |
+| --- | --- |
+| **No Facemask** | Détecte si une personne **ne porte pas de masque** et déclenche un incident. |
+| **Maximum People Count** | Définit une **occupation maximale** pour une zone. En cas de dépassement, un incident est créé. |
+| **Maximum Temperature** | Surveille la température corporelle. En cas de **dépassement d'un seuil défini** (par exemple 36,5 °C), un incident est déclenché. |
+| **Milestone Alarms** | Utilise les alarmes du **VMS Milestone** pour détecter des problèmes de sécurité ou de sûreté. Les alarmes peuvent déclencher des incidents. |
 
-### **Règles disponibles**
+> **Remarque :** le paramètre de température doit correspondre à l'unité configurée sur la caméra (**Celsius ou Fahrenheit**).
 
-| **Rule**                 | **Description**                                                                                                                           |
-| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| **No Facemask**          | Détecte si une personne **not wearing a facemask** et déclenche un incident.                                                              |
-| **Maximum People Count** | Définit une **maximum occupancy** pour une zone. Si dépassée, un incident est créé.                                                       |
-| **Maximum Temperature**  | Surveille la température corporelle. Si **exceeding a set threshold** (par exemple, 36,5°C), un incident est déclenché.                   |
-| **Milestone Alarms**     | Utilise les alarmes **Milestone VMS** pour détecter les problèmes de sécurité ou de sûreté. Les alarmes peuvent déclencher des incidents. |
+## **Gérer les incidents** {#managing-incidents}
 
-> **Note:** Le réglage de la température doit correspondre à l'unité configurée de la caméra (**Celsius or Fahrenheit**).
+Les incidents sont générés lorsque des **règles sont déclenchées**. Vous pouvez gérer les incidents dans **PADS4 CTRL Center**.
 
-***
+Pour en savoir plus, consultez la **page Utiliser les incidents**.
 
-## **Gestion des incidents**
+## **Utiliser les données des capteurs dans PADS4 Designer** {#using-sensor-data-in-pads4-designer}
 
-Les incidents sont générés lorsque **rules are triggered**. Vous pouvez gérer les incidents dans le **PADS4 CTRL Center**.
+PADS4 Designer vous permet d'intégrer les **données des capteurs** dans les présentations.
 
-Pour plus de détails, consultez la **How to Use Incidents Page**.
+### **Options d'utilisation des données** {#data-usage-options}
 
-***
+- **Événements de caméra en temps réel** pour des présentations interactives.
+- **Données agrégées par zone** pour l'analyse d'audience.
+- **Alertes d'incident** affichées sur les écrans pour une réaction immédiate.
 
-## **Utilisation des données de capteur dans PADS4 Designer**
+## **Conclusion** {#conclusion}
 
-PADS4 Designer vous permet d'intégrer **sensor data** dans les présentations.
-
-### **Options d'utilisation des données**
-
-* **Real-time camera events** pour des présentations interactives.
-* **Aggregated area data** pour l'analyse d'audience.
-* **Incident alerts** affichées sur la signalisation pour une réponse immédiate.
-
-***
-
-## **Conclusion**
-
-PADS4's **intégration de capteurs** permet **la surveillance en temps réel, les alertes automatisées basées sur des règles et l'affichage dynamique interactif**. En **configurant des capteurs et en définissant des règles**, les entreprises peuvent améliorer **la sécurité, l'engagement du public et l'efficacité opérationnelle**.
+L'**intégration des capteurs** de PADS4 permet la **surveillance en temps réel, des alertes automatisées basées sur des règles et un affichage dynamique interactif**. En **configurant les capteurs et en définissant des règles**, les entreprises peuvent renforcer la **sécurité, l'engagement du public et l'efficacité opérationnelle**.

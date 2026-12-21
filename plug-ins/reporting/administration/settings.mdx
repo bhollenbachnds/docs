@@ -1,0 +1,161 @@
+---
+title: "Settings"
+description: "Configure the PADS4 connection, the status and CMS monitors, proof of play, the Distribution cache, SMTP email delivery, and secure cookies of the Reporting plug-in."
+---
+
+On the **Settings** page, you connect the Reporting plug-in to PADS4 and configure the background monitors and email delivery.
+
+Only administrators can open this page, and only after the plug-in is activated. See [License and activation](/plug-ins/reporting/administration/license-and-activation).
+
+Most changes apply as soon as you save them. Only **Secure session cookies** needs a restart of the service.
+
+## PADS4 connection
+
+The plug-in needs this connection for every background monitor, and for PADS4 users to sign in. Configure it first.
+
+<table>
+  <colgroup>
+    <col width="212" />
+    <col width="518" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Setting</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Base URL</td>
+      <td>The address of your PADS4 Server.</td>
+    </tr>
+    <tr>
+      <td>User name and password</td>
+      <td>The PADS4 service account that the plug-in uses.</td>
+    </tr>
+    <tr>
+      <td>Domain</td>
+      <td>The PADS4 domain of the service account. If you leave it empty, the plug-in uses `PADS`.</td>
+    </tr>
+    <tr>
+      <td>System info batch size</td>
+      <td>How many devices the plug-in asks PADS4 about at the same time when it gets device details for the **Distribution** page.</td>
+    </tr>
+  </tbody>
+</table>
+
+To check the connection before you save, select **Test PADS4 connection**.
+
+## Status monitor
+
+Sets how often the plug-in checks the status of all devices. These checks are the data for the **History** page.
+
+Enter the interval in seconds or minutes. The minimum is 10 seconds.
+
+## CMS monitor
+
+Sets how often, in minutes, the plug-in collects the PADS4 CMS 2.0 messages for the **CMS 2.0** page. The minimum is 1 minute. The default is 5 minutes.
+
+The plug-in keeps the CMS 2.0 history for 3 months. The interval does not change this.
+
+## Proof of play
+
+These settings control how the plug-in copies play logs from PADS4 for the **Proof of play** page and the proof of play reports.
+
+<table>
+  <colgroup>
+    <col width="203" />
+    <col width="523" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Setting</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**API base path**</td>
+      <td>The OData path in PADS4 where the play logs are.</td>
+    </tr>
+    <tr>
+      <td>**Sync interval (minutes)**</td>
+      <td>How often the plug-in checks PADS4 for new or changed days.</td>
+    </tr>
+    <tr>
+      <td>**Keep history for (days)**</td>
+      <td>How many days of play logs the plug-in keeps. It deletes older play logs automatically. When this period is full, the amount of stored data stays about the same.</td>
+    </tr>
+    <tr>
+      <td>**Max query range (days)**</td>
+      <td>The largest date range that a user can request at one time on a page or in a report. This keeps the pages fast, however much history you keep.</td>
+    </tr>
+    <tr>
+      <td>**Sync concurrency**</td>
+      <td>How many days the plug-in copies from PADS4 at the same time.</td>
+    </tr>
+    <tr>
+      <td>**Earliest selectable date**</td>
+      <td>The first date that users can select on the **Proof of play** and **Reports** pages.</td>
+    </tr>
+  </tbody>
+</table>
+
+If you change **Keep history for (days)**, the plug-in copies the missing history again. The **Proof of play** page shows the progress.
+
+## Distribution cache
+
+Sets the maximum age, in minutes, of the stored **Distribution** data. When the data is older, the plug-in gets new data from PADS4.
+
+## Email delivery (SMTP)
+
+The plug-in needs email delivery to send [scheduled reports](/plug-ins/reporting/user-guide/scheduled-reports).
+
+<table>
+  <colgroup>
+    <col width="249" />
+    <col width="488" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Setting</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Host and port</td>
+      <td>The address and port of your SMTP server.</td>
+    </tr>
+    <tr>
+      <td>User name and password</td>
+      <td>The account for the SMTP server.</td>
+    </tr>
+    <tr>
+      <td>From address</td>
+      <td>The sender address of the emails.</td>
+    </tr>
+    <tr>
+      <td>Security</td>
+      <td>**Secure** uses TLS from the start of the connection, usually on port 465. **STARTTLS** starts TLS after the connection is made.</td>
+    </tr>
+    <tr>
+      <td>Accept self-signed certificates</td>
+      <td>Accepts SMTP server certificates that are not signed by a trusted authority.</td>
+    </tr>
+  </tbody>
+</table>
+
+<Warning>
+  **Accept self-signed certificates** turns off the check of the SMTP server certificate. Use it only on a trusted internal network.
+</Warning>
+
+To test the settings, select **Send test email** and enter an email address. The plug-in sends a real email with the values in the form, also values you did not save yet, such as a new password.
+
+## Deployment
+
+**Secure session cookies (HTTPS only)** is on by default. Keep it on when users open the plug-in over HTTPS. Turn it off only to test over plain HTTP.
+
+<Note>
+  A change to **Secure session cookies (HTTPS only)** applies only after you restart the service. 
+</Note>

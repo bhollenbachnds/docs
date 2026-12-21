@@ -1,96 +1,99 @@
 ---
-title: "PADS4 Scheduler connection properties"
-description: "Add and manage PADS4 Server connections in PADS4 Scheduler, including connection types, HTTP settings, credentials, and synchronization options."
+title: "Manage Scheduler connections"
+sidebarTitle: "Manage connections"
+description: "Set up the PADS4 Server connections that PADS4 Scheduler uses, and add, edit, or remove connections in the PADS4 Server Connections window."
 ---
 
-The **Connection Properties** section allows you to configure and manage connections between PADS4 Scheduler and your PADS4 Server. This includes connection methods, login credentials, synchronization settings, and HTTP options.
+A connection tells PADS4 Scheduler how to connect and sign in to your PADS4 Server. You manage connections in the **PADS4 Server Connections** window.
 
----
+<Note>
+  The connections in the **PADS4 Server Connections** window are shared by all PADS4 applications on your computer. A change to a connection applies to all of them.
+</Note>
 
-## Opening the PADS4 Server Connections window
+## Open the PADS4 Server Connections window
 
-To manage server connections:
+On the **Home** tab of the ribbon bar, in the **Connections** group, select **Manage**.
 
-1. Go to the **Home** tab in the ribbon bar.  
-2. In the **Connections** section, click the **Manage** button.  
-   This opens the **PADS4 Server Connections** window.
+![Manage button in the Connections group of the Home tab](/images/digital-signage/windows-applications/scheduler/EN-Scheduler-ConnectionProperties-01.png)
 
----
+The window lists all connections on your computer.
 
-## Managing connections
+![PADS4 Server Connections window](/images/digital-signage/windows-applications/scheduler/EN-Scheduler-ConnectionProperties-02.png)
 
-From the PADS4 Server Connections window, you can:
+## Add a connection
 
-- **Add...** a new PADS4 Server connection  
-- **Edit...** an existing connection  
-- **Remove...** a connection no longer needed
+1. In the **PADS4 Server Connections** window, select **Add...**.
+2. On the **Connection** tab, enter the connection settings. See [Connection tab](#connection-tab).
+3. On the **Credentials** tab, enter the sign-in settings. See [Credentials tab](#credentials-tab).
+4. (Optional) On the **Synchronization** tab, change the synchronization settings. See [Synchronization tab](#synchronization-tab).
+5. Select **OK**.
 
----
+## Edit a connection
 
-## Adding or editing a server connection
+1. In the **PADS4 Server Connections** window, select the connection.
+2. Select **Edit...**.
+3. Change the settings. The tabs are the same as for a new connection.
+4. Select **OK**.
 
-Whether you're creating a new connection or modifying an existing one, the configuration window is the same.
+## Remove a connection
 
-### Connection tab settings
+<Warning>
+  Removing a connection removes it for all PADS4 applications on your computer.
+</Warning>
 
-#### **Connection name**  
-A unique name used to identify this server connection in the Scheduler interface.
+1. In the **PADS4 Server Connections** window, select the connection.
+2. Select **Remove...**.
 
-#### **Application startup option**  
-Choose whether to **automatically connect** to this server when PADS4 Scheduler starts.
+## Connection settings
 
-#### **Server connection types**
+### Connection tab
 
-| Option           | Description |
-|------------------|-------------|
-| **Automatic**    | Automatically detects the server. Recommended only when a single PADS4 Server exists in your LAN. Requires UDP port 3702 to be open. |
-| **This Computer**| Assumes PADS4 Server runs on the same machine as the Scheduler. Preferred for local setups. |
-| **Other**        | Manually specify the server’s hostname, IP address, or DNS entry. Optionally, click **Search...** to detect servers on the network. |
+![Connection tab of the connection properties](/images/digital-signage/windows-applications/scheduler/EN-Scheduler-ConnectionProperties-03.png)
 
-> **Advanced Options**: You can define a custom port number if the server is using non-default ports. The port number must match the configuration in **PADS4 System Management**.
+| Setting | Description |
+| :-- | :-- |
+| **Connection Name** | A unique name for the connection. PADS4 applications show this name everywhere they refer to the connection. |
+| **Application Startup** | Select whether PADS4 Scheduler connects to this PADS4 Server automatically when it starts. |
+| **Server Connection** | Where your PADS4 Server is. Choose **Automatic**, **This Computer**, or **Other**. See [Server connection options](#server-connection-options). |
+| **Http settings** | Select **Automatic** to let PADS4 set the HTTP settings from the default connection settings. Select **Manual** to enter a **Host Path** and port yourself. |
 
----
+#### Server connection options
 
-### HTTP settings
+| Option | When to use it |
+| :-- | :-- |
+| **Automatic** | PADS4 finds the PADS4 Server in your network. Use it when you have only one PADS4 Server. If the server moves or gets a different network address, PADS4 adjusts automatically. Don't use it when more than one PADS4 Server runs in your network, for example a Backup Server: PADS4 can find the wrong server. |
+| **This Computer** | The PADS4 Server runs on the same computer as PADS4 Scheduler. This is the preferred option in that case. It keeps working when the computer name changes, the communication stays local and fast, and a firewall can't block it. It also turns off content synchronization, because both use the same content. |
+| **Other** | Enter the computer name, IP address, or DNS name of the PADS4 Server yourself. To find servers in your network, select **Search...**. To use another port, select **Show Advanced Options** and enter the **Port number**. This port must match the port in the server settings in PADS4 System Management. |
 
-PADS4 Scheduler uses these settings for web-based communication like audit logging or synchronization.
+<Note>
+  Automatic detection only works in a local area network. The PADS4 Server process must run, and UDP port `3702` must not be blocked by a firewall on the server or in the network.
+</Note>
 
-- **Automatic**: Default settings based on the server configuration.
-- **Manual**: Specify a custom **Host Path** and **Port**, useful when using routers, proxies, or port forwarding.
-
----
+**About the HTTP settings**: PADS4 uses two network protocols. Some functions use web (HTTP) connections. If the connection to the server goes through a router or proxy with port forwarding, you may need to enter a different host path or port.
 
 ### Credentials tab
 
-Specify the login information for your server connection.
+![Credentials tab of the connection properties](/images/digital-signage/windows-applications/scheduler/EN-Scheduler-LogonProperties-02.png)
 
-- **Username**: The username for server authentication.  
-- **Password**: (Optional) Stored password. If you leave it blank, PADS4 Scheduler prompts you for it.  
-- **Automatic Login**: Automatically attempts to log in on connection. If it fails, PADS4 Scheduler prompts you for credentials.
+| Setting | Description |
+| :-- | :-- |
+| **User Name** and **Password** | The account that signs in to the PADS4 Server when the connection starts. If you enter only a user name, PADS4 asks for the password when you connect. |
+| **Automatic Login** | PADS4 tries to sign in automatically when you connect. If this fails, PADS4 asks for the correct user name and password. |
+| **Domain** | Select **Automatic** in most cases. Enter a domain manually if the server computer hosts more than one PADS4 Server, or to keep connections to different PADS4 Servers separate on your computer. |
 
-> **Tip:** Combine **Automatic Login** with **Automatically start this connection** to log in seamlessly when launching the application.
+<Tip>
+  Combine **Automatic Login** with the **Application Startup** option on the **Connection** tab. PADS4 Scheduler then connects and signs in without any action when it starts.
+</Tip>
 
----
+For more about these settings, see [Sign-in settings](/digital-signage/windows-applications/scheduler/starting-the-pads4-scheduler/Specifying-connection-and-log-on-properties/logon-properties).
 
 ### Synchronization tab
 
-Control how presentation content is synchronized between the Scheduler and the Server.
+{/* SCREENSHOT: PADS4 Server Connections > Add or Edit > Synchronization tab. The old manual's screenshot is missing. */}
 
-- **Synchronization Activation**:  
-  - **Automatic**: Synchronizes on change  
-  - **Manual**: Synchronizes only when you start it  
-  - **Never**: Disables synchronization
+| Setting | Description |
+| :-- | :-- |
+| **Content Library Synchronization Activation** | How content is synchronized. **Automatic** synchronizes when PADS4 detects changes. **Manual** waits until you start the synchronization. **Never** does not synchronize. When all three options are unavailable, synchronization is not allowed for this connection. For example, when the server and PADS4 Scheduler are on the same computer, they use the same content and don't need synchronization. |
+| **PADS4 Content Library Storage Folder** | Where the content is stored, if the location that PADS4 generates automatically can't be used. |
 
-> If the server and Scheduler are on the same machine, synchronization may not be necessary.
-
-- **PADS4 Content Library Storage Folder**:  
-  Define a local folder for content storage if the default location is unsuitable.
-
-- **Domain**:  
-  Use this field if the server hosts multiple PADS4 domains, or if you're managing multiple server connections and need to keep them separate. Otherwise, select **Automatic**.
-
----
-
-### Saving the configuration
-
-Click **OK** to save your connection settings and return to the main application window.
+For more about synchronization, see [Synchronize content](/digital-signage/windows-applications/scheduler/tools/synchronization).

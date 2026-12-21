@@ -1,79 +1,62 @@
-Avec les fonctions de journal du viewer, vous pouvez consulter les messages du journal de votre PADS4 (HTML5) Viewer ou du fichier black box. Le journal du viewer d'un PADS4 Viewer peut être effacé ou enregistré dans un fichier, avec d'autres informations de la black box.
+---
+title: "Journal du Viewer"
+description: "Consultez les messages du journal d'un Viewer, d'un HTML5 Viewer ou d'un fichier black box dans PADS4 Agent, filtrez et copiez les messages, et effacez ou enregistrez le journal."
+---
 
- 
+Le journal du Viewer affiche les messages d'un Viewer, d'un HTML5 Viewer ou d'un fichier black box. Vous pouvez également effacer le journal d'un Viewer, ou l'enregistrer avec les autres informations de la black box.
 
-#### **Pour consulter les messages du journal d'un PADS4 (HTML5) Viewer**
+Lorsque vous rencontrez un problème sur un Viewer, le journal du Viewer est généralement le premier endroit où chercher la cause.
 
-1. Cliquez sur l'onglet **Viewer** dans le volet de navigation.
+## Ouvrir le journal du Viewer {#open-the-viewer-log}
 
-   ![EN Agent Navigationpane Viewertab Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Viewertab.png)
-2. Sélectionnez un Viewer dans la liste des destinations disponibles.
-3. Cliquez sur **Viewer log** dans la liste des catégories d'informations disponibles du viewer.
+<Tabs>
+  <Tab title="Depuis un Viewer">
+    1. Dans le volet de navigation, sélectionnez l'onglet **Viewer**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Viewertab.png" alt="Onglet Viewer du volet de navigation de PADS4 Agent" />
+    2. Sélectionnez un Viewer dans la liste.
+    3. Sélectionnez **Viewer log**.
 
-Après cela, le système se connectera automatiquement au serveur PADS4 connecté pour récupérer les informations demandées du Viewer sélectionné et afficher les résultats dans la fenêtre du journal du viewer.
+    PADS4 Agent obtient le journal du Viewer par l'intermédiaire du PADS4 Server. Il n'obtient le journal qu'après que vous avez sélectionné à la fois un Viewer et une catégorie.
+  </Tab>
+  <Tab title="Depuis un fichier black box">
+    1. Vérifiez que vous avez [ajouté le fichier black box](/fr/digital-signage/windows-applications/agent/main-window/volet-de-navigation#add-a-black-box-file).
+    2. Dans le volet de navigation, sélectionnez l'onglet **Black Box**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Blackboxtab.png" alt="Onglet Black Box du volet de navigation de PADS4 Agent" />
+    3. Sélectionnez la black box dans la liste.
+    4. Sélectionnez **Viewer log**.
+  </Tab>
+</Tabs>
 
-<Warning>
-  L'application PADS4 ne pourra commencer à récupérer les informations du viewer demandées que lorsque vous aurez sélectionné <u>à la fois</u> un Viewer et une Catégorie dans le volet de navigation.
-</Warning>
+## Fenêtre du journal du Viewer {#viewer-log-window}
 
-#### **Pour consulter les messages du journal d'un fichier black box**
+La fenêtre affiche tous les messages de l'application Viewer et du PADS4 Controller.
 
-1. Assurez-vous que la black box a été [ajoutée](https://pads4documentation.blob.core.windows.net/agent/Content/Main%20Window/Navigation%20pane.htm) à l'application.
-2. Cliquez sur l'onglet **Black Box** dans le volet de navigation.
+![Fenêtre du journal du Viewer avec des messages d'information, des avertissements et des erreurs](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Viewerlog.png)
 
-   ![EN Agent Navigationpane Blackboxtab Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Blackboxtab.png)
-3. Sélectionnez l'élément black box dans la liste des black boxes disponibles.
-4. Cliquez sur **Viewer log** dans la liste des catégories d'informations disponibles de la black box.
+| Colonne | Description |
+| :-- | :-- |
+| **Level** | Une icône qui indique si le message est une information, un avertissement ou une erreur. |
+| **Time Stamp** | La date et l'heure du message. |
+| **Source** | Le processus qui a journalisé le message. Pour l'application Viewer, il s'agit du nom du Viewer. |
+| **Message** | Le message journalisé. |
 
-Après cela, le système ouvrira automatiquement le fichier black box pour récupérer les informations demandées et afficher les résultats dans la fenêtre du journal du viewer.
+- **Pour filtrer les messages**, utilisez les boutons bascules en bas de la fenêtre. Par exemple, n'affichez que les avertissements et les erreurs.
+- **Pour copier un message**, sélectionnez-le, puis sélectionnez le bouton de copie en bas à droite de la fenêtre. Vous pouvez aussi cliquer avec le bouton droit sur le message et sélectionner l'option de copie.
 
- 
+## Effacer le journal du Viewer {#clear-the-viewer-log}
 
-#### **Fenêtre du journal du viewer**
+Effacez le journal pour reprendre la journalisation à partir d'un journal vide.
 
-La fenêtre du journal du viewer affiche tous les messages de journal qui ont été générés par l'application PADS4 Viewer ou PADS4 Controller. Lorsque vous rencontrez un problème avec un PADS4 Viewer, le journal du Viewer est généralement le point de départ pour trouver la cause de votre problème.
+1. Dans l'onglet **Home**, sélectionnez **Clear Log**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-ClearLog.png" alt="Bouton Clear Log dans l'onglet Home" />
+2. Sélectionnez **Yes** pour confirmer.
 
-![EN Agent Viewerlog Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Viewerlog.png)
+PADS4 Agent supprime tous les messages du journal sur l'ordinateur Viewer.
 
-Vous pouvez également utiliser les boutons à bascule au bas de la fenêtre du journal du viewer pour filtrer les messages affichés. Par exemple, lorsque vous souhaitez uniquement voir les avertissements et les messages d'erreur.\
-Le bouton ci-dessous à droite copie l'élément sélectionné dans le **presse-papiers**. Une autre façon est d'utiliser le bouton droit de la souris au-dessus de l'élément et de sélectionner copier dans le presse-papiers dans le menu.
+## Enregistrer le journal du Viewer {#save-the-viewer-log}
 
-**Niveau**\
-Une icône pour indiquer si l'élément journalisé est un message d'information, un avertissement ou une erreur.
+Vous enregistrez le journal du Viewer dans le cadre de la [black box](/fr/digital-signage/windows-applications/agent/main-window/volet-de-navigation#black-boxes) du Viewer.
 
-**Horodatage**\
-Date et heure auxquelles l'élément a été journalisé.
-
-**Source**\
-Nom du processus qui a journalisé l'élément. Si le processus est PADS4 Viewer, le nom du viewer qui identifie le PADS4 Viewer est répertorié.
-
-**Message**\
-Le message réel qui est journalisé.
-
- 
-
-#### **Effacer le journal du viewer**
-
-En effaçant le journal du Viewer, vous pouvez redémarrer le processus de journalisation de votre PADS4 Viewer. Pour effacer le journal du Viewer :
-
-1. Cliquez sur **Clear Log** dans le menu **Home**.
-
-   ![EN Agent Ribbon Clear Log Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-ClearLog.png)
-2. Cliquez sur **Yes** pour confirmer que vous souhaitez effacer le journal du Viewer.
-
-Après cela, tous les messages de journal seront supprimés du journal du viewer sur le PC PADS4 Viewer.
-
- 
-
-#### **Enregistrer le journal du Viewer (HTML5)**
-
-Pour enregistrer le journal du Viewer afin de le consulter hors ligne ultérieurement, vous pouvez l'enregistrer avec d'autres informations de [black box](https://pads4documentation.blob.core.windows.net/agent/Content/Main%20Window/Navigation%20pane.htm) de votre Viewer. Pour enregistrer le journal du viewer :
-
-1. Cliquez sur **Save Black Box** dans le menu **Home**.
-2. Entrez un **File name** et cliquez sur **Save** pour enregistrer les informations.
-
-Après cela, le fichier black box sera enregistré sur votre ordinateur.
+1. Dans l'onglet **Home**, sélectionnez **Save Black Box**.
+2. Saisissez un **File name**, puis sélectionnez **Save**.
 
 <Tip>
-  Chaque PADS4 Viewer crée automatiquement une black box dans laquelle des informations précieuses sur PADS4 sont stockées. Cela comprend des informations système et divers journaux. Lorsque vous rencontrez un problème avec un PADS4 (HTML5) Viewer, la black box est la source d'information idéale pour analyser la situation et tracer le problème. Ainsi, lorsque vous contactez le support pour un problème avec un PADS4 (HTML5) Viewer, il est toujours suggéré d'envoyer le fichier black box.
+  Lorsque vous contactez le support au sujet d'un problème sur un Viewer, envoyez toujours le fichier black box.
 </Tip>
