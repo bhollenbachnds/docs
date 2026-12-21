@@ -1,0 +1,92 @@
+---
+title: "Ajouter une catégorie de contenu"
+description: "Créez une catégorie de contenu dans PADS4 System Management qui filtre les dossiers et fichiers que les Viewers téléchargent, avec des chemins de dossiers et des filtres de noms de fichiers."
+---
+
+Une catégorie de contenu sélectionne une partie de la bibliothèque de contenu avec une ou plusieurs _références à la bibliothèque de contenu_. Chaque référence filtre un dossier, éventuellement avec ses sous-dossiers, et éventuellement uniquement les fichiers qui correspondent à un filtre de nom de fichier. Les catégories de contenu fonctionnent uniquement avec les Viewers.
+
+## Ajouter la catégorie de contenu {#add-the-content-category}
+
+<Steps>
+  <Step title="Ouvrir la fenêtre Content Categories">
+    Dans le volet de navigation, sélectionnez **Content Categories**.
+  </Step>
+  <Step title="Créer une catégorie de contenu">
+    Dans l'onglet **Home**, sélectionnez **New Content Category**. La fenêtre **New Content Category** s'ouvre.
+  </Step>
+  <Step title="Saisir les paramètres généraux">
+    Dans l'onglet **General**, saisissez un **Name** unique et, éventuellement, une **Description**.
+  </Step>
+  <Step title="Ajouter une référence à la bibliothèque de contenu">
+    Dans la section **Content Library References**, sélectionnez **Add...**. La fenêtre **New Content Library Reference** s'ouvre.
+  </Step>
+  <Step title="Définir le filtre">
+    Saisissez les paramètres du filtre. Consultez [Paramètres des références à la bibliothèque de contenu](#content-library-reference-settings).
+  </Step>
+  <Step title="Enregistrer la référence">
+    Sélectionnez **OK**.
+
+    La référence apparaît dans la liste avec ses colonnes **Folder**, **Filter** et **Subfolders**. Pour filtrer d'autres dossiers ou fichiers, répétez les trois dernières étapes. Pour modifier ou supprimer une référence, sélectionnez-la, puis sélectionnez **Edit...** ou **Remove**.
+  </Step>
+  <Step title="Enregistrer la catégorie de contenu">
+    Sélectionnez **OK**.
+  </Step>
+</Steps>
+
+## Paramètres des références à la bibliothèque de contenu {#content-library-reference-settings}
+
+<table>
+  <colgroup>
+    <col width="200" />
+    <col width="519" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Paramètre</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Folder**</td>
+      <td>Le chemin du dossier dans la bibliothèque de contenu, relatif au dossier racine. Pour choisir un dossier existant, sélectionnez **Browse...**. Si vous laissez ce champ vide, PADS4 utilise le dossier racine de la bibliothèque de contenu.</td>
+    </tr>
+    <tr>
+      <td>**File Name Filter**</td>
+      <td>Un masque de fichier avec des caractères génériques Windows. Séparez plusieurs masques par un point-virgule. Consultez les exemples ci-dessous.</td>
+    </tr>
+    <tr>
+      <td>**Include Subfolders**</td>
+      <td>Filtre aussi tous les sous-dossiers du dossier.</td>
+    </tr>
+  </tbody>
+</table>
+
+**Exemples de filtres de noms de fichiers**
+
+<table>
+  <colgroup>
+    <col width="300" />
+    <col width="419" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Filtre</th>
+      <th>Sélectionne</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>`*.avi`</td>
+      <td>Tous les fichiers AVI.</td>
+    </tr>
+    <tr>
+      <td>`*office*.padsx;*management.jpg`</td>
+      <td>Tous les fichiers PADSX dont le nom contient `office`, et tous les fichiers JPG dont le nom se termine par `management`.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Étapes suivantes {#next-steps}
+
+[Ajoutez une autorisation sur le contenu](/fr/digital-signage/windows-applications/system-management/permissions/add-a-content-permission) qui utilise la catégorie de contenu.

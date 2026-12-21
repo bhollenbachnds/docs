@@ -14,7 +14,10 @@ Most installations have one PADS4 Server. You can also [connect to multiple PADS
 
 ## Open the PADS4 Server Connections window
 
-On the **Home** tab of the ribbon bar, in the **Connections** section, select **Manage**.
+Do one of these:
+
+- On the **Home** tab of the ribbon bar, in the **Connections** group, select **Manage**.
+- On the **File** tab, select **Connections**.
 
 ![Manage button in the Connections section of the Home tab](/images/digital-signage/windows-applications/agent/starting-PADS4-Agent/EN-Agent-Manageconnections-01.png)
 
@@ -34,7 +37,8 @@ To connect manually, select a connection and select **Connect**. To disconnect, 
 2. On the **Connection** tab, enter the connection settings. See [Connection tab](#connection-tab).
 3. On the **Credentials** tab, enter the sign-in settings. See [Credentials tab](#credentials-tab).
 4. (Optional) On the **Synchronization** tab, change the synchronization settings. See [Synchronization tab](#synchronization-tab).
-5. Select **OK**.
+5. (Optional) On the **Domain** tab, change the domain. See [Domain tab](#domain-tab).
+6. Select **OK**.
 
 ## Edit a connection
 
@@ -56,40 +60,108 @@ You can only edit a connection that is disconnected.
 
 ## Connection settings
 
+The connection window has four tabs: **Connection**, **Credentials**, **Synchronization** and **Domain**.
+
 ### Connection tab
 
 ![Connection tab of the connection properties](/images/digital-signage/windows-applications/agent/starting-PADS4-Agent/EN-Agent-Manageconnections-details.png)
 
-| Setting | Description |
-| :-- | :-- |
-| **Connection Name** | A unique name for the connection. PADS4 applications show this name everywhere they refer to the connection. |
-| **Application Startup** | Select whether the application connects to your PADS4 Server automatically when it starts. |
-| **Server Connection** | Where your PADS4 Server is. Choose **Automatic**, **This Computer**, or **Other**. See the table below. |
-| **Http settings** | Select **Automatic** to let PADS4 set the HTTP settings from the default connection settings. Select **Manual** to enter a **Host Path** and port yourself. |
+<table>
+  <colgroup>
+    <col width="200" />
+    <col width="519" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Setting</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Connection Name**</td>
+      <td>A unique name for the connection. PADS4 applications show this name everywhere they refer to the connection.</td>
+    </tr>
+    <tr>
+      <td>**Application Startup**</td>
+      <td>Select whether the application connects to your PADS4 Server automatically when it starts.</td>
+    </tr>
+    <tr>
+      <td>**Server Connection**</td>
+      <td>Where your PADS4 Server is. Choose **Automatic**, **This Computer**, or **Other**. See the table below.</td>
+    </tr>
+    <tr>
+      <td>**HTTP settings**</td>
+      <td>Select **Automatic** to let PADS4 set the HTTP settings from the default connection settings. Select **Manual** to enter the **Host Path**, the **Protocol** (**HTTP** or **HTTPS**) and the **Port** yourself.</td>
+    </tr>
+  </tbody>
+</table>
 
 **Server Connection options**
 
-| Option | When to use it |
-| :-- | :-- |
-| **Automatic** | PADS4 finds the PADS4 Server in your network. Use it when you have only one PADS4 Server. If the server moves or gets a different network address, PADS4 adjusts automatically. Don't use it when more than one PADS4 Server runs in your network, for example a Backup Server: PADS4 can find the wrong server. |
-| **This Computer** | The PADS4 Server runs on the same computer as the application. This is the preferred option in that case. It keeps working when the computer name changes, the communication stays local and fast, and a firewall can't block it. |
-| **Other** | Enter the computer name, IP address or DNS name of the **PADS4 Server** yourself. To find servers in your network, select **Search...**. To use another port, select **Show Advanced Options** and enter the **Port number**. This port must match the port in the server settings in System Management. |
+<table>
+  <colgroup>
+    <col width="200" />
+    <col width="519" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Option</th>
+      <th>When to use it</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Automatic**</td>
+      <td>PADS4 finds the PADS4 Server in your network. Use it when you have only one PADS4 Server. If the server moves or gets a different network address, PADS4 adjusts automatically. Don't use it when more than one PADS4 Server runs in your network, for example a Backup Server: PADS4 can find the wrong server.</td>
+    </tr>
+    <tr>
+      <td>**This Computer**</td>
+      <td>The PADS4 Server runs on the same computer as the application. This is the preferred option in that case. It keeps working when the computer name changes, the communication stays local and fast, and a firewall can't block it.</td>
+    </tr>
+    <tr>
+      <td>**Other**</td>
+      <td>Enter the computer name, IP address or DNS name in **PADS4 Server** yourself. To find servers in your network, select **Search...**. To use another port, select **Show Advanced Options** and enter the **Port number**. This port must match the port in the server settings in System Management.</td>
+    </tr>
+  </tbody>
+</table>
 
 <Note>
   Automatic detection only works in a local area network. The PADS4 Server process must run, and UDP port `3702` must not be blocked by a firewall on the server or in the network.
 </Note>
 
-**About the HTTP settings**: PADS4 uses two network protocols. PADS4 Agent uses web connections for Proof of Play and the Audit log. If the connection to the server goes through a router or proxy with port forwarding, you may need to enter a different host path or port.
+**About the HTTP settings**: PADS4 uses two network protocols. Some functions use web connections, for example Proof of Play and the Audit log. If the connection to the server goes through a router or proxy with port forwarding, you may need to enter a different host path or port.
 
 ### Credentials tab
 
 ![Credentials tab of the connection properties](/images/digital-signage/windows-applications/agent/starting-PADS4-Agent/EN-Agent-LogonProperties-creds.png)
 
-| Setting | Description |
-| :-- | :-- |
-| **User Name** and **Password** | The account that signs in to the PADS4 Server when the connection starts. If you enter only a user name, PADS4 asks for the password when you connect. |
-| **Automatic Login** | PADS4 tries to sign in automatically when you connect. If this fails, PADS4 asks for the correct user name and password. |
-| **Domain** | Select **Automatic** in most cases. Enter a domain manually if the server computer hosts more than one PADS4 Server, or to keep connections to different PADS4 Servers separate on your computer. |
+<table>
+  <colgroup>
+    <col width="200" />
+    <col width="519" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Setting</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Authentication**</td>
+      <td>How you sign in to the PADS4 Server: **PADS4 Authentication**, **Windows Authentication** or **Web Authentication**.</td>
+    </tr>
+    <tr>
+      <td>**User Name** and **Password**</td>
+      <td>The account that signs in to the PADS4 Server when the connection starts. If you enter only a user name, PADS4 asks for the password when you connect.</td>
+    </tr>
+    <tr>
+      <td>**Automatic Login**</td>
+      <td>PADS4 tries to sign in automatically when you connect. If this fails, PADS4 asks for the correct user name and password.</td>
+    </tr>
+  </tbody>
+</table>
 
 <Tip>
   Combine **Automatic Login** with the option on the **Connection** tab to start the connection automatically. The application then connects and signs in without any action when it starts.
@@ -99,7 +171,46 @@ You can only edit a connection that is disconnected.
 
 ![Synchronization tab of the connection properties](/images/digital-signage/windows-applications/agent/starting-PADS4-Agent/Agent-manageconnection-sync.png)
 
-| Setting | Description |
-| :-- | :-- |
-| **Content Library Synchronization Activation** | How content is synchronized. **Automatic** synchronizes when PADS4 detects changes. **Manual** waits until you select the synchronize button. **Never** does not synchronize. When all three options are unavailable, synchronization is not allowed for this connection. For example, when the server and Designer are on the same computer, they use the same content and don't need synchronization. |
-| **PADS4 Content Library Storage Folder** | Where the content is stored, if the location that PADS4 generates automatically can't be used. |
+<table>
+  <colgroup>
+    <col width="200" />
+    <col width="519" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Setting</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Content Library Synchronization Activation**</td>
+      <td>How content is synchronized. **Automatic** synchronizes when PADS4 detects changes. **Manual** waits until you select the synchronize button. **Never** does not synchronize. When all three options are unavailable, synchronization is not allowed for this connection. For example, when the server and Designer are on the same computer, they use the same content and don't need synchronization.</td>
+    </tr>
+    <tr>
+      <td>**PADS4 Content Library Storage Folder**</td>
+      <td>Where the content is stored. Select **Automatic** to use the location that PADS4 generates. Select **Manual** to choose another folder, if the automatic location can't be used.</td>
+    </tr>
+  </tbody>
+</table>
+
+### Domain tab
+
+<table>
+  <colgroup>
+    <col width="200" />
+    <col width="519" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Setting</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**PADS4 Domain**</td>
+      <td>Select **Automatic** in most cases. Select **Manual** and enter a **Domain** if the server computer hosts more than one PADS4 Server, or to keep connections to different PADS4 Servers separate on your computer.</td>
+    </tr>
+  </tbody>
+</table>

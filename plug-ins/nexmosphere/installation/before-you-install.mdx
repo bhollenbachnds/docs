@@ -1,0 +1,64 @@
+---
+title: "Before you install the Nexmosphere Sensor Monitor"
+sidebarTitle: "Before you install"
+description: "Check the system requirements, ports and network access you need before you install the Nexmosphere Sensor Monitor on a Windows computer."
+---
+
+The Nexmosphere Sensor Monitor receives the messages from your Nexmosphere controller and shows them in a web dashboard. You install it as a Windows service on a computer that the controller can reach over the network.
+
+You receive one file: `NexmosphereMonitor.exe`. It contains everything the monitor needs. You do not need other software or an internet connection.
+
+## System requirements
+
+<table>
+  <colgroup>
+    <col width="154" />
+    <col width="565" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Requirement</th>
+      <th>Details</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Operating system</td>
+      <td>64-bit Windows Server 2016 or later, or Windows 10 or later</td>
+    </tr>
+    <tr>
+      <td>Rights</td>
+      <td>An account with administrator rights on the computer</td>
+    </tr>
+    <tr>
+      <td>Disk space</td>
+      <td>About 200 MB</td>
+    </tr>
+    <tr>
+      <td>Network</td>
+      <td>The Nexmosphere controller must be able to reach this computer over the network</td>
+    </tr>
+    <tr>
+      <td>Ports</td>
+      <td>`5058` (TCP, dashboard) and `5000` (UDP, controller messages). You can change both.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Find the IP address of the computer
+
+You need the IP address of the computer to set up the controller.
+
+1. Open Command Prompt.
+2. Run `ipconfig`.
+3. Write down the IPv4 address of the network adapter that the controller can reach.
+
+## Secure the dashboard
+
+<Warning>
+  The dashboard has no sign-in. Anyone on your network who can open it can view data, change settings and control button LEDs. Install the monitor only on a trusted network, or limit access to the dashboard port in your firewall.
+</Warning>
+
+## Next step
+
+[Install the Nexmosphere Sensor Monitor](/plug-ins/nexmosphere/installation/install-the-sensor-monitor)

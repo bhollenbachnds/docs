@@ -1,0 +1,89 @@
+---
+title: "Ajouter un plugin tiers"
+sidebarTitle: "Ajouter un plugin"
+description: "Ajoutez un plugin tiers dans PADS4 CTRL Center, attribuez la licence du plugin aux utilisateurs et vérifiez que le plugin s'ouvre dans PADS4."
+---
+
+Ajoutez un plugin tiers à PADS4 CTRL Center pour que les utilisateurs puissent ouvrir l'application depuis PADS4.
+
+## Avant de commencer {#before-you-begin}
+
+- Vous disposez des informations suivantes, fournies par le fournisseur du plugin (l'éditeur ou PADS4) :
+  - L'URL du plugin.
+  - L'URL du point de terminaison de validation. PADS4 appelle ce point de terminaison pour vérifier si un utilisateur peut utiliser le plugin.
+  - (Facultatif) Une icône pour le plugin.
+- Le plugin autorise le serveur PADS4 à l'afficher dans un iframe. En cas de doute, demandez au fournisseur du plugin.
+- Vous disposez d'une licence pour le plugin, s'il en nécessite une. Consultez [Licences des plugins tiers](/fr/ctrl-center/administrator/plugin/licensing).
+
+## Ajouter le plugin {#add-the-plugin}
+
+<Steps>
+  <Step title="Ouvrir la page Plugins">
+    Dans PADS4 CTRL Center, ouvrez le menu des applications et sélectionnez **Config**. Dans la navigation de gauche, sélectionnez **Plugins**.
+
+  </Step>
+  <Step title="Ouvrir la boîte de dialogue Add Plugin">
+    Sélectionnez **Add**. La boîte de dialogue **Add Plugin** s'ouvre.
+
+  </Step>
+  <Step title="Saisir les paramètres du plugin">
+    Saisissez un nom dans **Name**. Saisissez la **Plugin URL** et la **Validation Endpoint URL**. (Facultatif) Changez l'icône et saisissez une **Description**. Consultez [Paramètres des plugins tiers](/fr/ctrl-center/administrator/plugin/settings).
+  </Step>
+  <Step title="Enregistrer le plugin">
+    Sélectionnez **Save**.
+  </Step>
+</Steps>
+
+Le bouton **Save** reste indisponible tant que tous les champs obligatoires ne sont pas renseignés. Les champs obligatoires sont marqués d'un astérisque (\*).
+
+## Attribuer une licence aux utilisateurs {#assign-a-license-to-users}
+
+Si le plugin nécessite une licence, attribuez-la aux utilisateurs qui doivent utiliser le plugin. Les utilisateurs sans licence ne peuvent pas utiliser le plugin.
+
+<Steps>
+  <Step title="Ouvrir l'utilisateur">
+    Dans PADS4 CTRL Center, accédez à **Users**. Sélectionnez l'utilisateur.
+  </Step>
+  <Step title="Attribuer la licence">
+    Attribuez la licence du plugin à l'utilisateur.
+  </Step>
+</Steps>
+
+Consultez [Licences des plugins tiers](/fr/ctrl-center/administrator/plugin/licensing) pour les types de licences.
+
+## Vérifier que le plugin fonctionne {#verify-that-the-plugin-works}
+
+1. Connectez-vous à PADS4 avec un utilisateur qui dispose de la licence du plugin.
+2. Dans le menu des applications, sélectionnez le plugin.
+
+<Check>
+  Le plugin s'ouvre dans PADS4.
+</Check>
+
+Pour tester la licence, connectez-vous avec un utilisateur qui ne dispose pas de la licence. Cet utilisateur ne peut pas utiliser le plugin.
+
+## Modifier ou supprimer un plugin {#edit-or-remove-a-plugin}
+
+La page **Plugins** affiche une vue d'ensemble de tous les plugins ajoutés. Chaque plugin dispose d'un menu à trois points.
+
+<Steps>
+  <Step title="Ouvrir le menu du plugin">
+    Sur la page **Plugins**, sélectionnez les trois points du plugin.
+  </Step>
+  <Step title="Choisir une action">
+    Sélectionnez **Edit** pour modifier les paramètres du plugin. Sélectionnez **Delete** pour supprimer le plugin.
+  </Step>
+</Steps>
+
+## Dépannage {#troubleshooting}
+
+<AccordionGroup>
+  <Accordion title="Le plugin ne s'ouvre pas dans PADS4">
+    Le plugin doit autoriser le serveur PADS4 à l'afficher dans un iframe. Demandez au fournisseur du plugin de modifier ce paramètre.
+  </Accordion>
+</AccordionGroup>
+
+## Étapes suivantes {#next-steps}
+
+- [Licences des plugins tiers](/fr/ctrl-center/administrator/plugin/licensing)
+- [Paramètres des plugins tiers](/fr/ctrl-center/administrator/plugin/settings)

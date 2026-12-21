@@ -1,75 +1,56 @@
-Avec les fonctions du journal de synchronisation, vous pouvez consulter les messages du journal du processus de synchronisation du contenu sur votre PADS4 Viewer ou les messages du journal stockés dans un fichier black box. Le journal de synchronisation d'un PADS4 Viewer peut être effacé ou enregistré dans un fichier, avec d'autres informations de black box.
+---
+title: "Journal de synchronisation"
+description: "Consultez le journal de synchronisation du contenu d'un Viewer ou d'un fichier black box dans PADS4 Agent, et effacez ou enregistrez le journal."
+---
 
- 
+Le journal de synchronisation affiche les messages de la synchronisation du contenu sur un Viewer, ou les messages stockés dans un fichier black box. Vous pouvez également effacer le journal d'un Viewer, ou l'enregistrer avec les autres informations de la black box.
 
-#### **Pour consulter le journal de synchronisation d'un PADS4 Viewer**
+## Ouvrir le journal de synchronisation {#open-the-synchronization-log}
 
-1. Cliquez sur l'onglet **Viewer** dans le volet de navigation.
+<Tabs>
+  <Tab title="Depuis un Viewer">
+    1. Dans le volet de navigation, sélectionnez l'onglet **Viewer**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Viewertab.png" alt="Onglet Viewer du volet de navigation de PADS4 Agent" />
+    2. Sélectionnez un Viewer dans la liste.
+    3. Sélectionnez **Synchronization log**.
 
-   ![EN Agent Navigationpane Viewertab Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Viewertab.png)
-2. Sélectionnez un Viewer dans la liste des destinations disponibles.
-3. Cliquez sur **Synchronization log** dans la liste des catégories d'informations disponibles pour le viewer.
+    PADS4 Agent obtient le journal du Viewer par l'intermédiaire du PADS4 Server. Il n'obtient le journal qu'après que vous avez sélectionné à la fois un Viewer et une catégorie.
+  </Tab>
+  <Tab title="Depuis un fichier black box">
+    1. Vérifiez que vous avez [ajouté le fichier black box](/fr/digital-signage/windows-applications/agent/main-window/volet-de-navigation#add-a-black-box-file).
+    2. Dans le volet de navigation, sélectionnez l'onglet **Black Box**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Blackboxtab.png" alt="Onglet Black Box du volet de navigation de PADS4 Agent" />
+    3. Sélectionnez la black box dans la liste.
+    4. Sélectionnez **Synchronization log**.
+  </Tab>
+</Tabs>
 
-Après cela, le système se connectera automatiquement au PADS4 Server connecté pour récupérer les informations demandées du Viewer sélectionné et afficher les résultats dans la fenêtre du journal de synchronisation.
+## Fenêtre du journal de synchronisation {#synchronization-log-window}
 
-<Warning>
-  L'application PADS4 ne pourra commencer à récupérer les informations du viewer demandées que lorsque vous aurez sélectionné <u>both</u> un Viewer et une Catégorie dans le volet de navigation.
-</Warning>
+La fenêtre affiche tous les messages de la synchronisation du contenu sur l'ordinateur Viewer. Utilisez-la pour vérifier quand la synchronisation s'est exécutée et quels éléments elle a synchronisés.
 
- 
+![Fenêtre du journal de synchronisation avec les horodatages, les messages et les tailles de fichiers](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Synchronizationlog.png)
 
-#### **Pour consulter le journal de synchronisation d'un fichier black box**
+| Colonne | Description |
+| :-- | :-- |
+| **Time Stamp** | La date et l'heure du message. |
+| **Message** | Le message journalisé. Une session de synchronisation commence généralement par `Requesting new synchronization session` et se termine par `Synchronization session finished`. |
+| **Size** | La taille du fichier, lorsque la synchronisation ajoute un nouveau fichier à la bibliothèque de contenu. |
 
-1. Assurez-vous que le black box a été [added](https://pads4documentation.blob.core.windows.net/agent/Content/Main%20Window/Navigation%20pane.htm) à l'application.
-2. Cliquez sur l'onglet **Black Box** dans le volet de navigation.
+## Effacer le journal de synchronisation {#clear-the-synchronization-log}
 
-   ![EN Agent Navigationpane Blackboxtab Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Blackboxtab.png)
-3. Sélectionnez l'élément black box dans la liste des black boxes disponibles.
-4. Cliquez sur **Synchronization log** dans la liste des catégories d'informations disponibles pour le black box.
+Effacez le journal pour reprendre la journalisation à partir d'un journal vide.
 
-Après cela, le système ouvrira automatiquement le fichier black box pour récupérer les informations demandées et afficher les résultats dans la fenêtre du journal de synchronisation.
+1. Dans l'onglet **Home**, sélectionnez **Clear Log**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-ClearLog.png" alt="Bouton Clear Log dans l'onglet Home" />
+2. Sélectionnez **Yes** pour confirmer.
 
- 
+PADS4 Agent supprime tous les messages du journal de synchronisation sur l'ordinateur Viewer.
 
-#### **Fenêtre du journal de synchronisation**
+## Enregistrer le journal de synchronisation {#save-the-synchronization-log}
 
-La fenêtre du journal de synchronisation affiche tous les messages de journal qui ont été générés par le processus de synchronisation du contenu sur un PC Viewer. Avec ces informations, vous pouvez vérifier quand le processus de synchronisation a été exécuté et obtenir des détails sur les éléments en cours de synchronisation.
+Vous enregistrez le journal de synchronisation dans le cadre de la [black box](/fr/digital-signage/windows-applications/agent/main-window/volet-de-navigation#black-boxes) du Viewer.
 
-![EN Agent Synchronizationlog Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Synchronizationlog.png)
-
-**Time Stamp**\
-Date et heure auxquelles l'élément a été enregistré.
-
-**Message**\
-L'élément réel qui a été enregistré. Habituellement, chaque session de synchronisation commence par le message 'Requesting new synchronization session' et se termine par 'Synchronization session finished'.
-
-**Size**\
-Si le processus de synchronisation ajoute de nouveaux éléments à votre bibliothèque de contenu, la taille du fichier ajouté est indiquée ici.
-
- 
-
-#### **Effacer le journal de synchronisation**
-
-En effaçant le journal de synchronisation, vous pouvez redémarrer le processus d'enregistrement de votre PADS4 Viewer. Pour effacer le journal de synchronisation :
-
-1. Cliquez sur **Clear Log** dans le menu **Home**.
-
-   ![EN Agent Ribbon Clear Log Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-ClearLog.png)
-2. Cliquez sur **Yes** pour confirmer que vous souhaitez effacer le journal de synchronisation.
-
-Après cela, tous les messages du journal seront supprimés du journal de synchronisation sur le PC PADS4 Viewer.
-
- 
-
-#### **Enregistrer le journal de synchronisation**
-
-Pour enregistrer le journal de synchronisation afin de le consulter hors ligne ultérieurement, vous pouvez l'enregistrer avec d'autres informations de [black box](https://pads4documentation.blob.core.windows.net/agent/Content/Main%20Window/Navigation%20pane.htm) de votre Viewer. Pour enregistrer le journal de synchronisation :
-
-1. Cliquez sur **Save Black Box** dans le menu **Home**.
-2. Entrez un **File name** et cliquez sur **Save** pour enregistrer les informations.
-
-Après cela, le fichier black box sera enregistré sur votre ordinateur.
+1. Dans l'onglet **Home**, sélectionnez **Save Black Box**.
+2. Saisissez un **File name**, puis sélectionnez **Save**.
 
 <Tip>
-  Chaque PADS4 Viewer crée automatiquement une soi-disant boîte noire dans laquelle des informations précieuses sur PADS4 sont stockées. Cela comprend les informations système et divers journaux. Lorsque vous rencontrez un problème avec un PADS4 Viewer, la boîte noire est la source d'information idéale pour analyser la situation et tracer le problème. Ainsi, lorsque vous contactez le support pour un problème avec un PADS4 Viewer, il est toujours suggéré d'envoyer le fichier de la boîte noire.
+  Lorsque vous contactez le support au sujet d'un problème sur un Viewer, envoyez toujours le fichier black box.
 </Tip>

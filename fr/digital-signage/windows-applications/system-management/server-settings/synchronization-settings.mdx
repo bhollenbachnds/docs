@@ -1,0 +1,93 @@
+---
+title: "Paramètres de synchronisation"
+description: "Activez ou désactivez la synchronisation du contenu et limitez les sessions, le délai d'expiration, la bande passante et les fichiers que le PADS4 Server utilise pour synchroniser le contenu."
+---
+
+La page **Synchronization** contrôle la façon dont le PADS4 Server synchronise la bibliothèque de contenu avec les applications connectées. Pour en savoir plus sur la synchronisation dans les applications, consultez [Synchronisation](/fr/digital-signage/windows-applications/scheduler/tools/synchronization) dans le manuel de PADS4 Scheduler.
+
+## Content Library Synchronization {#content-library-synchronization}
+
+<table>
+  <colgroup>
+    <col width="240" />
+    <col width="479" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Paramètre</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Synchronize Content**</td>
+      <td>Sélectionnez cette option pour activer la synchronisation du contenu.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Synchronization Server Options {#synchronization-server-options}
+
+<table>
+  <colgroup>
+    <col width="240" />
+    <col width="479" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Paramètre</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Maximum number of Concurrent Sessions**</td>
+      <td>Le nombre maximal d'applications qui peuvent télécharger du contenu en même temps. Un nombre plus faible réduit le trafic réseau.</td>
+    </tr>
+    <tr>
+      <td>**Synchronization Timeout**</td>
+      <td>Le délai après lequel le serveur ferme une connexion lorsqu'il ne peut pas envoyer de données. Sur un réseau lent ou instable, vous pouvez allonger ce délai.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Server Capacity {#server-capacity}
+
+**Bandwidth Limitations** limite la bande passante utilisée par la synchronisation. Vous pouvez définir une limite plus basse en journée, lorsque le réseau est chargé, et une limite plus élevée la nuit.
+
+La liste a deux colonnes :
+
+<table>
+  <colgroup>
+    <col width="240" />
+    <col width="479" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Colonne</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**From**</td>
+      <td>L'heure à partir de laquelle la limite s'applique.</td>
+    </tr>
+    <tr>
+      <td>**Available Bandwidth**</td>
+      <td>La bande passante que la synchronisation peut utiliser à partir de cette heure.</td>
+    </tr>
+  </tbody>
+</table>
+
+Pour modifier la liste, sélectionnez **Add...**, **Edit...** ou **Remove**.
+
+## Exclusion Filters {#exclusion-filters}
+
+**Files to Exclude** liste les fichiers que PADS4 ne synchronise pas. Pour modifier la liste, sélectionnez **Add...**, **Edit...** ou **Remove**.
+
+Par défaut, la liste contient ces filtres : `*.tmp`, `*.ldb`, `*.lnk`, `*.ini`, `*.sys`, `*.exe`, `*.bat`, `*.db`, `*.laccdb`, `~$*`, `*\~$*`, `*.pendingoverwrite` et `.pendingoverwrite`. [TODO: confirmer qu'il s'agit de la liste par défaut d'une nouvelle installation]
+
+<Tip>
+  Pour suivre la progression de la synchronisation, utilisez la [file de synchronisation](/fr/digital-signage/windows-applications/agent/remote-management-and-monitoring/file-d-attente-de-synchronisation) de PADS4 Agent.
+</Tip>

@@ -1,0 +1,64 @@
+---
+title: "Proof of play"
+description: "See which content played on which PADS4 devices, how often and for how long, and create a report from the current view."
+---
+
+The **Proof of play** page shows what played, where it played, and how often.
+
+The data comes from the play logs in PADS4. The plug-in copies these logs to its own database in the background, so the page loads quickly. An administrator sets up this copy in [Settings](/plug-ins/reporting/administration/settings#proof-of-play).
+
+If the PADS4 connection is not configured yet, the page shows a message that asks an administrator to complete the settings.
+
+## Messages at the top of the page
+
+| Message | Meaning |
+| :-- | :-- |
+| **Collecting proof-of-play history — X of Y days synced.** | The plug-in is still copying older play logs from PADS4. This happens after the first setup, and after an administrator changes how long the data is kept. The message updates every 10 seconds. The tables show each day as soon as it is copied, so you do not need to reload the page. |
+| **The last sync from PADS4 failed. Showing the most recently collected data.** | The last attempt to copy new play logs failed. The page shows the data that was copied before. The plug-in tries again at the next interval. |
+
+## Filter the data
+
+You can combine these filters:
+
+- **Date range**: The start date and the end date are both included.
+- **From** and **To**: (Optional) Show only plays between these hours of the day.
+- **Device**: Show only one device.
+- **Element**: Show only one page element.
+- **Search**: Enter text that matches the content, the element, or the device name. The search starts when you stop typing.
+
+A **Plays per day** bar chart above the tables shows the number of plays per day for your filters.
+
+## Views
+
+The page has three views.
+
+<table>
+  <colgroup>
+    <col width="100" />
+    <col width="626" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>View</th>
+      <th>What it shows</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Summary**</td>
+      <td>One row for each combination of device, element, and content, with the number of plays, the total time on screen, the average completion, and the first and last play. You can sort by **Plays** or **Duration**.</td>
+    </tr>
+    <tr>
+      <td>**By media**</td>
+      <td>One row for each content item. Use this view to see how often a content item played and on which devices. Expand a row to see the numbers per device. You can sort by **Plays**, **Duration**, or the number of **Devices**.</td>
+    </tr>
+    <tr>
+      <td>**Event log**</td>
+      <td>Every single play, with the start time, the device, the element, the content, the duration, whether it played to the end, and whether the device reported the status of its monitor. If the start time has a UTC offset, the offset shows next to it.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Create a report from the current view
+
+To export the data you see, select **Create report from this view**. The [Reports](/plug-ins/reporting/user-guide/reports) page opens with your date range, device, element, and search text already filled in.

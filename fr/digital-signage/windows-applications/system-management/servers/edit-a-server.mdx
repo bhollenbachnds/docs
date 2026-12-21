@@ -1,0 +1,68 @@
+---
+title: "Modifier un serveur"
+description: "Modifiez le nom, la licence, les autorisations et les paramètres d'alerte et de journal d'audit d'un serveur PADS4 dans PADS4 System Management."
+---
+
+Dans PADS4 System Management, vous pouvez modifier le nom, la licence et les autorisations d'un serveur, ainsi que la façon dont il écrit les alertes. Pour le Main Server, vous pouvez aussi activer la journalisation d'audit.
+
+## Modifier le serveur {#edit-the-server}
+
+<Steps>
+  <Step title="Ouvrir la fenêtre Servers">
+    Dans le volet de navigation, sélectionnez **Servers**.
+  </Step>
+  <Step title="Sélectionner le serveur">
+    Dans la fenêtre **Servers**, sélectionnez le serveur à modifier.
+  </Step>
+  <Step title="Ouvrir le serveur">
+    Dans l'onglet **Home**, sélectionnez **Edit**. Vous pouvez aussi faire un clic droit sur le serveur et sélectionner **Edit**. La fenêtre s'ouvre avec le rôle et le nom du serveur dans le titre, par exemple **Edit Main Server**.
+  </Step>
+  <Step title="Modifier les paramètres">
+    Modifiez les paramètres dans les onglets. Pour les onglets **General**, **License**, **Alert** et **Permissions**, consultez [Ajouter un Sub Server](/fr/digital-signage/windows-applications/system-management/servers/add-a-sub-server). Pour les autres onglets, consultez les sections ci-dessous.
+  </Step>
+  <Step title="Enregistrer vos modifications">
+    Sélectionnez **OK**.
+  </Step>
+</Steps>
+
+## Modifier le nom du serveur {#change-the-server-name}
+
+- **Main Server** : c'est le seul endroit où vous pouvez modifier le nom du Main Server.
+- **Sub Server ou Backup Server** : le nom doit être identique au **Name** des [paramètres du rôle du serveur](/fr/digital-signage/windows-applications/system-management/server-settings/server-role-settings) de ce serveur.
+
+## Onglet License du Main Server {#license-tab-of-the-main-server}
+
+L'onglet **License** du Main Server affiche l'**Assigned License** et son **Status**. Sous **Additional Licenses**, il affiche les licences des modules PADS4, par exemple **PADS4 Digital Signage Module** et **PADS4 Workspace Module**.
+
+## Activer la journalisation d'audit {#turn-on-audit-logging}
+
+La journalisation d'audit enregistre les modifications que les utilisateurs effectuent dans PADS4. Vous l'activez pour le Main Server, dans l'onglet **Audit Logs**.
+
+<table>
+  <colgroup>
+    <col width="240" />
+    <col width="479" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Paramètre</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Enable audit logging**</td>
+      <td>Sélectionnez cette option pour activer la journalisation d'audit.</td>
+    </tr>
+    <tr>
+      <td>**Filename**</td>
+      <td>Le fichier dans lequel PADS4 enregistre les informations d'audit, par exemple `C:\ProgramData\PADS\Logs\Audits.xml`. Pour choisir un autre fichier, sélectionnez **Browse...**.</td>
+    </tr>
+    <tr>
+      <td>**Remove audits after**</td>
+      <td>Le nombre de jours pendant lesquels PADS4 conserve les informations d'audit. La valeur par défaut est `180` jours.</td>
+    </tr>
+  </tbody>
+</table>
+
+Pour consulter les informations d'audit, utilisez les [journaux d'audit](/fr/digital-signage/windows-applications/agent/remote-management-and-monitoring/journaux-d-audit) de PADS4 Agent.

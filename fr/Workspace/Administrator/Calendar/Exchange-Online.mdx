@@ -1,0 +1,314 @@
+---
+title: "Exchange Online"
+description: "Enregistrez l'application PADS4 dans Microsoft Entra ID pour Exchange Online, créez un compte de service, gérez les listes de salles et l'emprunt d'identité, et migrez vers l'API Graph."
+---
+
+<Danger>
+  La version 2026.1 de PADS4 ajoute la prise en charge de l'API Microsoft Graph.
+</Danger>
+
+<Warning>
+  [EWS dans Exchange Online arrivera en fin de vie au 4e trimestre 2026](https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/deprecation-of-ews-exchange-online). Si une application est déjà enregistrée comme décrit ci-dessous, migrez-la vers l'API Microsoft Graph comme suit :
+
+  Ajoutez les autorisations suivantes à l'inscription de votre application existante :
+
+  <table>
+    <colgroup>
+      <col width="214" />
+      <col width="100" />
+      <col width="324" />
+    </colgroup>
+    <thead>
+      <tr>
+        <th>Autorisation</th>
+        <th>Obligatoire</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>**Calendars.ReadWrite**</td>
+        <td>Oui</td>
+        <td>Lire et synchroniser les événements des calendriers des salles.</td>
+      </tr>
+      <tr>
+        <td>**Place.Read.All**</td>
+        <td>Facultatif</td>
+        <td>Nécessaire uniquement pour importer des salles depuis Microsoft Places ou des listes de salles.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  Après avoir mis à jour les autorisations, vous devez accorder le consentement administrateur à l'application pour que le service puisse s'authentifier.
+
+  Dans PADS4 - CMS 1.0 Admin, vous devez ensuite mettre à jour la configuration du calendrier : 
+
+  ![Calendar Graph API](/images/Workspace/Administrator/Calendar-GraphAPI.png "Calendar Graph API")
+
+  - Remplacez le fournisseur de calendrier **Exchange O365** par **Graph API**.  
+  - Configurez la **Webhook Notification URL** si nécessaire. Ce paramètre est facultatif lorsque le point de terminaison de notification utilise le même nom d'hôte DNS que celui déjà configuré pour l'application.  
+  - Si vous déployez PADS4 dans un environnement sécurisé, vérifiez que le domaine suivant est accessible sur le réseau : [graph.microsoft.com](https://graph.microsoft.com).
+
+  <Note>
+    _Le point de terminaison de notification webhook doit être accessible publiquement en HTTPS pour recevoir les notifications de modification de Microsoft Graph._
+  </Note>
+</Warning>
+
+Microsoft a renommé Azure Active Directory en Microsoft Entra ID. Pour l'authentification avec le nouveau paramètre OAuth 2.0 dans Exchange 365 (Azure), un autre type de vérification de compte est nécessaire. Vous devez ajouter l'application PADS4 CMS/Workspace dans Microsoft Entra ID et ajouter un compte de service. Suivez les étapes ci-dessous pour configurer votre environnement Microsoft Entra ID pour PADS4.
+
+# Enregistrer l'application {#register-the-application}
+
+1. Ouvrez un navigateur, accédez au centre d'administration Microsoft Entra ID et connectez-vous avec un compte personnel (compte Microsoft) ou un compte professionnel ou scolaire.
+2. Sélectionnez **Identity** dans le volet de navigation de gauche, puis **App registrations** sous **Applications**.
+
+![Entra ID](/images/Entra-ID.png "Entra ID")
+
+3. Cliquez sur **New registration**. Sur la page **Register an application**, définissez les valeurs comme suit.<br /> a. Définissez **Name** sur un nom explicite pour votre application.<br /> b. Définissez **Supported account types** sur le choix adapté à votre scénario.<br /> c. Pour **Redirect URI**, choisissez **Public client (mobile & desktop)** dans la liste déroulante et définissez la valeur sur : **urn:ietf:wg:oauth:2.0:oob**
+
+![Enregistrer une application](/images/Register-an-application.jpg "Enregistrer une application")
+
+4. Cliquez sur **Register**. Sur la page suivante, copiez et enregistrez les valeurs de **Application (client) ID** et **Directory (tenant) ID**. Vous en aurez besoin plus tard pour configurer le plugin de calendrier dans le CMS.
+
+# Configurer l'authentification d'application uniquement {#configure-for-app-only-authentication}
+
+Pour utiliser des autorisations d'application, suivez ces étapes supplémentaires.
+
+1. Sélectionnez **Manifest** dans le volet de navigation de gauche, sous **Manage**.
+2. Repérez la propriété **requiredResourceAccess** dans le manifeste, et ajoutez le contenu suivant entre les crochets ([]) :
+
+`{`<br />`  "resourceAppId": "00000002-0000-0ff1-ce00-000000000000",`<br />`  "resourceAccess": [`<br />`    {`<br />`      "id": "dc890d15-9560-4a4c-9b7f-a736ec74ec4e",`<br />`      "type": "Role"`<br />`    }`<br />`  ]`<br />`}`
+
+3. Cliquez sur **Save**.
+
+![Manifeste](/images/Manifest.jpg "Manifeste")
+
+4. Sélectionnez **API permissions** sous **Manage**. Vérifiez que l'autorisation **full_access_as_app** figure dans la liste.
+5. Cliquez sur **Grant admin consent** pour l'organisation et acceptez la boîte de dialogue de consentement.
+
+![Autorisations d'API](/images/API-permissions.jpg "Autorisations d'API")
+
+Pour ajouter la prise en charge des réunions Microsoft Teams à Workspace, poursuivez avec les étapes ci-dessous. Sinon, passez à l'étape 9.
+
+6. Cliquez sur **Add a permission**.
+7. Sélectionnez l'autorisation **Microsoft Graph > Calendars.ReadWrite**, puis cliquez sur **Add**.
+8. Accordez le consentement administrateur pour cette autorisation.
+
+![Autorisations d'API pour les réunions Teams](/images/API-permissions-Teams-meeting.jpg "Autorisations d'API pour les réunions Teams")
+
+9. Sélectionnez **Certificates & Secrets** dans le volet de navigation de gauche, sous **Manage**.
+10. Cliquez sur **New client secret**, saisissez une courte description, puis cliquez sur **Add**.
+11. Copiez et enregistrez la **Value** du nouveau secret client. Vous en aurez besoin plus tard pour configurer le plugin de calendrier dans le CMS.
+
+![Secret client Entra ID](/images/Entra-ID-client-secret.jpg "Secret client Entra ID")
+
+# Créer un utilisateur de compte de service {#create-a-service-account-user}
+
+1. Connectez-vous à Office 365 en tant qu'administrateur.
+2. Accédez à **Office 365 admin center > USERS > Active Users**.
+3. Pour ajouter un utilisateur, cliquez sur l'icône « + ». La page de création de compte utilisateur s'affiche.
+4. Sur la page **create new user account**, renseignez les informations requises.
+
+a. Saisissez le prénom, le nom, le nom d'affichage, le nom d'utilisateur et votre domaine de messagerie.
+
+b. Sélectionnez **Type password** et saisissez le mot de passe du compte de service.
+
+c. Décochez la case **Make this person change their password the next time they sign in**.
+
+d. Attribuez au moins une licence Exchange Online.
+
+e. Saisissez l'adresse e-mail de la personne qui doit recevoir le mot de passe. Cliquez sur **Create**.
+
+f. Cliquez sur **Close**.
+
+<Note>
+  Par défaut, Exchange remplace l'objet de la réunion par le nom de l'organisateur. Pour modifier ce comportement, modifiez le Calendar Processing des salles que vous utilisez.
+</Note>
+
+1. Connectez-vous à Exchange Online PowerShell. Pour plus de détails, consultez Connect to Exchange Online PowerShell.
+2. Exécutez la commande suivante, en remplaçant \<ResourceMailbox> par le nom de votre salle.
+
+```text
+Set-CalendarProcessing -Identity <ResourceMailbox> -DeleteSubject $false -AddOrganizerToSubject $false -DeleteComments $false
+```
+
+L'objet reste désormais tel que vous l'avez défini lors de la création de la réservation et n'est plus remplacé par l'organisateur de la réservation.
+
+# Gérer l'accès restreint (si nécessaire) {#manage-restricted-access-if-required}
+
+<Info>
+  Si vous avez ajouté une stratégie d'accès aux applications, vous devez d'abord inclure le compte de service dans le groupe de distribution à accès restreint.
+</Info>
+
+Pour configurer une stratégie d'accès aux applications et limiter la portée des autorisations d'application :
+
+1. Connectez-vous à Exchange Online PowerShell. Pour plus de détails, consultez Connect to Exchange Online PowerShell.
+2. Identifiez l'ID client de l'application et un groupe de sécurité à extension messagerie pour restreindre l'accès de l'application.
+
+a. Identifiez l'ID d'application (client) de l'application dans le portail d'inscription des applications Azure.
+
+b. Créez un groupe de sécurité à extension messagerie ou utilisez-en un existant, et identifiez l'adresse e-mail du groupe.
+
+c. Ajoutez votre compte de service et la ou les salles que vous souhaitez utiliser au groupe de sécurité à extension messagerie.
+
+3. Créez une stratégie d'accès aux applications.
+
+Exécutez la commande suivante, en remplaçant les arguments **AppId**, **PolicyScopeGroupId** et **Description**.
+
+```text
+New-ApplicationAccessPolicy -AppId e7e4dbfc-046f-4074-9b3b-2ae8f144f59b -PolicyScopeGroupId mydistributiongroup@contoso.com -AccessRight RestrictAccess -Description "Restrict this app to members of distribution group."
+```
+
+4. Testez la stratégie d'accès aux applications nouvellement créée.
+
+Exécutez la commande suivante, en remplaçant les arguments **AppId** et **Identity**.
+
+```text
+Test-ApplicationAccessPolicy -Identity room01@contoso.com -AppId e7e4dbfc-046f-4074-9b3b-2ae8f144f59b
+```
+
+Le résultat de cette commande indique si l'application a accès à la boîte aux lettres room01.
+
+<Note>
+  Les modifications des stratégies d'accès aux applications peuvent mettre jusqu'à 30 minutes pour prendre effet dans les appels à l'API EWS.
+</Note>
+
+# Gérer la liste de salles (pour récupérer les salles à importer) {#manage-room-list-for-retrieving-rooms-to-import}
+
+<Note>
+  - Pour importer des salles dans Workspace, créez une liste de salles et ajoutez-y les salles à importer. Sinon, vous devez ajouter les salles manuellement dans Workspace. Une liste de salles est plus pratique que l'ajout manuel.
+  - Une liste de salles ne doit pas contenir plus de 100 salles. Une requête Room List renvoie au maximum 100 salles. Si vous prévoyez d'en avoir davantage, répartissez-les dans plusieurs listes de salles.
+</Note>
+
+1. Connectez-vous à Exchange Online PowerShell. Pour plus de détails, consultez Connect to Exchange Online PowerShell.
+2. Utilisez Exchange Management Shell pour créer une liste de salles :
+
+```text
+New-DistributionGroup -Name "MyRoomList" -RoomList
+```
+
+3. Utilisez Exchange Management Shell pour ajouter une salle à une liste de salles :
+
+```text
+Add-DistributionGroupMember -Identity "MyRoomList" -Member room01@contoso.com
+```
+
+4. Pour vérifier que la liste de salles existe, exécutez la commande suivante :
+
+```text
+Get-DistributionGroup -Identity "Room list name"
+```
+
+Après avoir configuré l'inscription de l'application et créé le compte de service, renseignez la configuration du plugin Calendar dans le portail d'administration du CMS.
+
+![Configuration du calendrier](/images/Calendar-configuration.jpg "Configuration du calendrier")
+
+**Exchange Server :** [http://outlook.office365.com](http://outlook.office365.com) / exemple
+
+**Application ID :** l'ID d'application issu d'Azure
+
+**Tenant ID :** l'ID de locataire de l'annuaire issu d'Azure
+
+**Client secret Key :** la clé secrète client issue d'Azure.
+
+**Default service account :** le compte de service par défaut de l'annuaire Azure utilisé pour obtenir l'accès.
+
+**Impersonation :** consultez [Emprunt d'identité](#impersonation).
+
+**Room list address :** l'URL SMTP de la liste de salles que vous avez configurée. Elle vous permet d'importer des salles dans Workspace.
+
+**Allow online meeting creation :** activez cette option pour prendre en charge les réunions Microsoft Teams.
+
+Vous pouvez aussi sélectionner par défaut l'option de réunion Teams lors de la création d'événements dans Workspace :
+
+- Accédez à **CMS Administration**.
+- Ouvrez **Workspace application settings**.
+- Sélectionnez **Enable online meeting creation by default**.
+- Cliquez sur **Save**.
+
+![Paramètres de l'application Workspace](/images/Workspace-application-settings.png "Paramètres de l'application Workspace")
+
+## Créer un événement avec une réunion Teams depuis Workspace {#create-an-event-with-a-teams-meeting-from-workspace}
+
+<Info>
+  Cette option n'est disponible que si vous avez sélectionné une salle qui utilise une configuration de calendrier externe où cette option est configurée. Elle est aussi disponible si votre utilisateur est configuré pour utiliser la configuration de calendrier externe pour l'emprunt d'identité de l'utilisateur.
+</Info>
+
+![Utiliser un système de réservation externe](/images/Use-external-booking-system.jpg "Utiliser un système de réservation externe")
+
+- Pour créer une réunion Teams dans Workspace, créez un événement et sélectionnez l'option de réunion Teams lors de sa création.
+
+![Nouvel événement Teams](/images/New-event-teams.jpg "Nouvel événement Teams")
+
+- Une fois l'événement créé avec l'option de réunion Teams activée, il s'affiche comme ci-dessous :
+
+![Aperçu d'un événement Teams](/images/event-teams-overview.jpg "Aperçu d'un événement Teams")
+
+# Emprunt d'identité {#impersonation}
+
+Il existe trois modes de fonctionnement, décrits ci-dessous. Définissez le mode de fonctionnement selon les résultats souhaités et les règles de sécurité de votre entreprise :
+
+![Emprunt d'identité](/images/Impersonation.jpg "Emprunt d'identité")
+
+## #1. Impersonation = Full access {##1-impersonation-=-full-access}
+
+Avec l'emprunt d'identité **Full access**, la fonction de réservation se comporte comme suit :
+
+### Réservation depuis Outlook {#booking-from-outlook}
+
+- La réservation est effectuée depuis le compte de l'utilisateur, avec le choix de la salle et des invités.
+- Vous pouvez modifier et supprimer cette réservation depuis Outlook et Workspace.
+- La modification et la suppression de la réservation sur la tablette affectent à la fois le calendrier de l'utilisateur et celui de la ressource.
+
+### Réservation depuis Workspace {#booking-from-workspace}
+
+- La réservation est effectuée depuis le compte de l'utilisateur, avec le choix de la salle et des invités.
+- Vous pouvez modifier et supprimer cette réservation depuis Workspace et Outlook.
+- La modification et la suppression de la réservation sur la tablette affectent à la fois le calendrier de l'utilisateur et celui de la ressource.
+
+### Réservation depuis une tablette {#booking-from-a-tablet}
+
+- La réservation est effectuée depuis le compte de service, qui emprunte l'identité de l'utilisateur connecté.
+- Le propriétaire / organisateur de la réunion est l'utilisateur connecté.
+- Vous pouvez modifier et supprimer cette réservation depuis la tablette. Cela affecte le calendrier de l'utilisateur et celui de la ressource.
+- Vous pouvez modifier, supprimer ou ajouter des participants depuis le calendrier de l'utilisateur (propriétaire de la réunion).
+
+## #2. Impersonation = Resources only {##2-impersonation-=-resources-only}
+
+Cette option exige que le compte de service ait le droit d'emprunter l'identité de toutes les ressources importées dans PADS4 CMS. Pour cela, accordez le rôle **ApplicationImpersonation** à l'utilisateur du compte de service avec ce script PowerShell :
+
+```text
+New-ManagementScope -Name "CrystalResourceMailboxes" -RecipientRestrictionFilter {RecipientTypeDetails -eq "RoomMailbox"}
+
+New-ManagementRoleAssignment -name "CrystalResourceImpersonation" -Role ApplicationImpersonation -User "serviceAccount" -CustomRecipientWriteScope "CrystalResourceMailboxes"
+```
+
+Avec l'emprunt d'identité **Resources only**, la fonction de réservation se comporte comme suit :
+
+### Réservation depuis Outlook {#booking-from-outlook}
+
+- La réservation est effectuée depuis le compte de l'utilisateur, avec le choix de la salle et des invités.
+- Vous pouvez modifier et supprimer cette réservation depuis Outlook et Workspace.
+- La modification et la suppression de la réservation sur la tablette n'affectent que le calendrier de la ressource.
+
+### Réservation depuis Workspace {#booking-from-workspace}
+
+- La réservation est effectuée depuis le compte de l'utilisateur, avec le choix de la salle et des invités.
+- Vous pouvez modifier et supprimer cette réservation depuis Workspace et Outlook.
+- La modification et la suppression de la réservation sur la tablette n'affectent que le calendrier de la ressource.
+
+### Réservation depuis une tablette {#booking-from-a-tablet}
+
+- La réservation est effectuée depuis le compte de service, qui emprunte l'identité de la ressource.
+- Le propriétaire / organisateur de la réunion est la ressource. PADS4 ajoute l'utilisateur connecté comme participant.
+- Vous pouvez modifier et supprimer cette réservation depuis la tablette. Cela affecte le calendrier de l'utilisateur et celui de la ressource.
+- Vous pouvez modifier, supprimer ou ajouter des participants depuis le calendrier de la ressource (propriétaire de la réunion).
+
+## #3. Impersonation = None {##3-impersonation-=-none}
+
+Avec l'emprunt d'identité **None**, la fonction de réservation se comporte comme suit :
+
+### Réservation depuis Outlook {#booking-from-outlook}
+
+- La réservation est effectuée depuis le compte de l'utilisateur, avec le choix de la salle et des invités.
+- Vous pouvez modifier et supprimer cette réservation depuis Outlook.
+- La modification et la suppression de la réservation sur la tablette n'affectent que le calendrier de la ressource.

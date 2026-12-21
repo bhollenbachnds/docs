@@ -1,15 +1,9 @@
 ---
 title: "Edit a server"
-description: "Change the name, license, permissions, e-mail, alert, Active Directory and audit log settings of a PADS4 server in PADS4 System Management."
+description: "Change the name, license, permissions, alert and audit log settings of a PADS4 server in PADS4 System Management."
 ---
 
-In PADS4 System Management you can change the name, license and permissions of a server, and how it sends e-mails and writes alerts. You can also connect the server to Active Directory and turn on audit logging.
-
-The steps are the same for the Main Server, Sub Servers and Backup Servers. Depending on the role of the server, you can't change some settings. For example, you can't change the permissions of a Backup Server.
-
-<Note>
-For all other server settings, connect to the server itself and use the server settings window.
-</Note>
+In PADS4 System Management you can change the name, license and permissions of a server, and how it writes alerts. For the Main Server, you can also turn on audit logging.
 
 ## Edit the server
 
@@ -21,10 +15,10 @@ For all other server settings, connect to the server itself and use the server s
     In the **Servers** window, select the server that you want to change.
   </Step>
   <Step title="Open the server">
-    On the **Home** tab, select **Edit**.
+    On the **Home** tab, select **Edit**. You can also right-click the server and select **Edit**. The window opens with the role and the name of the server in the title, for example **Edit Main Server**.
   </Step>
   <Step title="Change the settings">
-    Change the settings on the tabs. For the **General**, **License**,** **and **Alert** tabs, see [Add a Sub Server](/digital-signage/windows-applications/system-management/servers/add-a-sub-server). For the other tabs, see the sections below.
+    Change the settings on the tabs. For the **General**, **License**, **Alert** and **Permissions** tabs, see [Add a Sub Server](/digital-signage/windows-applications/system-management/servers/add-a-sub-server). For the other tabs, see the sections below.
   </Step>
   <Step title="Save your changes">
     Select **OK**.
@@ -34,8 +28,41 @@ For all other server settings, connect to the server itself and use the server s
 ## Change the server name
 
 - **Main Server**: this is the only place where you can change the name of the Main Server.
-- **Sub Server or Backup Server**: the name must be the same as the **Name** in the Server Role settings of that server.
+- **Sub Server or Backup Server**: the name must be the same as the **Name** in the [server role settings](/digital-signage/windows-applications/system-management/server-settings/server-role-settings) of that server.
+
+## License tab of the Main Server
+
+The **License** tab of the Main Server shows the **Assigned License** and its **Status**. Under **Additional Licenses**, it shows the licenses of the PADS4 modules, for example **PADS4 Digital Signage Module** and **PADS4 Workspace Module**.
 
 ## Turn on audit logging
 
-On the **Audit Logs** tab, select the option to turn on audit logging. PADS4 keeps the audit information for 180 days by default. You can change this period.
+Audit logging records the changes that users make in PADS4. You turn it on for the Main Server, on the **Audit Logs** tab.
+
+<table>
+  <colgroup>
+    <col width="240" />
+    <col width="479" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Setting</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Enable audit logging**</td>
+      <td>Select this option to turn on audit logging.</td>
+    </tr>
+    <tr>
+      <td>**Filename**</td>
+      <td>The file where PADS4 saves the audit information, for example `C:\ProgramData\PADS\Logs\Audits.xml`. To choose another file, select **Browse...**.</td>
+    </tr>
+    <tr>
+      <td>**Remove audits after**</td>
+      <td>The number of days that PADS4 keeps the audit information. The default is `180` days.</td>
+    </tr>
+  </tbody>
+</table>
+
+To see the audit information, use [Audit logs](/digital-signage/windows-applications/agent/remote-management-and-monitoring/audit-logs) in PADS4 Agent.
