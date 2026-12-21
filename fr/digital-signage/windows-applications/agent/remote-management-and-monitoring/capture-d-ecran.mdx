@@ -1,54 +1,46 @@
-Avec les fonctions de capture d'écran, vous pouvez récupérer une capture d'écran de la situation réelle sur votre PADS4 Viewer. Les fonctions de zoom intégrées vous permettent de visualiser les aspects détaillés des captures d'écran.
+---
+title: "Capture d'écran"
+description: "Obtenez une capture d'écran de ce qu'affiche un Viewer en ce moment, zoomez pour voir les détails et enregistrez la capture au format PNG."
+---
 
- 
+La fonction de capture d'écran vous montre ce qu'un Viewer affiche à cet instant. Vous pouvez zoomer pour voir les détails et enregistrer la capture d'écran.
 
-#### **Pour récupérer la capture d'écran d'un PADS4 Viewer**
+## Obtenir une capture d'écran {#get-a-screenshot}
 
-1. Cliquez sur l'onglet **Viewer** dans le volet de navigation.
+1. Dans le volet de navigation, sélectionnez l'onglet **Viewer**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Viewertab.png" alt="Onglet Viewer du volet de navigation de PADS4 Agent" />
+2. Sélectionnez un Viewer dans la liste.
+3. Sélectionnez **Screenshot**.
 
-   ![EN Agent Navigationpane Viewertab Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Viewertab.png)
-2. Sélectionnez un Viewer dans la liste des destinations disponibles.
-3. Cliquez sur **Screenshot** dans la liste des catégories d'informations disponibles pour le viewer.
+PADS4 Agent obtient la capture d'écran du Viewer par l'intermédiaire du PADS4 Server et l'affiche dans la fenêtre de capture d'écran.
 
-Après cela, le système se connectera automatiquement au PADS4 Server connecté pour récupérer les informations demandées du Viewer sélectionné et afficher les résultats dans la fenêtre de capture d'écran.
+<Note>
+  PADS4 Agent n'obtient la capture d'écran qu'après que vous avez sélectionné à la fois un Viewer et une catégorie.
+</Note>
 
-<Warning>
-  L'application PADS4 ne pourra commencer à récupérer les informations du viewer demandées que lorsque vous aurez sélectionné <u>à la fois</u> un Viewer et une Catégorie dans le volet de navigation.
-</Warning>
+## Fenêtre de capture d'écran {#screenshot-window}
 
- 
+La fenêtre de capture d'écran affiche l'écran de l'ordinateur Viewer au moment où PADS4 Agent a pris la capture.
 
-#### **Fenêtre de capture d'écran**
+![Fenêtre de capture d'écran montrant ce qu'affiche un Viewer](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Screenshot.png)
 
-La fenêtre de capture d'écran montre un instantané de la situation sur votre PC PADS4 Viewer au moment où la capture d'écran a été prise. Cela vous permet de vérifier rapidement la situation réelle de votre PADS4 Viewer.
+Ce que vous voyez dépend du statut du Viewer :
 
-![EN Agent Screenshot Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Screenshot.png)
+- Si le **Viewer Status** est connecté, vous voyez la fenêtre du Viewer.
+- Si le Viewer est déconnecté mais que le PADS4 Controller est connecté, vous voyez l'ensemble du bureau Windows.
 
-<Tip>
-  Les captures d'écran sont toujours prises en taille réelle. Bien que les informations soient compressées lors de l'envoi sur le réseau, la récupération d'une capture d'écran peut entraîner une augmentation du trafic réseau. Sur les réseaux à faible bande passante, cela peut prendre un temps considérable pour récupérer une capture d'écran.
-</Tip>
+<Note>
+  PADS4 Agent prend toujours les captures d'écran en taille réelle. Les données sont compressées, mais une capture d'écran génère tout de même du trafic réseau. Sur un réseau lent, une capture d'écran peut prendre beaucoup de temps.
+</Note>
 
-Lorsque l'état de votre PADS4 Viewer est 'connecté', la fenêtre de capture d'écran affichera une capture d'écran de la fenêtre PADS4 Viewer. Si le PADS4 Viewer est déconnecté, mais que votre PADS4 Controller est toujours connecté, une capture d'écran de l'ensemble du bureau Windows sera renvoyée à la place.
+## Zoomer ou dézoomer {#zoom-in-or-out}
 
- 
+Comme les captures d'écran sont en taille réelle, vous pouvez zoomer pour voir chaque détail. Utilisez les fonctions de zoom de la barre de ruban, ou la commande de zoom en haut de la fenêtre de capture d'écran.
 
-#### **Zoom**
+![Fonctions de zoom de la barre de ruban](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-Zoom.png)
 
-Plusieurs fonctions de zoom vous permettent de visualiser la capture d'écran à votre niveau de zoom préféré. Comme les captures d'écran sont toujours récupérées en taille réelle, vous pouvez zoomer sur tous les détails que vous souhaitez.
+## Enregistrer la capture d'écran {#save-the-screenshot}
 
-Les fonctions de zoom disponibles sont accessibles via la barre de ruban de l'application ou vous pouvez utiliser le contrôle de zoom qui s'affiche en haut de la fenêtre de capture d'écran.
+1. Dans l'onglet **Home**, sélectionnez **Save**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-SaveScreenshot.png" alt="Bouton Save dans l'onglet Home" />
+2. Saisissez un **File name**, puis sélectionnez **Save**.
 
-![EN Agent Ribbon Zoom Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-Zoom.png)
-
- 
-
-#### **Enregistrement de la capture d'écran**
-
-Pour enregistrer la capture d'écran affichée dans un fichier pour une utilisation ultérieure :
-
-1. Cliquez sur **Save** dans le menu **Home**.
-
-   ![EN Agent Ribbon Save Screenshot Pn](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-SaveScreenshot.png)
-2. Entrez un **Nom de fichier** et cliquez sur **Enregistrer** pour sauvegarder la capture d'écran.
-
-Après cela, la capture d'écran sera enregistrée au format de fichier .PNG sur votre ordinateur.
+PADS4 Agent enregistre la capture d'écran sur votre ordinateur au format PNG.

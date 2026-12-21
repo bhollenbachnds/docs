@@ -1,0 +1,65 @@
+---
+title: "Troubleshooting"
+description: "Fix common problems with the PADS4 Reporting plug-in: sign-in and license errors, empty pages, failed sync messages, missing scheduled reports, and CSV files."
+---
+
+This page describes common problems with the Reporting plug-in and how to fix them.
+
+<AccordionGroup>
+  <Accordion title="PADS4 users see &quot;This installation has not been activated&quot; or that the license has expired">
+    The license of the Reporting plug-in is not active. Sign in as an administrator and check [License and activation](/plug-ins/reporting/administration/license-and-activation).
+  </Accordion>
+
+  <Accordion title="I must change the administrator password, but I forgot the current password">
+    The sign-in page cannot reset the password of the local administrator account. To reset it, you need direct access to the server or the database. Contact the person who installed the plug-in.
+  </Accordion>
+
+  <Accordion title="A PADS4 user cannot sign in (Not authorized or a claims error)">
+    The PADS4 user needs the **Management / All** claim. Give the user this claim in PADS4. You cannot change it in the Reporting plug-in.
+  </Accordion>
+
+  <Accordion title="Dashboard, Distribution, or Synchronization is empty or does not load">
+    These pages get their data directly from PADS4. As an administrator:
+
+    1. In **Settings**, select **Test PADS4 connection**.
+    2. In PADS4, check that the password of the service account is not expired and that the account is not locked.
+  </Accordion>
+
+  <Accordion title="History, CMS 2.0, or Proof of play shows little or no data">
+    Background monitors collect the data for these pages. In **Settings**, check:
+
+    - For **History** and **CMS 2.0**: the **PADS4 connection**.
+    - For **Proof of play**: the **Proof of play** section.
+
+    After a new installation, the plug-in collects the history step by step. Give it time. The **Proof of play** page shows the progress.
+  </Accordion>
+
+  <Accordion title="A message says that the last sync or collection failed">
+    The last attempt of a background monitor failed. The page shows the last data that the plug-in collected. The monitor tries again at the next interval.
+
+    If the message stays after several intervals, check the PADS4 connection in **Settings**.
+  </Accordion>
+
+  <Accordion title="The report preview says &quot;Select at least one device&quot;">
+    You selected devices in **Fine-tune individual devices** and then cleared all of them. The plug-in does not fall back to all devices. Do one of these:
+
+    - Select one or more devices again.
+    - Select **Clear device selection** to use the group and brand filters again.
+  </Accordion>
+
+  <Accordion title="Scheduled reports do not arrive">
+    Check that:
+
+    - Email delivery is configured and tested in **Settings**.
+    - The schedule is **Enabled**.
+    - The email addresses of the recipients are correct.
+
+    You do not need to restart anything after you change a schedule. The plug-in sends the report at the next scheduled time.
+  </Accordion>
+
+  <Accordion title="A CSV file shows strange characters, or a cell starts with an apostrophe">
+    The apostrophe (`'`) at the start of some cells is intentional. It stops spreadsheet apps from running text from PADS4, such as device or content names, as a formula. The data does not change.
+
+    [TODO: the original page mentions garbled characters but gives no fix. Confirm the cause, for example the file encoding, and the fix]
+  </Accordion>
+</AccordionGroup>

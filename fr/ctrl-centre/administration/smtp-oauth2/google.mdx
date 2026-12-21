@@ -1,0 +1,122 @@
+---
+title: "Configuration SMTP OAuth2 pour Google"
+description: "Créez un projet Google Cloud, activez l'API Gmail et générez des identifiants client OAuth2 pour configurer l'authentification SMTP Google dans PADS4 CTRL Center."
+---
+
+<Warning>
+  Cet article nécessite au minimum PADS4 version 2025.2.
+</Warning>
+
+Ce document fournit des instructions pas à pas pour créer des identifiants OAuth2 pour l'authentification SMTP sur les plateformes Google et Microsoft. Il suppose que vous avez des connaissances de base de Google Cloud Platform.
+
+## **1. Créer un projet Google Cloud** {#1-create-a-google-cloud-project}
+
+- Accédez à la console Google Cloud : [https://console.cloud.google.com/](https://console.cloud.google.com/)
+- Cliquez sur la liste déroulante des projets en haut de la page, sélectionnez **« Select a Project »**, puis cliquez sur **« New Project ».**
+  - **Project name** : saisissez un nom descriptif pour votre projet
+  - **Location** : sélectionnez l'emplacement approprié ou conservez la valeur par défaut
+
+![SMTP Google 1](/images/ctrl-centre/administration/smtp-oauth2/Google-smtp1.png)
+
+- Cliquez sur **Create** pour créer votre projet
+
+![SMTP Google 2](/images/ctrl-centre/administration/smtp-oauth2/Google-smtp2.png)
+
+## **2. Activer l'API Gmail** {#2-enable-gmail-api}
+
+- Dans votre nouveau projet, accédez à **APIs & Services \> Library**
+- Recherchez « Gmail API » dans la barre de recherche
+
+![SMTP Google 3](/images/ctrl-centre/administration/smtp-oauth2/Google-smtp3.png)
+
+- Cliquez sur **Gmail API** dans les résultats
+- Cliquez sur le bouton **Enable** pour activer l'API Gmail pour votre projet
+
+![SMTP Google 4](/images/ctrl-centre/administration/smtp-oauth2/Google-smtp4.png)
+
+## **3. Configurer l'écran de consentement OAuth** {#3-configure-oauth-consent-screen}
+
+- Accédez à **APIs & Services \> OAuth consent screen**
+
+![SMTP Google 5](/images/ctrl-centre/administration/smtp-oauth2/Google-smtp5.png)
+
+- Cliquez sur **Get started**
+- Renseignez les informations requises sur l'application
+  - App name : nom de votre application, par exemple **PADS4**
+  - User support email : sélectionnez votre adresse e-mail
+  - Developer contact information : saisissez votre adresse e-mail
+
+![SMTP Google 6](/images/ctrl-centre/administration/smtp-oauth2/Google-smtp6.png)
+
+- Sélectionnez le type d'utilisateur
+  - Internal : réservé aux utilisateurs de Google Workspace (recommandé le cas échéant)
+  - External : pour tout utilisateur d'un compte Google
+- Cliquez sur **Save and continue**
+
+## **4. Créer des identifiants OAuth2** {#4-create-oauth2-credentials}
+
+- Accédez à **APIs & Services \> Clients**
+
+![SMTP Google 7](/images/ctrl-centre/administration/smtp-oauth2/Google-smtp7.png)
+
+- Cliquez sur **Create client**
+- Sélectionnez **Web application** comme type d'application
+- Saisissez un nom pour votre client OAuth
+
+![SMTP Google 8](/images/ctrl-centre/administration/smtp-oauth2/Google-smtp8.png)
+
+- Sous **Authorized redirect URIs**, cliquez sur **Add URI** et saisissez :
+  - http://\<host\>:\<port\>/credentials/generic/authorize/callback
+    - **Host :** nom DNS ou adresse IP de votre portail web PADS4
+    - **Port :** facultatif. Si le portail web PADS4 n'utilise pas les ports HTTP ou HTTPS par défaut, indiquez le numéro de port.
+
+![SMTP Google 9](/images/ctrl-centre/administration/smtp-oauth2/Google-smtp9.png)
+
+- Cliquez sur **create**
+- Une boîte de dialogue affiche votre **ID client** et votre **clé secrète client**. Copiez ou téléchargez ces valeurs et conservez-les en lieu sûr : vous en aurez besoin pour la configuration de PADS4
+
+![SMTP Google 10](/images/ctrl-centre/administration/smtp-oauth2/Google-smtp10.png)
+
+## **5. Configuration dans PADS4** {#5-configuration-in-pads4}
+
+Pour commencer :
+
+- Ouvrez votre **navigateur web**.
+- Accédez à l'**URL du serveur PADS4** (nom DNS ou adresse IP).
+- Connectez-vous avec un **compte administrateur**.
+
+Une fois connecté :
+
+- Cliquez sur **Dashboard**.
+- Utilisez le bouton **Toggle Sidebar** en **haut à droite** de l'écran.
+- Accédez à **Credentials**.
+- Sélectionnez ensuite **Providers**.
+- Cliquez sur **New**
+
+![SMTP OAuth2](/images/ctrl-centre/administration/smtp-oauth2/SMTP-Oauth2White.png)
+
+- Sélectionnez **SMTPOAuth2**
+
+![SMTP OAuth2 W](/images/ctrl-centre/administration/smtp-oauth2/SMTP-Oath2W.png)
+
+- Renseignez les informations comme suit :
+  - **App name :** le nom de votre fournisseur dans PADS4 (n'importe quelle valeur)
+  - **SMTP Provider :** Google
+  - **App (client) ID :** récupéré dans la console Google Cloud à l'étape 4
+  - **Client Secret :** récupéré dans la console Google Cloud à l'étape 4
+- Cliquez sur **create**
+- Accédez ensuite à la page de vue d'ensemble et sélectionnez le fournisseur SMTP que vous venez de configurer.
+- Cliquez sur Connect, sélectionnez votre compte utilisateur et accordez l'accès demandé.
+
+![Vue d'ensemble des fournisseurs](/images/ctrl-centre/administration/smtp-oauth2/Provider-overview.png)
+
+## Utiliser cette configuration dans la configuration SMTP {#how-to-use-this-set-up-in-the-smtp-configuration}
+
+Une fois connecté :
+
+- Cliquez sur **Home**.
+- Utilisez le bouton **Toggle Sidebar** en **haut à gauche** de l'écran.
+- Accédez à **Config**.
+- Cliquez ensuite sur **Edit**
+
+![SMTP OAuth](/images/ctrl-centre/administration/config/smtp-oauth.png)

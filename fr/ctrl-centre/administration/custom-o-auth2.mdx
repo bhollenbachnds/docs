@@ -1,0 +1,125 @@
+---
+title: "Connecter un fournisseur OAuth 2.0 personnalisé"
+description: "Enregistrez un service OAuth 2.0 comme fournisseur CustomOAuth2 dans PADS4 CTRL Center, créez un jeton que PADS4 renouvelle et utilisez-le dans les fournisseurs de données et les Data Vaults."
+sidebarTitle: "Custom OAuth 2.0"
+---
+
+Utilisez un fournisseur CustomOAuth2 pour connecter PADS4 à un service externe qui utilise OAuth 2.0 et ne dispose pas de fournisseur dédié dans PADS4. Vous enregistrez le fournisseur une seule fois dans PADS4 CTRL Center. PADS4 obtient ensuite un jeton d'accès auprès du service et le renouvelle avant son expiration. Dans PADS4 Designer et PADS4 System Management, les fournisseurs de données et les Data Vaults font référence au jeton de l'enregistrement CustomOAuth2.
+
+## Comment le jeton reste valide {#how-the-token-stays-valid}
+
+Un jeton d'accès OAuth 2.0 est valide pendant une durée limitée. Le service externe définit cette durée dans la réponse contenant le jeton.
+
+PADS4 lit la date d'expiration de chaque jeton et obtient un nouveau jeton auprès du point de terminaison de jeton avant l'expiration du jeton actuel. L'ID du jeton utilisé dans vos fournisseurs de données et Data Vaults reste le même. Vous n'avez pas besoin de mettre à jour vos présentations ni votre configuration de données lorsque PADS4 renouvelle le jeton.
+
+<Note>
+  PADS4 ne peut pas renouveler un jeton lorsque le service externe refuse la demande, par exemple parce que la clé secrète client a expiré ou qu'un administrateur a révoqué le consentement. Dans ce cas, corrigez la cause et réauthentifiez le jeton.
+</Note>
+
+## Avant de commencer {#before-you-begin}
+
+- Vous devez avoir accès à **Credentials** dans PADS4 CTRL Center.
+- Enregistrez PADS4 comme application (client) auprès du service externe. Recueillez ces valeurs auprès du service :
+  - L'ID client et la clé secrète client
+  - L'URL du point de terminaison de jeton
+  - L'URL du point de terminaison d'autorisation, si le service utilise un type d'octroi avec connexion de l'utilisateur
+  - Le type d'octroi, l'étendue et l'audience requis par le service
+
+<Tip>
+  Notez la date d'expiration de la clé secrète client auprès du service externe. Créez une nouvelle clé secrète et mettez à jour le fournisseur dans PADS4 avant cette date, afin que le renouvellement du jeton ne s'interrompe pas.
+</Tip>
+
+## Enregistrer le fournisseur CustomOAuth2 {#register-the-customoauth2-provider}
+
+<Steps>
+  <Step title="Ouvrir les fournisseurs">
+    Dans PADS4 CTRL Center, accédez à **Administration** > **Credentials**, puis sélectionnez **Providers**.
+  </Step>
+  <Step title="Ajouter un fournisseur CustomOAuth2">
+    Sélectionnez **New**, puis **CustomOAuth2**. La boîte de dialogue **Create a new CustomOAuth2 app registration** s'ouvre.
+  </Step>
+  <Step title="Saisir les paramètres du fournisseur">
+    Saisissez les valeurs recueillies auprès du service externe. Les champs marqués d'un astérisque (\*) sont obligatoires. Consultez les [paramètres CustomOAuth2](#customoauth2-settings) pour la description de chaque champ.
+  </Step>
+  <Step title="Enregistrer le fournisseur">
+    Sélectionnez **Create**. Le fournisseur apparaît dans la liste sous le nom de fournisseur **CustomOAuth2**.
+  </Step>
+</Steps>
+
+<Frame caption="The Create a new CustomOAuth2 app registration dialog">
+  <img
+    src="/images/NewOAuth2.png"
+    alt="Nouveau OAuth2"
+    title="Nouveau OAuth2"
+  />
+</Frame>
+
+### Paramètres CustomOAuth2 {#customoauth2-settings}
+
+| Paramètre | Description |
+| --- | --- |
+| **App name** | Un nom qui vous aide à reconnaître le fournisseur plus tard, par exemple `Exchange Calendar`. 48 caractères au maximum. Obligatoire. |
+| **App (client) id** | L'ID client de l'application enregistrée auprès du service externe. Obligatoire. |
+| **Client secret** | La clé secrète client de cette application. Obligatoire. |
+| **Token endpoint** | L'URL à laquelle PADS4 demande et renouvelle les jetons d'accès, par exemple `https://login.example.com/oauth2/token`. Obligatoire. |
+| **Authorization endpoint** | L'URL à laquelle un utilisateur se connecte et donne son consentement. Renseignez ce champ uniquement pour un type d'octroi avec connexion de l'utilisateur, comme `authorization_code`. |
+| **User info endpoint** | L'URL à laquelle PADS4 obtient des informations sur l'utilisateur connecté. À utiliser avec **User info strategy** défini sur **Endpoint**. |
+| **Grant Type** | Le type d'octroi OAuth 2.0 utilisé par le service, par exemple `client_credentials` ou `authorization_code`. |
+| **Audience** | L'API ou la ressource à laquelle le jeton est destiné. Renseignez ce champ uniquement si le service l'exige. |
+| **Scope** | Les autorisations que PADS4 demande, telles que le service les attend. Séparez plusieurs étendues par une espace. |
+| **User info strategy** | La façon dont PADS4 obtient les informations de l'utilisateur pour le jeton :<br />**-- None --** : PADS4 ne lit pas les informations de l'utilisateur.<br />**JWT** : PADS4 lit les informations de l'utilisateur dans les revendications du jeton.<br />**Endpoint** : PADS4 obtient les informations de l'utilisateur depuis le **User info endpoint**. |
+| **User ID claim** | La revendication qui contient l'ID unique de l'utilisateur, par exemple `sub`. Utilisé avec **JWT** ou **Endpoint**. |
+| **Username claim** | La revendication qui contient le nom d'utilisateur, par exemple `preferred_username`. Utilisé avec **JWT** ou **Endpoint**. |
+| **Email claim** | La revendication qui contient l'adresse e-mail de l'utilisateur, par exemple `email`. Utilisé avec **JWT** ou **Endpoint**. |
+
+Pour modifier un fournisseur plus tard, accédez à **Providers**, sélectionnez le menu d'options (**⋮**) à côté du fournisseur, puis sélectionnez **Edit**.
+
+<Warning>
+  Après avoir modifié un fournisseur, réauthentifiez ses jetons. D'ici là, les jetons peuvent encore utiliser les anciens paramètres ou cesser de fonctionner.
+</Warning>
+
+## Créer un jeton {#create-a-token}
+
+Un jeton est la connexion entre PADS4 et le service externe. Vous utilisez l'ID du jeton dans Designer et System Management.
+
+<Steps>
+  <Step title="Ouvrir la vue d'ensemble">
+    Dans **Credentials**, sélectionnez **Overview**.
+  </Step>
+  <Step title="Sélectionner le fournisseur">
+    Dans la liste **Providers**, sélectionnez le fournisseur CustomOAuth2 que vous avez créé.
+  </Step>
+  <Step title="Se connecter au service">
+    Sélectionnez **Connect**. Si le type d'octroi nécessite une connexion de l'utilisateur, la page de connexion du service externe s'ouvre. Connectez-vous avec le compte que PADS4 doit utiliser et donnez votre consentement.
+  </Step>
+  <Step title="Copier l'ID du jeton">
+    Le nouveau jeton apparaît dans le tableau avec ses colonnes **Token**, **Name** et **RLS Role**. Sélectionnez l'icône de copie à côté de l'ID du jeton pour le copier.
+
+    ![Jeton Custom OAuth](/images/CustomOAuthToken.png "Jeton Custom OAuth")
+  </Step>
+</Steps>
+
+## Utiliser le jeton dans un fournisseur de données ou un Data Vault {#use-the-token-in-a-data-provider-or-data-vault}
+
+Vous ne saisissez pas les identifiants du service externe dans votre configuration de données. Vous faites plutôt référence au jeton. PADS4 ajoute le jeton d'accès actuel à chaque requête.
+
+<Tabs>
+  <Tab title="PADS4 Designer">
+    1. Dans PADS4 Designer, ouvrez un fournisseur de données qui prend en charge les **Advanced Connection Settings**.
+    2. Dans **Advanced Connection Settings**, sélectionnez **Add a header**.
+    3. Sélectionnez **oauth2** dans **Predefined Header**.
+    4. Copiez le jeton créé dans CTRL Center.
+    5. Enregistrez le fournisseur de données et testez la connexion.
+  </Tab>
+</Tabs>
+
+<Check>
+  Le fournisseur de données ou le Data Vault affiche les données du service externe. Les données continuent de se mettre à jour après l'expiration du premier jeton d'accès, car PADS4 renouvelle le jeton.
+</Check>
+
+## Gérer les jetons {#manage-tokens}
+
+Dans **Credentials** > **Overview**, sélectionnez le fournisseur, puis le menu d'options (**⋮**) à côté d'un jeton :
+
+- **Re-authenticate** : obtient un nouveau jeton auprès du service externe avec les paramètres actuels du fournisseur. Utilisez cette option après avoir modifié le fournisseur, après avoir remplacé la clé secrète client, ou lorsque PADS4 ne peut pas renouveler le jeton. L'ID du jeton reste le même.
+- **Delete** : supprime le jeton. Les fournisseurs de données et Data Vaults qui utilisent ce jeton ne peuvent plus obtenir de données du service externe.
