@@ -1,45 +1,21 @@
 ---
 title: "Dégradation progressive"
-description: "Découvrez la période de grâce de 7 jours après une modification matérielle du PADS4 Server, et comment réactiver votre installation PADS4."
+description: "Découvrez que faire lorsque PADS4 détecte une modification matérielle sur votre PADS4 Server et que vous devez réactiver la clé produit sous 7 jours."
 ---
 
-Lorsque PADS4 est installé pour la première fois, vous activez l'installation avec l'application PADS4 License Wizard. Au cours de ce processus, des informations liées au matériel sont collectées pour créer une clé produit PADS4 vérifiée.
+Lorsque vous installez PADS4 pour la première fois, vous activez l'installation avec le PADS4 License Wizard. L'assistant collecte des informations sur le matériel pour créer une clé produit PADS4 vérifiée.
 
-#### **Période de dégradation progressive de 7 jours** {#graceful-degradation-period-of-7-days}
+## La période de 7 jours {#the-7-day-period}
 
-Lorsqu'une ou plusieurs modifications matérielles sont effectuées, PADS4 les détecte et permet au système de fonctionner pendant 7 jours à partir de ce moment. Pendant ces 7 jours, un message vous indique à la connexion que le système doit être réactivé. Ce message s'affiche au démarrage des applications PADS4 Agent, Messenger, System Management, Scheduler ou Designer. Vous pouvez créer une alerte qui notifie automatiquement quelqu'un par e-mail lorsque cette situation est détectée.
+Si vous modifiez le matériel de l'ordinateur PADS4 Server, PADS4 le détecte. PADS4 continue de fonctionner pendant 7 jours à partir de ce moment. Cette période est la période de dégradation progressive.
 
- 
+Pendant cette période, un message vous indique à la connexion que vous devez réactiver le système. Ce message s'affiche au démarrage de PADS4 Agent, Messenger, System Management, Scheduler ou Designer. Vous pouvez aussi créer une alerte qui notifie quelqu'un par e-mail lorsque PADS4 détecte une modification matérielle.
 
-#### **Réactivation du PADS4 Server** {#reactivation-of-the-pads4-server}
+<Warning>
+  À la fin des 7 jours, PADS4 cesse de fonctionner. Réactivez le système avant la fin de la période.
+</Warning>
 
-Lorsqu'une période de dégradation progressive est détectée et que vous devez réactiver le système PADS4, procédez comme suit :
-
-1. Contactez votre revendeur et expliquez que le matériel de l'ordinateur PADS4 Server a changé et que le système doit être réactivé. Indiquez la clé produit PADS4.
-2. Le revendeur contacte le support PADS4, qui vérifie votre licence et autorise la réactivation de la clé produit PADS4.
-3. Vous êtes informé par e-mail lorsque la modification a été effectuée. Notez qu'il s'agit d'un processus manuel qui n'a lieu que pendant les heures de bureau.
-4. Démarrez le License Wizard, qui est, dans la plupart des cas, installé sur l'ordinateur PADS4 Server, sélectionnez le serveur et cliquez sur le bouton **Next**.
-5. Les détails de la licence actuelle s'affichent. Cliquez sur le bouton **Next** pour afficher la fenêtre 'Select an action'.
-6. Sélectionnez l'option 'Reactivate current installation'. L'assistant se connecte au serveur de licences PADS4 et vérifie votre clé produit PADS4.\
-   Une fois la validation effectuée, le système réinitialise vos modifications matérielles et met fin à la période de dégradation. Notez que le serveur a besoin d'une connexion Internet pour cela.\
-   \
-   Si aucune connexion Internet n'est disponible, utilisez plutôt la méthode d'activation hors ligne en sélectionnant l'option 'Activate installation offline' dans le License Wizard, qui vous guide tout au long du processus.\
-   Vous trouverez plus d'informations sur l'activation hors ligne [ici.](/ctrl-centre/licenses)
-
-En bref :
-
-- Lorsque des modifications matérielles sont détectées, PADS4 cesse de fonctionner à l'issue d'une **période de grâce de 7 jours**.
-- Lorsque le PADS4 Server fonctionne sur un **serveur virtuel,** notez que l'**adresse MAC doit être verrouillée** pour éviter les modifications matérielles.
-- Lorsque vous vous connectez pendant une période de grâce, un message vous informe qu'une action doit être effectuée avant la fin de la période de grâce.
-- **Désactivez le partage des périphériques Bluetooth** sur le serveur virtuel pour éviter que PADS4 détecte une autre carte réseau.
-- Avec l'**application PADS Agent,** vous pouvez **ajouter une alerte** qui **notifie automatiquement** une personne lorsque des modifications matérielles sont détectées et qu'une action est nécessaire.
-
- 
-
-#### **Modification des composants matériels du PADS4 Server** {#change-in-pads4-server-hardware-components}
-
-Lorsqu'un ou plusieurs composants matériels du PADS4 Server sont modifiés après l'activation, PADS4 peut détecter une modification et imposer une réactivation de ce PADS4 Server. Entre-temps, PADS4 continue de fonctionner pendant 7 jours. Passé ce délai, le PADS4 Server cesse de fonctionner. Réactivez le système avant la fin de la période de 7 jours \!\
-La détection des modifications matérielles repose sur :
+PADS4 détecte une modification des éléments suivants :
 
 - Le système d'exploitation
 - L'ID du processeur
@@ -50,3 +26,21 @@ La détection des modifications matérielles repose sur :
 - La carte réseau
 - L'adresse MAC
 - Le code d'activation Windows
+
+<Tip>
+  - Si votre PADS4 Server fonctionne sur un serveur virtuel, verrouillez l'adresse MAC pour qu'elle ne change pas.
+  - Désactivez le partage des périphériques Bluetooth sur le serveur virtuel. Sinon, PADS4 peut détecter une autre carte réseau.
+</Tip>
+
+## Réactiver le PADS4 Server {#reactivate-the-pads4-server}
+
+1. Contactez votre revendeur. Expliquez que le matériel de l'ordinateur PADS4 Server a changé et que le système doit être réactivé. Indiquez la clé produit PADS4.
+2. Votre revendeur contacte le support PADS4, qui vérifie votre licence et autorise la réactivation de la clé produit.
+3. Attendez l'e-mail qui vous informe que la modification a été effectuée. Il s'agit d'un processus manuel qui n'a lieu que pendant les heures de bureau.
+4. Sur l'ordinateur PADS4 Server, démarrez le License Wizard, sélectionnez **Server**, puis sélectionnez **Next**. Dans la plupart des installations, le License Wizard est installé sur cet ordinateur.
+5. Vérifiez les détails de la licence, puis sélectionnez **Next**.
+6. Dans la fenêtre **Select an action**, sélectionnez **Reactivate current installation**.
+
+L'assistant se connecte au serveur de licences PADS4 et vérifie votre clé produit. Après la vérification, PADS4 réinitialise les modifications matérielles et met fin à la période de dégradation progressive. Le PADS4 Server a besoin d'une connexion Internet pour cela.
+
+Si le PADS4 Server n'a pas de connexion Internet, sélectionnez plutôt **Activate installation offline**. L'assistant vous guide tout au long du processus.
