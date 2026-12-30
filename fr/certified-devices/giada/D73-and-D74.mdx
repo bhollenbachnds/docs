@@ -4,7 +4,7 @@ description: "Installez et configurez le PADS4 Viewer sur le lecteur d'affichage
 sidebarTitle: "DN73"
 ---
 
-Le Giada DN73 est un lecteur d'affichage dynamique qui fonctionne sous Android 7.1 et Android 10. Vous installez l'application PADS4Giada sur le lecteur pour afficher les présentations PADS4. Cette page explique comment préparer le lecteur, installer l'application et la connecter à votre PADS4 Server.
+Le Giada DN73 est un lecteur d'affichage dynamique qui fonctionne sous Android 7.1 ou Android 10. Vous installez l'application PADS4Giada sur le lecteur pour afficher les présentations PADS4. Cette page explique comment préparer le lecteur, installer l'application et la connecter à votre PADS4 Server.
 
 ## Avant de commencer {#before-you-begin}
 
@@ -15,11 +15,32 @@ Le Giada DN73 est un lecteur d'affichage dynamique qui fonctionne sous Android 7
 
 ### Configuration minimale requise {#minimum-requirements}
 
-| Exigence | Minimum |
-| --- | --- |
-| PADS4 Server | PADS4 2022.1 ou version ultérieure |
-| Application PADS4Giada | PADS4Giada 1.0 |
-| Version d'Android | Android 10 <br />Android 7.1 |
+<table>
+  <colgroup>
+    <col width="240" />
+    <col width="479" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Exigence</th>
+      <th>Minimum</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>PADS4 Server</td>
+      <td>PADS4 2022.1 ou version ultérieure</td>
+    </tr>
+    <tr>
+      <td>Application PADS4Giada</td>
+      <td>PADS4Giada 1.0</td>
+    </tr>
+    <tr>
+      <td>Version d'Android</td>
+      <td>Android 7.1 ou Android 10</td>
+    </tr>
+  </tbody>
+</table>
 
 ### Autres prérequis {#other-prerequisites}
 
@@ -27,13 +48,11 @@ Le Giada DN73 est un lecteur d'affichage dynamique qui fonctionne sous Android 7
 - Une clé USB. Vous l'utilisez pour installer l'application.
 - Un accès réseau du lecteur vers le PADS4 Server.
 
-### Ouvrir le menu Android {#open-the-android-menu}
+## Préparer l'appareil {#prepare-the-device}
 
 <Warning>
   Si vous ouvrez le menu Android pendant l'exécution de PADS4Giada, le lecteur redémarre au bout de 30 secondes. Le Viewer Monitor Service détecte que l'application n'est pas active. Pour l'éviter, arrêtez l'application PADS4Giada dans les 30 secondes.
 </Warning>
-
-## Préparer l'appareil {#prepare-the-device}
 
 ### Réinitialiser l'appareil {#reset-the-device}
 
@@ -61,20 +80,10 @@ L'application PADS4Giada a besoin de l'accès superutilisateur pour les mises à
 
 ### Réinitialiser l'orientation de l'écran {#reset-the-screen-orientation}
 
-Cette étape est facultative.
+Cette procédure est facultative.
 
 1. Dans les paramètres Android, accédez à **Display** > **HDMI** > **Screen Rotation**.
 2. Sélectionnez **0**.
-
-### Vérifier la date et l'heure {#check-the-date-and-time}
-
-Une date et une heure correctes évitent les erreurs de certificat et les problèmes de connexion.
-
-1. Ouvrez l'application PADS4Giada.
-2. Sélectionnez **System Settings**. Les paramètres Android s'ouvrent.
-3. Accédez à **Date & Time**.
-4. Réglez la date et l'heure correctes.
-5. (Facultatif) Activez **Auto Sync Date & Time** si votre réseau le permet.
 
 ## Installer le PADS4 Viewer {#install-pads4-viewer}
 
@@ -93,13 +102,24 @@ Vous pouvez aussi télécharger la dernière version depuis [GitHub](https://git
 9. Dans la boîte de dialogue de confirmation, sélectionnez **Install**.
 10. Une fois l'installation terminée, sélectionnez **Open** pour démarrer l'application PADS4Giada.
 
+### Vérifier la date et l'heure {#check-the-date-and-time}
+
+Une date et une heure correctes évitent les erreurs de certificat et les problèmes de connexion.
+
+1. Ouvrez l'application PADS4Giada.
+2. Sélectionnez **System Settings**. Les paramètres Android s'ouvrent.
+3. Accédez à **Date & Time**.
+4. Réglez la date et l'heure correctes.
+5. (Facultatif) Activez **Auto Sync Date & Time** si votre réseau le permet.
+
 ## Connecter le Viewer au PADS4 Server {#connect-the-viewer-to-the-pads4-server}
 
 L'emplacement du serveur a ce format : `http(s)://<server>/<domain>`. Remplacez `<server>` par l'adresse IP ou le nom d'hôte de votre PADS4 Server. Remplacez `<domain>` par votre domaine PADS4. Le domaine par défaut est `PADS4`.
 
-1. Saisissez l'emplacement du PADS4 Server.
-2. (Facultatif) Saisissez un nom pour le Viewer. Si vous laissez le champ vide, le PADS4 Server génère un nom.
-3. Sélectionnez **Start**.
+1. Ouvrez l'application PADS4Giada.
+2. Saisissez l'emplacement du PADS4 Server.
+3. (Facultatif) Saisissez un nom pour le Viewer. Si vous laissez le champ vide, le PADS4 Server génère un nom.
+4. Sélectionnez **Start**.
 
 <Check>
   Le Viewer affiche un voyant vert et le nom du Viewer. Cela signifie que la connexion fonctionne.
@@ -107,55 +127,219 @@ L'emplacement du serveur a ce format : `http(s)://<server>/<domain>`. Remplacez 
 
 ## Mettre à jour le PADS4 Viewer {#update-pads4-viewer}
 
-Le PADS4 Viewer et l'application PADS4Giada se mettent à jour automatiquement lorsque le PADS4 Server est mis à jour.
+Le PADS4 Viewer et l'application PADS4Giada se mettent à jour automatiquement lorsque le PADS4 Server est mis à jour. Pour cela, l'application a besoin de l'[accès superutilisateur par défaut](#turn-on-default-superuser-access).
 
 ## Fonctionnalités prises en charge et limitations {#supported-features-and-limitations}
 
 ### Général {#general}
 
-| Fonctionnalité | Prise en charge | Remarques |
-| --- | --- | --- |
-| Mises à jour automatiques du Viewer | Oui |  |
-| Mode hors ligne | Oui |  |
-| HTTP et HTTPS | Oui |  |
-| Mode portrait | Oui |  |
-| Cluster Viewer | Oui |  |
-| Content Library | Oui | |
+<table>
+  <colgroup>
+    <col width="330" />
+    <col width="130" />
+    <col width="259" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Fonctionnalité</th>
+      <th>Prise en charge</th>
+      <th>Remarques</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Mises à jour automatiques du Viewer</td>
+      <td>Oui</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Mode hors ligne</td>
+      <td>Oui</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>HTTP et HTTPS</td>
+      <td>Oui</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Mode portrait</td>
+      <td>Oui</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Cluster Viewer</td>
+      <td>Oui</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Content Library</td>
+      <td>Oui</td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
 
 ### Vidéo et images {#video-and-images}
 
-| Fonctionnalité | Prise en charge | Remarques |
-| --- | --- | --- |
-| Vidéos sur une page | Oui | Jusqu'à 2 vidéos simultanées. |
-| Streaming vidéo | Non |  |
-| Formats d'image | Oui | JPG, PNG, BMP et GIF. |
+<table>
+  <colgroup>
+    <col width="330" />
+    <col width="130" />
+    <col width="259" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Fonctionnalité</th>
+      <th>Prise en charge</th>
+      <th>Remarques</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Vidéos sur une page</td>
+      <td>Oui</td>
+      <td>Jusqu'à 2 vidéos simultanées.</td>
+    </tr>
+    <tr>
+      <td>Streaming vidéo</td>
+      <td>Non</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Formats d'image</td>
+      <td>Oui</td>
+      <td>JPG, PNG, BMP et GIF.</td>
+    </tr>
+  </tbody>
+</table>
 
 ### Contenu et données {#content-and-data}
 
-| Fonctionnalité | Prise en charge | Remarques |
-| --- | --- | --- |
-| Texte, texte défilant, tableaux, formes et boutons interactifs | Oui |  |
-| Élément web | Oui |  |
-| PowerPoint et PDF | Oui |  |
-| Fournisseurs de données, Viewer Variables et règles | Oui |  |
+<table>
+  <colgroup>
+    <col width="330" />
+    <col width="130" />
+    <col width="259" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Fonctionnalité</th>
+      <th>Prise en charge</th>
+      <th>Remarques</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Texte, texte défilant, tableaux, formes et boutons interactifs</td>
+      <td>Oui</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Élément web</td>
+      <td>Oui</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>PowerPoint et PDF</td>
+      <td>Oui</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Fournisseurs de données, Viewer Variables et règles</td>
+      <td>Oui</td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
 
 ### Gestion de l'appareil {#device-management}
 
-| Fonctionnalité | Prise en charge | Remarques |
-| --- | --- | --- |
-| Gestion à distance dans PADS4 CTRL Center | Oui |  |
-| Surveillance de la connexion et alertes | Oui |  |
-| Redémarrer le Viewer | Oui |  |
-| Redémarrer l'appareil | Oui |  |
-| Éteindre l'appareil | Non |  |
-| Wake-on-LAN | Non |  |
-| Éteindre l'écran | Oui | |
-| Bloquer la télécommande | Partielle | |
-| Récupérer des captures d'écran | Oui |  |
-| Récupérer les journaux | Oui |  |
-| Preuve de diffusion | Oui |  |
-| Installer des polices | Oui |  |
-| Contrôle du voyant LED | Non | |
-| Prise en charge de la Blackbox | Oui | |
+<table>
+  <colgroup>
+    <col width="330" />
+    <col width="130" />
+    <col width="259" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Fonctionnalité</th>
+      <th>Prise en charge</th>
+      <th>Remarques</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Gestion à distance dans PADS4 CTRL Center</td>
+      <td>Oui</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Surveillance de la connexion et alertes</td>
+      <td>Oui</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Redémarrer le Viewer</td>
+      <td>Oui</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Redémarrer l'appareil</td>
+      <td>Oui</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Éteindre l'appareil</td>
+      <td>Non</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Wake-on-LAN</td>
+      <td>Non</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Éteindre l'écran</td>
+      <td>Oui</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Bloquer la télécommande</td>
+      <td>Partielle</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Récupérer des captures d'écran</td>
+      <td>Oui</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Récupérer les journaux</td>
+      <td>Oui</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Preuve de diffusion</td>
+      <td>Oui</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Installer des polices</td>
+      <td>Oui</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Contrôle du voyant LED</td>
+      <td>Non</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Prise en charge de la Blackbox</td>
+      <td>Oui</td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
 
 La PADS4 Content Library prend en charge uniquement le contenu de la bibliothèque, et non les chemins de fichiers sur un disque local.

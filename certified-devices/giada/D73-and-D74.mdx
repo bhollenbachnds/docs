@@ -4,14 +4,7 @@ description: "Install and configure PADS4 Viewer on the Giada DN73 Android signa
 sidebarTitle: "DN73"
 ---
 
-{/*
-  Template: certified-devices-template-android.mdx
-  Suggested path: certified-devices/giada/dn73.mdx
-  Replaces: /certified-devices/giada/D73-and-D74
-  The old page also covers the DN74. Compare it with dn74.mdx.
-  */}
-
-The Giada DN73 is a signage player that runs Android 7.1 and Android 10. You install the PADS4Giada app on the player to show PADS4 presentations. This page explains how to prepare the player, install the app, and connect it to your PADS4 Server.
+The Giada DN73 is a signage player that runs Android 7.1 or Android 10. You install the PADS4Giada app on the player to show PADS4 presentations. This page explains how to prepare the player, install the app, and connect it to your PADS4 Server.
 
 ## Before you begin
 
@@ -22,11 +15,32 @@ The Giada DN73 is a signage player that runs Android 7.1 and Android 10. You ins
 
 ### Minimum requirements
 
-| Requirement | Minimum |
-| --- | --- |
-| PADS4 Server | PADS4 2022.1 or later |
-| PADS4Giada app | PADS4Giada 1.0 |
-| Android version | Android 10 <br />Android 7.1 |
+<table>
+  <colgroup>
+    <col width="240" />
+    <col width="479" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Requirement</th>
+      <th>Minimum</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>PADS4 Server</td>
+      <td>PADS4 2022.1 or later</td>
+    </tr>
+    <tr>
+      <td>PADS4Giada app</td>
+      <td>PADS4Giada 1.0</td>
+    </tr>
+    <tr>
+      <td>Android version</td>
+      <td>Android 7.1 or Android 10</td>
+    </tr>
+  </tbody>
+</table>
 
 ### Other prerequisites
 
@@ -34,13 +48,11 @@ The Giada DN73 is a signage player that runs Android 7.1 and Android 10. You ins
 - A USB flash drive. You use it to install the app.
 - Network access from the player to the PADS4 Server.
 
-### Open the Android menu
+## Prepare the device
 
 <Warning>
   If you open the Android menu while PADS4Giada is running, the player restarts after 30 seconds. The Viewer Monitor Service detects that the app is not active. To prevent this, stop the PADS4Giada app within 30 seconds.
 </Warning>
-
-## Prepare the device
 
 ### Reset the device
 
@@ -68,20 +80,10 @@ The PADS4Giada app needs superuser access for automatic updates. Without it, you
 
 ### Reset the screen orientation
 
-This step is optional.
+This procedure is optional.
 
 1. In the Android settings, go to **Display** > **HDMI** > **Screen Rotation**.
 2. Select **0**.
-
-### Check the date and time
-
-A correct date and time prevent certificate errors and connection problems.
-
-1. Open the PADS4Giada app.
-2. Select **System Settings**. The Android settings open.
-3. Go to **Date & Time**.
-4. Set the correct date and time.
-5. (Optional) Turn on **Auto Sync Date & Time**, if your network supports it.
 
 ## Install PADS4 Viewer
 
@@ -100,13 +102,24 @@ You can also download the latest version from [GitHub](https://github.com/PADS4/
 9. In the confirmation dialog, select **Install**.
 10. When the installation is complete, select **Open** to start the PADS4Giada app.
 
+### Check the date and time
+
+A correct date and time prevent certificate errors and connection problems.
+
+1. Open the PADS4Giada app.
+2. Select **System Settings**. The Android settings open.
+3. Go to **Date & Time**.
+4. Set the correct date and time.
+5. (Optional) Turn on **Auto Sync Date & Time**, if your network supports it.
+
 ## Connect the Viewer to the PADS4 Server
 
 The server location has this format: `http(s)://<server>/<domain>`. Replace `<server>` with the IP address or host name of your PADS4 Server. Replace `<domain>` with your PADS4 domain. The default domain is `PADS4`.
 
-1. Enter the PADS4 Server location.
-2. (Optional) Enter a name for the Viewer. If you leave the field empty, the PADS4 Server generates a name.
-3. Select **Start**.
+1. Open the PADS4Giada app.
+2. Enter the PADS4 Server location.
+3. (Optional) Enter a name for the Viewer. If you leave the field empty, the PADS4 Server generates a name.
+4. Select **Start**.
 
 <Check>
   The Viewer shows a green LED and the name of the Viewer. This means that the connection works.
@@ -114,55 +127,219 @@ The server location has this format: `http(s)://<server>/<domain>`. Replace `<se
 
 ## Update PADS4 Viewer
 
-PADS4 Viewer and the PADS4Giada app update automatically when the PADS4 Server updates.
+PADS4 Viewer and the PADS4Giada app update automatically when the PADS4 Server updates. The app needs [default superuser access](#turn-on-default-superuser-access) for this.
 
 ## Supported features and limitations
 
 ### General
 
-| Feature | Support | Notes |
-| --- | --- | --- |
-| Automatic Viewer updates | Yes |  |
-| Offline mode | Yes |  |
-| HTTP and HTTPS | Yes |  |
-| Portrait mode | Yes |  |
-| Cluster Viewer | Yes |  |
-| Content Library | Yes |  |
+<table>
+  <colgroup>
+    <col width="330" />
+    <col width="130" />
+    <col width="259" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Feature</th>
+      <th>Support</th>
+      <th>Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Automatic Viewer updates</td>
+      <td>Yes</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Offline mode</td>
+      <td>Yes</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>HTTP and HTTPS</td>
+      <td>Yes</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Portrait mode</td>
+      <td>Yes</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Cluster Viewer</td>
+      <td>Yes</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Content Library</td>
+      <td>Yes</td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
 
 ### Video and images
 
-| Feature | Support | Notes |
-| --- | --- | --- |
-| Videos on one page | Yes | Up to 2 videos at the same time. |
-| Video streaming | No |  |
-| Image formats | Yes | JPG, PNG, BMP, and GIF. |
+<table>
+  <colgroup>
+    <col width="330" />
+    <col width="130" />
+    <col width="259" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Feature</th>
+      <th>Support</th>
+      <th>Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Videos on one page</td>
+      <td>Yes</td>
+      <td>Up to 2 videos at the same time.</td>
+    </tr>
+    <tr>
+      <td>Video streaming</td>
+      <td>No</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Image formats</td>
+      <td>Yes</td>
+      <td>JPG, PNG, BMP, and GIF.</td>
+    </tr>
+  </tbody>
+</table>
 
 ### Content and data
 
-| Feature | Support | Notes |
-| --- | --- | --- |
-| Text, scrolling text, tables, shapes, and interactive buttons | Yes |  |
-| Web element | Yes |  |
-| PowerPoint and PDF | Yes |  |
-| Data providers, Viewer Variables, and rules | Yes |  |
+<table>
+  <colgroup>
+    <col width="330" />
+    <col width="130" />
+    <col width="259" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Feature</th>
+      <th>Support</th>
+      <th>Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Text, scrolling text, tables, shapes, and interactive buttons</td>
+      <td>Yes</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Web element</td>
+      <td>Yes</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>PowerPoint and PDF</td>
+      <td>Yes</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Data providers, Viewer Variables, and rules</td>
+      <td>Yes</td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
 
 ### Device management
 
-| Feature | Support | Notes |
-| --- | --- | --- |
-| Remote management in PADS4 CTRL Center | Yes |  |
-| Connection monitoring and alerts | Yes |  |
-| Restart Viewer | Yes |  |
-| Reboot device | Yes |  |
-| Shut down device | No |  |
-| Wake-on-LAN | No |  |
-| Turn off display | Yes |  |
-| Block remote control | Partial |  |
-| Retrieve screenshots | Yes |  |
-| Retrieve logs | Yes |  |
-| Proof of play | Yes |  |
-| Install fonts | Yes |  |
-| LED light control | No |  |
-| Blackbox support | Yes |  |
+<table>
+  <colgroup>
+    <col width="330" />
+    <col width="130" />
+    <col width="259" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Feature</th>
+      <th>Support</th>
+      <th>Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Remote management in PADS4 CTRL Center</td>
+      <td>Yes</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Connection monitoring and alerts</td>
+      <td>Yes</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Restart Viewer</td>
+      <td>Yes</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Reboot device</td>
+      <td>Yes</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Shut down device</td>
+      <td>No</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Wake-on-LAN</td>
+      <td>No</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Turn off display</td>
+      <td>Yes</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Block remote control</td>
+      <td>Partial</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Retrieve screenshots</td>
+      <td>Yes</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Retrieve logs</td>
+      <td>Yes</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Proof of play</td>
+      <td>Yes</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Install fonts</td>
+      <td>Yes</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>LED light control</td>
+      <td>No</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Blackbox support</td>
+      <td>Yes</td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
 
 The PADS4 Content Library supports content from the library only, not from file paths on a local disk.
