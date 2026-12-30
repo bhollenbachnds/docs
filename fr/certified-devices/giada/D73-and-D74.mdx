@@ -1,62 +1,69 @@
 ---
-title: "Giada DN73"
-description: "Installez et configurez le PADS4 Viewer sur le lecteur d'affichage Android Giada DN73 : réinitialisation d'usine, installation de l'APK et connexion au serveur."
-sidebarTitle: "DN73"
+- title: Giada DN73
+- description: Installez et configurez PADS4 Viewer sur le lecteur de signalétique
+    Android Giada DN73, notamment la réinitialisation d'usine, l'installation de
+    l'APK et la connexion au serveur.
+- sidebarTitle: DN73
 ---
 
-Le Giada DN73 est un lecteur d'affichage dynamique qui fonctionne sous Android 7.1 ou Android 10. Vous installez l'application PADS4Giada sur le lecteur pour afficher les présentations PADS4. Cette page explique comment préparer le lecteur, installer l'application et la connecter à votre PADS4 Server.
+Le Giada DN73 est un lecteur d'affichage qui fonctionne sous Android 7.1 ou Android 10. Vous installez l'application PADS4Giada sur le lecteur pour afficher les présentations PADS4. Cette page explique comment préparer le lecteur, installer l'application et le connecter à votre PADS4 Server.
 
-## Avant de commencer {#before-you-begin}
+## Avant de commencer
 
-### Appareils pris en charge {#supported-devices}
+### Appareils pris en charge
 
-- Giada DN73 (Android 10)
-- Giada DN73 (Android 7.1)
+* Giada DN73 (Android 10)
+* Giada DN73 (Android 7.1)
 
-### Configuration minimale requise {#minimum-requirements}
+### Configuration minimale requise
 
 <table>
   <colgroup>
     <col width="240" />
+
     <col width="479" />
   </colgroup>
+
   <thead>
     <tr>
       <th>Exigence</th>
       <th>Minimum</th>
     </tr>
   </thead>
+
   <tbody>
     <tr>
       <td>PADS4 Server</td>
       <td>PADS4 2022.1 ou version ultérieure</td>
     </tr>
+
     <tr>
       <td>Application PADS4Giada</td>
       <td>PADS4Giada 1.0</td>
     </tr>
+
     <tr>
-      <td>Version d'Android</td>
+      <td>Version Android</td>
       <td>Android 7.1 ou Android 10</td>
     </tr>
   </tbody>
 </table>
 
-### Autres prérequis {#other-prerequisites}
+### Autres prérequis
 
-- Un PADS4 Server installé et en fonctionnement.
-- Une clé USB. Vous l'utilisez pour installer l'application.
-- Un accès réseau du lecteur vers le PADS4 Server.
+* Un PADS4 Server installé et en cours d'exécution.
+* Une clé USB. Vous l'utilisez pour installer l'application.
+* Accès réseau du lecteur au PADS4 Server.
 
-## Préparer l'appareil {#prepare-the-device}
+## Préparer l'appareil
 
 <Warning>
-  Si vous ouvrez le menu Android pendant l'exécution de PADS4Giada, le lecteur redémarre au bout de 30 secondes. Le Viewer Monitor Service détecte que l'application n'est pas active. Pour l'éviter, arrêtez l'application PADS4Giada dans les 30 secondes.
+  Si vous ouvrez le menu Android pendant que PADS4Giada est en cours d'exécution, le lecteur redémarre après 30 secondes. Le Viewer Monitor Service détecte que l'application n'est pas active. Pour éviter cela, arrêtez l'application PADS4Giada dans les 30 secondes.
 </Warning>
 
-### Réinitialiser l'appareil {#reset-the-device}
+### Réinitialiser l'appareil
 
-Réinitialisez le lecteur s'il a déjà été utilisé. Cela vide le stockage et évite les conflits logiciels.
+Réinitialisez le lecteur s'il a été utilisé auparavant. Cela efface le stockage et évite les conflits logiciels.
 
 <Warning>
   Une réinitialisation d'usine supprime toutes les données et tous les paramètres du lecteur.
@@ -68,9 +75,9 @@ Réinitialisez le lecteur s'il a déjà été utilisé. Cela vide le stockage et
 4. Sélectionnez **Reset Tablet**.
 5. Sélectionnez **Erase Everything**.
 
-### Activer l'accès superutilisateur par défaut {#turn-on-default-superuser-access}
+### Activer l'accès superutilisateur par défaut
 
-L'application PADS4Giada a besoin de l'accès superutilisateur pour les mises à jour automatiques. Sans cet accès, vous devez mettre à jour l'application manuellement.
+L'application PADS4Giada nécessite un accès superutilisateur pour les mises à jour automatiques. Sans cela, vous devez mettre à jour l'application manuellement.
 
 1. Ouvrez l'application **SuperSU**.
 2. Accédez à **Settings**.
@@ -78,134 +85,156 @@ L'application PADS4Giada a besoin de l'accès superutilisateur pour les mises à
 4. Dans la boîte de dialogue, sélectionnez **Grant**.
 5. Fermez l'application.
 
-### Réinitialiser l'orientation de l'écran {#reset-the-screen-orientation}
+### Réinitialiser l'orientation de l'écran
 
 Cette procédure est facultative.
 
 1. Dans les paramètres Android, accédez à **Display** > **HDMI** > **Screen Rotation**.
 2. Sélectionnez **0**.
 
-## Installer le PADS4 Viewer {#install-pads4-viewer}
+## Installer PADS4 Viewer
 
-Installez le fichier `PADS4Giada.apk` depuis une clé USB. Vous trouvez le fichier sur votre PADS4 Server dans `http(s)://<server>/<domain>/apps`.
+Installez le fichier `PADS4Giada.apk` depuis une clé USB. Vous trouverez le fichier sur votre PADS4 Server dans `http(s)://<server>/<domain>/apps`.
 
-Vous pouvez aussi télécharger la dernière version depuis [GitHub](https://github.com/PADS4/PADS4-Viewer-Giada/releases/latest). Si vous téléchargez le fichier, copiez-le aussi dans le dossier `Apps` du PADS4 Server, afin que le lecteur installe la bonne version.
+Vous pouvez également télécharger la dernière version depuis [GitHub](https://github.com/PADS4/PADS4-Viewer-Giada/releases/latest). Si vous téléchargez le fichier, copiez-le également dans le dossier `Apps` sur le PADS4 Server, afin que le lecteur installe la version correcte.
 
 1. Copiez `PADS4Giada.apk` sur une clé USB.
 2. Insérez la clé USB dans le lecteur.
 3. Ouvrez l'application **File Explorer**.
 4. Sélectionnez **USB Storage**.
 5. Sélectionnez le fichier APK.
-6. Si un avertissement de sécurité s'affiche, sélectionnez **Settings**.
+6. Si un avertissement de sécurité apparaît, sélectionnez **Settings**.
 7. Activez **Unknown Sources**, puis sélectionnez **OK**.
-8. Revenez à **File Explorer** et sélectionnez à nouveau le fichier APK.
+8. Revenez à **File Explorer**, et sélectionnez à nouveau le fichier APK.
 9. Dans la boîte de dialogue de confirmation, sélectionnez **Install**.
 10. Une fois l'installation terminée, sélectionnez **Open** pour démarrer l'application PADS4Giada.
 
-### Vérifier la date et l'heure {#check-the-date-and-time}
+### Vérifier la date et l'heure
 
-Une date et une heure correctes évitent les erreurs de certificat et les problèmes de connexion.
+Une date et une heure correctes permettent d'éviter les erreurs de certificat et les problèmes de connexion.
 
 1. Ouvrez l'application PADS4Giada.
 2. Sélectionnez **System Settings**. Les paramètres Android s'ouvrent.
 3. Accédez à **Date & Time**.
-4. Réglez la date et l'heure correctes.
-5. (Facultatif) Activez **Auto Sync Date & Time** si votre réseau le permet.
+4. Définissez la date et l'heure correctes.
+5. (Facultatif) Activez **Auto Sync Date & Time**, si votre réseau le prend en charge.
 
-## Connecter le Viewer au PADS4 Server {#connect-the-viewer-to-the-pads4-server}
+## Connecter le Viewer au PADS4 Server
 
 L'emplacement du serveur a ce format : `http(s)://<server>/<domain>`. Remplacez `<server>` par l'adresse IP ou le nom d'hôte de votre PADS4 Server. Remplacez `<domain>` par votre domaine PADS4. Le domaine par défaut est `PADS4`.
 
 1. Ouvrez l'application PADS4Giada.
-2. Saisissez l'emplacement du PADS4 Server.
-3. (Facultatif) Saisissez un nom pour le Viewer. Si vous laissez le champ vide, le PADS4 Server génère un nom.
+2. Entrez l'emplacement du PADS4 Server.
+3. (Facultatif) Entrez un nom pour le Viewer. Si vous laissez le champ vide, le PADS4 Server génère un nom.
 4. Sélectionnez **Start**.
 
 <Check>
-  Le Viewer affiche un voyant vert et le nom du Viewer. Cela signifie que la connexion fonctionne.
+  Le Viewer affiche une LED verte et le nom du Viewer. Cela signifie que la connexion fonctionne.
 </Check>
 
-## Mettre à jour le PADS4 Viewer {#update-pads4-viewer}
+## Mettre à jour PADS4 Viewer
 
-Le PADS4 Viewer et l'application PADS4Giada se mettent à jour automatiquement lorsque le PADS4 Server est mis à jour. Pour cela, l'application a besoin de l'[accès superutilisateur par défaut](#turn-on-default-superuser-access).
+PADS4 Viewer et l'application PADS4Giada se mettent à jour automatiquement lorsque le PADS4 Server se met à jour. L'application nécessite un [accès superutilisateur par défaut](#turn-on-default-superuser-access) pour cela.
 
-## Fonctionnalités prises en charge et limitations {#supported-features-and-limitations}
+## Fonctionnalités prises en charge et limitations
 
-### Général {#general}
+### Général
 
 <table>
   <colgroup>
     <col width="330" />
+
     <col width="130" />
+
     <col width="259" />
   </colgroup>
+
   <thead>
     <tr>
       <th>Fonctionnalité</th>
-      <th>Prise en charge</th>
+      <th>Support</th>
       <th>Remarques</th>
     </tr>
   </thead>
+
   <tbody>
     <tr>
       <td>Mises à jour automatiques du Viewer</td>
       <td>Oui</td>
-      <td></td>
+
+      <td />
     </tr>
+
     <tr>
       <td>Mode hors ligne</td>
       <td>Oui</td>
-      <td></td>
+
+      <td />
     </tr>
+
     <tr>
       <td>HTTP et HTTPS</td>
       <td>Oui</td>
-      <td></td>
+
+      <td />
     </tr>
+
     <tr>
       <td>Mode portrait</td>
       <td>Oui</td>
-      <td></td>
+
+      <td />
     </tr>
+
     <tr>
       <td>Cluster Viewer</td>
       <td>Oui</td>
-      <td></td>
+
+      <td />
     </tr>
+
     <tr>
       <td>Content Library</td>
       <td>Oui</td>
-      <td></td>
+
+      <td />
     </tr>
   </tbody>
 </table>
 
-### Vidéo et images {#video-and-images}
+### Vidéo et images
 
 <table>
   <colgroup>
     <col width="330" />
+
     <col width="130" />
+
     <col width="259" />
   </colgroup>
+
   <thead>
     <tr>
       <th>Fonctionnalité</th>
-      <th>Prise en charge</th>
+      <th>Support</th>
       <th>Remarques</th>
     </tr>
   </thead>
+
   <tbody>
     <tr>
       <td>Vidéos sur une page</td>
       <td>Oui</td>
-      <td>Jusqu'à 2 vidéos simultanées.</td>
+      <td>Jusqu'à 2 vidéos en même temps.</td>
     </tr>
+
     <tr>
       <td>Streaming vidéo</td>
       <td>Non</td>
-      <td></td>
+
+      <td />
     </tr>
+
     <tr>
       <td>Formats d'image</td>
       <td>Oui</td>
@@ -214,132 +243,174 @@ Le PADS4 Viewer et l'application PADS4Giada se mettent à jour automatiquement l
   </tbody>
 </table>
 
-### Contenu et données {#content-and-data}
+### Contenu et données
 
 <table>
   <colgroup>
     <col width="330" />
+
     <col width="130" />
+
     <col width="259" />
   </colgroup>
+
   <thead>
     <tr>
       <th>Fonctionnalité</th>
-      <th>Prise en charge</th>
-      <th>Remarques</th>
+      <th>Support</th>
+      <th>Notes</th>
     </tr>
   </thead>
+
   <tbody>
     <tr>
       <td>Texte, texte défilant, tableaux, formes et boutons interactifs</td>
       <td>Oui</td>
-      <td></td>
+
+      <td />
     </tr>
+
     <tr>
       <td>Élément web</td>
       <td>Oui</td>
-      <td></td>
+
+      <td />
     </tr>
+
     <tr>
       <td>PowerPoint et PDF</td>
       <td>Oui</td>
-      <td></td>
+
+      <td />
     </tr>
+
     <tr>
-      <td>Fournisseurs de données, Viewer Variables et règles</td>
+      <td>Fournisseurs de données, variables Viewer et règles</td>
       <td>Oui</td>
-      <td></td>
+
+      <td />
     </tr>
   </tbody>
 </table>
 
-### Gestion de l'appareil {#device-management}
+### Gestion des appareils
 
 <table>
   <colgroup>
     <col width="330" />
+
     <col width="130" />
+
     <col width="259" />
   </colgroup>
+
   <thead>
     <tr>
       <th>Fonctionnalité</th>
-      <th>Prise en charge</th>
-      <th>Remarques</th>
+      <th>Support</th>
+      <th>Notes</th>
     </tr>
   </thead>
+
   <tbody>
     <tr>
       <td>Gestion à distance dans PADS4 CTRL Center</td>
       <td>Oui</td>
-      <td></td>
+
+      <td />
     </tr>
+
     <tr>
-      <td>Surveillance de la connexion et alertes</td>
+      <td>Surveillance des connexions et alertes</td>
       <td>Oui</td>
-      <td></td>
+
+      <td />
     </tr>
+
     <tr>
       <td>Redémarrer le Viewer</td>
       <td>Oui</td>
-      <td></td>
+
+      <td />
     </tr>
+
     <tr>
       <td>Redémarrer l'appareil</td>
       <td>Oui</td>
-      <td></td>
+
+      <td />
     </tr>
+
     <tr>
       <td>Éteindre l'appareil</td>
       <td>Non</td>
-      <td></td>
+
+      <td />
     </tr>
+
     <tr>
       <td>Wake-on-LAN</td>
       <td>Non</td>
-      <td></td>
+
+      <td />
     </tr>
+
     <tr>
       <td>Éteindre l'écran</td>
       <td>Oui</td>
-      <td></td>
+
+      <td />
     </tr>
+
     <tr>
-      <td>Bloquer la télécommande</td>
-      <td>Partielle</td>
-      <td></td>
+      <td>Bloquer le contrôle à distance</td>
+      <td>Partiel</td>
+
+      <td />
     </tr>
+
     <tr>
-      <td>Récupérer des captures d'écran</td>
+      <td>Récupérer les captures d'écran</td>
       <td>Oui</td>
-      <td></td>
+
+      <td />
     </tr>
+
     <tr>
       <td>Récupérer les journaux</td>
       <td>Oui</td>
-      <td></td>
+
+      <td />
     </tr>
+
     <tr>
       <td>Preuve de diffusion</td>
       <td>Oui</td>
-      <td></td>
+
+      <td />
     </tr>
+
     <tr>
       <td>Installer des polices</td>
       <td>Oui</td>
-      <td></td>
+
+      <td />
     </tr>
+
     <tr>
-      <td>Contrôle du voyant LED</td>
+      <td>Contrôle des lumières LED</td>
       <td>Non</td>
-      <td></td>
+
+      <td />
     </tr>
+
     <tr>
-      <td>Prise en charge de la Blackbox</td>
+      <td>Support Blackbox</td>
       <td>Oui</td>
-      <td></td>
+
+      <td />
     </tr>
   </tbody>
 </table>
 
-La PADS4 Content Library prend en charge uniquement le contenu de la bibliothèque, et non les chemins de fichiers sur un disque local.
+La bibliothèque de contenu PADS4 prend en charge uniquement le contenu provenant de la bibliothèque, et non des chemins de fichiers sur un disque local.
