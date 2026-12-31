@@ -1,0 +1,139 @@
+---
+title: "Installer PADS4 : guide rapide"
+sidebarTitle: "Guide rapide d'installation"
+description: "Installez PADS4 du début à la fin : téléchargez le programme, installez et configurez PADS4 Server, activez votre licence et créez votre premier utilisateur."
+---
+
+Suivez ces cinq étapes pour mettre en place un nouveau PADS4 Server. À la fin, PADS4 est activé et votre premier utilisateur peut se connecter à PADS4 CTRL Center.
+
+Cette page couvre une nouvelle installation avec les paramètres par défaut. Pour mettre à niveau une installation existante, consultez les [recommandations de mise à niveau de PADS4](/fr/install-pads4/pads4-upgrade-guidance).
+
+## Avant de commencer {#before-you-begin}
+
+- Vérifiez que le serveur répond à la [configuration système requise](/fr/exigences-systeme).
+- Ouvrez les ports indiqués dans les [exigences réseau et pare-feu](/fr/exigences-reseau).
+- Lisez les [prérequis d'installation](/fr/prerequis). N'installez pas vous-même les composants PADS4 indiqués, car le programme d'installation les ajoute.
+- Si vous utilisez PADS4 Workspace ou PADS4 CMS 1.0, installez Internet Information Services (IIS) sur le serveur.
+- Préparez votre clé de licence PADS4.
+- Assurez-vous de pouvoir travailler directement sur le serveur. L'utilisateur root ne peut pas se connecter depuis un autre ordinateur.
+
+<Warning>
+  Installez PADS4 Server uniquement sur un ordinateur que vous utilisez comme serveur. Ne l'installez pas sur un poste de travail ou un PC Viewer, car l'installation reconfigure l'ordinateur en tant que serveur.
+</Warning>
+
+## Étape 1 : télécharger le programme d'installation {#step-1-download-the-installer}
+
+1. Sur le serveur, ouvrez la page [Téléchargements](/fr/install-pads4/telechargements).
+2. Dans le tableau de PADS4 Server, téléchargez la dernière version de PADS4 Server.
+3. Si le tableau indique un correctif obligatoire pour cette version, téléchargez également ce correctif.
+
+## Étape 2 : installer PADS4 Server {#step-2-install-pads4-server}
+
+1. Désactivez les antivirus sur le serveur. Un antivirus peut verrouiller des fichiers et arrêter l'installation.
+2. Cliquez avec le bouton droit sur le fichier d'installation et sélectionnez **Exécuter en tant qu'administrateur**.
+3. (Facultatif) Modifiez le dossier d'installation. Le dossier par défaut est `C:\Program Files\PADS4`.
+4. Lisez le document d'installation et le contrat de licence, puis cochez les cases pour les accepter.
+5. Sélectionnez **Install**.
+
+![Programme d'installation de PADS4 avec le dossier d'installation et le contrat de licence](/images/getting-started/install-pads4/install-pads4.png)
+
+À la fin de l'installation, l'application PADS4 Configuration s'ouvre. Si une erreur se produit, consultez [Si l'installation échoue](/fr/install-pads4/install-pads4-server/installer-le-serveur-principal-PADS4#if-the-installation-fails).
+
+## Étape 3 : configurer PADS4 Server {#step-3-configure-pads4-server}
+
+Les paramètres par défaut conviennent à la plupart des installations. Il vous suffit de saisir un mot de passe pour l'utilisateur root.
+
+1. Dans PADS4 Configuration, sous **Hosting**, vérifiez quels ports sont sélectionnés. Les valeurs par défaut sont 80 pour **HTTP Port** et 443 pour **HTTPS Port (SSL)**.
+2. Développez **Root user** et saisissez un mot de passe fort. Conservez-le en lieu sûr, car vous en avez besoin à l'étape suivante.
+3. Sélectionnez **Apply**. PADS4 enregistre les paramètres et redémarre ses services. Cela prend environ 30 secondes.
+4. Sur le serveur, ouvrez `https://localhost` dans un navigateur. Si vous avez sélectionné uniquement le port HTTP, ouvrez `http://localhost`. Si vous avez modifié le numéro de port, ajoutez-le à l'adresse, par exemple `https://localhost:8443`.
+
+<Check>
+  La page de connexion de PADS4 s'ouvre. PADS4 Server fonctionne.
+</Check>
+
+Pour les autres paramètres, consultez [Configurer PADS4 Server pour la première fois](/fr/getting-started/install-pads4/configure-pads4-server).
+
+## Étape 4 : activer PADS4 {#step-4-activate-pads4}
+
+Vous activez PADS4 dans PADS4 CTRL Center, que vous ouvrez dans un navigateur web. L'adresse de la page de connexion dépend des ports que vous avez définis à l'étape 3 :
+
+- **Port HTTPS 443 (par défaut)** : `https://localhost`
+- **Port HTTP 80** : `http://localhost`
+- **Autre port** : ajoutez le numéro de port à l'adresse, par exemple `https://localhost:8443`
+
+Utilisez `localhost` uniquement sur le serveur lui-même. Sur les autres ordinateurs, remplacez `localhost` par le nom de votre PADS4 Server, par exemple `https://<your-server>`.
+
+1. Sur le serveur, ouvrez un navigateur web et accédez à l'adresse de la page de connexion.
+2. Connectez-vous en tant que `su\root` avec le mot de passe de l'étape 3. L'utilisateur root peut se connecter uniquement sur le serveur lui-même.
+2. En haut de l'écran, à côté du logo PADS4, ouvrez le menu **SU** et sélectionnez votre domaine. Le domaine par défaut est **pads**.
+3. Dans le menu de gauche, sélectionnez **Licenses**.
+4. Sélectionnez **Activate** et suivez l'assistant selon votre situation :
+
+<Tabs>
+  <Tab title="Serveur avec accès à Internet">
+    Utilisez votre clé de licence PADS4 pour terminer l'activation. PADS4 récupère et applique vos licences.
+  </Tab>
+
+  <Tab title="Serveur sans accès à Internet">
+    PADS4 affiche la méthode d'activation hors ligne.
+
+    1. Enregistrez le fichier d'activation.
+    2. Sur un ordinateur ayant accès à Internet, ouvrez le [portail d'activation PADS4](https://activation.pads4.com/portal) et suivez les instructions.
+    3. Lorsque vous recevez le fichier de licence, copiez-le sur le serveur.
+    4. Dans **Licenses**, sélectionnez **Upload license file**, sélectionnez le fichier et terminez l'assistant.
+  </Tab>
+</Tabs>
+
+<img
+  src="/images/install-pads4/activating-pads4/root-licenses.png"
+  alt="Licenses dans le menu de gauche de PADS4 CTRL Center"
+  style={{ width:"54%" }}
+/>
+
+## Étape 5 : créer votre premier utilisateur {#step-5-create-your-first-user}
+
+Utilisez l'utilisateur root uniquement pour la première configuration et la gestion du serveur. Pour le travail quotidien, créez un utilisateur dans votre domaine.
+
+1. Vérifiez que votre domaine est toujours sélectionné en haut de l'écran.
+2. Dans le menu de gauche, sélectionnez **Users**.
+3. Sélectionnez **New**, puis **User**. La boîte de dialogue **Create user** s'ouvre.
+4. Sous **Fill out the details**, renseignez **User name**, **Full name**, **Email** et **Password**, puis confirmez le mot de passe.
+5. (Facultatif) Sous **Select the roles**, sélectionnez un ou plusieurs rôles, ou sélectionnez **Create role** pour en créer un.
+6. Sous **Assign licenses**, sélectionnez **Assign license** et ajoutez les licences dont l'utilisateur a besoin. Si cet utilisateur gère d'autres utilisateurs, ajoutez **PADS4 System Management** et **PADS4 License Management**.
+7. Sélectionnez **Create**.
+
+<img
+  src="/images/ctrl-centre/accountcreation/Addusers.png"
+  alt="Le menu New dans Users avec l'option User"
+  style={{ width:"51%" }}
+/>
+
+## Vérifier le résultat {#check-the-result}
+
+1. Sur un autre ordinateur de votre réseau, ouvrez `https://<your-server>` dans un navigateur, ou `http://<your-server>` si vous utilisez uniquement le port HTTP. Remplacez `<your-server>` par le nom de votre PADS4 Server.
+2. Connectez-vous avec le nouvel utilisateur.
+
+<Check>
+  PADS4 CTRL Center s'ouvre. Votre installation est prête à l'emploi.
+</Check>
+
+## Étapes suivantes {#next-steps}
+
+<CardGroup cols={2}>
+  <Card title="Installer les applications Windows" icon="desktop" href="/fr/install-pads4/install-pads4-client/PADS4-Windows-applications">
+    Installez Designer, Scheduler, Agent et System Management.
+  </Card>
+
+  <Card title="Ajouter des utilisateurs et des rôles" icon="users" href="/fr/ctrl-centre/administration/user-management/Roles">
+    Donnez accès à d'autres personnes et contrôlez ce qu'elles peuvent faire.
+  </Card>
+
+  <Card title="Choisir un appareil certifié" icon="tv" href="/fr/appareils-de-visionnage-certifies">
+    Trouvez un lecteur multimédia ou un écran certifié pour PADS4.
+  </Card>
+
+  <Card title="Découvrir PADS4 CTRL Center" icon="gauge" href="/fr/ctrl-centre/introduction">
+    Découvrez ce que vous pouvez gérer depuis la console web centrale.
+  </Card>
+</CardGroup>
