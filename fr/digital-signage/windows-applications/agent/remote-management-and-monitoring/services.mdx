@@ -4,114 +4,69 @@ description: "Consultez les services Windows de votre PADS4 Server ou d'un PADS4
 sidebarTitle: "Services"
 ---
 
-Les fonctions de services vous permettent de consulter les services Windows de votre PADS4 Server ou de votre PADS4 Viewer. Vous pouvez démarrer, suspendre ou redémarrer des services.
+Avec Services, vous consultez les services Windows de votre PADS4 Server ou d'un Viewer. Vous pouvez vérifier le statut et le type de démarrage d'un service. Vous pouvez aussi démarrer, suspendre, redémarrer et arrêter des services à distance.
 
- 
+## Ouvrir les services {#open-the-services}
 
-#### **Pour consulter les services Windows de votre PADS4 Server** {#to-view-the-windows-services-on-your-pads4-server}
+<Tabs>
+  <Tab title="Depuis le PADS4 Server">
+    1. Dans le volet de navigation, sélectionnez l'onglet **Server**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Servertab.png" alt="Onglet Server du volet de navigation de PADS4 Agent" />
+    2. Si votre installation comporte des Sub Servers, sélectionnez le serveur.
+    3. Sélectionnez **Services**.
+  </Tab>
+  <Tab title="Depuis un Viewer">
+    1. Dans le volet de navigation, sélectionnez l'onglet **Viewer**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Viewertab.png" alt="Onglet Viewer du volet de navigation de PADS4 Agent" />
+    2. Sélectionnez un Viewer dans la liste.
+    3. Sélectionnez **Services**.
 
-1. Cliquez sur l'onglet **Server** dans le volet de navigation.
+    PADS4 Agent ne récupère les informations qu'une fois que vous avez sélectionné à la fois un Viewer et une catégorie.
+  </Tab>
+</Tabs>
 
-   ![Onglet Server du volet de navigation de PADS4 Agent](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Servertab.png)
-2. Cliquez sur **Services** dans la liste des catégories d'informations du serveur.
+## Fenêtre des services {#services-window}
 
-Le système récupère alors automatiquement les informations demandées auprès du PADS4 Server connecté et affiche les résultats dans la fenêtre des services. Si votre installation PADS4 comporte des Sub Servers, vous devez d'abord sélectionner un serveur avant de sélectionner la catégorie d'informations.
+![Fenêtre des services avec les services Windows](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Services.png)
 
- 
+| Colonne | Description |
+| :-- | :-- |
+| **Display Name** | Le nom du service. |
+| **Status** | Indique si le service est en cours d'exécution ou arrêté. |
+| **Startup Type** | Indique si le service démarre automatiquement, démarre manuellement ou est désactivé. |
+| **Account** | Le compte utilisateur qui démarre le service. |
+| **Description** | Un texte qui décrit la fonction du service. |
 
-#### **Pour consulter les services Windows d'un PADS4 Viewer** {#to-view-the-windows-services-on-a-pads4-viewer}
+## Gérer les services {#manage-services}
 
-1. Cliquez sur l'onglet **Viewer** dans le volet de navigation.
-
-   ![Onglet Viewer du volet de navigation de PADS4 Agent](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Viewertab.png)
-2. Sélectionnez un Viewer dans la liste des destinations disponibles.
-3. Cliquez sur **Services** dans la liste des catégories d'informations du Viewer.
-
-Le système se connecte alors automatiquement au PADS4 Server connecté pour récupérer les informations demandées auprès du Viewer sélectionné, et affiche les résultats dans la fenêtre des services.
+PADS4 démarre ou redémarre un service avec les paramètres de compte de ce service.
 
 <Warning>
-  L'application PADS4 ne peut commencer à récupérer les informations du Viewer qu'une fois que vous avez sélectionné <u>à la fois</u> un Viewer et une catégorie dans le volet de navigation.
+  N'arrêtez pas et ne redémarrez pas le service PADS4 Server sur votre PADS4 Server. Sinon, vous risquez de perdre l'accès à votre PADS4 Server.
 </Warning>
 
- 
+Après une action, sélectionnez **Refresh** dans l'onglet **Home** pour voir le nouveau statut. Vous pouvez aussi vérifier le résultat dans la [fenêtre des tâches](/fr/digital-signage/windows-applications/agent/main-window/taches).
 
-#### **Fenêtre des services** {#services-window}
+### Démarrer un service {#start-a-service}
 
-La fenêtre des services affiche la liste complète de tous les services. Elle vous permet de vérifier à distance le statut et le type de démarrage de chaque service.
+1. Sélectionnez le service.
+2. Dans l'onglet **Home**, sélectionnez **Start**.
 
-![Fenêtre des services de PADS4 Agent](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Services.png)
+### Suspendre un service {#pause-a-service}
 
-**Display Name**\
-Le nom du service.
+1. Sélectionnez le service.
+2. Dans l'onglet **Home**, sélectionnez **Pause**.
 
-**Status**\
-Indique si le service est en cours d'exécution ou arrêté.
+<Note>
+  Vous ne pouvez suspendre un service que s'il prend en charge cette fonctionnalité.
+</Note>
 
-**Startup Type**\
-Indique si le service démarre automatiquement ou manuellement, ou s'il est désactivé.
+### Redémarrer un service {#restart-a-service}
 
-**Account**\
-Le nom du compte utilisateur utilisé pour démarrer le service.
+1. Sélectionnez le service.
+2. Dans l'onglet **Home**, sélectionnez **Restart**.
+3. Sélectionnez **Yes** pour confirmer.
 
-**Description**\
-Un texte qui décrit la fonction du service.
+### Arrêter un service {#stop-a-service}
 
- 
-
-#### **Gérer les services** {#managing-services}
-
-Depuis la fenêtre des services, vous pouvez démarrer, redémarrer, suspendre ou arrêter des services à distance.
-
-Lorsque vous démarrez ou redémarrez un service sur votre PADS4 Server ou votre PADS4 Viewer, le système utilise les paramètres de compte du service pour le démarrer.
-
-Sur votre PADS4 Server, le service PADS4 Server ne doit PAS être arrêté ni redémarré, car cela peut rendre votre PADS4 Server inaccessible.
-
- 
-
-#### **Pour démarrer un service** {#to-start-a-service}
-
-1. Cliquez sur le service dans la fenêtre des services pour le sélectionner.
-2. Cliquez sur **Start** dans le menu **Home**.
-
-   ![Bouton Start dans la barre de ruban](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-RibbonStartProcess.png)
-
-Le système tente alors de démarrer le service sur votre PADS4 Server ou votre PADS4 Viewer. Pour voir le statut mis à jour du service dans la fenêtre des services, vous devrez peut-être cliquer sur **Refresh** dans le menu **Home**. Pour voir le résultat de cette action, vous pouvez aussi consulter la fenêtre des [tâches](https://pads4documentation.blob.core.windows.net/agent/Content/Main%20Window/Tasks.htm).
-
- 
-
-#### **Pour suspendre un service** {#to-pause-a-service}
-
-1. Cliquez sur le service dans la fenêtre des services pour le sélectionner.
-2. Cliquez sur **Pause** dans le menu **Home**.
-
-   ![Bouton Pause dans la barre de ruban](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-PauseService.png)
-
-Le système suspend alors le service sur votre PADS4 Server ou votre PADS4 Viewer. Pour voir le statut mis à jour du service dans la fenêtre des services, vous devrez peut-être cliquer sur **Refresh** dans le menu **Home**. Pour voir le résultat de cette action, vous pouvez aussi consulter la fenêtre des [tâches](https://pads4documentation.blob.core.windows.net/agent/Content/Main%20Window/Tasks.htm).
-
-<Tip>
-  Un service ne peut être suspendu que s'il prend en charge cette fonctionnalité.
-</Tip>
-
- 
-
-#### **Pour redémarrer un service** {#to-restart-a-service}
-
-1. Cliquez sur le service dans la fenêtre des services pour le sélectionner.
-2. Cliquez sur **Restart** dans le menu **Home**.
-
-   ![Bouton Restart dans la barre de ruban](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-RestartProcess.png)
-3. Cliquez sur **Yes** pour confirmer le redémarrage du service.
-
-Le système tente alors de redémarrer le service indiqué sur votre PADS4 Server ou votre PADS4 Viewer. Pour voir le statut mis à jour du service dans la fenêtre des services, vous devrez peut-être cliquer sur **Refresh** dans le menu **Home**. Pour voir le résultat de cette action, vous pouvez aussi consulter la fenêtre des [tâches](https://pads4documentation.blob.core.windows.net/agent/Content/Main%20Window/Tasks.htm).
-
- 
-
-#### **Pour arrêter un service** {#to-stop-a-service}
-
-1. Cliquez sur le service dans la fenêtre des services pour le sélectionner.
-2. Cliquez sur **Stop** dans le menu **Home**.
-
-   ![Bouton Stop dans la barre de ruban](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-StopProcess.png)
-3. Cliquez sur **Yes** pour confirmer l'arrêt du service.
-
-Le système arrête alors le service sur votre PADS4 Server ou votre PADS4 Viewer. Pour voir le statut mis à jour du service dans la fenêtre des services, vous devrez peut-être cliquer sur **Refresh** dans le menu **Home**. Pour voir le résultat de cette action, vous pouvez aussi consulter la fenêtre des [tâches](https://pads4documentation.blob.core.windows.net/agent/Content/Main%20Window/Tasks.htm).
+1. Sélectionnez le service.
+2. Dans l'onglet **Home**, sélectionnez **Stop**.
+3. Sélectionnez **Yes** pour confirmer.

@@ -4,128 +4,80 @@ description: "Consultez les processus en cours d'exécution sur votre PADS4 Serv
 sidebarTitle: "Processus"
 ---
 
-Les fonctions de processus vous permettent de consulter les processus en cours d'exécution sur votre PADS4 Server ou votre PADS4 Viewer. Vous pouvez démarrer, redémarrer ou arrêter des processus.
+Avec Processes, vous voyez les processus qui s'exécutent sur votre PADS4 Server ou sur un Viewer. Vous pouvez vérifier si un processus s'exécute et quelle quantité de processeur et de mémoire il utilise. Vous pouvez aussi démarrer, redémarrer et arrêter des processus.
 
- 
+## Ouvrir les processus {#open-the-processes}
 
-#### **Pour consulter les processus en cours d'exécution sur votre PADS4 Server** {#to-view-the-running-processes-on-your-pads4-server}
+<Tabs>
+  <Tab title="Depuis le PADS4 Server">
+    1. Dans le volet de navigation, sélectionnez l'onglet **Server**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Servertab.png" alt="Onglet Server du volet de navigation de PADS4 Agent" />
+    2. Si votre installation comporte des Sub Servers, sélectionnez le serveur.
+    3. Sélectionnez **Processes**.
+  </Tab>
+  <Tab title="Depuis un Viewer">
+    1. Dans le volet de navigation, sélectionnez l'onglet **Viewer**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Viewertab.png" alt="Onglet Viewer du volet de navigation de PADS4 Agent" />
+    2. Sélectionnez un Viewer dans la liste.
+    3. Sélectionnez **Processes**.
 
-1. Cliquez sur l'onglet **Server** dans le volet de navigation.
+    PADS4 Agent ne récupère les informations qu'une fois que vous avez sélectionné à la fois un Viewer et une catégorie.
+  </Tab>
+</Tabs>
 
-   ![Onglet Server du volet de navigation de PADS4 Agent](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Servertab.png)
-2. Cliquez sur **Processes** dans la liste des catégories d'informations du serveur.
+## Fenêtre des processus {#processes-window}
 
-Le système récupère alors automatiquement les informations demandées auprès du PADS4 Server connecté et affiche les résultats dans la fenêtre des processus. Si votre installation PADS4 comporte des Sub Servers, vous devez d'abord sélectionner un serveur avant de sélectionner la catégorie d'informations.
+![Fenêtre des processus en cours d'exécution](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Processes.png)
 
- 
+| Colonne | Description |
+| :-- | :-- |
+| **Image Name** | Le nom de fichier du processus, sans le chemin. Si un processus 32 bits s'exécute sur un ordinateur 64 bits, PADS4 Agent ajoute `*32` au nom. |
+| **User Name** | Le compte utilisateur qui a démarré le processus. |
+| **CPU** | Le pourcentage du temps processeur utilisé par le processus. Il s'agit d'un instantané du moment où PADS4 Agent a récupéré les informations. |
+| **Memory** | La quantité de mémoire utilisée par le processus. Il s'agit aussi d'un instantané. |
+| **Description** | Un nom descriptif du processus. |
 
-#### **Pour consulter les processus en cours d'exécution sur un PADS4 Viewer** {#to-view-the-running-processes-on-a-pads4-viewer}
+### Afficher plus de colonnes {#show-more-columns}
 
-1. Cliquez sur l'onglet **Viewer** dans le volet de navigation.
+1. Dans l'onglet **Home**, sélectionnez **Columns**.
+2. Sélectionnez les colonnes à afficher.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Columnswindow.png" alt="Boîte de dialogue Columns de la fenêtre des processus" />
+3. Sélectionnez **OK**.
 
-   ![Onglet Viewer du volet de navigation de PADS4 Agent](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Viewertab.png)
-2. Sélectionnez un Viewer dans la liste des destinations disponibles.
-3. Cliquez sur **Processes** dans la liste des catégories d'informations du Viewer.
+PADS4 Agent récupère à nouveau les informations et affiche les nouvelles colonnes.
 
-Le système se connecte alors automatiquement au PADS4 Server connecté pour récupérer les informations demandées auprès du Viewer sélectionné, et affiche les résultats dans la fenêtre des processus.
+## Gérer les processus {#manage-processes}
 
-<Warning>
-  L'application PADS4 ne peut commencer à récupérer les informations du Viewer qu'une fois que vous avez sélectionné <u>à la fois</u> un Viewer et une catégorie dans le volet de navigation.
-</Warning>
-
- 
-
-#### **Fenêtre des processus** {#processes-window}
-
-La fenêtre des processus affiche la liste complète de tous les processus en cours d'exécution. Elle vous permet de vérifier si un processus donné est en cours d'exécution et quelle quantité de processeur et de mémoire il utilise.
-
-![Fenêtre des processus de PADS4 Agent](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Processes.png)
-
-**Image Name**\
-Le nom de fichier (sans le chemin complet) du processus en cours d'exécution. Si vous exécutez un processus 32 bits sur un PC 64 bits, le suffixe \*32 est ajouté au nom de fichier.
-
-**User Name**\
-Le nom du compte utilisateur utilisé pour démarrer le processus.
-
-**CPU**\
-Le pourcentage du temps processeur utilisé par le processus. Il s'agit d'un instantané de la situation au moment de la récupération des informations, qui ne reflète pas la situation actuelle.
-
-**Memory**\
-La quantité de mémoire utilisée par le processus. Comme pour CPU, il s'agit d'un instantané de la situation au moment de la récupération des informations.
-
-**Description**\
-Un nom descriptif du processus.
-
- 
-
-#### **Affichages** {#views}
-
-Pour afficher davantage de détails sur les processus en cours d'exécution, vous pouvez ajouter des colonnes :
-
-1. Cliquez sur **Columns** dans le menu **Home**.
-
-   ![Bouton Columns dans la barre de ruban](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-Columns.png)
-2. Cochez les colonnes à inclure dans votre affichage.
-
-   ![Fenêtre de sélection des colonnes](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Columnswindow.png)
-3. Cliquez sur **OK**.
-
-Les informations sur les processus sont alors à nouveau récupérées auprès de votre serveur ou de votre Viewer et affichées avec les nouveaux paramètres de colonnes.
-
- 
-
-#### **Gérer les processus** {#managing-processes}
-
-Depuis la fenêtre des processus, vous pouvez démarrer, redémarrer ou arrêter des processus à distance.
+Vous pouvez démarrer, redémarrer et arrêter des processus à distance.
 
 <Tip>
-  Lorsqu'un processus ne répond plus ou consomme une quantité énorme de mémoire en raison d'une fuite de mémoire, redémarrez-le pour résoudre le problème.
+  Si un processus ne répond plus, ou utilise beaucoup de mémoire en raison d'une fuite de mémoire, redémarrez le processus.
 </Tip>
 
-Lorsque vous démarrez ou redémarrez un processus sur votre PADS4 Server, le système utilise le compte utilisateur du processus PADS4 Server pour démarrer le processus. Sur un PADS4 Viewer, le système utilise pour cela le compte utilisateur du processus PADS4 Controller.
+- Sur le PADS4 Server, PADS4 démarre ou redémarre un processus avec le compte utilisateur du processus PADS4 Server.
+- Sur un Viewer, PADS4 utilise le compte utilisateur du processus PADS4 Controller.
 
-Pour les processus PADS4, utilisez les fonctions de redémarrage et d'arrêt avec prudence. Les processus PADSServer.exe, PADSDataServer.exe et PADSViewer.exe peuvent être arrêtés ou redémarrés sans risque. En revanche, les processus PADSServerManager.exe et PADSController.exe ne doivent PAS être arrêtés ni redémarrés, car cela peut rendre votre PADS4 Server ou votre PADS4 Viewer inaccessible.
+<Warning>
+  Soyez prudent lorsque vous redémarrez ou arrêtez des processus PADS4. Vous pouvez redémarrer ou arrêter sans risque `PADSServer.exe`, `PADSDataServer.exe` et `PADSViewer.exe`. Ne redémarrez pas et n'arrêtez pas `PADSServerManager.exe` et `PADSController.exe`. Sinon, vous risquez de perdre l'accès à votre PADS4 Server ou à votre Viewer.
+</Warning>
 
- 
+Pour voir le résultat d'une action, consultez la [fenêtre des tâches](/fr/digital-signage/windows-applications/agent/main-window/taches).
 
-#### **Pour démarrer un processus** {#to-start-a-process}
+### Démarrer un processus {#start-a-process}
 
-1. Cliquez sur **Start** dans le menu **Home**.
+1. Dans l'onglet **Home**, sélectionnez **Start**.
+2. Saisissez le nom de fichier de l'application, avec le chemin complet.
+3. Sélectionnez **OK**.
 
-   ![Bouton Start dans la barre de ruban](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-RibbonStartProcess.png)
-2. Indiquez le nom de fichier (avec le chemin complet) de l'application à démarrer.
+Le PADS4 Server ou le Viewer utilise le chemin localement. Le chemin et l'application doivent être valides sur cet ordinateur. Si vous sélectionnez **Browse**, le fichier doit aussi exister sur cet ordinateur.
 
-   ![Fenêtre de démarrage d'un processus](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-StartProcesswindow.png)
+### Redémarrer un processus {#restart-a-process}
 
-   <Warning>
-     Le nom de fichier que vous indiquez ici est appliqué localement par votre PADS4 Server ou votre PADS4 Viewer. Le chemin et l'application que vous indiquez doivent donc être valides du point de vue de votre PADS4 Server ou de votre PADS4 Viewer.\
-     \
-     Vous pouvez aussi utiliser le bouton **Browse** pour indiquer un nom de fichier en parcourant votre ordinateur. Cela ne fonctionne que si le même fichier existe sur votre PADS4 Server ou votre PADS4 Viewer.
-   </Warning>
-3. Cliquez sur **OK**.
+1. Sélectionnez le processus.
+2. Dans l'onglet **Home**, sélectionnez **Restart**.
+3. Sélectionnez **Yes** pour confirmer.
 
-Le système tente alors de démarrer l'application indiquée sur votre PADS4 Server ou votre PADS4 Viewer. Pour voir le résultat de cette action, consultez la fenêtre des [tâches](https://pads4documentation.blob.core.windows.net/agent/Content/Main%20Window/Tasks.htm).
+### Arrêter un processus {#stop-a-process}
 
- 
+1. Sélectionnez le processus.
+2. Dans l'onglet **Home**, sélectionnez **Stop**.
+3. Sélectionnez **Yes** pour confirmer.
 
-#### **Pour redémarrer un processus** {#to-restart-a-process}
-
-1. Cliquez sur le processus dans la fenêtre des processus pour le sélectionner.
-2. Cliquez sur **Restart** dans le menu **Home**.
-
-   ![Bouton Restart dans la barre de ruban](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-RestartProcess.png)
-3. Cliquez sur **Yes** pour confirmer le redémarrage du processus.
-
-Le système tente alors de redémarrer l'application indiquée sur votre PADS4 Server ou votre PADS4 Viewer. Pour voir le résultat de cette action, consultez la fenêtre des [tâches](https://pads4documentation.blob.core.windows.net/agent/Content/Main%20Window/Tasks.htm).
-
- 
-
-#### **Pour arrêter un processus** {#to-stop-a-process}
-
-1. Cliquez sur le processus dans la fenêtre des processus pour le sélectionner.
-2. Cliquez sur **Stop** dans le menu **Home**.
-
-   ![Bouton Stop dans la barre de ruban](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-StopProcess.png)
-3. Cliquez sur **Yes** pour confirmer l'arrêt du processus.
-
-Le système met alors fin au processus sur votre PADS4 Server ou votre PADS4 Viewer. Pour voir le résultat de cette action, consultez la fenêtre des [tâches](https://pads4documentation.blob.core.windows.net/agent/Content/Main%20Window/Tasks.htm).
+PADS4 met fin au processus sur le PADS4 Server ou le Viewer.

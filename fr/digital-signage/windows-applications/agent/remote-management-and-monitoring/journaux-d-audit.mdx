@@ -1,164 +1,74 @@
 ---
-title: "Journaux d'audit"
+title: "Journaux d'audit dans PADS4 Agent"
 description: "Consultez, filtrez et exportez les journaux d'audit stockés sur votre PADS4 Server, et découvrez quelles actions des utilisateurs PADS4 enregistre."
+sidebarTitle: "Journaux d'audit"
 ---
 
-Les fonctions de journal d'audit vous permettent de consulter les journaux d'audit stockés sur votre PADS4 Server.
-
-Les journaux d'audit vous permettent, par exemple, d'identifier le comportement de connexion et de déconnexion des utilisateurs. Vous pouvez aussi savoir quel utilisateur a planifié une présentation donnée ou modifié certains paramètres. Si un utilisateur tente d'utiliser une application non autorisée, cette activité irrégulière est enregistrée dans le journal d'audit.
-
- 
-
-#### Pour consulter les journaux d'audit stockés sur votre PADS4 Server {#to-view-the-audit-logs-that-are-stored-on-your-pads4-server}
-
-1. Cliquez sur l'onglet **Server** dans le volet de navigation.
-
-   ![Onglet Server du volet de navigation de PADS4 Agent](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Servertab.png)
-2. Cliquez sur **Audit Logs** dans la liste des catégories d'informations du serveur.
-
-Le système récupère alors automatiquement les informations demandées auprès du PADS4 Server connecté et affiche les résultats dans la fenêtre Audit log. Par défaut, la période sélectionnée correspond au mois en cours à partir du 1er.
+Avec les journaux d'audit, vous voyez quelles actions les utilisateurs ont effectuées dans PADS4. Par exemple, vous voyez quand des utilisateurs se sont connectés ou déconnectés, qui a planifié une présentation et qui a modifié un paramètre. Si un utilisateur tente d'utiliser une application qu'il n'est pas autorisé à utiliser, PADS4 l'enregistre aussi.
 
 <Warning>
-  Par défaut, les journaux d'audit sont désactivés. Utilisez l'application System Management pour modifier les paramètres du serveur afin d'autoriser l'enregistrement des journaux d'audit.
+  Par défaut, PADS4 désactive les journaux d'audit. Pour enregistrer les journaux d'audit, modifiez les paramètres du serveur dans PADS4 System Management.
 </Warning>
 
- 
+## Ouvrir les journaux d'audit {#open-the-audit-logs}
 
-#### Fenêtre Audit logs {#audit-logs-window}
+1. Dans le volet de navigation, sélectionnez l'onglet **Server**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Servertab.png" alt="Onglet Server du volet de navigation de PADS4 Agent" />
+2. Sélectionnez **Audit Logs**.
 
-La fenêtre Audit Logs affiche les entrées du journal d'audit stockées sur votre PADS4 Server.
+PADS4 Agent récupère les informations auprès du PADS4 Server et affiche la fenêtre des journaux d'audit. Par défaut, la fenêtre affiche le mois en cours, à partir du premier jour du mois.
 
-![Fenêtre Audit Logs de PADS4 Agent](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-AuditWindow.png)
+## Fenêtre des journaux d'audit {#audit-logs-window}
 
-Dans la fenêtre Audit logs de votre PADS4 Server, vous pouvez consulter toutes les entrées enregistrées sur votre PADS4 Server.
+![Fenêtre des journaux d'audit avec les entrées du PADS4 Server](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-AuditWindow.png)
 
-Vous pouvez définir la **période**. Vous pouvez aussi **filtrer les données** en cliquant sur l'icône de filtre dans l'en-tête de colonne. Cliquez sur **Export View** pour exporter les données, avec les filtres définis.
+La fenêtre affiche toutes les entrées du journal d'audit que le PADS4 Server a enregistrées pendant la période sélectionnée. Pour modifier la période, saisissez une date de début et une date de fin. S'il n'y a aucune donnée pour la période, PADS4 Agent affiche un message. Pour filtrer les données, sélectionnez l'icône de filtre dans un en-tête de colonne.
 
- 
+| Colonne | Description |
+| :-- | :-- |
+| **Timestamp** | La date et l'heure de l'action. |
+| **Username** | L'utilisateur qui a effectué l'action. |
+| **Application** | L'application utilisée par l'utilisateur. |
+| **Description** | Une description de l'action, par exemple `Updated Schedule x` ou `Created new Schedule y`. |
+| **Details** | Si l'action a modifié une ou plusieurs propriétés, la propriété et sa nouvelle valeur, par exemple `Priority to High`. Chaque paire propriété/valeur figure sur une nouvelle ligne. |
+| **Usertype** | Un utilisateur PADS4 ou un utilisateur LDAP issu d'Active Directory. |
+| **Displayname** | Le nom d'utilisateur saisi dans PADS4 System Management, ou récupéré par PADS4 depuis LDAP. |
+| **EventType** | Le type d'action. Consultez le tableau ci-dessous. |
+| **IPAddress** | L'adresse IP de l'ordinateur sur lequel l'utilisateur a démarré l'application. La colonne affiche `[local]` si l'application s'exécute sur le même ordinateur que le PADS4 Server. |
+| **Computername** | Le nom de l'ordinateur sur lequel l'application s'exécute. |
+| **HistoricalID** | Un ID interne. Utilisez-le pour regrouper les actions portant sur la même destination, par exemple pour examiner les modifications d'une planification. |
+| **Servername** | Le serveur sur lequel l'action a eu lieu. |
 
-**Timestamp**\
-Date et heure auxquelles l'action a été enregistrée.
+| Type d'événement | Description |
+| :-- | :-- |
+| **Logon** | Un utilisateur tente de se connecter. |
+| **Logoff** | Un utilisateur tente de se déconnecter. |
+| **Create** | Un utilisateur crée un élément. L'élément dépend de l'action. |
+| **Update** | Un utilisateur modifie un élément. |
+| **Delete** | Un utilisateur supprime un élément. |
+| **Execute** | Un utilisateur exécute une tâche PADS4 Agent. |
 
-**Username**\
-L'utilisateur qui a effectué l'action.
+## Exporter les journaux d'audit {#export-the-audit-logs}
 
-**Application**\
-L'application utilisée par cet utilisateur.
+Exportez les journaux d'audit pour les utiliser dans une autre application, par exemple Microsoft Excel. Vous pouvez exporter au format XML ou Excel.
 
-**Description**\
-Une description de l'action effectuée par l'utilisateur. ("Updated Schedule x", "Updated Server Settings", "Created new Schedule y")
-
-**Details**\
-Lorsque la modification (mise à jour) concerne une ou plusieurs propriétés (par exemple "Priority to High" ou "StartDate to 01/01/2017"), celles-ci sont enregistrées dans la colonne Details.\
-Chaque paire propriété/nouvelle valeur est séparée par un saut de ligne.
-
-**Usertype**\
-Utilisateur PADS ou utilisateur LDAP issu d'Active Directory.
-
-**Displayname**\
-Le nom d'utilisateur saisi dans l'application System Management pour identifier un utilisateur, ou récupéré par LDAP.
-
-**EventType**\
-Le type d'action effectuée.
-
-| Logon   | L'utilisateur tente de se connecter                                          |
-| :------ | :--------------------------------------------------------------------------- |
-| Logoff  | L'utilisateur tente de se déconnecter                                        |
-| Create  | L'utilisateur crée une entrée (l'entrée dépend de l'action effectuée)        |
-| Update  | L'utilisateur met à jour une entrée (l'entrée dépend de l'action effectuée)  |
-| Delete  | L'utilisateur supprime une entrée (l'entrée dépend de l'action effectuée)    |
-| Execute | L'utilisateur exécute une tâche Agent                                        |
-
-**IPAddress**\
-L'adresse IP depuis laquelle l'utilisateur a démarré l'application.\
-La colonne contient [local] lorsque l'application s'exécute sur le même ordinateur que le PADS4 Server.
-
-**Computername**\
-Le nom de l'ordinateur sur lequel l'application s'exécute.
-
-**HistoricalID**\
-Un ID interne qui permet de regrouper les actions portant sur la même destination afin de les examiner (par exemple la modification d'une planification).
-
-**Servername**\
-Le serveur sur lequel l'action a été effectuée.
-
- 
-
-#### Période {#period}
-
-Indiquez la période pour laquelle les données doivent être récupérées. Si aucune donnée n'est disponible, un message s'affiche.
-
- 
-
-#### Exporter les informations des journaux d'audit {#exporting-audit-logs-information}
-
-Pour traiter les informations des journaux d'audit dans une application externe (comme Microsoft Excel), vous pouvez les exporter dans différents formats, notamment XML et le format Microsoft Excel.
-
-Pour exporter les informations des journaux d'audit :
-
-1. Cliquez sur **Export** dans le menu **Home**.
-2. Saisissez le **Start** et la **End** de la période pour laquelle vous souhaitez exporter les informations.
-
-   ![Boîte de dialogue d'export des journaux d'audit](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-AuditExport.png)
+1. Dans l'onglet **Home**, sélectionnez **Export**.
+2. Saisissez le **Start** et la **End** de la période à exporter.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-AuditExport.png" alt="Boîte de dialogue d'export des journaux d'audit" />
 3. Sélectionnez le type de sortie, **XML** ou **Excel**.
-4. Cliquez sur **Browse** pour indiquer le **File Name** du fichier dans lequel enregistrer les résultats de l'export.
-5. Dans la boîte de dialogue d'enregistrement qui s'affiche, indiquez le nom du fichier, sélectionnez le format dans lequel enregistrer les informations, puis cliquez sur **Save**.
-6. Cliquez sur **Export** pour enregistrer toutes les informations de la période indiquée dans le fichier indiqué.
+4. Sélectionnez **Browse**, saisissez un nom de fichier, puis sélectionnez **Save**.
+5. Sélectionnez **Export**.
 
- 
+L'export contient deux colonnes supplémentaires, **EventTypeID** et **ApplicationID**, avec les valeurs numériques d'**EventType** et d'**Application**. Le fichier contient aussi l'utilisateur, la période, la date de génération et le filtre que vous avez utilisé.
 
-#### Quelles informations sur les utilisateurs sont enregistrées ? {#what-user-information-is-logged}
+## Ce que PADS4 enregistre {#what-pads4-logs}
 
-- Les tentatives de connexion et de déconnexion pour chaque application PADS4
-- Les actions CRUD (Create/Read/Update/Delete) de Scheduler pour la planification de présentations dans l'application PADS4 Scheduler\
-  Les mises à jour sont enregistrées en détail (au niveau des propriétés : quelles sont les différences entre l'ancienne et la nouvelle situation).
-- Les actions CRUD (Create/Read/Update/Delete) de Messenger pour la planification de présentations dans l'application PADS4 Messenger\
-  Les mises à jour sont enregistrées en détail (au niveau des propriétés : quelles sont les différences entre l'ancienne et la nouvelle situation).
-- La récupération d'informations sur le serveur dans PADS4 Agent\
-  Viewer Connections, User Connections, Scheduled Tasks, Monitoring & Alerts, Synchronization Queue, Content Library, Data Server, PADS4 Software, System Info, Processes, Services, Windows logs, Viewer Variables, Television channels.
-- La récupération d'informations sur les Viewers dans PADS4 Agent\
-  Screenshot, Viewer log, Memory usage, Content library, Synchronization log, Scheduled presentations, Data providers, Viewer settings, PADS4 software, Add-Ons, Scheduled tasks, Monitoring & alerts, System info, Processes, Services, Windows logs, Fonts, Proof of play, television.
-- Agent (serveur), actions sur les connexions des Viewers : **restart/reboot/shutdown/wake-on-lan**
-- Agent (serveur), actions sur les connexions des utilisateurs : **close connection**
-- Agent (serveur), actions sur les tâches planifiées : **New/Edit/Duplicate/Delete/Enable/Disable**
-- Agent (serveur), actions Monitoring & Alerts : **Add/Edit/Duplicate/Delete/Enable/Disable/Pending/Resolved**
-- Agent (serveur), action sur le logiciel PADS4 : **Update**
-- Agent (serveur), actions sur les processus : **Start/Stop/Restart**
-- Agent (serveur), actions sur les services : **Start/Pause/Restart**
-- Agent (serveur), actions sur les journaux Windows : **Clear log**
-- Agent (serveur), actions sur le journal d'audit : **Export**
-- Agent (serveur), actions Proof of play : **Export**
-- Agent (serveur), actions sur les Viewer variables : **Edit/Reset/Duplicate**
-- Agent (serveur), actions sur les chaînes de télévision : **Add/Edit/Delete/Merge**
-- Agent (Viewer), actions sur le journal du Viewer : **Clear log/Save blackbox**
-- Agent (Viewer), actions sur l'utilisation de la mémoire : **Clear log/Save blackbox** 
-- Agent (Viewer), actions sur le journal de synchronisation : **Clear log/Save blackbox**
-- Agent (Viewer), actions sur les paramètres du Viewer : **Edit**
-- Agent (Viewer), actions sur le logiciel PADS4 : **Update**
-- Agent (Viewer), actions sur les Add-Ons : **Installation Wizard**
-- Agent (Viewer), actions sur les processus : **Start/Restart/Stop**
-- Agent (Viewer), actions sur les services : **Start/Pause/Restart**
-- Agent (Viewer), actions sur les journaux Windows : **Clear log**
-- Agent (Viewer), actions sur les polices : **Install/Install from file/Uninstall**
-- Agent (Viewer), actions sur la télévision : **Auto channel scan/copy to destinations/create channel name**
-- System Management, actions sur les destinations : **Add/Edit/Delete/Viewer reactivation**
-- System Management, actions sur les utilisateurs : **Add/Edit/Delete/Reset password**
-- System Management, actions sur les groupes d'utilisateurs : **New/Edit/Delete**
-- System Management, actions sur les autorisations : **New/Edit/Delete**
-- System Management, actions sur les priorités : **Add/Edit/Delete/increase level/decrease level**
-- System Management, catégories de contenu : **New/Edit/Delete**
-- System Management, actions sur les serveurs : **New Sub server/New Backup server/Edit/Delete**
-- System Management, actions sur les licences : **Assign license/Withdraw License Wizard**
-- System Management, actions sur les paramètres du serveur : **Edit**
-- System Management, actions sur les paramètres de télévision : **Add/Edit/Delete/Merge**
-- System Management, actions sur les Viewer variables : **Add/Edit/Delete**
-- Content Organizer, actions sur les dossiers et fichiers de contenu : **Add/Edit/Delete/Move**
+PADS4 enregistre les actions suivantes.
 
- 
-
-<Tip>
-  Lors de l'export, vous obtenez deux colonnes supplémentaires, EventTypeID et ApplicationID, qui contiennent la valeur numérique d'EventType et d'Application.\
-  \
-  Des métadonnées sont également enregistrées, avec les informations suivantes :\
-  l'utilisateur, la période, la date de génération et, le cas échéant, le filtre appliqué à la grille.
-</Tip>
+| Application | Actions enregistrées |
+| :-- | :-- |
+| Toutes les applications PADS4 | Tentatives de connexion et de déconnexion. |
+| PADS4 Scheduler | Actions de création, lecture, mise à jour et suppression des présentations planifiées. PADS4 enregistre les modifications en détail, au niveau des propriétés. |
+| PADS4 Agent, informations du serveur | Récupération d'informations auprès du PADS4 Server dans ces fenêtres : Viewer connections, User connections, Scheduled tasks, Monitoring & alerts, Synchronization queue, Content library, Data Server, PADS4 software, System info, Processes, Services, Windows logs et Viewer variables. |
+| PADS4 Agent, informations du Viewer | Récupération d'informations auprès d'un Viewer dans ces fenêtres : Screenshot, Viewer log, Memory usage, Content library, Synchronization log, Scheduled presentations, Data providers, Viewer settings, PADS4 software, Add-ons, Scheduled tasks, Monitoring & alerts, System info, Processes, Services, Windows logs, Fonts et Proof of play. |
+| PADS4 Agent, actions sur le serveur | Viewer connections : restart, reboot, shut down et Wake-on-LAN. User connections : close connection. Scheduled tasks : new, edit, duplicate, delete, enable et disable. Monitoring & alerts : add, edit, duplicate, delete, enable, disable, pending et resolved. PADS4 software : update. Processes : start, stop et restart. Services : start, pause et restart. Windows logs : clear log. Audit logs et Proof of play : export. Viewer variables : edit, reset et duplicate. |
+| PADS4 Agent, actions sur le Viewer | Viewer log, Memory usage et Synchronization log : clear log et save black box. Viewer settings : edit. PADS4 software : update. Add-ons : installation wizard. Processes : start, restart et stop. Services : start, pause et restart. Windows logs : clear log. Fonts : install, install from file et uninstall. |
+| PADS4 System Management | Destinations : add, edit, delete et réactivation du Viewer. Users : add, edit, delete et reset password. User groups, permissions et content categories : new, edit et delete. Priorities : add, edit, delete, increase level et decrease level. Servers : new Sub Server, new Backup Server, edit et delete. Licenses : assign license et withdraw license wizard. Server settings : edit. Viewer variables : add, edit et delete. |
