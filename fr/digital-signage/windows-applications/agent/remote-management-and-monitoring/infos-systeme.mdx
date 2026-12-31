@@ -1,75 +1,45 @@
 ---
-title: "Informations système"
+title: "Informations système dans PADS4 Agent"
 description: "Récupérez les informations système détaillées de votre PADS4 Server, d'un PADS4 Viewer ou d'un fichier black box, et changez de catégorie d'informations affichée."
+sidebarTitle: "Informations système"
 ---
 
-Les fonctions d'informations système vous permettent de récupérer des informations système détaillées sur votre PADS4 Server, votre PADS4 Viewer ou un fichier black box.
+Avec System info, vous voyez les informations système détaillées de votre PADS4 Server, d'un Viewer ou d'un fichier black box. Vous pouvez vérifier, par exemple, la résolution de l'écran, le fuseau horaire ou l'espace disque libre sans vous rendre sur l'ordinateur.
 
- 
+## Ouvrir les informations système {#open-the-system-info}
 
-#### **Pour récupérer les informations système de votre PADS4 Server** {#to-retrieve-system-information-from-your-pads4-server}
+<Tabs>
+  <Tab title="Depuis le PADS4 Server">
+    1. Dans le volet de navigation, sélectionnez l'onglet **Server**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Servertab.png" alt="Onglet Server du volet de navigation de PADS4 Agent" />
+    2. Si votre installation comporte des Sub Servers, sélectionnez le serveur.
+    3. Sélectionnez **System info**.
+  </Tab>
+  <Tab title="Depuis un Viewer">
+    1. Dans le volet de navigation, sélectionnez l'onglet **Viewer**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Viewertab.png" alt="Onglet Viewer du volet de navigation de PADS4 Agent" />
+    2. Sélectionnez un Viewer dans la liste.
+    3. Sélectionnez **System info**.
 
-1. Cliquez sur l'onglet **Server** dans le volet de navigation.
+    PADS4 Agent ne récupère les informations qu'une fois que vous avez sélectionné à la fois un Viewer et une catégorie.
+  </Tab>
+  <Tab title="Depuis un fichier black box">
+    1. Vérifiez que vous avez [ajouté le fichier black box](/fr/digital-signage/windows-applications/agent/main-window/volet-de-navigation#add-a-black-box-file).
+    2. Dans le volet de navigation, sélectionnez l'onglet **Black box**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Blackboxtab.png" alt="Onglet Black box du volet de navigation de PADS4 Agent" />
+    3. Sélectionnez la black box dans la liste.
+    4. Sélectionnez **System info**.
+  </Tab>
+</Tabs>
 
-   ![Onglet Server du volet de navigation de PADS4 Agent](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Servertab.png)
-2. Cliquez sur **System info** dans la liste des catégories d'informations du serveur.
+## Fenêtre des informations système {#system-info-window}
 
-Le système récupère alors automatiquement les informations demandées auprès du PADS4 Server connecté et affiche les résultats dans la fenêtre des informations système. Si votre installation PADS4 comporte des Sub Servers, vous devez d'abord sélectionner un serveur avant de sélectionner la catégorie d'informations.
+![Fenêtre des informations système avec un résumé des informations système](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Systeminfo.png)
 
- 
+Par défaut, la fenêtre affiche un résumé des principales informations système. Pour voir une autre catégorie, dans l'onglet **Home** de la barre de ruban, sélectionnez l'un de ces boutons.
 
-#### **Pour récupérer les informations système d'un PADS4 Viewer** {#to-retrieve-system-information-from-a-pads4-viewer}
-
-1. Cliquez sur l'onglet **Viewer** dans le volet de navigation.
-
-   ![Onglet Viewer du volet de navigation de PADS4 Agent](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Viewertab.png)
-2. Sélectionnez un Viewer dans la liste des destinations disponibles.
-3. Cliquez sur **System info** dans la liste des catégories d'informations du Viewer.
-
-Le système se connecte alors automatiquement au PADS4 Server connecté pour récupérer les informations demandées auprès du Viewer sélectionné, et affiche les résultats dans la fenêtre des informations système.
-
-<Warning>
-  L'application PADS4 ne peut commencer à récupérer les informations du Viewer qu'une fois que vous avez sélectionné <u>à la fois</u> un Viewer et une catégorie dans le volet de navigation.
-</Warning>
-
- 
-
-#### **Pour consulter les informations système d'un fichier black box** {#to-view-the-system-information-of-a-black-box-file}
-
-1. Vérifiez que la black box a été [ajoutée](https://pads4documentation.blob.core.windows.net/agent/Content/Main%20Window/Navigation%20pane.htm) à l'application.
-2. Cliquez sur l'onglet **Black Box** dans le volet de navigation.
-
-   ![Onglet Black Box du volet de navigation de PADS4 Agent](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Blackboxtab.png)
-3. Sélectionnez la black box dans la liste des black boxes disponibles.
-4. Cliquez sur **System info** dans la liste des catégories d'informations de la black box.
-
-Le système ouvre alors automatiquement le fichier black box pour récupérer les informations demandées et affiche les résultats dans la fenêtre des informations système.
-
- 
-
-#### **Fenêtre des informations système** {#system-info-window}
-
-La fenêtre des informations système affiche un large éventail d'informations système. Elle vous permet de vérifier à distance des éléments comme la résolution d'écran, le fuseau horaire ou l'espace disque disponible.
-
-![Fenêtre des informations système de PADS4 Agent](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Systeminfo.png)
-
- 
-
-#### **Affichages** {#views}
-
-Par défaut, un résumé des principales informations système est affiché. Pour changer l'affichage et consulter certaines catégories d'informations système, cliquez sur l'un des boutons suivants dans le menu **Home** de la barre de ruban :
-
-- ![Bouton Summary](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-SystemInfoSummary.png)
-- Affiche un résumé des principales informations système, notamment sur le système d'exploitation, le processeur et la mémoire.
-- ![Bouton Monitors](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-SystemInfoMonitors.png)
-- Affiche des informations sur les écrans connectés. Pour chaque écran, des informations sont fournies sur la résolution, l'orientation et divers autres éléments.
-
-  Cet affichage n'est PAS disponible pour votre PADS4 Server.
-- ![Bouton Display Drivers](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-SystemInfoDisplayDrivers.png)
-- Affiche des informations sur les cartes graphiques installées. Pour chaque carte, des informations sont fournies sur le modèle, la RAM, la version du pilote et divers autres éléments.
-- ![Bouton Network Adapters](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-SystemInfoNetworkAdapters.png)
-- Affiche des informations sur les cartes réseau installées, comme l'adresse MAC, l'adresse IP et les paramètres DHCP.
-- ![Bouton Disks](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-SystemInfoDisks.png)
-- Affiche des informations sur les disques durs et les lecteurs réseau existants. Pour chaque disque ou lecteur, des informations sont fournies sur la taille et l'espace libre.
-- ![Bouton Codecs](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-SystemInfoCodecs.png)
-- Affiche des informations sur les pilotes de codecs audio et vidéo installés. Pour chaque codec, des informations sont fournies sur le fabricant et le numéro de version.
+| Bouton | Affiche |
+| :-- | :-- |
+| **Summary** | Les principales informations système, comme le système d'exploitation, le processeur et la mémoire. |
+| **Monitors** | Les écrans connectés, avec la résolution, l'orientation et d'autres éléments pour chaque écran. Cet affichage n'est pas disponible pour le PADS4 Server. |
+| **Display Drivers** | Les cartes graphiques installées, avec le modèle, la mémoire, la version du pilote et d'autres éléments pour chaque carte. |
+| **Network Adapters** | Les cartes réseau installées, avec des éléments comme l'adresse MAC, l'adresse IP et les paramètres DHCP. |
+| **Disks** | Les disques durs et les lecteurs réseau, avec la taille et l'espace libre de chaque disque ou lecteur. |
+| **Codecs** | Les codecs audio et vidéo installés, avec le fabricant et le numéro de version de chaque codec. |
