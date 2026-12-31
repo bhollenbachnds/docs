@@ -1,0 +1,92 @@
+---
+- title: Preuve de diffusion dans PADS4 Agent
+- description: Consultez le journal de lecture de votre PADS4 Server ou de vos
+    Viewers dans PADS4 Agent, et exportez ou supprimez les informations de
+    preuve de diffusion sur le serveur.
+- sidebarTitle: Preuve de diffusion
+---
+
+Avec la preuve de diffusion, vous vérifiez si, quand, où et pendant combien de temps le contenu a été diffusé. Vous voyez les entrées du journal de lecture stockées sur votre PADS4 Server ou sur un Viewer. Sur le PADS4 Server, vous pouvez également exporter et supprimer les informations de preuve de diffusion.
+
+Dans PADS4 Designer, vous définissez quelles présentations, pages et éléments de page collectent les informations de preuve de diffusion. Pendant la lecture, chaque Viewer collecte les informations et les stocke localement. Toutes les heures pleines, le Viewer les envoie au PADS4 Server, qui les fusionne dans une base de données centrale de preuve de diffusion. Si vous fermez le Viewer de manière normale, il envoie toutes les informations qu'il n'a pas encore envoyées.
+
+## Ouvrir la preuve de diffusion
+
+<Tabs>
+  <Tab title="Depuis le PADS4 Server">
+    1. Dans le volet de navigation, sélectionnez l'onglet **Server**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Servertab.png" alt="Server tab in the navigation pane of PADS4 Agent" />
+    2. Si votre installation comporte des sous-serveurs, sélectionnez le serveur.
+    3. Sélectionnez **Proof of play**.
+  </Tab>
+
+  <Tab title="Depuis un Viewer">
+    1. Dans le volet de navigation, sélectionnez l'onglet **Viewer**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Viewertab.png" alt="Viewer tab in the navigation pane of PADS4 Agent" />
+    2. Sélectionnez un Viewer dans la liste.
+    3. Sélectionnez **Proof of play**.
+
+    PADS4 Agent n'obtient les informations qu'après avoir sélectionné à la fois un Viewer et une catégorie.
+  </Tab>
+</Tabs>
+
+## Fenêtre de preuve de diffusion
+
+![Proof of play window with the playback log entries](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-ProofOfPlay.png)
+
+* **PADS4 Server** : la fenêtre affiche les informations de preuve de diffusion d'une journée. Sélectionnez la **Date** à afficher. La base de données de preuve de diffusion du serveur couvre également un mois complet. PADS4 crée une nouvelle base de données au début de chaque mois. Si une période n'est pas dans la liste, il n'y a aucune information pour celle-ci.
+* **Viewer** : la fenêtre affiche uniquement les entrées que le Viewer a stockées localement et n'a pas encore envoyées au PADS4 Server.
+
+<Tip>
+  Utilisez la fenêtre d'un Viewer pour suivre en direct la journalisation de ce Viewer. Utilisez la fenêtre du PADS4 Server pour vérifier une période clôturée a posteriori.
+</Tip>
+
+| Colonne                 | Description                                                                                                                                                                                                      |
+| :---------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Heure de début**      | Heure à laquelle la lecture du contenu a commencé. L'heure utilise le fuseau horaire de votre système PADS4.                                                                                                     |
+| **Décalage UTC**        | La différence en minutes entre l'UTC et l'heure locale du Viewer. Cela est utile si vous avez des Viewers dans différents fuseaux horaires.                                                                      |
+| **Nom du Viewer**       | Le nom unique du Viewer qui a lu le contenu.                                                                                                                                                                     |
+| **Niveau**              | Le niveau de l'élément qui a lu le contenu : présentation, page ou élément.                                                                                                                                      |
+| **Élément**             | L'identification de l'élément qui a lu le contenu.                                                                                                                                                               |
+| **Durée**               | Durée pendant laquelle le contenu a été diffusé. La fenêtre arrondit à la seconde. L'export contient des millisecondes.                                                                                          |
+| **Terminé**             | Indique si le contenu a été diffusé pendant toute sa durée planifiée, ou s'il s'est arrêté plus tôt. Les éléments sans durée planifiée, tels que la vidéo en streaming, ne prennent pas en charge cette colonne. |
+| **État de l'affichage** | L'état de l'affichage pendant la lecture. Utilisez-le comme preuve que le public pouvait voir le contenu. PADS4 ne collecte ces informations que si le Viewer est configuré pour cela et le prend en charge.     |
+| **Contenu**             | Le contenu qui a été diffusé. Pour les éléments de texte, il s'agit du texte. Pour les autres éléments, tels que les images et les vidéos, il s'agit du nom de fichier.                                          |
+
+Vous pouvez également lire les informations de preuve de diffusion avec l'Agent SDK ou une Web API. Consultez la documentation du SDK.
+
+## Exporter la preuve de diffusion
+
+Exportez les informations pour les utiliser dans une autre application, par exemple Microsoft Excel. Vous pouvez exporter en XML, au format de l'organisation POPAI, ou en Excel.
+
+1. Dans la fenêtre de preuve de diffusion du PADS4 Server, dans l'onglet **Home**, sélectionnez **Export**.
+2. Entrez le **Start** et la **End** de la période.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-ProofOfPlayExport.png" alt="Export dialog for proof of play" />
+3. Sélectionnez le type de sortie, **XML** ou **Excel**.
+4. Sélectionnez **Browse**, entrez un nom de fichier et sélectionnez **Enregistrer**.
+5. Sélectionner **Exporter**.
+
+<Note>
+  La période d'un export n'est pas limitée à un mois. Si nécessaire, PADS4 collecte les informations provenant de plusieurs bases de données de preuve de diffusion.
+</Note>
+
+## Supprimer la preuve de diffusion
+
+<Warning>
+  PADS4 ne supprime pas automatiquement les informations de preuve de diffusion. Si vous ne les supprimez pas, ces informations peuvent remplir votre disque dur et causer des problèmes difficiles à prévoir. Supprimez-les après les avoir exportées ou traitées.
+</Warning>
+
+Vous pouvez supprimer des entrées individuelles ou une période entière. Cette action est irréversible. Chaque entrée possède un numéro de séquence unique, de sorte qu'un export indique si des entrées sont manquantes.
+
+### Supprimer des entrées
+
+1. Dans la fenêtre de preuve de diffusion du PADS4 Server, sélectionnez les entrées. Pour sélectionner plusieurs entrées, maintenez la touche **Ctrl** ou **Shift** enfoncée pendant la sélection.
+2. Dans l'onglet **Home**, sélectionnez **Remove**.
+3. Sélectionnez **Yes** pour confirmer.
+
+### Supprimer une période entière
+
+1. Dans la fenêtre de preuve de diffusion du PADS4 Server, sélectionnez la période **Proof of Play**.
+2. Dans l'onglet **Home**, sélectionnez **Remove All**.
+3. Sélectionnez **Yes** pour confirmer.
+
+Chaque période correspond à une base de données de preuve de diffusion, donc PADS4 supprime la base de données du dossier de preuve de diffusion du PADS4 Server.
+
+Vous pouvez également supprimer vous-même les fichiers de base de données dans le dossier de preuve de diffusion sur le PADS4 Server. Ou utiliser le PADS4 SDK pour créer votre propre solution de traitement et de suppression des informations de preuve de diffusion.

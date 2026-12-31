@@ -1,153 +1,88 @@
 ---
-title: "Questions fréquentes sur PADS4"
-sidebarTitle: "Questions fréquentes"
-description: "Obtenez des réponses courtes sur PADS4 : installation, configuration requise, licences, appareils certifiés, données en direct et SSO."
-structuredData:
-  "@type": "FAQPage"
-  mainEntity:
-    - "@type": "Question"
-      name: "Qu'est-ce que PADS4 ?"
-      acceptedAnswer:
-        "@type": "Answer"
-        text: "PADS4 est une plateforme qui permet de gérer les écrans, les espaces et les informations dans les bâtiments. Elle comprend PADS4 Digital Signage pour les présentations sur écran, PADS4 Workspace pour réserver des salles et des bureaux, et PADS4 FIDS pour les informations de vol dans les aéroports. Vous gérez la plateforme dans PADS4 CTRL Center, une console web."
-    - "@type": "Question"
-      name: "Quelle est la configuration requise pour PADS4 Server ?"
-      acceptedAnswer:
-        "@type": "Answer"
-        text: "PADS4 Server nécessite un ordinateur Windows 64 bits avec au moins 4 cœurs de processeur, 16 Go de RAM et 2 Go d'espace disque pour l'installation. Il fonctionne sous Windows 10, Windows 11 et Windows Server 2019, 2022 et 2025. Le matériel recommandé est de 8 cœurs de processeur et 24 Go de RAM. Le contenu nécessite de l'espace disque supplémentaire."
-    - "@type": "Question"
-      name: "Comment installer PADS4 ?"
-      acceptedAnswer:
-        "@type": "Answer"
-        text: "Téléchargez le programme d'installation de PADS4 Server, exécutez-le en tant qu'administrateur et définissez un mot de passe pour l'utilisateur root dans PADS4 Configuration. Activez ensuite votre licence et créez votre premier utilisateur dans PADS4 CTRL Center. Installez PADS4 Server uniquement sur un ordinateur que vous utilisez comme serveur."
-    - "@type": "Question"
-      name: "Quels ports PADS4 utilise-t-il ?"
-      acceptedAnswer:
-        "@type": "Answer"
-        text: "Les composants PADS4 communiquent par défaut via le port TCP 7237. Le HTML5 Viewer utilise le port HTTPS 443 ou le port HTTP 80. PADS4 utilise le port UDP 3702 pour trouver un PADS4 Server sur le réseau."
-    - "@type": "Question"
-      name: "Comment activer une licence PADS4 ?"
-      acceptedAnswer:
-        "@type": "Answer"
-        text: "Dans PADS4 CTRL Center, ouvrez Licenses et sélectionnez Activate. Avec une connexion Internet, PADS4 récupère et applique vos licences. Sans connexion Internet, enregistrez le fichier d'activation, utilisez-le dans le portail d'activation PADS4 sur un autre ordinateur, puis téléversez le fichier de licence que vous recevez. Vous devez être membre du groupe Administrators."
-    - "@type": "Question"
-      name: "Comment attribuer une licence PADS4 à un utilisateur ?"
-      acceptedAnswer:
-        "@type": "Answer"
-        text: "Dans PADS4 CTRL Center, ouvrez Users, sélectionnez l'utilisateur et attribuez-lui la licence dont il a besoin. Vous pouvez aussi attribuer des licences lors de la création d'un utilisateur ou au moyen de rôles."
-    - "@type": "Question"
-      name: "Puis-je passer directement à PADS4 2025.2 ?"
-      acceptedAnswer:
-        "@type": "Answer"
-        text: "Vous pouvez passer directement à PADS4 2025.2 uniquement si vous utilisez PADS4 2022.3 ou une version ultérieure. Si vous utilisez une version plus ancienne, passez d'abord à la version 2022.3. Effectuez une sauvegarde et lisez la page de mise à niveau avant de commencer."
-    - "@type": "Question"
-      name: "Quels appareils peuvent exécuter le PADS4 Viewer ?"
-      acceptedAnswer:
-        "@type": "Answer"
-        text: "Le PADS4 Viewer fonctionne sur de nombreux lecteurs multimédias et écrans. PADS4 teste et certifie des appareils précis, et chaque appareil certifié a une page qui indique la version minimale de PADS4, les étapes de configuration et les fonctionnalités prises en charge. Un appareil qui n'est pas répertorié peut tout de même fonctionner avec PADS4 Android Launcher, ChromeOS Flex ou le Windows Viewer."
-    - "@type": "Question"
-      name: "Quels navigateurs PADS4 CTRL Center prend-il en charge ?"
-      acceptedAnswer:
-        "@type": "Answer"
-        text: "PADS4 CTRL Center prend en charge Google Chrome et Microsoft Edge. Les autres navigateurs ne sont pas pris en charge et peuvent ne pas fonctionner correctement."
-    - "@type": "Question"
-      name: "Faut-il créer du contenu dans PADS4 Designer ou dans CMS 2.0 ?"
-      acceptedAnswer:
-        "@type": "Answer"
-        text: "Utilisez PADS4 Designer pour créer des présentations complètes avec du texte, des images, des vidéos, des pages web et des données en direct. Utilisez CMS 2.0 lorsque les éditeurs ajoutent seulement des messages à des modèles créés par un concepteur. Les deux s'ouvrent dans votre navigateur web, et PADS4 Designer est aussi disponible comme application Windows."
-    - "@type": "Question"
-      name: "PADS4 peut-il afficher des données en direct d'autres systèmes ?"
-      acceptedAnswer:
-        "@type": "Answer"
-        text: "Oui. Dans PADS4 Designer, vous connectez un fournisseur de données à votre source de données, et la présentation affiche les données en temps réel. Il existe des fournisseurs de données pour les bases de données SQL, Microsoft Excel, JSON, RSS, les calendriers et d'autres sources."
-    - "@type": "Question"
-      name: "PADS4 prend-il en charge l'authentification unique (SSO) ?"
-      acceptedAnswer:
-        "@type": "Answer"
-        text: "Oui. PADS4 prend en charge l'authentification unique SAML, par exemple avec Microsoft Entra ID et Okta. Vous la configurez dans PADS4 CTRL Center."
-    - "@type": "Question"
-      name: "PADS4 dispose-t-il d'une API ?"
-      acceptedAnswer:
-        "@type": "Answer"
-        text: "Oui. PADS4 dispose d'une API REST qui vous permet de connecter vos propres systèmes. L'API utilise un cookie de session pour l'authentification, et non un jeton Bearer."
+- title: Foire aux questions PADS4
+- sidebarTitle: Foire aux questions
+- description: Obtenez des réponses courtes aux questions fréquentes sur PADS4
+    concernant l'installation, les configurations système requises, les
+    licences, les appareils certifiés, les données en direct et
+    l'authentification unique.
 ---
 
-Trouvez des réponses courtes aux questions fréquentes sur PADS4. Chaque réponse renvoie à la page qui contient les instructions complètes.
+Trouvez des réponses courtes aux questions fréquentes sur PADS4. Chaque réponse renvoie à la page contenant les instructions complètes.
 
 ## Qu'est-ce que PADS4 ?
 
-PADS4 est une plateforme qui permet de gérer les écrans, les espaces et les informations dans les bâtiments. Elle comprend PADS4 Digital Signage pour les présentations sur écran, PADS4 Workspace pour réserver des salles et des bureaux, et PADS4 FIDS pour les informations de vol dans les aéroports. Vous gérez la plateforme dans PADS4 CTRL Center, une console web.
+PADS4 est une plateforme permettant de gérer les écrans, les espaces et les informations dans les bâtiments. Ses composants sont PADS4 Digital Signage pour les présentations sur écrans, PADS4 Workspace pour réserver des salles et des bureaux, et PADS4 FIDS pour les informations de vol dans les aéroports. Vous gérez la plateforme dans PADS4 CTRL Center, une console web.
 
-Consultez [Accueil de la documentation PADS4](/fr/getting-started/home).
+Voir [PADS4 documentation home](/fr/getting-started/home).
 
-## Quelle est la configuration requise pour PADS4 Server ?
+## Quelles sont les configurations système requises pour PADS4 Server ?
 
-PADS4 Server nécessite un ordinateur Windows 64 bits avec au moins 4 cœurs de processeur, 16 Go de RAM et 2 Go d'espace disque pour l'installation. Il fonctionne sous Windows 10, Windows 11 et Windows Server 2019, 2022 et 2025. Le matériel recommandé est de 8 cœurs de processeur et 24 Go de RAM. Le contenu nécessite de l'espace disque supplémentaire.
+PADS4 Server nécessite un ordinateur Windows 64 bits avec au moins 4 cœurs CPU, 16 Go de RAM et 2 Go d'espace disque pour l'installation. Il fonctionne sous Windows 10, Windows 11, et Windows Server 2019, 2022 et 2025. La configuration matérielle recommandée est de 8 cœurs CPU et 24 Go de RAM. Le contenu nécessite de l'espace disque supplémentaire.
 
-Consultez [Configuration système requise](/fr/exigences-systeme).
+Voir [System requirements](/fr/getting-started/system-requirements).
 
 ## Comment installer PADS4 ?
 
-Téléchargez le programme d'installation de PADS4 Server, exécutez-le en tant qu'administrateur et définissez un mot de passe pour l'utilisateur root dans PADS4 Configuration. Activez ensuite votre licence et créez votre premier utilisateur dans PADS4 CTRL Center. Installez PADS4 Server uniquement sur un ordinateur que vous utilisez comme serveur.
+Téléchargez le programme d'installation de PADS4 Server, exécutez-le en tant qu'administrateur et définissez un mot de passe pour l'utilisateur root dans PADS4 Configuration. Activez ensuite votre licence et créez votre premier utilisateur dans PADS4 CTRL Center. N'installez PADS4 Server que sur un ordinateur que vous utilisez comme serveur.
 
-Consultez [Installer PADS4 : guide rapide](/fr/getting-started/install-pads4-quick-start).
+Voir [Install PADS4: quick start](/fr/getting-started/install-pads4-quick-start).
 
 ## Quels ports PADS4 utilise-t-il ?
 
-Les composants PADS4 communiquent par défaut via le port TCP 7237. Le HTML5 Viewer utilise le port HTTPS 443 ou le port HTTP 80. PADS4 utilise le port UDP 3702 pour trouver un PADS4 Server sur le réseau.
+Les composants PADS4 communiquent via le port TCP 7237 par défaut. Le HTML5 Viewer utilise le port HTTPS 443 ou le port HTTP 80. PADS4 utilise le port UDP 3702 pour trouver un PADS4 Server sur le réseau.
 
-Consultez [Exigences réseau et pare-feu](/fr/exigences-reseau).
+Voir [Network and firewall requirements](/fr/getting-started/network-requirements).
 
 ## Comment activer une licence PADS4 ?
 
-Dans PADS4 CTRL Center, ouvrez **Licenses** et sélectionnez **Activate**. Avec une connexion Internet, PADS4 récupère et applique vos licences. Sans connexion Internet, enregistrez le fichier d'activation, utilisez-le dans le portail d'activation PADS4 sur un autre ordinateur, puis téléversez le fichier de licence que vous recevez. Vous devez être membre du groupe Administrators.
+Dans PADS4 CTRL Center, ouvrez **Licenses** et sélectionnez **Activate**. Avec une connexion Internet, PADS4 récupère et applique vos licences. Sans connexion Internet, enregistrez le fichier d'activation, utilisez-le dans le PADS4 Activation Portal sur un autre ordinateur, puis téléchargez le fichier de licence que vous recevez. Vous devez être membre du groupe Administrators.
 
-Consultez [Licences dans PADS4 CTRL Center](/fr/ctrl-centre/licences).
+Voir [Licenses in PADS4 CTRL Center](/fr/ctrl-centre/licenses).
 
 ## Comment attribuer une licence PADS4 à un utilisateur ?
 
-Dans PADS4 CTRL Center, ouvrez **Users**, sélectionnez l'utilisateur et attribuez-lui la licence dont il a besoin. Vous pouvez aussi attribuer des licences lors de la création d'un utilisateur ou au moyen de rôles.
+Dans PADS4 CTRL Center, ouvrez **Users**, sélectionnez l'utilisateur et attribuez la licence dont il a besoin. Vous pouvez également attribuer des licences lors de la création d'un utilisateur, ou via des rôles.
 
-Consultez [Licences dans PADS4 CTRL Center](/fr/ctrl-centre/licences).
+Voir [Licenses in PADS4 CTRL Center](/fr/ctrl-centre/licenses).
 
-## Puis-je passer directement à PADS4 2025.2 ?
+## Puis-je mettre à niveau directement vers PADS4 2025.2 ?
 
-Vous pouvez passer directement à PADS4 2025.2 uniquement si vous utilisez PADS4 2022.3 ou une version ultérieure. Si vous utilisez une version plus ancienne, passez d'abord à la version 2022.3. Effectuez une sauvegarde et lisez la page de mise à niveau avant de commencer.
+Vous pouvez mettre à niveau directement vers PADS4 2025.2 uniquement si vous utilisez PADS4 2022.3 ou une version ultérieure. Si vous utilisez une version plus ancienne, effectuez d'abord la mise à niveau vers la version 2022.3. Faites une sauvegarde et lisez la page de mise à niveau avant de commencer.
 
-Consultez [Recommandations de mise à niveau de PADS4](/fr/install-pads4/pads4-upgrade-guidance).
+Voir [Upgrade to PADS4 2025.2](/fr/install-pads4/upgrading-to-pads-4-2025-2).
 
 ## Quels appareils peuvent exécuter le PADS4 Viewer ?
 
-Le PADS4 Viewer fonctionne sur de nombreux lecteurs multimédias et écrans. PADS4 teste et certifie des appareils précis, et chaque appareil certifié a une page qui indique la version minimale de PADS4, les étapes de configuration et les fonctionnalités prises en charge. Un appareil qui n'est pas répertorié peut tout de même fonctionner avec PADS4 Android Launcher, ChromeOS Flex ou le Windows Viewer.
+Le PADS4 Viewer fonctionne sur de nombreux lecteurs multimédias et écrans. PADS4 teste et certifie des appareils spécifiques, et chaque appareil certifié dispose d'une page indiquant la version minimale de PADS4, les étapes de configuration et les fonctionnalités prises en charge. Un appareil non répertorié peut tout de même fonctionner avec le PADS4 Android Launcher, ChromeOS Flex ou le Windows Viewer.
 
-Consultez [Appareils certifiés](/fr/appareils-de-visionnage-certifies).
+Voir [Certified devices](/fr/certified-devices/introduction).
 
 ## Quels navigateurs PADS4 CTRL Center prend-il en charge ?
 
 PADS4 CTRL Center prend en charge Google Chrome et Microsoft Edge. Les autres navigateurs ne sont pas pris en charge et peuvent ne pas fonctionner correctement.
 
-Consultez [Introduction à PADS4 CTRL Center](/fr/ctrl-centre/introduction).
+Voir [PADS4 CTRL Center introduction](/fr/ctrl-centre/introduction).
 
-## Faut-il créer du contenu dans PADS4 Designer ou dans CMS 2.0 ?
+## Dois-je créer du contenu dans PADS4 Designer ou dans CMS 2.0 ?
 
-Utilisez PADS4 Designer pour créer des présentations complètes avec du texte, des images, des vidéos, des pages web et des données en direct. Utilisez CMS 2.0 lorsque les éditeurs ajoutent seulement des messages à des modèles créés par un concepteur. Les deux s'ouvrent dans votre navigateur web, et PADS4 Designer est aussi disponible comme application Windows.
+Utilisez PADS4 Designer pour créer des présentations complètes avec du texte, des images, des vidéos, des pages web et des données en direct. Utilisez CMS 2.0 lorsque les éditeurs ajoutent uniquement des messages à des modèles créés par un designer. Les deux s'ouvrent dans votre navigateur web, et PADS4 Designer est également disponible en tant qu'application Windows.
 
-Consultez [Concevoir des présentations dans PADS4 CTRL Center](/fr/ctrl-centre/designer) et [PADS4 CMS 2.0](/fr/cms-2-0).
+Voir [Design presentations in PADS4 CTRL Center](/fr/ctrl-centre/designer) et [PADS4 CMS 2.0](/fr/cms-2-0).
 
-## PADS4 peut-il afficher des données en direct d'autres systèmes ?
+## PADS4 peut-il afficher des données en direct provenant d'autres systèmes ?
 
-Oui. Dans PADS4 Designer, vous connectez un fournisseur de données à votre source de données, et la présentation affiche les données en temps réel. Il existe des fournisseurs de données pour les bases de données SQL, Microsoft Excel, JSON, RSS, les calendriers et d'autres sources.
+Oui. Dans PADS4 Designer, vous connectez un fournisseur de données à votre source de données, et la présentation affiche les données en temps réel. Des fournisseurs de données sont disponibles pour les bases de données SQL, Microsoft Excel, JSON, RSS, les calendriers et d'autres sources.
 
-Consultez [Fournisseurs de données dans PADS4 Designer](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Introduction).
+Voir [Data providers in PADS4 Designer](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Introduction).
 
 ## PADS4 prend-il en charge l'authentification unique (SSO) ?
 
 Oui. PADS4 prend en charge l'authentification unique SAML, par exemple avec Microsoft Entra ID et Okta. Vous la configurez dans PADS4 CTRL Center.
 
-Consultez [Authentification unique avec Microsoft Entra ID](/fr/ctrl-centre/administration/activer-SSO) et [Okta](/fr/ctrl-centre/administration/credentials/Okta).
+Voir [Single sign-on with Microsoft Entra ID](/fr/ctrl-centre/administration/microsoft-entra-id) et [Okta](/fr/ctrl-centre/administration/credentials/Okta).
 
 ## PADS4 dispose-t-il d'une API ?
 
-Oui. PADS4 dispose d'une API REST qui vous permet de connecter vos propres systèmes. L'API utilise un cookie de session pour l'authentification, et non un jeton Bearer.
+Oui. PADS4 dispose d'une API REST que vous utilisez pour connecter vos propres systèmes. L'API utilise un cookie de session pour l'authentification, et non un jeton Bearer.
 
-Consultez [Référence de l'API PADS4](/fr/api-reference/introduction).
+Voir [PADS4 API reference](/fr/api-reference/introduction).

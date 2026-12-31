@@ -1,76 +1,76 @@
----
-title: "À propos des autorisations"
-description: "Découvrez comment les autorisations de PADS4 System Management contrôlent le contenu que les Viewers et les serveurs peuvent télécharger, et comment les attribuer."
----
-
-Les autorisations contrôlent ce à quoi les Viewers et les serveurs ont accès dans PADS4. Vous créez les autorisations dans System Management, puis vous les attribuez à des groupes de Viewers ou à des Sub Servers. Une autorisation n'a aucun effet tant qu'elle n'est pas attribuée.
+Permissions control what Viewers and servers can access in PADS4. You create permissions in System Management, and then assign them to Viewer groups or Sub Servers. A permission has no effect until you assign it.
 
 <Note>
-  Vous gérez les utilisateurs et leur accès aux applications PADS4 dans PADS4 CTRL Center, pas dans System Management.
+  You manage users and their access to the PADS4 applications in PADS4 CTRL Center, not in System Management.
 </Note>
 
-## Types d'autorisations {#permission-types}
+## Permission types
 
 <table>
   <colgroup>
     <col width="140" />
+
     <col width="399" />
+
     <col width="180" />
   </colgroup>
+
   <thead>
     <tr>
       <th>Type</th>
-      <th>Donne accès à</th>
-      <th>Attribuée à</th>
+      <th>What it gives access to</th>
+      <th>Assign to</th>
     </tr>
   </thead>
+
   <tbody>
     <tr>
       <td>**Content**</td>
-      <td>Certaines parties de la bibliothèque de contenu PADS4, définies par des catégories de contenu. Utilisez-la pour donner aux Viewers un accès limité au contenu.</td>
-      <td>Groupes de Viewers, Sub Servers</td>
+      <td>Parts of the PADS4 content library, set with content categories. Use it to give Viewers limited access to content.</td>
+      <td>Viewer groups, Sub Servers</td>
     </tr>
+
     <tr>
       <td>**FIDS**</td>
-      <td>Check-in et Gate dans PADS4 FIDS, uniquement pour certains codes de compagnies aériennes. Utilisez-la pour limiter les rôles utilisateur aux compagnies pour lesquelles ils travaillent.</td>
-      <td>Rôles utilisateur</td>
+      <td>Check-in and Gate in PADS4 FIDS, for selected airline codes only. Use it to limit user roles to the airlines they work for.</td>
+      <td>User roles</td>
     </tr>
   </tbody>
 </table>
 
-{/* TODO: confirmer quand la fonction New FIDS Permission est disponible. Dans System Management 2026.1 sans PADS4 FIDS, l'onglet Home affiche uniquement New Content Permission. */}
+{/* TODO: confirm when the New FIDS Permission function is available. In System Management 2026.1 without PADS4 FIDS, the Home tab shows only New Content Permission. */}
 
-## Fonctionnement des autorisations {#how-permissions-work}
+## How permissions work
 
-- Les autorisations sur le contenu s'appliquent uniquement aux Viewers. Dans l'autorisation sur le contenu, vous sélectionnez les groupes de Viewers concernés. Elle filtre le contenu que ces Viewers téléchargent.
-- Vous pouvez aussi sélectionner des autorisations sur le contenu lorsque vous ajoutez un groupe de Viewers ou un Sub Server.
-- Si un groupe a plusieurs autorisations, ses membres obtiennent les autorisations combinées : l'accès le plus large accordé par l'une d'elles.
-- La colonne **System Defined** indique les autorisations créées par PADS4. Vous ne pouvez ni les modifier ni les supprimer.
+* Content permissions apply to Viewers only. In the content permission, you select the Viewer groups it applies to. It filters the content that those Viewers download.
+* You can also select content permissions when you add a Viewer group or a Sub Server.
+* If a group has more than one permission, its members get the combined permissions: the most access that any of them gives.
+* The **System Defined** column shows the permissions that PADS4 created. You can't change or remove them.
 
 <Warning>
-  Les Viewers n'héritent pas des autorisations des groupes de Viewers de niveau supérieur. Un Viewer pouvant être membre de plusieurs groupes, cela pourrait créer des autorisations contradictoires. Attribuez l'autorisation au groupe dont le Viewer est membre direct.
+  Viewers don't inherit permissions from higher-level Viewer groups. A Viewer can be a member of several groups, which could give conflicting permissions. Assign the permission to the group that the Viewer is a direct member of.
 </Warning>
 
-## Gérer les autorisations {#manage-permissions}
+## Manage permissions
 
 <CardGroup cols={2}>
-  <Card title="Fenêtre Permissions" href="/fr/digital-signage/windows-applications/system-management/permissions/permissions-window">
-    Affichez toutes les autorisations de votre installation.
+  <Card title="Permissions window" href="/fr/digital-signage/windows-applications/system-management/permissions/permissions-window">
+    See all permissions of your installation.
   </Card>
 
-  <Card title="Ajouter une autorisation sur le contenu" href="/fr/digital-signage/windows-applications/system-management/permissions/add-a-content-permission">
-    Limitez l'accès à certaines parties de la bibliothèque de contenu.
+  <Card title="Add a content permission" href="/fr/digital-signage/windows-applications/system-management/permissions/add-a-content-permission">
+    Limit access to parts of the content library.
   </Card>
 
-  <Card title="Ajouter une autorisation FIDS" href="/fr/digital-signage/windows-applications/system-management/permissions/add-a-fids-permission">
-    Limitez les rôles utilisateur à certains codes de compagnies aériennes.
+  <Card title="Add a FIDS permission" href="/fr/digital-signage/windows-applications/system-management/permissions/add-a-fids-permission">
+    Limit user roles to selected airline codes.
   </Card>
 
-  <Card title="Modifier une autorisation" href="/fr/digital-signage/windows-applications/system-management/permissions/edit-a-permission">
-    Modifiez une autorisation.
+  <Card title="Edit a permission" href="/fr/digital-signage/windows-applications/system-management/permissions/edit-a-permission">
+    Change a permission.
   </Card>
 
-  <Card title="Supprimer une autorisation" href="/fr/digital-signage/windows-applications/system-management/permissions/remove-a-permission">
-    Supprimez une autorisation.
+  <Card title="Remove a permission" href="/fr/digital-signage/windows-applications/system-management/permissions/remove-a-permission">
+    Delete a permission.
   </Card>
 </CardGroup>
