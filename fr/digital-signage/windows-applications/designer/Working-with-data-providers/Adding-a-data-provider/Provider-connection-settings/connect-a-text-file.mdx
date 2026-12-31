@@ -1,51 +1,58 @@
 ---
-title: "Connecter un fichier texte"
-sidebarTitle: "Fichier texte"
-description: "Connectez PADS4 à un fichier texte, comme un fichier CSV, et divisez le texte en colonnes et en lignes pour votre présentation."
+- title: Connecter un fichier texte
+- sidebarTitle: Fichier texte
+- description: Connectez PADS4 à un fichier texte, tel qu'un fichier CSV, et
+    divisez le texte en colonnes et en lignes pour votre présentation.
 ---
 
-Utilisez le type de fournisseur Text File pour lire un fichier texte comme une table avec des colonnes et des lignes. Pour un flux de texte sur Internet, utilisez le type de fournisseur [Flux de texte](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/connect-a-text-feed).
+Utilisez le type de fournisseur Text File pour lire un fichier texte sous forme de tableau avec des colonnes et des lignes. Pour un flux de texte sur Internet, utilisez le [Text feed](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/connect-a-text-feed) type de fournisseur.
 
-## Saisir les paramètres de connexion
+## Entrer les paramètres de connexion
 
 <Steps>
   <Step title="Sélectionner le type de fournisseur">
-    Démarrez l'assistant **Data Provider Wizard**, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **Text File**, puis **Next**.
+    Démarrez l'assistant Data Provider, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **Text File**, puis sélectionnez **Next**.
   </Step>
-  <Step title="Saisir les paramètres généraux">
-    Saisissez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Next**.
+
+  <Step title="Entrer les paramètres généraux">
+    Entrez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Next**.
   </Step>
+
   <Step title="Sélectionner le fichier">
-    Choisissez **Content Library** pour un fichier de la PADS4 Content Library, ou **File Name** pour un fichier situé ailleurs. Saisissez le chemin et le nom du fichier, ou sélectionnez **Browse...**.
+    Choisissez **Content Library** pour un fichier dans la PADS4 Content Library, ou **File Name** pour un fichier en dehors de celle-ci. Entrez le chemin et le nom du fichier, ou sélectionnez **Browse...**.
 
     <Frame>
-      <img src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-TextFile.png" alt="Les paramètres du fournisseur de fichier texte" />
+      <img src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-TextFile.png" alt="The settings of the text file provider" />
     </Frame>
   </Step>
-  <Step title="Définir l'encodage du texte">
-    Si des caractères spéciaux sont incorrects dans les données, sélectionnez l'encodage de texte de la source.
-  </Step>
-  <Step title="Diviser le texte">
-    Définissez la façon dont PADS4 lit le texte :
 
-    - **Data starts at line** : la première ligne qui contient des données. Utilisez ce réglage pour ignorer des lignes au début.
-    - **The first line of data contains Column Information** : sélectionnez cette option si la première ligne contient les noms des colonnes, comme dans de nombreux fichiers CSV.
-    - **Delimiters** : le caractère qui sépare les colonnes, par exemple une virgule, un point-virgule, un espace ou une tabulation.
-    - **Row Delimiter** : les caractères qui séparent les lignes.
+  <Step title="Définir l'encodage du texte">
+    Si les caractères spéciaux ne s'affichent pas correctement dans les données, sélectionnez l'encodage du texte de la source.
   </Step>
-  <Step title="Saisir l'autorisation">
-    Si la source est sécurisée, sélectionnez **Authorization required** et saisissez le **User ID**, le **Password** et, si nécessaire, le **Domain**.
+
+  <Step title="Diviser le texte">
+    Définissez comment PADS4 lit le texte :
+
+    * **Data starts at line** : la première ligne contenant des données. Utilisez ceci pour ignorer les lignes au début.
+    * **The first line of data contains Column Information** : sélectionnez cette option si la première ligne contient les noms des colonnes, comme dans de nombreux fichiers CSV.
+    * **Delimiters** : le caractère qui sépare les colonnes, tel qu'une virgule, un point-virgule, un espace ou une tabulation.
+    * **Row Delimiter** : les caractères qui séparent les lignes.
   </Step>
+
+  <Step title="Entrer l'autorisation">
+    Si la source est sécurisée, sélectionnez **Authorization required** et entrez le **User ID**, le **Password**, et, si nécessaire, le **Domain**.
+  </Step>
+
   <Step title="Terminer l'assistant">
-    Sélectionnez **Next** et effectuez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+    Sélectionnez **Next** et complétez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
   </Step>
 </Steps>
 
 <Tip>
-  Si vous n'utilisez pas le [Data Server](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), utilisez la Content Library. PADS4 la synchronise sur tous les ordinateurs de votre système PADS4. Si vous utilisez un fichier en dehors de la Content Library, vous devez le copier vous-même sur les autres ordinateurs.
+  Si vous n'utilisez pas le [Data Server](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), utilisez la Content Library. PADS4 la synchronise avec tous les ordinateurs de votre système PADS4. Si vous utilisez un fichier en dehors de la Content Library, vous devez le copier vous-même sur les autres ordinateurs.
 </Tip>
 
-PADS4 crée une copie interne du fichier texte et lit cette copie. Cela évite les problèmes de fichiers verrouillés.
+PADS4 crée une copie interne du fichier texte et lit cette copie. Cela évite les problèmes liés aux fichiers verrouillés.
 
 ## Rendre la source accessible
 

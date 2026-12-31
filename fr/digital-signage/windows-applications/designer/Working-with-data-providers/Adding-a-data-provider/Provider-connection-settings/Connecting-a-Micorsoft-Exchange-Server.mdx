@@ -1,131 +1,152 @@
 ---
-title: "Connecter un Microsoft Exchange Server"
-sidebarTitle: "Microsoft Exchange Server"
-description: "Affichez des calendriers, des messages, des contacts, des dossiers publics ou la disponibilité d'un Microsoft Exchange Server."
+- title: Connecter un Microsoft Exchange Server
+- sidebarTitle: Microsoft Exchange Server
+- description: Afficher les calendriers, les messages de la boîte de réception,
+    les contacts, les dossiers publics ou la disponibilité depuis un Microsoft
+    Exchange Server dans PADS4.
 ---
 
-Utilisez le type de fournisseur Microsoft Exchange Server pour un Exchange Server de votre propre réseau. Pour Exchange Online, utilisez le type de fournisseur [Office 365 Exchange](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-to-Office-365-Exchange).
+Utilisez le type de fournisseur Microsoft Exchange Server pour un Exchange Server dans votre propre réseau. Pour Exchange Online, utilisez le [Office 365 Exchange](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-to-Office-365-Exchange) type de fournisseur.
 
-## Saisir les paramètres de connexion
+## Entrer les paramètres de connexion
 
 <Steps>
   <Step title="Sélectionner le type de fournisseur">
-    Démarrez l'assistant **Data Provider Wizard**, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **Microsoft Exchange Server**, puis **Next**.
+    Démarrez l'Assistant Fournisseur de données, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **Microsoft Exchange Server**, puis sélectionnez **Suivant**.
   </Step>
-  <Step title="Saisir les paramètres généraux">
-    Saisissez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Next**.
+
+  <Step title="Entrer les paramètres généraux">
+    Entrez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Suivant**.
   </Step>
+
   <Step title="Sélectionner la version">
     Sous **Microsoft Exchange Software Version**, sélectionnez la version de votre Exchange Server.
 
     <Frame>
-      <img
-        src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-Exchange-03.png"
-        alt="Les paramètres de connexion du fournisseur Microsoft Exchange Server"
-      />
+      <img src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-Exchange-03.png" alt="The connection settings of the Microsoft Exchange Server provider" />
     </Frame>
   </Step>
-  <Step title="Saisir l'emplacement">
+
+  <Step title="Entrer l'emplacement">
     Sous **Microsoft Exchange Location**, choisissez l'une de ces options :
 
-    - **Automatic** : saisissez l'adresse e-mail d'un compte valide sur l'Exchange Server.
-    - **Manual** : saisissez l'URL de l'Exchange Server, par exemple `https://<server>/EWS/Exchange.asmx`.
+    * **Automatique** : entrez l'adresse e-mail d'un compte valide sur l'Exchange Server.
+    * **Manuel** : entrez l'URL de l'Exchange Server, par exemple `https://<server>/EWS/Exchange.asmx`.
   </Step>
-  <Step title="Saisir le compte">
-    Sous **Connection Information**, saisissez le **User Name**, le **Password** et le **Domain** d'un compte valide sur l'Exchange Server.
+
+  <Step title="Entrer le compte">
+    Sous **Connection Information**, entrez le **User Name**, **Password**, et **Domain** d'un compte valide sur l'Exchange Server.
   </Step>
+
   <Step title="Utiliser une autre boîte aux lettres">
-    (Facultatif) Pour récupérer les données de la boîte aux lettres d'un autre utilisateur, saisissez l'adresse e-mail sous **Access folders in other User mailbox**. Pour agir en tant qu'un autre utilisateur, saisissez l'adresse e-mail sous **Impersonate other User**. Sélectionnez ensuite **Next**.
+    (Facultatif) Pour récupérer des données depuis la boîte aux lettres d'un autre utilisateur, entrez l'adresse e-mail sous **Access folders in other User mailbox**. Pour agir en tant qu'autre utilisateur, entrez l'adresse e-mail sous **Impersonate other User**. Puis sélectionnez **Suivant**.
   </Step>
+
   <Step title="Sélectionner la source de données">
-    Sélectionnez les données dont vous avez besoin. Consultez [Sources de données](#data-sources).
+    Sélectionnez les données dont vous avez besoin. Voir [Sources de données](#data-sources).
   </Step>
+
   <Step title="Sélectionner la période">
-    Définissez le début sous **From** et la fin sous **Until**. Consultez [Période](#period).
+    Définissez le début sous **De** et la fin sous **Jusqu'à**. Voir [Période](#period).
   </Step>
+
   <Step title="Terminer l'assistant">
-    Sélectionnez **Next** et effectuez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+    Sélectionnez **Suivant** et complétez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
   </Step>
 </Steps>
 
-## Sources de données {#data-sources}
+## Sources de données
 
 <table>
   <colgroup>
     <col width="200" />
+
     <col width="519" />
   </colgroup>
+
   <thead>
     <tr>
       <th>Source de données</th>
       <th>Description</th>
     </tr>
   </thead>
+
   <tbody>
     <tr>
-      <td>**Calendar**</td>
-      <td>Le calendrier du compte. Consultez les [colonnes de la table de calendrier](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-a-Micorsoft-Exchange-Server-Calendar-Table).</td>
+      <td>**Calendrier**</td>
+      <td>Le calendrier du compte. Voir les [colonnes du tableau de calendrier](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-a-Micorsoft-Exchange-Server-Calendar-Table).</td>
     </tr>
+
     <tr>
-      <td>**Inbox**</td>
-      <td>Les messages de la boîte de réception. Vous pouvez sélectionner un dossier et inclure ses sous-dossiers.</td>
+      <td>**Boîte de réception**</td>
+      <td>Les messages dans la boîte de réception. Vous pouvez sélectionner un dossier et inclure ses sous-dossiers.</td>
     </tr>
+
     <tr>
       <td>**Contacts**</td>
       <td>Les contacts de l'utilisateur.</td>
     </tr>
+
     <tr>
-      <td>**Public Folders**</td>
-      <td>Le contenu d'un dossier public. Sélectionnez le dossier dans la liste. PADS4 se connecte aux dossiers publics avec l'API EWS. Si vous en avez besoin, demandez de l'aide à votre administrateur Exchange.</td>
+      <td>**Dossiers publics**</td>
+      <td>Le contenu d'un dossier public. Sélectionnez le dossier dans la liste. PADS4 se connecte aux dossiers publics avec l'API EWS. Demandez l'aide de votre administrateur Exchange si vous en avez besoin.</td>
     </tr>
+
     <tr>
-      <td>**Resource Calendar**</td>
-      <td>Les calendriers des ressources, comme les salles de réunion. Saisissez une ou plusieurs adresses e-mail.</td>
+      <td>**Calendrier des ressources**</td>
+      <td>Les calendriers des ressources, comme les salles de réunion. Entrez une ou plusieurs adresses e-mail.</td>
     </tr>
+
     <tr>
-      <td>**User Availability**</td>
-      <td>Les informations de disponibilité d'un ou plusieurs utilisateurs. Saisissez les adresses e-mail.</td>
+      <td>**Disponibilité des utilisateurs**</td>
+      <td>Les informations de disponibilité (libre/occupé) d'un ou plusieurs utilisateurs. Entrez les adresses e-mail.</td>
     </tr>
   </tbody>
 </table>
 
-Si vous saisissez plusieurs adresses e-mail, PADS4 combine les données.
+Si vous entrez plusieurs adresses e-mail, PADS4 combine les données.
 
-Pour **Calendar**, **Inbox** et **Resource Calendar**, vous pouvez sélectionner **Include message text** pour récupérer aussi le texte. Cela peut ralentir le fournisseur de données.
+Pour **Calendrier**, **Boîte de réception**, et **Calendrier des ressources**, vous pouvez sélectionner **Include message text** pour récupérer également le texte. Cela peut ralentir le fournisseur de données.
 
-## Période {#period}
+## Période
 
 <table>
   <colgroup>
     <col width="200" />
+
     <col width="519" />
   </colgroup>
+
   <thead>
     <tr>
       <th>Option</th>
       <th>Description</th>
     </tr>
   </thead>
+
   <tbody>
     <tr>
-      <td>**Today**</td>
+      <td>**Aujourd'hui**</td>
       <td>Commence ou se termine aujourd'hui à l'heure que vous définissez. Vous pouvez déplacer la période avec un décalage en jours.</td>
     </tr>
+
     <tr>
-      <td>**Now**</td>
+      <td>**Maintenant**</td>
       <td>Commence ou se termine à la date et à l'heure actuelles. Vous pouvez définir un décalage avant ou après.</td>
     </tr>
+
     <tr>
-      <td>**Date and Time**</td>
+      <td>**Date et heure**</td>
       <td>Une date et une heure fixes.</td>
     </tr>
+
     <tr>
-      <td>**Predefined**</td>
-      <td>Une période prédéfinie, par exemple cette semaine, la semaine prochaine ou un mois.</td>
+      <td>**Prédéfini**</td>
+      <td>Une période prédéfinie, comme cette semaine, la semaine prochaine ou un mois.</td>
     </tr>
   </tbody>
 </table>
 
 <Note>
-  Une longue période peut charger une très grande quantité de données en mémoire. Pour l'éviter, définissez un filtre ou un nombre maximal de lignes sur la [page des filtres](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/filter-and-sort-data) de l'assistant.
+  Une longue période peut charger une très grande quantité de données en mémoire. Pour éviter cela, définissez un filtre ou un nombre maximum de lignes sur la [page de filtre](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/filter-and-sort-data) de l'assistant.
 </Note>

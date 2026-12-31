@@ -1,40 +1,47 @@
 ---
-title: "Se connecter à Microsoft Teams"
-sidebarTitle: "Microsoft Teams"
-description: "Affichez les réunions Microsoft Teams d'un utilisateur dans une présentation PADS4 avec un jeton utilisateur de PADS4 CTRL Center."
+- title: Se connecter à Microsoft Teams
+- sidebarTitle: Microsoft Teams
+- description: Affichez les réunions Microsoft Teams d'un utilisateur dans une
+    présentation PADS4 avec un jeton utilisateur de PADS4 CTRL Center.
 ---
 
 Utilisez le type de fournisseur Microsoft Teams pour récupérer les réunions Teams d'un utilisateur. Vous pouvez ensuite afficher une réunion dans un élément Web de votre présentation.
 
 ## Avant de commencer
 
-* Votre PADS4 Server utilise HTTPS avec un certificat SSL. Vous le configurez dans l'outil PADS4 Foundation Configuration Tool.
-* Un administrateur de votre environnement Microsoft Entra ID (Azure) peut y connecter votre PADS4 Server.
-* Vous avez un utilisateur Teams avec les licences et les autorisations nécessaires pour lire le calendrier.
-* Microsoft Teams est configuré sur la page [Credentials](/fr/ctrl-centre/administration/identifiants) de PADS4 CTRL Center. Consultez [Ajouter la prise en charge de Teams à PADS4](/fr/ctrl-centre/administration/teams).
+* Votre PADS4 Server utilise HTTPS avec un certificat SSL. Vous configurez cela dans le PADS4 Foundation Configuration Tool.
+* Un administrateur de votre environnement Microsoft Entra ID (Azure) peut connecter votre PADS4 Server à celui-ci.
+* Vous disposez d'un utilisateur Teams avec les licences et les autorisations nécessaires pour lire le calendrier.
+* Microsoft Teams est configuré sur la page [Credentials](/fr/ctrl-centre/administration/credentials) dans PADS4 CTRL Center. Voir [Comment ajouter la prise en charge de Teams à PADS4](/fr/ctrl-centre/administration/teams).
 
 ## Saisir les paramètres de connexion
 
 <Steps>
-  <Step title="Copier le jeton utilisateur">
-    Dans PADS4 CTRL Center, ouvrez **Credentials** et copiez le jeton de l'utilisateur Teams.
+  <Step title="Copier le token utilisateur">
+    Dans PADS4 CTRL Center, ouvrir **Credentials** et copier le token de l'utilisateur Teams.
   </Step>
+
   <Step title="Sélectionner le type de fournisseur">
-    Démarrez l'assistant **Data Provider Wizard**, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **Microsoft Teams**, puis **Next**.
+    Démarrer l'assistant Fournisseur de données, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionner **Microsoft Teams**, puis sélectionner **Next**.
   </Step>
+
   <Step title="Saisir les paramètres généraux">
-    Saisissez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Next**.
+    Saisir les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionner **Next**.
   </Step>
-  <Step title="Saisir le jeton">
-    Sous **Teams Parameters**, collez le jeton dans **User Token**.
+
+  <Step title="Saisir le token">
+    Sous **Paramètres Teams**, collez le jeton dans **Jeton utilisateur**.
   </Step>
+
   <Step title="Sélectionner un autre serveur">
-    (Facultatif) Si la connexion Teams se trouve sur un autre PADS4 Server, sélectionnez **Use a different PADS4 server** et choisissez ce serveur.
+    (Facultatif) Si la connexion Teams se trouve sur un autre serveur PADS4, sélectionnez **Utiliser un serveur PADS4 différent** et sélectionnez ce serveur.
   </Step>
+
   <Step title="Vérifier les données">
-    Sélectionnez **Preview** pour voir les réunions de l'utilisateur Teams.
+    Sélectionnez **Aperçu** pour voir les réunions de l'utilisateur Teams.
   </Step>
+
   <Step title="Terminer l'assistant">
-    Sélectionnez **Next** et effectuez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+    Sélectionnez **Suivant** et complétez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
   </Step>
 </Steps>

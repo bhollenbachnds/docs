@@ -1,37 +1,46 @@
 ---
-title: "Se connecter à Exchange dans Office 365"
-sidebarTitle: "Office 365 Exchange"
-description: "Affichez des calendriers, des messages ou la disponibilité d'utilisateurs d'Exchange Online (Office 365) dans une présentation PADS4."
+- title: Se connecter à Exchange dans Office 365
+- sidebarTitle: Office 365 Exchange
+- description: Affichez des calendriers, des messages de boîte de réception ou la
+    disponibilité des utilisateurs depuis Exchange Online (Office 365) dans une
+    présentation PADS4.
 ---
 
-Utilisez le type de fournisseur Office 365 Microsoft Exchange pour Exchange Online. Pour un Exchange Server de votre propre réseau, utilisez le type de fournisseur [Microsoft Exchange Server](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-a-Micorsoft-Exchange-Server).
+Utilisez le type de fournisseur Office 365 Microsoft Exchange pour Exchange Online. Pour un Exchange Server dans votre propre réseau, utilisez le type de fournisseur [Microsoft Exchange Server](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-a-Micorsoft-Exchange-Server).
 
 ## Saisir les paramètres de connexion
 
 <Steps>
   <Step title="Sélectionner le type de fournisseur">
-    Démarrez l'assistant **Data Provider Wizard**, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **Office 365 Exchange**, puis **Next**.
+    Démarrez l'assistant Fournisseur de données, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **Office 365 Exchange**, puis sélectionnez **Suivant**.
   </Step>
+
   <Step title="Saisir les paramètres généraux">
-    Saisissez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Next**.
+    Saisissez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Suivant**.
   </Step>
-  <Step title="Définir le serveur proxy">
-    Si la connexion passe par un serveur proxy, sélectionnez **Use a Proxy Server** et saisissez le **Server**, le **Port Number** et, si nécessaire, le **User ID** et le **Password**. Votre administrateur système sait si cela est nécessaire.
+
+  <Step title="Configurer le serveur proxy">
+    Si la connexion passe par un serveur proxy, sélectionnez **Utiliser un serveur proxy** et saisissez le **Serveur**, le **Numéro de port**, et, si nécessaire, le **Identifiant utilisateur** et le **Mot de passe**. Votre administrateur système saura si cela est nécessaire.
   </Step>
+
   <Step title="Se connecter à Microsoft">
-    Sélectionnez **Authenticate**, connectez-vous et donnez l'accès à PADS4 si Microsoft le demande. Lorsque le résultat est positif, sélectionnez **Next**.
+    Sélectionnez **Authentifier**, connectez-vous et accordez l'accès à PADS4 si Microsoft le demande. Lorsque le résultat est positif, sélectionnez **Suivant**.
   </Step>
+
   <Step title="Sélectionner la source de données">
-    Sélectionnez les données dont vous avez besoin. Consultez [Sources de données](#data-sources).
+    Sélectionnez les données dont vous avez besoin. Voir [Sources de données](#data-sources).
   </Step>
-  <Step title="Inclure le texte des messages">
-    (Facultatif) Sélectionnez **Include message text** pour récupérer aussi le texte des messages.
+
+  <Step title="Inclure le texte du message">
+    (Facultatif) Sélectionnez **Inclure le texte du message** pour récupérer également le texte des messages.
   </Step>
+
   <Step title="Sélectionner la période">
-    Définissez le début sous **From** et la fin sous **Until**.
+    Définissez le début sous **De** et la fin sous **Jusqu'à**.
   </Step>
+
   <Step title="Terminer l'assistant">
-    Sélectionnez **Next** et effectuez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+    Sélectionnez **Suivant** et complétez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
   </Step>
 </Steps>
 
@@ -39,39 +48,46 @@ Utilisez le type de fournisseur Office 365 Microsoft Exchange pour Exchange Onli
   Vous devez vous authentifier à nouveau chaque fois que vous modifiez ce fournisseur de données.
 </Note>
 
-## Sources de données {#data-sources}
+## Sources de données
 
 <table>
   <colgroup>
     <col width="200" />
+
     <col width="519" />
   </colgroup>
+
   <thead>
     <tr>
       <th>Source de données</th>
       <th>Description</th>
     </tr>
   </thead>
+
   <tbody>
     <tr>
-      <td>**My Calendar**</td>
-      <td>Le calendrier du compte. Consultez les [colonnes de la table de calendrier](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-a-Micorsoft-Exchange-Server-Calendar-Table).</td>
+      <td>**Mon calendrier**</td>
+      <td>Le calendrier du compte. Voir les [colonnes du tableau de calendrier](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-a-Micorsoft-Exchange-Server-Calendar-Table).</td>
     </tr>
+
     <tr>
-      <td>**Shared Calendar**</td>
-      <td>Un ou plusieurs calendriers partagés, comme ceux des salles de réunion. Saisissez les adresses e-mail. Consultez les [colonnes de la table de calendrier](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-a-Micorsoft-Exchange-Server-Calendar-Table).</td>
+      <td>**Calendrier partagé**</td>
+      <td>Un ou plusieurs calendriers partagés, tels que les calendriers des salles de réunion. Saisissez les adresses e-mail. Voir les [colonnes du tableau de calendrier](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-a-Micorsoft-Exchange-Server-Calendar-Table).</td>
     </tr>
+
     <tr>
-      <td>**User Availability**</td>
-      <td>Les informations de disponibilité d'un ou plusieurs utilisateurs. Saisissez les adresses e-mail.</td>
+      <td>**Disponibilité des utilisateurs**</td>
+      <td>Les informations de disponibilité (libre/occupé) d'un ou plusieurs utilisateurs. Saisissez les adresses e-mail.</td>
     </tr>
+
     <tr>
-      <td>**My Inbox**</td>
-      <td>Les messages de la boîte de réception du compte. Vous pouvez sélectionner un dossier et inclure ses sous-dossiers.</td>
+      <td>**Ma boîte de réception**</td>
+      <td>Les messages dans la boîte de réception du compte. Vous pouvez sélectionner un dossier et inclure ses sous-dossiers.</td>
     </tr>
+
     <tr>
-      <td>**Shared Inbox**</td>
-      <td>Les messages d'une ou plusieurs boîtes de réception partagées. Saisissez les adresses e-mail.</td>
+      <td>**Boîte de réception partagée**</td>
+      <td>Les messages dans une ou plusieurs boîtes de réception partagées. Saisissez les adresses e-mail.</td>
     </tr>
   </tbody>
 </table>
@@ -79,5 +95,5 @@ Utilisez le type de fournisseur Office 365 Microsoft Exchange pour Exchange Onli
 Si vous saisissez plusieurs adresses e-mail, PADS4 combine les données.
 
 <Note>
-  Une longue période peut charger une très grande quantité de données en mémoire. Pour l'éviter, définissez un filtre ou un nombre maximal de lignes sur la [page des filtres](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/filter-and-sort-data) de l'assistant.
+  Une longue période peut charger une très grande quantité de données en mémoire. Pour éviter cela, définissez un filtre ou un nombre maximum de lignes sur le [page de filtre](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/filter-and-sort-data) de l'assistant.
 </Note>

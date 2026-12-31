@@ -1,26 +1,30 @@
 ---
-title: "Connecter une base de données via ODBC"
-sidebarTitle: "ODBC"
-description: "Connectez PADS4 à une base de données avec un pilote ODBC et sélectionnez une table, une vue, une procédure stockée ou une instruction SQL."
+- title: Connecter une base de données via ODBC
+- sidebarTitle: ODBC
+- description: Connectez PADS4 à une base de données avec un pilote ODBC et
+    sélectionnez une table, une vue, une procédure stockée ou une instruction
+    SQL.
 ---
 
-Open Database Connectivity (ODBC) est une norme d'accès aux bases de données. De nombreux fabricants proposent un pilote ODBC pour leur base de données. ODBC est plus léger qu'[OLEDB](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-a-Database-via-OLEDB), mais a moins de fonctions.
+Open Database Connectivity (ODBC) est une norme d'accès aux bases de données. De nombreux fabricants disposent d'un pilote ODBC pour leur base de données. ODBC est plus léger que [OLEDB](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-a-Database-via-OLEDB), mais possède moins de fonctions.
 
 ## Avant de commencer
 
-Installez le pilote ODBC pour votre type de base de données. Consultez [Installer le pilote](#installer-le-pilote).
+Installez le pilote ODBC pour votre type de base de données. Voir [Installer le pilote](#install-the-driver).
 
-## Saisir les paramètres de connexion
+## Entrer les paramètres de connexion
 
 <Steps>
   <Step title="Sélectionner le type de fournisseur">
-    Démarrez l'assistant **Data Provider Wizard**, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **Generic ODBC**, puis **Next**.
+    Démarrez l'Assistant Fournisseur de données, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **Generic ODBC**, puis sélectionnez **Next**.
   </Step>
-  <Step title="Saisir les paramètres généraux">
-    Saisissez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Next**.
+
+  <Step title="Entrer les paramètres généraux">
+    Entrez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Next**.
   </Step>
-  <Step title="Saisir la chaîne de connexion">
-    Dans **Data Link**, saisissez la chaîne de connexion. Le format dépend du pilote ODBC. Consultez la documentation du pilote ou [connectionstrings.com](https://www.connectionstrings.com).
+
+  <Step title="Entrer la chaîne de connexion">
+    Dans **Data Link**, entrez la chaîne de connexion. Le format dépend du pilote ODBC. Consultez la documentation du pilote ou [connectionstrings.com](https://www.connectionstrings.com).
 
     Par exemple, pour une base de données Microsoft Access :
 
@@ -29,27 +33,24 @@ Installez le pilote ODBC pour votre type de base de données. Consultez [Install
     ```
 
     <Frame>
-      <img
-        src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-ODBC-01.png"
-        alt="La page de la chaîne de connexion ODBC"
-      />
+      <img src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-ODBC-01.png" alt="The page for the ODBC connection string" />
     </Frame>
   </Step>
+
   <Step title="Tester la connexion">
-    Sélectionnez **Test**, puis **Next**.
+    Sélectionnez **Test**, puis sélectionnez **Next**.
   </Step>
+
   <Step title="Sélectionner les données">
-    Choisissez **Tables**, **Views** ou **Stored Procedures**, puis sélectionnez un élément dans la liste. Si les données nécessaires ne figurent pas dans les listes, choisissez **SQL Statement** et saisissez une instruction.
+    Choisissez **Tables**, **Views**, ou **Stored Procedures**, et sélectionnez un élément dans la liste. Si les données dont vous avez besoin ne figurent pas dans les listes, choisissez **SQL Statement** et entrez une instruction.
 
     <Frame>
-      <img
-        src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-ODBC-02.png"
-        alt="La page pour sélectionner une table, une vue, une procédure stockée ou une instruction SQL"
-      />
+      <img src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-ODBC-02.png" alt="The page to select a table, view, stored procedure, or SQL statement" />
     </Frame>
   </Step>
+
   <Step title="Terminer l'assistant">
-    Sélectionnez **Next** et effectuez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+    Sélectionnez **Next** et complétez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
   </Step>
 </Steps>
 

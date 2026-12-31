@@ -1,72 +1,88 @@
 ---
-title: "Se connecter à Microsoft SharePoint"
-sidebarTitle: "Microsoft SharePoint"
-description: "Connectez PADS4 à un dossier d'un site Microsoft SharePoint, filtrez par date de publication et utilisez les données dans votre présentation."
+- title: Se connecter à Microsoft SharePoint
+- sidebarTitle: Microsoft SharePoint
+- description: Connectez PADS4 à un dossier sur un site Microsoft SharePoint,
+    filtrez par date de publication et utilisez les données dans votre
+    présentation.
 ---
 
-Utilisez le type de fournisseur Microsoft SharePoint pour afficher les données d'un dossier SharePoint. PADS4 prend en charge SharePoint 2013 et les versions ultérieures.
+Utilisez le type de fournisseur Microsoft SharePoint pour afficher des données depuis un dossier SharePoint. PADS4 prend en charge SharePoint 2013 et versions ultérieures.
 
 ## Saisir les paramètres de connexion
 
 <Steps>
   <Step title="Sélectionner le type de fournisseur">
-    Démarrez l'assistant **Data Provider Wizard**, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **Microsoft SharePoint**, puis **Next**.
+    Démarrez l'Assistant Fournisseur de données, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **Microsoft SharePoint**, puis sélectionnez **Next**.
   </Step>
+
   <Step title="Saisir les paramètres généraux">
     Saisissez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Next**.
   </Step>
+
   <Step title="Saisir l'emplacement">
-    Sous **Location**, saisissez l'URL du site SharePoint. Utilisez l'URL du site, et non celle d'un dossier. Vous sélectionnez le dossier à une étape ultérieure.
+    Sous **Emplacement**, saisissez l'URL du site SharePoint. Utilisez l'URL du site, et non l'URL d'un dossier. Vous sélectionnerez le dossier lors d'une étape ultérieure.
   </Step>
+
   <Step title="Sélectionner la méthode d'authentification">
-    Sous **Connection Information**, sélectionnez la méthode utilisée par votre environnement SharePoint. Consultez [Méthodes d'authentification](#authentication-methods).
+    Sous **Informations de connexion**, sélectionnez la méthode utilisée par votre environnement SharePoint. Voir [Méthodes d'authentification](#authentication-methods).
   </Step>
-  <Step title="Définir le serveur proxy">
-    Si la connexion passe par un serveur proxy, sélectionnez **Use a Proxy Server** et saisissez le **Server**, le **Port Number** et, si nécessaire, le **User ID** et le **Password**. Sélectionnez ensuite **Next**.
+
+  <Step title="Configurer le serveur proxy">
+    Si la connexion passe par un serveur proxy, sélectionnez **Utiliser un serveur proxy** et entrez le **Serveur**, le **Numéro de port**, et, si nécessaire, le **Identifiant** et le **Mot de passe**. Puis sélectionnez **Suivant**.
   </Step>
+
   <Step title="Sélectionner le dossier">
-    Sélectionnez **Browse...** et choisissez le dossier. Si votre environnement SharePoint est volumineux, cela peut prendre du temps.
+    Sélectionnez **Parcourir...** et sélectionnez le dossier. Si votre environnement SharePoint est volumineux, cela peut prendre un certain temps.
   </Step>
+
   <Step title="Filtrer par date">
-    (Facultatif) Activez **Published date** et sélectionnez la période.
+    (Facultatif) Activez **Date de publication** et sélectionnez la période.
   </Step>
+
   <Step title="Sélectionner les colonnes">
-    Par défaut, PADS4 récupère uniquement les colonnes courantes. Pour récupérer toutes les colonnes, modifiez le réglage sous **Columns**. Pour ajouter des colonnes en texte brut sans HTML, sélectionnez **Add nohtml columns**.
+    Par défaut, PADS4 récupère uniquement les colonnes couramment utilisées. Pour récupérer toutes les colonnes, modifiez le paramètre sous **Colonnes**. Pour ajouter des colonnes en texte brut sans HTML, sélectionnez **Ajouter des colonnes sans HTML**.
   </Step>
+
   <Step title="Terminer l'assistant">
-    Sélectionnez **Next** et effectuez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+    Sélectionnez **Suivant** et complétez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
   </Step>
 </Steps>
 
-## Méthodes d'authentification {#authentication-methods}
+## Méthodes d'authentification
 
 <table>
   <colgroup>
     <col width="300" />
+
     <col width="419" />
   </colgroup>
+
   <thead>
     <tr>
       <th>Méthode</th>
       <th>Ce que vous saisissez</th>
     </tr>
   </thead>
+
   <tbody>
     <tr>
-      <td>**SharePoint Online credentials**</td>
+      <td>**Identifiants SharePoint Online**</td>
       <td>Un nom d'utilisateur et un mot de passe.</td>
     </tr>
+
     <tr>
       <td>**NTLM**</td>
       <td>Un nom d'utilisateur, un mot de passe et un domaine.</td>
     </tr>
+
     <tr>
       <td>**Basic**</td>
       <td>Aucun identifiant.</td>
     </tr>
+
     <tr>
-      <td>**Active Directory Authentication (ADAL)**</td>
-      <td>Votre compte Microsoft, sur la page de connexion de Microsoft.</td>
+      <td>**Authentification Active Directory (ADAL)**</td>
+      <td>Votre compte Microsoft, sur la page de connexion Microsoft.</td>
     </tr>
   </tbody>
 </table>

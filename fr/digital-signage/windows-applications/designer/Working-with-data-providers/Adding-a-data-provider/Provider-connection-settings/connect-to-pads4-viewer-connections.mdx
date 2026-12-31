@@ -1,13 +1,14 @@
 ---
-title: "Se connecter à PADS4 Viewer Connections"
-sidebarTitle: "PADS4 Viewer Connections"
-description: "Affichez l'état de connexion des Viewers de votre système PADS4 dans une présentation, sous forme de tableau ou sur un plan."
+- title: Se connecter à PADS4 Viewer Connections
+- sidebarTitle: PADS4 Viewer Connections
+- description: Afficher le statut de connexion des Viewers de votre système PADS4
+    dans une présentation, sous forme de tableau ou sur une carte.
 ---
 
-Utilisez le type de fournisseur PADS4 Viewer Connections pour montrer si les Viewers de votre système PADS4 sont connectés. Par exemple :
+Utilisez le type de fournisseur PADS4 Viewer Connections pour afficher si les Viewers de votre système PADS4 sont connectés. Par exemple :
 
-- Affichez un tableau avec tous les Viewers et leur état.
-- Affichez le plan de votre magasin avec une forme pour chaque Viewer. Une règle rend la forme verte lorsque le Viewer est connecté et rouge lorsqu'il ne l'est pas.
+* Afficher un tableau avec tous les Viewers et leur statut.
+* Afficher un plan de votre boutique avec une forme pour chaque Viewer. Une règle rend la forme verte lorsque le Viewer est connecté et rouge lorsqu'il ne l'est pas.
 
 PADS4 utilise toujours le [Data Server](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings) pour ce type de fournisseur.
 
@@ -15,26 +16,30 @@ PADS4 utilise toujours le [Data Server](/fr/digital-signage/windows-applications
 
 <Steps>
   <Step title="Sélectionner le type de fournisseur">
-    Démarrez l'assistant **Data Provider Wizard**, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **PADS4 Viewer Connections**, puis **Next**.
+    Démarrez l'assistant Fournisseur de données, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **PADS4 Viewer Connections**, puis sélectionnez **Next**.
   </Step>
+
   <Step title="Saisir les paramètres généraux">
     Saisissez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Next**.
   </Step>
+
   <Step title="Sélectionner la sortie">
     Sous **Output**, choisissez l'une de ces options :
 
-    - **Detailed session info** : une ligne pour chaque Viewer, avec des détails. Utilisez cette option pour un tableau.
-    - **Connection state** : une seule ligne, avec une colonne pour chaque Viewer. Utilisez cette option pour des règles sur une forme associée à un Viewer précis.
+    * **Detailed session info** : une ligne pour chaque Viewer, avec des détails. Utilisez ceci pour un tableau.
+    * **Connection state** : une ligne au total, avec une colonne pour chaque Viewer. Utilisez ceci pour des règles sur une forme pour un Viewer spécifique.
 
     <Frame>
-      <img src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-viewerconnections.png" alt="La page pour sélectionner la sortie et les Viewers" />
+      <img src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-viewerconnections.png" alt="The page to select the output and the Viewers" />
     </Frame>
   </Step>
+
   <Step title="Sélectionner les Viewers">
-    (Facultatif) Sélectionnez **Select specific Viewers and/or Viewer Groups**, puis les Viewers et les groupes de Viewers.
+    (Facultatif) Sélectionnez **Sélectionner des Viewers et/ou des groupes de Viewers spécifiques**, et sélectionnez les Viewers et les groupes de Viewers.
   </Step>
+
   <Step title="Terminer l'assistant">
-    Sélectionnez **Next** et effectuez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+    Sélectionnez **Next** et complétez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
   </Step>
 </Steps>
 
@@ -43,9 +48,12 @@ PADS4 utilise toujours le [Data Server](/fr/digital-signage/windows-applications
 <table>
   <colgroup>
     <col width="240" />
+
     <col width="130" />
+
     <col width="349" />
   </colgroup>
+
   <thead>
     <tr>
       <th>Colonne</th>
@@ -53,82 +61,98 @@ PADS4 utilise toujours le [Data Server](/fr/digital-signage/windows-applications
       <th>Description</th>
     </tr>
   </thead>
+
   <tbody>
     <tr>
       <td>**Viewername**</td>
       <td>String</td>
       <td>Le nom du Viewer.</td>
     </tr>
+
     <tr>
       <td>**Viewertype**</td>
       <td>String</td>
       <td>HtmlViewer ou Viewer.</td>
     </tr>
+
     <tr>
       <td>**Description**</td>
       <td>String</td>
-      <td>La description du Viewer dans System Management ou LDAP.</td>
+      <td>La description du Viewer provenant de System Management ou LDAP.</td>
     </tr>
+
     <tr>
       <td>**IsConnected**</td>
       <td>Boolean</td>
       <td>Indique si le Viewer est connecté.</td>
     </tr>
+
     <tr>
       <td>**ConnectedSince**</td>
       <td>DatetimeOffset</td>
-      <td>Le moment de la connexion du Viewer. Vide s'il est déconnecté.</td>
+      <td>Depuis quand le Viewer est connecté. Vide s'il est déconnecté.</td>
     </tr>
+
     <tr>
       <td>**DisconnectedSince**</td>
       <td>DatetimeOffset</td>
-      <td>Le moment de la déconnexion du Viewer. Vide s'il est connecté.</td>
+      <td>Depuis quand le Viewer est déconnecté. Vide s'il est connecté.</td>
     </tr>
+
     <tr>
       <td>**ViewerGroups**</td>
       <td>String</td>
-      <td>Les groupes du Viewer, un par ligne.</td>
+      <td>Les groupes du Viewer, chacun sur une nouvelle ligne.</td>
     </tr>
+
     <tr>
       <td>**TimeDisconnected**</td>
       <td>DatetimeOffset</td>
-      <td>La durée de déconnexion du Viewer. Vide s'il est connecté.</td>
+      <td>Depuis combien de temps le Viewer est déconnecté. Vide s'il est connecté.</td>
     </tr>
+
     <tr>
       <td>**TimeDisconnected_Minutes**</td>
       <td>Long</td>
       <td>**TimeDisconnected** en minutes.</td>
     </tr>
+
     <tr>
       <td>**TimeDisconnected_Seconds**</td>
       <td>Long</td>
       <td>**TimeDisconnected** en secondes.</td>
     </tr>
+
     <tr>
       <td>**TimeConnected**</td>
       <td>DatetimeOffset</td>
-      <td>La durée de connexion du Viewer. Vide s'il est déconnecté.</td>
+      <td>Depuis combien de temps le Viewer est connecté. Vide s'il est déconnecté.</td>
     </tr>
+
     <tr>
       <td>**TimeConnected_Minutes**</td>
       <td>Long</td>
       <td>**TimeConnected** en minutes.</td>
     </tr>
+
     <tr>
       <td>**TimeConnected_Seconds**</td>
       <td>Long</td>
       <td>**TimeConnected** en secondes.</td>
     </tr>
+
     <tr>
       <td>**License**</td>
       <td>String</td>
       <td>Le type de licence PADS4, par exemple PADS4 XPERT Viewer ou PADS4 XPERT HTML5 Viewer.</td>
     </tr>
+
     <tr>
       <td>**IPAddress**</td>
       <td>String</td>
       <td>L'adresse IP du PC du Viewer.</td>
     </tr>
+
     <tr>
       <td>**MacAddress**</td>
       <td>String</td>
@@ -139,19 +163,22 @@ PADS4 utilise toujours le [Data Server](/fr/digital-signage/windows-applications
 
 ## Colonnes pour Connection state
 
-Les données ont une seule ligne. Chaque colonne porte le nom d'un Viewer et contient true (connecté) ou false (déconnecté). Par exemple :
+Les données comportent une ligne. Chaque colonne porte le nom d'un Viewer et contient true (connecté) ou false (déconnecté). Par exemple :
 
 <table>
   <colgroup>
     <col width="360" />
+
     <col width="359" />
   </colgroup>
+
   <thead>
     <tr>
       <th>Viewer1</th>
       <th>Viewer2</th>
     </tr>
   </thead>
+
   <tbody>
     <tr>
       <td>True</td>
@@ -160,4 +187,4 @@ Les données ont une seule ligne. Chaque colonne porte le nom d'un Viewer et con
   </tbody>
 </table>
 
-Un Viewer doit exister dans votre système PADS4 pour que le fournisseur de données puisse le trouver.
+Un Viewer doit exister dans votre système PADS4 avant que le fournisseur de données puisse le trouver.

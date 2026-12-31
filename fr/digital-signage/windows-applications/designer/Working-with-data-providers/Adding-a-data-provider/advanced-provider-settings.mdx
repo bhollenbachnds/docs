@@ -1,13 +1,15 @@
 ---
-title: "Paramètres avancés du fournisseur de données"
-sidebarTitle: "Paramètres avancés du fournisseur"
-description: "Réglez la fréquence de récupération des données, effacez les données obsolètes et définissez un fournisseur de données de secours."
+- title: Paramètres avancés du fournisseur de données
+- sidebarTitle: Paramètres avancés du fournisseur
+- description: Définissez la fréquence à laquelle PADS4 récupère les données,
+    effacez les données obsolètes lorsqu'une source est perdue, et configurez un
+    fournisseur de données de sauvegarde.
 ---
 
-Sur la dernière page de l'assistant **Data Provider Wizard**, vous définissez la fréquence de récupération des données et le comportement lorsque la source de données n'est pas disponible.
+Sur la dernière page de l'assistant Fournisseur de données, vous définissez la fréquence à laquelle PADS4 récupère les données et ce qui se passe si la source de données n'est pas disponible.
 
 <Frame>
-  <img src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-Options.png" alt="La page avec les options avancées de l'assistant" />
+  <img src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-Options.png" alt="The page with the advanced options of the Data Provider Wizard" />
 </Frame>
 
 ## Paramètres
@@ -15,45 +17,50 @@ Sur la dernière page de l'assistant **Data Provider Wizard**, vous définissez 
 <table>
   <colgroup>
     <col width="260" />
+
     <col width="459" />
   </colgroup>
+
   <thead>
     <tr>
       <th>Paramètre</th>
       <th>Description</th>
     </tr>
   </thead>
+
   <tbody>
     <tr>
-      <td>**Retrieve data from data source, every ... Seconds**</td>
-      <td>La fréquence à laquelle PADS4 récupère les données pendant la lecture.</td>
+      <td>**Récupérer les données de la source de données, toutes les ... secondes**</td>
+      <td>Fréquence à laquelle PADS4 récupère les données pendant la lecture.</td>
     </tr>
+
     <tr>
-      <td>**Clear Data ... seconds after connection with the data source has been lost**</td>
-      <td>Supprime les données de l'écran si la source de données est indisponible pendant ce nombre de secondes. Utilisez cette option si d'anciennes données sont fausses ou trompeuses, comme les informations de vol ou les cours de la bourse.</td>
+      <td>**Effacer les données ... secondes après la perte de connexion avec la source de données**</td>
+      <td>Supprime les données de l'écran si la source de données n'est pas disponible pendant ce nombre de secondes. Utilisez cette option si les anciennes données sont incorrectes ou prêtent à confusion, comme les informations de vol ou les cours boursiers.</td>
     </tr>
+
     <tr>
-      <td>**Use a Backup Data Provider when the default Data Provider fails**</td>
-      <td>Bascule vers un deuxième fournisseur de données si la source n'est pas disponible. Sélectionnez **Edit...** pour définir le fournisseur de données de secours.</td>
+      <td>**Utiliser un fournisseur de données de sauvegarde lorsque le fournisseur de données par défaut échoue**</td>
+      <td>Bascule vers un second fournisseur de données si la source de données n'est pas disponible. Sélectionnez **Modifier...** pour définir le fournisseur de données de sauvegarde.</td>
     </tr>
   </tbody>
 </table>
 
 ## Choisir l'intervalle
 
-Un intervalle court augmente la charge du processeur du Viewer. Il peut aussi augmenter le trafic réseau. Si vous utilisez le Data Server, un intervalle court augmente également la charge du PADS4 Server.
+Un intervalle court augmente la charge sur le CPU du Viewer. Cela peut également augmenter le trafic réseau. Si vous utilisez le Data Server, un intervalle court augmente également la charge sur le PADS4 Server.
 
-Avec le Data Server, l'intervalle définit la fréquence à laquelle le Data Server récupère les données. Si des Viewers ont besoin des mêmes données avec des intervalles différents, le Data Server utilise l'intervalle le plus court. Il n'envoie les données aux Viewers que lorsqu'elles ont changé.
+Avec le Data Server, l'intervalle définit la fréquence à laquelle le Data Server récupère les données. Si les Viewers ont besoin des mêmes données avec des intervalles différents, le Data Server utilise l'intervalle le plus court. Il n'envoie les données aux Viewers que lorsque les données ont changé.
 
-## Configurer un fournisseur de données de secours
+## Configurer un fournisseur de données de sauvegarde
 
 <Warning>
-  Le fournisseur de données de secours doit fournir exactement la même structure de données que le fournisseur principal. PADS4 ne le vérifie pas. Si la structure est différente, des éléments de page risquent de ne pas afficher de données.
+  Le fournisseur de données de sauvegarde doit fournir exactement la même structure de données que le fournisseur de données principal. PADS4 ne vérifie pas cela. Si la structure est différente, les éléments de page pourraient ne pas afficher les données.
 </Warning>
 
-Utilisez comme secours une source toujours disponible. Par exemple, utilisez un [fichier XML](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/connect-an-xml-file) ou une [table statique](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/connect-a-static-table) comme secours d'un flux RSS sur Internet.
+Utilisez une source toujours disponible comme sauvegarde. Par exemple, utilisez un [fichier XML](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/connect-an-xml-file) ou une [table statique](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/connect-a-static-table) comme sauvegarde d'un flux RSS sur Internet.
 
-## Data Server et connexions perdues
+## Data Server et pertes de connexion
 
-- **Clear Data** s'applique uniquement lorsque le Data Server ne peut pas accéder à la source de données. PADS4 n'efface pas les données lorsqu'un Viewer perd sa connexion au Data Server.
-- Si un Viewer perd sa connexion au Data Server, PADS4 bascule vers le Backup Server, si vous en avez un, et utilise son Data Server.
+* **Effacer les données** s'applique uniquement lorsque le Data Server ne peut pas atteindre la source de données. PADS4 n'efface pas les données lorsqu'un Viewer perd sa connexion au Data Server.
+* Si un Viewer perd sa connexion au Data Server, PADS4 bascule vers le Backup Server, si vous en avez un, et utilise le Data Server qui s'y trouve.

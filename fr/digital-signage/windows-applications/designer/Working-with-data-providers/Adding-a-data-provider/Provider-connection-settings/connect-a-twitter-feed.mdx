@@ -1,63 +1,73 @@
 ---
-title: "Connecter un flux Twitter (X)"
-sidebarTitle: "Twitter (X)"
-description: "Affichez les publications d'un utilisateur Twitter (X) ou d'une recherche dans une présentation PADS4 avec un jeton d'application."
+- title: Connecter un flux Twitter (X)
+- sidebarTitle: Twitter (X)
+- description: Affichez les publications d'un utilisateur Twitter (X) ou les
+    résultats d'une recherche dans une présentation PADS4 avec le fournisseur de
+    données Twitter et un jeton porteur d'application.
 ---
 
-Utilisez le type de fournisseur Twitter pour afficher les publications d'un utilisateur ou les résultats d'une recherche. PADS4 utilise l'API Twitter V2. Twitter s'appelle désormais X, mais l'assistant utilise encore le nom Twitter.
+Utilisez le type de fournisseur Twitter pour afficher les publications d'un utilisateur ou les résultats d'une recherche. PADS4 utilise l'API Twitter V2. Twitter s'appelle désormais X, mais l'assistant utilise toujours le nom Twitter.
 
 ## Avant de commencer
 
-Vous avez besoin d'un compte de développeur et d'un jeton d'application (app bearer token) :
+Vous avez besoin d'un compte développeur et d'un jeton porteur d'application :
 
-1. Sur [developer.x.com](https://developer.x.com), connectez-vous avec un compte de développeur. Votre compte doit avoir un projet avec une application autonome et le niveau d'accès exigé par l'API.
-2. Ouvrez l'application et accédez à la page des clés et des jetons.
-3. Copiez le jeton (bearer token).
+1. Sur [developer.x.com](https://developer.x.com), connectez-vous avec un compte développeur. Votre compte doit disposer d'un projet avec une application autonome et du niveau d'accès requis par l'API.
+2. Ouvrez l'application et accédez à la page contenant les clés et les jetons.
+3. Copiez le jeton porteur.
 
 ## Saisir les paramètres de connexion
 
 <Steps>
   <Step title="Sélectionner le type de fournisseur">
-    Démarrez l'assistant **Data Provider Wizard**, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **Twitter**, puis **Next**.
+    Démarrez l'assistant Fournisseur de données, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **Twitter**, puis sélectionnez **Suivant**.
   </Step>
+
   <Step title="Saisir les paramètres généraux">
-    Saisissez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Next**.
+    Saisissez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Suivant**.
   </Step>
+
   <Step title="Sélectionner les publications">
     Sous **Tweets**, choisissez l'une de ces options :
 
-    - **User name** : saisissez le nom d'utilisateur du compte. Sélectionnez **Exclude replies** pour masquer les réponses. PADS4 supprime les réponses après avoir récupéré les publications. Vous pouvez donc obtenir moins de publications que prévu.
-    - **Search** : saisissez un texte à rechercher.
+    * **Nom d'utilisateur** : entrez le nom d'utilisateur du compte. Sélectionnez **Exclure les réponses** pour masquer les réponses. PADS4 supprime les réponses après avoir récupéré les publications, vous pouvez donc obtenir moins de publications que prévu.
+    * **Recherche** : entrez un texte à rechercher.
 
     <Frame>
-      <img src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-Twitter.png" alt="Les paramètres Twitter dans l'assistant Data Provider Wizard" />
+      <img src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-Twitter.png" alt="The Twitter settings in the Data Provider Wizard" />
     </Frame>
   </Step>
+
   <Step title="Saisir le jeton">
-    Dans **App bearer token**, collez le jeton.
+    Dans **Jeton porteur d'application**, collez le jeton porteur.
   </Step>
-  <Step title="Définir le serveur proxy">
-    Si la connexion passe par un serveur proxy, sélectionnez **Use a Proxy Server** et saisissez le **Server**, le **Port Number** et, si nécessaire, le **User ID** et le **Password**.
+
+  <Step title="Configurer le serveur proxy">
+    Si la connexion passe par un serveur proxy, sélectionnez **Utiliser un serveur proxy** et entrez le **Serveur**, le **Numéro de port**, et, si nécessaire, l'**Identifiant utilisateur** et le **Mot de passe**.
   </Step>
+
   <Step title="Terminer l'assistant">
-    Sélectionnez **Next** et effectuez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+    Sélectionnez **Suivant** et complétez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
   </Step>
 </Steps>
 
 ## Limites
 
-- PADS4 utilise toujours le [Data Server](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings) pour ce type de fournisseur. Cela limite le nombre de requêtes vers Twitter.
-- Twitter limite le nombre de requêtes et bloque les requêtes au-delà de cette limite.
-- L'intervalle minimal entre deux requêtes est de 30 secondes.
+* PADS4 utilise toujours le [Data Server](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings) pour ce type de fournisseur. Cela limite le nombre de requêtes vers Twitter.
+* Twitter limite le nombre de requêtes et bloque les requêtes dépassant cette limite.
+* L'intervalle minimal entre deux requêtes est de 30 secondes.
 
-## Colonnes des données
+## Colonnes dans les données
 
 <table>
   <colgroup>
     <col width="300" />
+
     <col width="100" />
+
     <col width="319" />
   </colgroup>
+
   <thead>
     <tr>
       <th>Colonne</th>
@@ -65,147 +75,176 @@ Vous avez besoin d'un compte de développeur et d'un jeton d'application (app be
       <th>Description</th>
     </tr>
   </thead>
+
   <tbody>
     <tr>
       <td>**CreatedAt**</td>
       <td>Datetime</td>
-      <td>La date de création de la publication.</td>
+      <td>Date de création de la publication.</td>
     </tr>
+
     <tr>
       <td>**CreatedAtString**</td>
       <td>String</td>
-      <td>La date de création de la publication, sous forme de texte.</td>
+      <td>Date de création de la publication, sous forme de texte.</td>
     </tr>
+
     <tr>
       <td>**UTC_Offset**</td>
       <td>Integer</td>
       <td>Le décalage UTC en heures.</td>
     </tr>
+
     <tr>
       <td>**Text**</td>
       <td>String</td>
       <td>Le texte de la publication.</td>
     </tr>
+
     <tr>
       <td>**Text_NoUrl**</td>
       <td>String</td>
-      <td>Le texte de la publication sans les URL.</td>
+      <td>Le texte de la publication sans URL.</td>
     </tr>
+
     <tr>
       <td>**Text_Hyperlinks**</td>
       <td>String</td>
       <td>Les URL de la publication, sous forme de playlist PADS4 si possible.</td>
     </tr>
+
     <tr>
       <td>**Source**</td>
       <td>String</td>
-      <td>L'application qui a envoyé la publication.</td>
+      <td>L'application qui a publié la publication.</td>
     </tr>
+
     <tr>
       <td>**Source_NoHtml**</td>
       <td>String</td>
-      <td>L'application qui a envoyé la publication, sans le lien.</td>
+      <td>L'application qui a publié la publication, sans le lien.</td>
     </tr>
+
     <tr>
       <td>**Reply_To**</td>
       <td>String</td>
       <td>L'utilisateur auquel la publication répond.</td>
     </tr>
+
     <tr>
       <td>**ID**</td>
       <td>String</td>
-      <td>L'ID de la publication.</td>
+      <td>L'identifiant de la publication.</td>
     </tr>
+
     <tr>
       <td>**Retweeted**</td>
       <td>Boolean</td>
       <td>Indique si la publication a été repartagée.</td>
     </tr>
+
     <tr>
       <td>**Retweet_count**</td>
       <td>Integer</td>
-      <td>Le nombre de fois où la publication a été repartagée.</td>
+      <td>Nombre de fois que la publication a été repartagée.</td>
     </tr>
+
     <tr>
       <td>**Media_display_url**</td>
       <td>String</td>
       <td>L'URL du média telle qu'affichée dans la publication.</td>
     </tr>
+
     <tr>
       <td>**Media_expanded_url**</td>
       <td>String</td>
-      <td>L'URL d'origine du média.</td>
+      <td>L'URL originale du média.</td>
     </tr>
+
     <tr>
       <td>**Media_media_url**</td>
       <td>String</td>
       <td>L'URL courte du média.</td>
     </tr>
+
     <tr>
       <td>**User_Name**</td>
       <td>String</td>
       <td>Le nom d'utilisateur.</td>
     </tr>
+
     <tr>
       <td>**User_Screen_name**</td>
       <td>String</td>
       <td>Le nom affiché à l'écran.</td>
     </tr>
+
     <tr>
       <td>**User_Id**</td>
       <td>String</td>
-      <td>L'ID de l'utilisateur.</td>
+      <td>L'identifiant de l'utilisateur.</td>
     </tr>
+
     <tr>
       <td>**User_Location**</td>
       <td>String</td>
-      <td>Le lieu de l'utilisateur.</td>
+      <td>L'emplacement de l'utilisateur.</td>
     </tr>
+
     <tr>
       <td>**User_Description**</td>
       <td>String</td>
       <td>La description de l'utilisateur.</td>
     </tr>
+
     <tr>
       <td>**User_Url**</td>
       <td>String</td>
-      <td>Le site Web de l'utilisateur.</td>
+      <td>Le site web de l'utilisateur.</td>
     </tr>
+
     <tr>
       <td>**User_CreatedAt**</td>
       <td>Datetime</td>
-      <td>La date de création du compte.</td>
+      <td>Date de création du compte.</td>
     </tr>
+
     <tr>
       <td>**User_CreatedAtString**</td>
       <td>String</td>
-      <td>La date de création du compte, sous forme de texte.</td>
+      <td>Date de création du compte, sous forme de texte.</td>
     </tr>
+
     <tr>
       <td>**User_Time_zone**</td>
       <td>String</td>
       <td>Le fuseau horaire de l'utilisateur.</td>
     </tr>
+
     <tr>
       <td>**User_Profile_image_url**</td>
       <td>String</td>
       <td>L'image de profil.</td>
     </tr>
+
     <tr>
       <td>**User_Profile_background_image_url**</td>
       <td>String</td>
       <td>L'image d'arrière-plan du profil.</td>
     </tr>
+
     <tr>
       <td>**User_Favourites_count**</td>
       <td>Integer</td>
       <td>Le nombre de favoris de l'utilisateur.</td>
     </tr>
+
     <tr>
       <td>**User_Followers_count**</td>
       <td>Integer</td>
       <td>Le nombre d'abonnés.</td>
     </tr>
+
     <tr>
       <td>**User_Friends_count**</td>
       <td>Integer</td>

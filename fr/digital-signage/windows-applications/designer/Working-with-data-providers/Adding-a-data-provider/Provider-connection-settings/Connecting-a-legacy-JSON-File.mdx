@@ -1,51 +1,55 @@
 ---
-title: "Connecter un fichier JSON (ancien type)"
-sidebarTitle: "Fichier JSON (ancien)"
-description: "Consultez les paramètres de l'ancien fournisseur de fichier JSON de PADS4 Designer, pour les présentations qui l'utilisent encore."
+- title: Connecter un fichier JSON hérité
+- sidebarTitle: Fichier JSON (hérité)
+- description: Paramètres du fournisseur de données de fichier JSON hérité dans
+    PADS4 Designer, pour les présentations qui utilisent encore ce type de
+    fournisseur.
 ---
 
-Il s'agit de l'ancien type de fournisseur pour les fichiers JSON. Pour les nouveaux fournisseurs de données, utilisez [Flux ou fichier JSON](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-a-JSON-Feed-or-File).
+Il s'agit de l'ancien type de fournisseur pour les fichiers JSON. Pour les nouveaux fournisseurs de données, utilisez [JSON feed or file](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-a-JSON-Feed-or-File).
 
-## Saisir les paramètres de connexion
+## Entrer les paramètres de connexion
 
 <Steps>
   <Step title="Sélectionner le type de fournisseur">
-    Démarrez l'assistant **Data Provider Wizard**, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **Json File**, puis **Next**.
+    Démarrez l'Assistant Fournisseur de données, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **Json File**, puis sélectionnez **Next**.
   </Step>
-  <Step title="Saisir les paramètres généraux">
-    Saisissez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Next**.
+
+  <Step title="Entrer les paramètres généraux">
+    Entrez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Next**.
   </Step>
+
   <Step title="Sélectionner le fichier">
-    Choisissez **Content Library** pour un fichier de la PADS4 Content Library, ou **File Name** pour un fichier situé ailleurs. Saisissez le chemin et le nom du fichier, ou sélectionnez **Browse...**.
+    Choisissez **Content Library** pour un fichier dans la PADS4 Content Library, ou **File Name** pour un fichier en dehors de celle-ci. Entrez le chemin et le nom du fichier, ou sélectionnez **Browse...**.
 
     <Frame>
-      <img
-        src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-JSONFile.png"
-        alt="Les paramètres du fournisseur de fichier JSON"
-      />
+      <img src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-JSONFile.png" alt="The settings of the JSON file provider" />
     </Frame>
   </Step>
+
   <Step title="Définir l'encodage du texte">
-    Si des caractères spéciaux sont incorrects dans les données, sélectionnez l'encodage de texte de la source.
+    Si des caractères spéciaux ne s'affichent pas correctement dans les données, sélectionnez l'encodage du texte de la source.
   </Step>
-  <Step title="Configurer les colonnes">
-    Sélectionnez les options nécessaires :
 
-    - **Flatten hierarchical data for child level** : utilisez cette option si les données ont plusieurs niveaux et si vous avez besoin de données d'un niveau inférieur.
-    - **Include parent levels column name for the current column** : ajoute les noms des niveaux parents aux noms des colonnes.
-    - **Create additional columns without html tags** : pour chaque colonne de texte, ajoute une colonne dont le nom se termine par `_nohtml` et qui contient du texte brut.
+  <Step title="Définir les colonnes">
+    Sélectionnez les options dont vous avez besoin :
 
-    Pour une explication des niveaux, consultez [Niveaux dans une structure JSON](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-a-JSON-Feed-or-File#levels-in-a-json-structure).
+    * **Flatten hierarchical data for child level** : utilisez cette option si les données comportent plusieurs niveaux et que vous avez besoin de données provenant d'un niveau plus profond.
+    * **Include parent levels column name for the current column**: ajoute les noms des niveaux parents aux noms de colonnes.
+    * **Créer des colonnes supplémentaires sans balises html**: pour chaque colonne de texte, ajoute une colonne dont le nom se termine par`_nohtml` qui contient du texte brut.
+
+    Pour une explication des niveaux, voir[Niveaux dans une structure JSON](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-a-JSON-Feed-or-File#levels-in-a-json-structure).
   </Step>
+
   <Step title="Terminer l'assistant">
-    Sélectionnez **Next** et effectuez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+    Sélectionner**Suivant** et compléter les autres[étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
   </Step>
 </Steps>
 
 <Tip>
-  Si vous n'utilisez pas le [Data Server](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), utilisez la Content Library. PADS4 la synchronise sur tous les ordinateurs de votre système PADS4. Si vous utilisez un fichier en dehors de la Content Library, vous devez le copier vous-même sur les autres ordinateurs.
+  Si vous n'utilisez pas le[Data Server](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), utilisez la bibliothèque de contenu. PADS4 la synchronise avec tous les ordinateurs de votre système PADS4. Si vous utilisez un fichier en dehors de la bibliothèque de contenu, vous devez le copier vous-même sur les autres ordinateurs.
 </Tip>
 
-## Rendre la source accessible
+## Rendre la source disponible
 
-Si vous utilisez le [Data Server](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), le PADS4 Server doit pouvoir accéder au fichier JSON. Si vous ne l'utilisez pas, PADS4 Designer (pour l'aperçu) et chaque Viewer doivent pouvoir y accéder.
+Si vous utilisez le[Data Server](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), le serveur PADS4 doit pouvoir accéder au fichier JSON. Si vous ne l'utilisez pas, PADS4 Designer (pour l'aperçu) et chaque Viewer doivent pouvoir y accéder.

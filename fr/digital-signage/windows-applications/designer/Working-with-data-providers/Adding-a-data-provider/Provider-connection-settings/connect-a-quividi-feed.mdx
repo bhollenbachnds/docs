@@ -1,14 +1,15 @@
 ---
-title: "Connecter un flux Quividi"
-sidebarTitle: "Quividi"
-description: "Affichez les données d'audience d'un serveur Quividi dans une présentation PADS4, comme l'âge, le sexe et la durée d'attention."
+- title: Connecter un flux Quividi
+- sidebarTitle: Quividi
+- description: Affichez les données d'audience d'un serveur Quividi dans une
+    présentation PADS4, telles que l'âge, le genre et le temps d'attention.
 ---
 
-Utilisez le type de fournisseur Quividi pour récupérer les données de mesure d'audience d'un serveur Quividi.
+Utilisez le type de fournisseur Quividi pour récupérer les données de mesure d'audience depuis un serveur Quividi.
 
 ## Avant de commencer
 
-Par défaut, le serveur Quividi (service VidiReports) bloque le socket utilisé par PADS4. Activez-le dans le fichier de configuration `vidireports.local.cfg` :
+Par défaut, le serveur Quividi (service VidiReports) bloque le socket utilisé par PADS4. Activez-le dans le fichier de configuration `vidireports.local.cfg`:
 
 ```ini
 #uncomment to enable socket
@@ -23,40 +24,47 @@ Pour plus d'informations, consultez l'aide de Quividi.
 
 <Steps>
   <Step title="Sélectionner le type de fournisseur">
-    Démarrez l'assistant **Data Provider Wizard**, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **Quividi**, puis **Next**.
+    Démarrez l'assistant Fournisseur de données, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **Quividi**, puis sélectionnez **Suivant**.
   </Step>
+
   <Step title="Saisir les paramètres généraux">
-    Saisissez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Next**.
+    Saisissez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Suivant**.
   </Step>
+
   <Step title="Saisir le serveur">
-    Dans **IP Address**, saisissez l'adresse du serveur Quividi. Le **Port Number** par défaut est 1974.
+    Dans **Adresse IP**, saisissez l'adresse du serveur Quividi. Le **Numéro de port** par défaut est 1974.
 
     <Frame>
-      <img src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-Quividi.png" alt="Les paramètres Quividi dans l'assistant Data Provider Wizard" />
+      <img src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-Quividi.png" alt="The Quividi settings in the Data Provider Wizard" />
     </Frame>
   </Step>
+
   <Step title="Sélectionner le type de données">
     Choisissez l'une de ces options :
 
-    - **Audience detection** : le sexe et l'âge des personnes, ainsi que la fréquence et la durée de leurs regards vers l'écran.
-    - **Audience location detection** : la position et la taille des personnes.
-    - **Statistics** : les mêmes colonnes que **Audience detection**, pour la durée définie dans **History period**.
+    * **Détection d'audience** : le genre et l'âge des personnes, ainsi que la fréquence et la durée de leur regard vers l'écran.
+    * **Détection de localisation d'audience** : la position et la taille des personnes.
+    * **Statistiques** : les mêmes colonnes que **Détection d'audience**, pour la durée que vous définissez dans **Période d'historique**.
   </Step>
+
   <Step title="Terminer l'assistant">
-    Sélectionnez **Next** et effectuez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+    Sélectionnez **Suivant** et complétez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
   </Step>
 </Steps>
 
 Vous ne pouvez pas modifier la **Version**.
 
-## Colonnes pour Audience detection et Statistics
+## Colonnes pour la détection d'audience et les statistiques
 
 <table>
   <colgroup>
     <col width="230" />
+
     <col width="90" />
+
     <col width="399" />
   </colgroup>
+
   <thead>
     <tr>
       <th>Colonne</th>
@@ -64,83 +72,99 @@ Vous ne pouvez pas modifier la **Version**.
       <th>Description</th>
     </tr>
   </thead>
+
   <tbody>
     <tr>
       <td>**TimeStamp**</td>
       <td>Date</td>
       <td>La date et l'heure.</td>
     </tr>
+
     <tr>
       <td>**WatcherID**</td>
       <td>String</td>
-      <td>L'ID unique de la personne.</td>
+      <td>L'identifiant unique de la personne.</td>
     </tr>
+
     <tr>
       <td>**Age**</td>
       <td>String</td>
-      <td>unknown, child, youngadult, adult ou senior.</td>
+      <td>unknown, child, youngadult, adult, ou senior.</td>
     </tr>
+
     <tr>
       <td>**Gender**</td>
       <td>String</td>
-      <td>unknown, male ou female.</td>
+      <td>unknown, male, ou female.</td>
     </tr>
+
     <tr>
       <td>**AttentionTime**</td>
       <td>Integer</td>
       <td>Le nombre de secondes pendant lesquelles la personne a regardé la caméra.</td>
     </tr>
+
     <tr>
       <td>**ViewingTimeInSeconds**</td>
       <td>Integer</td>
-      <td>Le nombre de secondes pendant lesquelles la personne était devant la caméra.</td>
+      <td>Le nombre de secondes pendant lesquelles la personne se trouvait devant la caméra.</td>
     </tr>
+
     <tr>
       <td>**EstimatedDistance**</td>
       <td>Integer</td>
-      <td>La distance à la caméra en centimètres, arrondie à 25 cm.</td>
+      <td>La distance par rapport à la caméra en centimètres, arrondie à 25 cm.</td>
     </tr>
+
     <tr>
       <td>**NumberofGlances**</td>
       <td>Integer</td>
-      <td>Le nombre de fois où la personne a regardé la caméra.</td>
+      <td>Le nombre de fois que la personne a regardé la caméra.</td>
     </tr>
+
     <tr>
       <td>**Date**</td>
       <td>Date</td>
       <td>La date de l'horodatage.</td>
     </tr>
+
     <tr>
       <td>**Time**, **Hours**, **Minutes**</td>
       <td>Integer</td>
       <td>Les parties de l'heure.</td>
     </tr>
+
     <tr>
       <td>**DayOfWeek**, **Day**, **Month**, **Year**</td>
       <td>Integer</td>
       <td>Les parties de la date.</td>
     </tr>
+
     <tr>
       <td>**Total_MaleViewers**, **Total_FemaleViewers**</td>
       <td>Integer</td>
       <td>Le nombre d'hommes et de femmes à ce moment.</td>
     </tr>
+
     <tr>
       <td>**Total_Children**, **Total_YoungAdults**, **Total_Adults**, **Total_Seniors**</td>
       <td>Integer</td>
-      <td>Le nombre de personnes par tranche d'âge à ce moment.</td>
+      <td>Le nombre de personnes dans chaque tranche d'âge à ce moment.</td>
     </tr>
   </tbody>
 </table>
 
-## Colonnes pour Audience location detection
+## Colonnes pour la détection de localisation d'audience
 
 <table>
   <colgroup>
     <col width="230" />
+
     <col width="90" />
+
     <col width="399" />
   </colgroup>
+
   <thead>
     <tr>
       <th>Colonne</th>
@@ -148,50 +172,58 @@ Vous ne pouvez pas modifier la **Version**.
       <th>Description</th>
     </tr>
   </thead>
+
   <tbody>
     <tr>
       <td>**WatcherID**</td>
       <td>String</td>
-      <td>L'ID unique de la personne.</td>
+      <td>L'identifiant unique de la personne.</td>
     </tr>
+
     <tr>
       <td>**Age**</td>
       <td>String</td>
-      <td>unknown, child, youngadult, adult ou senior.</td>
+      <td>unknown, child, youngadult, adult, ou senior.</td>
     </tr>
+
     <tr>
       <td>**Gender**</td>
       <td>String</td>
-      <td>unknown, male ou female.</td>
+      <td>unknown, male, ou female.</td>
     </tr>
+
     <tr>
       <td>**EstimatedDistance**</td>
       <td>Integer</td>
       <td>La distance à la caméra en centimètres, arrondie à 25 cm.</td>
     </tr>
+
     <tr>
       <td>**Width**, **Height**</td>
       <td>Long</td>
       <td>La largeur et la hauteur de la personne.</td>
     </tr>
+
     <tr>
-      <td>**X_position**, **Y_position**</td>
+      <td>**X\_position**, **Y\_position**</td>
       <td>Long</td>
       <td>La position X et Y de la personne.</td>
     </tr>
+
     <tr>
       <td>**Total_MaleViewers**, **Total_FemaleViewers**</td>
       <td>Integer</td>
       <td>Le nombre d'hommes et de femmes à ce moment.</td>
     </tr>
+
     <tr>
       <td>**Total_Children**, **Total_YoungAdults**, **Total_Adults**, **Total_Seniors**</td>
       <td>Integer</td>
-      <td>Le nombre de personnes par tranche d'âge à ce moment.</td>
+      <td>Le nombre de personnes dans chaque groupe d'âge à ce moment.</td>
     </tr>
   </tbody>
 </table>
 
-## Rendre la source accessible
+## Rendre la source disponible
 
-Si vous utilisez le [Data Server](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), le PADS4 Server doit pouvoir accéder au serveur Quividi. Si vous ne l'utilisez pas, PADS4 Designer (pour l'aperçu) et chaque Viewer doivent pouvoir y accéder.
+Si vous utilisez le [Data Server](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), le serveur PADS4 doit être en mesure d'atteindre le serveur Quividi. Si vous ne l'utilisez pas, PADS4 Designer (pour l'aperçu) et chaque Viewer doivent être en mesure de l'atteindre.

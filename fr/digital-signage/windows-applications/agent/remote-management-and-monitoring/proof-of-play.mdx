@@ -1,0 +1,92 @@
+---
+- title: Proof of play dans PADS4 Agent
+- description: Consultez le journal de lecture de votre serveur PADS4 ou de vos
+    Viewers dans PADS4 Agent, et exportez ou supprimez les informations de
+    preuve de lecture sur le serveur.
+- sidebarTitle: Proof of play
+---
+
+Avec la preuve de lecture, vous vérifiez si, quand, où et pendant combien de temps le contenu a été diffusé. Vous consultez les entrées du journal de lecture stockées sur votre serveur PADS4 ou sur un Viewer. Sur le serveur PADS4, vous pouvez également exporter et supprimer les informations de preuve de lecture.
+
+Dans PADS4 Designer, vous définissez quelles présentations, pages et éléments de page collectent les informations de preuve de lecture. Pendant la lecture, chaque Viewer collecte les informations et les stocke localement. Toutes les heures pleines, le Viewer les envoie au serveur PADS4, qui les fusionne dans une base de données centrale de preuve de lecture. Si vous fermez le Viewer de manière normale, il envoie toutes les informations qu'il n'a pas encore envoyées.
+
+## Ouvrir la preuve de lecture
+
+<Tabs>
+  <Tab title="Depuis le serveur PADS4">
+    1. Dans le volet de navigation, sélectionnez l'onglet **Server**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Servertab.png" alt="Server tab in the navigation pane of PADS4 Agent" />
+    2. Si votre installation comporte des sous-serveurs, sélectionnez le serveur.
+    3. Sélectionnez **Proof of play**.
+  </Tab>
+
+  <Tab title="Depuis un Viewer">
+    1. Dans le volet de navigation, sélectionnez l'onglet **Viewer**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Viewertab.png" alt="Viewer tab in the navigation pane of PADS4 Agent" />
+    2. Sélectionnez un Viewer dans la liste.
+    3. Sélectionnez **Proof of play**.
+
+    PADS4 Agent n'obtient les informations qu'après avoir sélectionné à la fois un Viewer et une catégorie.
+  </Tab>
+</Tabs>
+
+## Fenêtre Proof of play
+
+![Proof of play window with the playback log entries](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-ProofOfPlay.png)
+
+* **PADS4 Server** : la fenêtre affiche les informations de preuve de lecture d'un jour. Sélectionnez la **Date** à afficher. La base de données de preuve de lecture du serveur couvre également un mois complet. PADS4 crée une nouvelle base de données au début de chaque mois. Si une période ne figure pas dans la liste, il n'y a aucune information la concernant.
+* **Viewer** : la fenêtre affiche uniquement les entrées que le Viewer a stockées localement et qui n'ont pas encore été envoyées au serveur PADS4.
+
+<Tip>
+  Utilisez la fenêtre d'un Viewer pour suivre la journalisation de ce Viewer en direct. Utilisez la fenêtre du serveur PADS4 pour vérifier une période passée.
+</Tip>
+
+| Colonne            | Description                                                                                                                                                                                                       |
+| :----------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Start Time**     | Heure à laquelle la lecture du contenu a commencé. L'heure utilise le fuseau horaire de votre système PADS4.                                                                                                      |
+| **UTC Offset**     | La différence en minutes entre UTC et l'heure locale du Viewer. Cela est utile si vous avez des Viewers dans différents fuseaux horaires.                                                                         |
+| **Viewer Name**    | Le nom unique du Viewer qui a diffusé le contenu.                                                                                                                                                                 |
+| **Level**          | Le niveau de l'élément qui a diffusé le contenu : présentation, page ou élément.                                                                                                                                  |
+| **Element**        | L'identification de l'élément qui a diffusé le contenu.                                                                                                                                                           |
+| **Duration**       | Durée de lecture du contenu. La fenêtre arrondit à la seconde. L'export contient les millisecondes.                                                                                                               |
+| **Completed**      | Indique si le contenu a été diffusé pendant toute sa durée programmée ou s'il s'est arrêté plus tôt. Les éléments sans durée programmée, tels que la vidéo en streaming, ne prennent pas en charge cette colonne. |
+| **Display Status** | Le statut de l'écran pendant la lecture. Utilisez-le comme preuve que le public pouvait voir le contenu. PADS4 ne collecte ces informations que si le Viewer est configuré pour cela et le prend en charge.       |
+| **Content**        | Le contenu diffusé. Pour les éléments de texte, il s'agit du texte. Pour les autres éléments, tels que les images et les vidéos, il s'agit du nom de fichier.                                                     |
+
+Vous pouvez également lire les informations de preuve de lecture avec l'Agent SDK ou une Web API. Consultez la documentation du SDK.
+
+## Exporter la preuve de lecture
+
+Exportez les informations pour les utiliser dans une autre application, par exemple Microsoft Excel. Vous pouvez exporter au format XML, dans le format de l'organisation POPAI, ou en tant que fichier Excel.
+
+1. Dans la fenêtre de preuve de lecture du serveur PADS4, dans l'onglet **Home**, sélectionnez **Export**.
+2. Entrez le **Start** et la **End** de la période.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-ProofOfPlayExport.png" alt="Export dialog for proof of play" />
+3. Sélectionnez le type de sortie, **XML** ou **Excel**.
+4. Sélectionnez **Browse**, entrez un nom de fichier, puis sélectionnez **Save**.
+5. Sélectionnez **Export**.
+
+<Note>
+  La période d'un export n'est pas limitée à un mois. Si nécessaire, PADS4 collecte les informations depuis plusieurs bases de données de preuve de lecture.
+</Note>
+
+## Supprimer la preuve de lecture
+
+<Warning>
+  PADS4 ne supprime pas automatiquement les informations de preuve de lecture. Si vous ne les supprimez pas, les informations peuvent remplir votre disque dur et causer des problèmes difficiles à prévoir. Supprimez-les après les avoir exportées ou traitées.
+</Warning>
+
+Vous pouvez supprimer des entrées individuelles ou une période entière. Cette action est irréversible. Chaque entrée possède un numéro de séquence unique, de sorte qu'un export indique si des entrées sont manquantes.
+
+### Supprimer des entrées
+
+1. Dans la fenêtre de preuve de lecture du serveur PADS4, sélectionnez les entrées. Pour sélectionner plusieurs entrées, maintenez la touche **Ctrl** ou **Shift** enfoncée pendant la sélection.
+2. Dans l'onglet **Home**, sélectionnez **Remove**.
+3. Sélectionnez **Yes** pour confirmer.
+
+### Supprimer une période entière
+
+1. Dans la fenêtre de preuve de lecture du serveur PADS4, sélectionnez la période **Proof of Play**.
+2. Dans l'onglet **Home**, sélectionnez **Remove All**.
+3. Sélectionnez **Yes** pour confirmer.
+
+Chaque période correspond à une base de données de preuve de lecture, de sorte que PADS4 supprime la base de données du dossier de preuve de lecture du serveur PADS4.
+
+Vous pouvez également supprimer vous-même les fichiers de base de données dans le dossier de preuve de lecture sur le serveur PADS4. Ou utiliser le PADS4 SDK pour créer votre propre solution de traitement et de suppression des informations de preuve de lecture.

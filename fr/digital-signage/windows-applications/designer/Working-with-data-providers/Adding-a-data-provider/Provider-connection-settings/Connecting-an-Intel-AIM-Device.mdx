@@ -1,50 +1,54 @@
 ---
-title: "Connecter un appareil Intel AIM"
-sidebarTitle: "Intel AIM"
-description: "Connectez PADS4 au logiciel Intel Audience Impression Metric (AIM) pour utiliser les données d'audience en temps réel d'une caméra."
+- title: Connecter un appareil Intel AIM
+- sidebarTitle: Intel AIM
+- description: Connectez PADS4 au logiciel Intel Audience Impression Metric (AIM)
+    pour utiliser des données d'audience en temps réel provenant d'une caméra.
 ---
 
-Le logiciel Intel Audience Impression Metric (AIM) utilise une caméra pour reconnaître les personnes devant un écran. Utilisez le type de fournisseur Intel AIM pour récupérer des données sur votre audience, comme le sexe, la tranche d'âge et la durée de visionnage.
+Le logiciel Intel Audience Impression Metric (AIM) utilise une caméra pour reconnaître les personnes devant un écran. Utilisez le type de fournisseur Intel AIM pour récupérer des données sur votre audience, telles que le genre, la tranche d'âge et le temps de visionnage.
 
-PADS4 ne stocke pas ces données de façon permanente. Il les supprime lorsque le fournisseur de données n'est plus utilisé.
+PADS4 ne stocke pas ces données de façon permanente. Il supprime les données lorsque le fournisseur de données n'est plus utilisé.
 
 ## Saisir les paramètres de connexion
 
 <Steps>
   <Step title="Sélectionner le type de fournisseur">
-    Démarrez l'assistant **Data Provider Wizard**, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **Intel AIM**, puis **Next**.
+    Démarrez l'assistant de fournisseur de données, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **Intel AIM**, puis sélectionnez **Next**.
   </Step>
+
   <Step title="Saisir les paramètres généraux">
     Saisissez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Next**.
   </Step>
+
   <Step title="Saisir le serveur">
     Saisissez les paramètres du logiciel AIM :
 
-    - **Version** : la version du logiciel AIM. PADS4 prend en charge uniquement la version 1.
-    - **Server** : le nom ou l'adresse IP du PC qui exécute le logiciel AIM.
-    - **Port Number** : le port du logiciel AIM. Le port par défaut est 12500.
+    * **Version**: la version du logiciel AIM. PADS4 prend en charge uniquement la version 1.
+    * **Server**: le nom ou l'adresse IP du PC qui exécute le logiciel AIM.
+    * **Port Number**: le port du logiciel AIM. Le port par défaut est 12500.
 
     <Frame>
-      <img
-        src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-AIM.png"
-        alt="Les paramètres Intel AIM dans l'assistant Data Provider Wizard"
-      />
+      <img src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-AIM.png" alt="The Intel AIM settings in the Data Provider Wizard" />
     </Frame>
   </Step>
+
   <Step title="Tester la connexion">
     Sélectionnez **Test**.
   </Step>
+
   <Step title="Sélectionner le type de données">
     Choisissez l'une de ces options :
 
-    - **Real-time audience** : uniquement les personnes qui se trouvent devant la caméra maintenant.
-    - **Real-time audience and history information** : aussi les personnes qui s'y trouvaient avant.
+    * **Real-time audience**: uniquement les personnes qui se trouvent devant la caméra en ce moment.
+    * **Real-time audience and history information**: également les personnes qui étaient présentes auparavant.
   </Step>
+
   <Step title="Limiter l'historique">
-    (Facultatif) Sélectionnez **Remove data after a specific period** et saisissez le nombre de minutes. Sinon, les données contiennent toutes les personnes depuis le démarrage du fournisseur de données.
+    (Facultatif) Sélectionnez **Remove data after a specific period** et saisissez le nombre de minutes. Si vous ne le faites pas, les données contiendront toutes les personnes depuis le démarrage du fournisseur de données.
   </Step>
+
   <Step title="Terminer l'assistant">
-    Sélectionnez **Next** et effectuez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+    Sélectionnez **Suivant** et complétez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
   </Step>
 </Steps>
 
@@ -52,16 +56,19 @@ PADS4 ne stocke pas ces données de façon permanente. Il les supprime lorsque l
   Définissez un intervalle court sur la [page des paramètres avancés](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/advanced-provider-settings) de l'assistant. Si l'intervalle est trop long, PADS4 peut manquer des personnes devant la caméra.
 </Warning>
 
-## Colonnes des données
+## Colonnes dans les données
 
-Les lignes sont triées par ID décroissant. La première ligne contient la personne la plus récente.
+Les lignes sont en ordre décroissant d'ID. La première ligne contient la personne la plus récente.
 
 <table>
   <colgroup>
     <col width="220" />
+
     <col width="90" />
+
     <col width="409" />
   </colgroup>
+
   <thead>
     <tr>
       <th>Colonne</th>
@@ -69,92 +76,108 @@ Les lignes sont triées par ID décroissant. La première ligne contient la pers
       <th>Description</th>
     </tr>
   </thead>
+
   <tbody>
     <tr>
       <td>**ID**</td>
       <td>Long</td>
       <td>L'ID unique.</td>
     </tr>
+
     <tr>
       <td>**Gender**</td>
       <td>Integer</td>
-      <td>0 = inconnu, 1 = homme, 2 = femme.</td>
+      <td>0 = inconnu, 1 = masculin, 2 = féminin.</td>
     </tr>
+
     <tr>
       <td>**Age**</td>
       <td>Integer</td>
-      <td>0 = inconnu, 1 = enfant (moins de 16 ans), 2 = adolescent (16-19), 3 = jeune adulte (19-34), 4 = adulte plus âgé (34-64), 5 = senior (plus de 65 ans).</td>
+      <td>0 = inconnu, 1 = enfant (moins de 16 ans), 2 = adolescent (16-19 ans), 3 = jeune adulte (19-34 ans), 4 = adulte plus âgé (34-64 ans), 5 = senior (plus de 65 ans).</td>
     </tr>
+
     <tr>
       <td>**Timestamp**</td>
       <td>Date</td>
       <td>La date et l'heure auxquelles la caméra a détecté la personne.</td>
     </tr>
+
     <tr>
       <td>**Date**</td>
       <td>Date</td>
-      <td>La date de l'horodatage.</td>
+      <td>La date du timestamp.</td>
     </tr>
+
     <tr>
       <td>**Time**</td>
       <td>String</td>
-      <td>L'heure de l'horodatage, en heures et minutes.</td>
+      <td>L'heure du timestamp, en heures et minutes.</td>
     </tr>
+
     <tr>
       <td>**Hours**, **Minutes**, **Seconds**</td>
       <td>Long</td>
       <td>Les parties de l'heure.</td>
     </tr>
+
     <tr>
       <td>**DayOfWeek**, **Day**, **Month**, **Year**</td>
       <td>Integer</td>
       <td>Les parties de la date.</td>
     </tr>
+
     <tr>
       <td>**ViewingTimeInSeconds**</td>
       <td>Long</td>
-      <td>La durée de présence de la personne devant la caméra, en secondes.</td>
+      <td>La durée pendant laquelle la personne était devant la caméra, en secondes.</td>
     </tr>
+
     <tr>
       <td>**ViewingTimeInMilliSeconds**</td>
       <td>Long</td>
-      <td>La durée de présence de la personne devant la caméra, en millisecondes.</td>
+      <td>La durée pendant laquelle la personne était devant la caméra, en millisecondes.</td>
     </tr>
+
     <tr>
       <td>**TopLeftX**, **TopLeftY**</td>
       <td>Long</td>
       <td>La position X et Y de la personne.</td>
     </tr>
+
     <tr>
       <td>**Quadrant**</td>
       <td>Integer</td>
       <td>Le quadrant dans lequel se trouve la personne.</td>
     </tr>
+
     <tr>
       <td>**FaceWidth**, **FaceHeight**</td>
       <td>Long</td>
       <td>La largeur et la hauteur du visage.</td>
     </tr>
+
     <tr>
       <td>**NumberOfViewers**</td>
       <td>Long</td>
-      <td>Le nombre de personnes devant la caméra maintenant.</td>
+      <td>Le nombre de personnes actuellement devant la caméra.</td>
     </tr>
+
     <tr>
       <td>**TotalMaleViewers**, **TotalFemaleViewers**</td>
       <td>Long</td>
       <td>Le nombre total d'hommes et de femmes.</td>
     </tr>
+
     <tr>
       <td>**TotalChildren**, **TotalTeenagers**, **TotalYoungAdults**, **TotalOlderAdults**, **TotalSeniors**</td>
       <td>Long</td>
-      <td>Le nombre total de personnes par tranche d'âge.</td>
+      <td>Le nombre total de personnes dans chaque tranche d'âge.</td>
     </tr>
   </tbody>
 </table>
 
-Les totaux sont identiques dans toutes les lignes. Si vous limitez l'historique, les totaux comprennent uniquement les personnes de cette période.
+Les totaux sont identiques dans toutes les lignes. Si vous limitez l'historique, les totaux n'incluent que les personnes de cette période.
 
-## Rendre la source accessible
+## Rendre la source disponible
 
-Si vous utilisez le [Data Server](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), le PADS4 Server doit pouvoir accéder au PC avec le logiciel AIM. Si vous ne l'utilisez pas, PADS4 Designer (pour l'aperçu) et chaque Viewer doivent pouvoir y accéder.
+Si vous utilisez le [Data Server](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), le serveur PADS4 doit pouvoir atteindre le PC avec le logiciel AIM. Si vous ne l'utilisez pas, PADS4 Designer (pour la prévisualisation) et chaque Viewer doivent pouvoir l'atteindre.

@@ -1,99 +1,109 @@
 ---
-title: "Se connecter à PADS4 FIDS"
-sidebarTitle: "PADS4 FIDS"
-description: "Affichez les arrivées, départs, enregistrements, portes et tapis à bagages de PADS4 FIDS, filtrés par période et par statut."
+- title: Se connecter à PADS4 FIDS
+- sidebarTitle: PADS4 FIDS
+- description: Affichez les arrivées, départs, enregistrements, portes et tapis à
+    bagages de PADS4 FIDS dans votre présentation, filtrés par période et
+    statut.
 ---
 
-[PADS4 FIDS](/fr/modules/fids/introduction) est le système d'affichage d'informations de vol (Flight Information Display System) de PADS4. C'est un produit distinct. Utilisez le type de fournisseur PADS4FIDS pour afficher ses informations de vol dans votre présentation.
+[PADS4 FIDS](/fr/modules/fids/introduction) est le système d'affichage des informations de vol de PADS4. C'est un produit distinct. Utilisez le type de fournisseur PADS4FIDS pour afficher ses informations de vol dans votre présentation.
 
-## Saisir les paramètres de connexion
+## Entrez les paramètres de connexion
 
 <Steps>
-  <Step title="Sélectionner le type de fournisseur">
-    Démarrez l'assistant **Data Provider Wizard**, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **PADS4FIDS**, puis **Next**.
+  <Step title="Sélectionnez le type de fournisseur">
+    Démarrez l'assistant Fournisseur de données, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **PADS4FIDS**, puis sélectionnez **Suivant**.
   </Step>
-  <Step title="Saisir les paramètres généraux">
-    Saisissez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Next**.
+
+  <Step title="Entrez les paramètres généraux">
+    Entrez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Suivant**.
   </Step>
-  <Step title="Saisir le serveur">
+
+  <Step title="Entrez le serveur">
     Choisissez l'une de ces options :
 
-    - **Server** : saisissez le nom du serveur PADS4 FIDS.
-    - **FIDS Server URI** : saisissez l'adresse complète si elle est différente de l'adresse par défaut `http://<server>/PADS4/FIDS/Database`.
+    * **Serveur** : entrez le nom du serveur PADS4 FIDS.
+    * **URI du serveur FIDS** : entrez l'adresse complète si elle est différente de la valeur par défaut `http://<server>/PADS4/FIDS/Database`.
 
     <Frame>
-      <img
-        src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-pads4fids01.png"
-        alt="La page du serveur PADS4 FIDS et du type d'informations de vol"
-      />
+      <img src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-pads4fids01.png" alt="The page for the PADS4 FIDS server and the type of flight information" />
     </Frame>
   </Step>
-  <Step title="Sélectionner les informations de vol">
-    Dans **Flight information**, sélectionnez le type d'informations :
 
-    - **Arrivals** : tous les vols à l'arrivée.
-    - **Departures** : tous les vols au départ.
-    - **Check-in** : les comptoirs d'enregistrement.
-    - **Gates** : les portes d'embarquement.
-    - **Baggage belts** : les tapis de la zone de livraison des bagages.
-    - **Flights (all)** : tous les vols à l'arrivée et au départ, souvent utilisé pour informer le personnel.
+  <Step title="Sélectionnez les informations de vol">
+    Dans **Informations de vol**, sélectionnez le type d'information :
+
+    * **Arrivées** : tous les vols à l'arrivée.
+    * **Départs** : tous les vols au départ.
+    * **Enregistrement** : les comptoirs d'enregistrement.
+    * **Portes** : les portes où les passagers embarquent.
+    * **Tapis à bagages** : les tapis dans la zone de récupération des bagages.
+    * **Vols (tous)** : tous les vols à l'arrivée et au départ, souvent utilisés pour les informations du personnel.
   </Step>
-  <Step title="Définir le serveur proxy">
-    Si la connexion passe par un serveur proxy, sélectionnez **Use a Proxy Server** et saisissez le **Server**, le **Port Number** et, si nécessaire, le **User ID** et le **Password**. Sélectionnez ensuite **Next**.
+
+  <Step title="Configurez le serveur proxy">
+    Si la connexion passe par un serveur proxy, sélectionnez **Utiliser un serveur proxy** et entrez le **Serveur**, le **Numéro de port**, et, si nécessaire, l'**Identifiant utilisateur** et le **Mot de passe**. Puis sélectionnez **Suivant**.
   </Step>
-  <Step title="Sélectionner les colonnes">
-    Sélectionnez les informations à ajouter aux données. Consultez [Options d'informations de vol PADS4 FIDS](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/pads4-fids-flight-information-options). Sélectionnez ensuite **Next**.
+
+  <Step title="Sélectionnez les colonnes">
+    Sélectionnez les informations à ajouter aux données. Voir [Options d'informations de vol PADS4 FIDS](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/pads4-fids-flight-information-options). Puis sélectionnez **Suivant**.
   </Step>
-  <Step title="Sélectionner la période et les filtres">
-    Sélectionnez les vols dont vous avez besoin. Consultez [Période et filtres](#period-and-filters). Sélectionnez **Preview** pour vérifier les données.
+
+  <Step title="Sélectionnez la période et les filtres">
+    Sélectionnez les vols dont vous avez besoin. Voir [Période et filtres](#period-and-filters). Sélectionnez **Aperçu** pour vérifier les données.
   </Step>
-  <Step title="Terminer l'assistant">
-    Sélectionnez **Next** et effectuez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+
+  <Step title="Terminez l'assistant">
+    Sélectionnez **Suivant** et complétez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
   </Step>
 </Steps>
 
-## Période et filtres {#period-and-filters}
+## Période et filtres
 
 <Frame>
-  <img
-    src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-pads4fidsperiod.png"
-    alt="La page pour sélectionner la période et les filtres de vol"
-  />
+  <img src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-pads4fidsperiod.png" alt="The page to select the period and the flight filters" />
 </Frame>
 
-Le serveur PADS4 FIDS applique ces filtres avant d'envoyer les données. Cela génère moins de trafic réseau que les [filtres](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/filter-and-sort-data) généraux plus loin dans l'assistant.
+Le serveur PADS4 FIDS applique ces filtres avant d'envoyer les données. Cela génère moins de trafic réseau que les [filtres](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/filter-and-sort-data) ultérieurs dans l'assistant.
 
 <table>
   <colgroup>
     <col width="260" />
+
     <col width="459" />
   </colgroup>
+
   <thead>
     <tr>
       <th>Paramètre</th>
       <th>Description</th>
     </tr>
   </thead>
+
   <tbody>
     <tr>
-      <td>**Predefined flight filters**</td>
-      <td>Sélectionnez **International flights**, **Schengen flights** ou **Private flights**, puis choisissez **Show** ou **Hide**.</td>
+      <td>**Filtres de vols prédéfinis**</td>
+      <td>Sélectionnez **Vols internationaux**, **Vols Schengen**, ou **Vols privés**, et choisissez **Afficher** ou **Masquer**.</td>
     </tr>
+
     <tr>
-      <td>**Period**</td>
-      <td>La période des vols. Par défaut, vous voyez tous les vols d'aujourd'hui. Par exemple, pour voir uniquement les vols de maintenant à la fin de la journée, sélectionnez **Now** sous **From** et **Today** sous **Until**.</td>
+      <td>**Période**</td>
+      <td>La période des vols. Par défaut, vous voyez tous les vols d'aujourd'hui. Par exemple, pour ne voir que les vols à partir de maintenant jusqu'à la fin de la journée, sélectionnez **Maintenant** sous **De** et **Aujourd'hui** sous **Jusqu'à**.</td>
     </tr>
+
     <tr>
-      <td>**Show ... flights with status**</td>
-      <td>Affiche ou masque les vols avec le statut que vous sélectionnez. Les statuts proviennent du serveur PADS4 FIDS. Pour l'enregistrement, vous pouvez aussi filtrer sur le statut de l'enregistrement.</td>
+      <td>**Afficher ... vols avec statut**</td>
+      <td>Affiche ou masque les vols avec le statut que vous sélectionnez. Les statuts proviennent du serveur PADS4 FIDS. Pour l'enregistrement, vous pouvez également filtrer sur le statut de l'enregistrement.</td>
     </tr>
+
     <tr>
-      <td>**Show arrived flights only**</td>
-      <td>Affiche uniquement les vols arrivés. Cette option est disponible pour les arrivées.</td>
+      <td>**Afficher uniquement les vols arrivés**</td>
+      <td>Affiche uniquement les vols qui sont arrivés. Cette option est disponible pour les arrivées.</td>
     </tr>
+
     <tr>
-      <td>**Hide flights ... minutes after actual time of arrival/departure**</td>
-      <td>Supprime un vol ce nombre de minutes après son arrivée ou son départ réel.</td>
+      <td>**Masquer les vols ... minutes après l'heure réelle d'arrivée/départ**</td>
+      <td>Supprime un vol ce nombre de minutes après son arrivée ou départ réel.</td>
     </tr>
   </tbody>
 </table>

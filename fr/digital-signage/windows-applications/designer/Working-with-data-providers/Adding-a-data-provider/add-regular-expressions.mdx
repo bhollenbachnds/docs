@@ -1,36 +1,44 @@
 ---
-title: "Ajouter des expressions régulières à un fournisseur de données"
-sidebarTitle: "Ajouter des expressions régulières"
-description: "Recherchez des modèles dans le texte d'un fournisseur de données et supprimez-les ou remplacez-les, par exemple les balises HTML d'un flux."
+- title: Ajouter des expressions régulières à un fournisseur de données
+- sidebarTitle: Ajouter des expressions régulières
+- description: Recherchez des modèles dans le texte d'un fournisseur de données et
+    supprimez-les ou remplacez-les, par exemple pour supprimer des balises HTML
+    d'un flux.
 ---
 
-Une expression régulière est un modèle de recherche pour du texte. Utilisez des expressions régulières si la source de données fournit du texte avec des parties indésirables, comme des balises HTML. PADS4 place le résultat dans une nouvelle colonne.
+Une expression régulière est un modèle de recherche dans du texte. Utilisez des expressions régulières si la source de données fournit du texte contenant des parties indésirables, telles que des balises HTML. PADS4 place le résultat dans une nouvelle colonne.
 
-Cette étape demande des connaissances techniques des expressions régulières. Pour les découvrir et les tester, utilisez un site Web comme [regex101.com](https://regex101.com/).
+Vous avez besoin de connaissances techniques en expressions régulières pour cette étape. Pour en apprendre davantage à leur sujet et les tester, utilisez un site Web tel que [regex101.com](https://regex101.com/).
 
 ## Ajouter une expression régulière
 
 <Steps>
   <Step title="Ouvrir la page de l'assistant">
-    Démarrez l'assistant comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider), puis sélectionnez **Next** jusqu'à ce que la section **Regular Expression** s'affiche.
+    Démarrez l'assistant comme décrit dans [Add a data provider](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Edit a data provider](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider), puis sélectionnez **Next** jusqu'à ce que vous voyiez la section **Regular Expression**.
   </Step>
+
   <Step title="Ajouter une expression">
     Sélectionnez **Add**.
   </Step>
+
   <Step title="Nommer la nouvelle colonne">
-    Dans **Column Name**, saisissez un nom unique pour la colonne qui contient le résultat.
+    Dans **Column Name**, entrez un nom unique pour la colonne contenant le résultat.
   </Step>
+
   <Step title="Sélectionner la source">
     Dans **Data Source**, sélectionnez la colonne dans laquelle effectuer la recherche.
   </Step>
+
   <Step title="Saisir le modèle">
-    Dans **Expression**, saisissez l'expression régulière.
+    Dans **Expression**, entrez l'expression régulière.
   </Step>
-  <Step title="Choisir quoi faire du texte trouvé">
-    Pour remplacer le texte, sélectionnez **Replace with** et saisissez le nouveau texte. Pour supprimer le texte, désélectionnez **Replace with**.
+
+  <Step title="Choisir ce qu'il faut faire avec le texte trouvé">
+    Pour remplacer le texte, sélectionnez **Replace with** et entrez le nouveau texte. Pour supprimer le texte, effacez **Replace with**.
   </Step>
+
   <Step title="Vérifier le résultat">
-    L'aperçu montre le texte après l'application de l'expression. Sélectionnez **OK**.
+    L'aperçu affiche le texte après que PADS4 a appliqué l'expression. Sélectionnez **OK**.
   </Step>
 </Steps>
 
@@ -39,31 +47,38 @@ Cette étape demande des connaissances techniques des expressions régulières. 
 <table>
   <colgroup>
     <col width="200" />
+
     <col width="519" />
   </colgroup>
+
   <thead>
     <tr>
       <th>Expression</th>
       <th>Trouve</th>
     </tr>
   </thead>
+
   <tbody>
     <tr>
       <td>`[a]`</td>
       <td>La lettre a.</td>
     </tr>
+
     <tr>
       <td>`\n`</td>
       <td>Les sauts de ligne.</td>
     </tr>
+
     <tr>
       <td>`<[^>]*>`</td>
       <td>Les balises HTML. Si vous les supprimez, `<div>hello world</div>` devient `hello world`.</td>
     </tr>
+
     <tr>
       <td>`...-...`</td>
-      <td>Trois caractères, un trait d'union et trois caractères, comme `abc-xyz`.</td>
+      <td>Trois caractères, un trait d'union et trois caractères, par exemple `abc-xyz`.</td>
     </tr>
+
     <tr>
       <td>`a{3}`</td>
       <td>Exactement trois fois la lettre a : `aaa`.</td>
@@ -71,4 +86,4 @@ Cette étape demande des connaissances techniques des expressions régulières. 
   </tbody>
 </table>
 
-PADS4 calcule les valeurs pendant la lecture, à chaque récupération des données.
+PADS4 calcule les valeurs lors de la lecture, chaque fois qu'il récupère les données.

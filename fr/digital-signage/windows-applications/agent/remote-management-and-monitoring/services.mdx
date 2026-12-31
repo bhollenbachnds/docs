@@ -1,72 +1,74 @@
 ---
-title: "Services Windows dans PADS4 Agent"
-description: "Consultez les services Windows de votre PADS4 Server ou d'un PADS4 Viewer, et démarrez, suspendez, redémarrez ou arrêtez des services à distance depuis PADS4 Agent."
-sidebarTitle: "Services"
+- title: Services Windows dans PADS4 Agent
+- description: Affichez les services Windows sur votre PADS4 Server ou un Viewer
+    dans PADS4 Agent, et démarrez, mettez en pause ou redémarrez-les à distance.
+- sidebarTitle: Services
 ---
 
-Avec Services, vous consultez les services Windows de votre PADS4 Server ou d'un Viewer. Vous pouvez vérifier le statut et le type de démarrage d'un service. Vous pouvez aussi démarrer, suspendre, redémarrer et arrêter des services à distance.
+Avec Services, vous pouvez voir les services Windows sur votre PADS4 Server ou sur un Viewer. Vous pouvez vérifier le statut et le type de démarrage d'un service. Vous pouvez également démarrer, mettre en pause, redémarrer et arrêter des services à distance.
 
-## Ouvrir les services {#open-the-services}
+## Ouvrir les services
 
 <Tabs>
   <Tab title="Depuis le PADS4 Server">
-    1. Dans le volet de navigation, sélectionnez l'onglet **Server**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Servertab.png" alt="Onglet Server du volet de navigation de PADS4 Agent" />
-    2. Si votre installation comporte des Sub Servers, sélectionnez le serveur.
+    1. Dans le volet de navigation, sélectionnez l'onglet **Server**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Servertab.png" alt="Server tab in the navigation pane of PADS4 Agent" />
+    2. Si votre installation comporte des sous-serveurs, sélectionnez le serveur.
     3. Sélectionnez **Services**.
   </Tab>
+
   <Tab title="Depuis un Viewer">
-    1. Dans le volet de navigation, sélectionnez l'onglet **Viewer**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Viewertab.png" alt="Onglet Viewer du volet de navigation de PADS4 Agent" />
+    1. Dans le volet de navigation, sélectionnez l'onglet **Viewer**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Viewertab.png" alt="Viewer tab in the navigation pane of PADS4 Agent" />
     2. Sélectionnez un Viewer dans la liste.
     3. Sélectionnez **Services**.
 
-    PADS4 Agent ne récupère les informations qu'une fois que vous avez sélectionné à la fois un Viewer et une catégorie.
+    PADS4 Agent n'obtient les informations qu'après avoir sélectionné à la fois un Viewer et une catégorie.
   </Tab>
 </Tabs>
 
-## Fenêtre des services {#services-window}
+## Fenêtre Services
 
-![Fenêtre des services avec les services Windows](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Services.png)
+![Services window with the Windows services](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Services.png)
 
-| Colonne | Description |
-| :-- | :-- |
-| **Display Name** | Le nom du service. |
-| **Status** | Indique si le service est en cours d'exécution ou arrêté. |
-| **Startup Type** | Indique si le service démarre automatiquement, démarre manuellement ou est désactivé. |
-| **Account** | Le compte utilisateur qui démarre le service. |
-| **Description** | Un texte qui décrit la fonction du service. |
+| Colonne          | Description                                                                   |
+| :--------------- | :---------------------------------------------------------------------------- |
+| **Display Name** | Le titre du service.                                                          |
+| **Status**       | Indique si le service est en cours d'exécution ou arrêté.                     |
+| **Startup Type** | Indique si le service démarre automatiquement, manuellement ou est désactivé. |
+| **Account**      | Le compte utilisateur qui démarre le service.                                 |
+| **Description**  | Un texte décrivant la fonction du service.                                    |
 
-## Gérer les services {#manage-services}
+## Gérer les services
 
 PADS4 démarre ou redémarre un service avec les paramètres de compte de ce service.
 
 <Warning>
-  N'arrêtez pas et ne redémarrez pas le service PADS4 Server sur votre PADS4 Server. Sinon, vous risquez de perdre l'accès à votre PADS4 Server.
+  N'arrêtez pas et ne redémarrez pas le service PADS4 Server sur votre PADS4 Server. Si vous le faites, vous risquez de perdre l'accès à votre PADS4 Server.
 </Warning>
 
-Après une action, sélectionnez **Refresh** dans l'onglet **Home** pour voir le nouveau statut. Vous pouvez aussi vérifier le résultat dans la [fenêtre des tâches](/fr/digital-signage/windows-applications/agent/main-window/taches).
+Après une action, sélectionnez **Refresh** dans l'onglet **Home** pour voir le nouveau statut. Vous pouvez également vérifier le résultat dans la [fenêtre des tâches](/fr/digital-signage/windows-applications/agent/main-window/tasks).
 
-### Démarrer un service {#start-a-service}
+### Démarrer un service
 
 1. Sélectionnez le service.
 2. Dans l'onglet **Home**, sélectionnez **Start**.
 
-### Suspendre un service {#pause-a-service}
+### Mettre en pause un service
 
 1. Sélectionnez le service.
-2. Dans l'onglet **Home**, sélectionnez **Pause**.
+2. Dans l'onglet **Home** , sélectionnez **Pause**.
 
 <Note>
-  Vous ne pouvez suspendre un service que s'il prend en charge cette fonctionnalité.
+  Vous ne pouvez mettre un service en pause que si le service le prend en charge.
 </Note>
 
-### Redémarrer un service {#restart-a-service}
+### Redémarrer un service
 
 1. Sélectionnez le service.
-2. Dans l'onglet **Home**, sélectionnez **Restart**.
+2. Dans l'onglet **Home** , sélectionnez **Restart**.
 3. Sélectionnez **Yes** pour confirmer.
 
-### Arrêter un service {#stop-a-service}
+### Arrêter un service
 
 1. Sélectionnez le service.
-2. Dans l'onglet **Home**, sélectionnez **Stop**.
+2. Dans l'onglet **Home** , sélectionnez **Stop**.
 3. Sélectionnez **Yes** pour confirmer.

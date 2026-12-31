@@ -1,0 +1,68 @@
+---
+- title: Utilisation de la mémoire
+- description: Analysez l'utilisation de la mémoire d'un Viewer ou d'un fichier
+    black box dans PADS4 Agent, pour l'ensemble de l'ordinateur ou par processus
+    PADS4, et effacez ou enregistrez le journal.
+---
+
+Avec l'utilisation de la mémoire, vous analysez la quantité de mémoire utilisée par un Viewer, ou l'utilisation de la mémoire stockée dans un fichier black box. Vous pouvez voir l'utilisation de la mémoire de l'ensemble de l'ordinateur ou de chaque processus PADS4. Vous pouvez également effacer le journal d'utilisation de la mémoire d'un Viewer, ou l'enregistrer avec les autres informations de la black box.
+
+## Ouvrir l'utilisation de la mémoire
+
+<Tabs>
+  <Tab title="Depuis un Viewer">
+    1. Dans le volet de navigation, sélectionnez l'onglet **Viewer**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Viewertab.png" alt="Viewer tab in the navigation pane of PADS4 Agent" />
+    2. Sélectionnez un Viewer dans la liste.
+    3. Sélectionner **Utilisation de la mémoire**.
+
+    PADS4 Agent obtient les informations du Viewer via le PADS4 Server. Il n'obtient les informations qu'après avoir sélectionné à la fois un Viewer et une catégorie.
+  </Tab>
+
+  <Tab title="Depuis un fichier black box">
+    1. Assurez-vous que vous avez [ajouté le fichier black box](/fr/digital-signage/windows-applications/agent/main-window/navigation-pane#add-a-black-box-file).
+    2. Dans le volet de navigation, sélectionnez l'onglet **Black Box**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Blackboxtab.png" alt="Black Box tab in the navigation pane of PADS4 Agent" />
+    3. Sélectionnez la black box dans la liste.
+    4. Sélectionner **Utilisation de la mémoire**.
+  </Tab>
+</Tabs>
+
+## Fenêtre d'utilisation de la mémoire
+
+La fenêtre affiche l'utilisation de la mémoire du Viewer au cours du passé récent. PADS4 enregistre l'utilisation de la mémoire sur l'ordinateur du Viewer toutes les 15 minutes.
+
+![Memory usage window with a chart and a table of memory usage values](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Memoryusage.png)
+
+Utilisez-le pour voir si la mémoire utilisée augmente au fil du temps. Une utilisation de la mémoire qui ne cesse de croître signifie généralement une fuite de mémoire dans l'un des processus de l'ordinateur. Après un certain temps, cela peut empêcher l'ordinateur de répondre.
+
+Lorsque vous sélectionnez un élément dans le tableau, PADS4 Agent marque le point correspondant dans le graphique. Lorsque vous sélectionnez un point dans le graphique, PADS4 Agent sélectionne l'élément correspondant dans le tableau.
+
+## Basculer entre la vue système et la vue processus
+
+Dans l'onglet **Accueil** de la barre de ruban, sélectionnez l'un de ces boutons :
+
+| Bouton                                                                                                                                                                                                                 | Affiche                                                                                                                            |
+| :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------- |
+| <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-SystemMemoryUsage.png" alt="System memory usage button" /> **Utilisation de la mémoire système**         | L'utilisation de la mémoire de l'ensemble de l'ordinateur Viewer, pour tous les processus, pas seulement PADS4.                    |
+| <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-ProcessMemoryUsage.png" alt="Process memory usage button" /> **Utilisation de la mémoire des processus** | L'utilisation de la mémoire de chaque processus PADS4. Dans la fenêtre, sélectionnez le **Processus** que vous souhaitez afficher. |
+
+La vue **Utilisation de la mémoire des processus** affiche également le nombre de handles et de threads. Si ces nombres ne cessent de croître, cela peut également causer des problèmes, par exemple un Viewer qui cesse de répondre.
+
+## Effacer le journal d'utilisation de la mémoire
+
+Effacez le journal pour recommencer la journalisation à partir d'un journal vide.
+
+1. Dans l'onglet **Accueil**, sélectionnez **Effacer le journal**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Ribbon-ClearLog.png" alt="Clear Log button on the Home tab" />
+2. Sélectionner **Oui** pour confirmer.
+
+PADS4 Agent supprime à la fois le journal d'utilisation de la mémoire système et celui des processus de l'ordinateur du Viewer.
+
+## Enregistrer le journal d'utilisation de la mémoire
+
+Vous enregistrez le journal d'utilisation de la mémoire dans le cadre de la [black box](/fr/digital-signage/windows-applications/agent/main-window/navigation-pane#black-boxes) du Viewer.
+
+1. Dans l'onglet **Accueil**, sélectionnez **Enregistrer la Black Box**.
+2. Entrez un **Nom de fichier**, et sélectionnez **Enregistrer**.
+
+<Tip>
+  Lorsque vous contactez le support concernant un problème avec un Viewer, envoyez toujours le fichier black box.
+</Tip>

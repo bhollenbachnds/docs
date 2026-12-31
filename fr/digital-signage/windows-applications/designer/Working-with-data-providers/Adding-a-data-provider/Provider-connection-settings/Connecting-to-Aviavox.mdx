@@ -1,79 +1,90 @@
 ---
-title: "Se connecter à Aviavox"
-sidebarTitle: "Aviavox"
-description: "Affichez les annonces vocales de l'Aviavox Artificial Voice System sous forme de texte sur vos écrans PADS4 au moment de l'annonce."
+- title: Se connecter à Aviavox
+- sidebarTitle: Aviavox
+- description: Affichez les annonces vocales du système de voix artificielle
+    Aviavox sous forme de texte sur vos écrans PADS4 au moment de l'annonce.
 ---
 
-L'Aviavox Artificial Voice System diffuse des annonces vocales, par exemple dans les aéroports. Utilisez le type de fournisseur Aviavox pour afficher en même temps le texte d'une annonce sur vos écrans.
+Le système Aviavox Artificial Voice System effectue des annonces vocales, par exemple dans les aéroports. Utilisez le type de fournisseur Aviavox pour afficher simultanément le texte d'une annonce sur vos écrans.
 
-## Saisir les paramètres de connexion
+## Entrer les paramètres de connexion
 
 <Steps>
   <Step title="Sélectionner le type de fournisseur">
-    Démarrez l'assistant **Data Provider Wizard**, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **Aviavox**, puis **Next**.
+    Démarrez l'assistant Data Provider Wizard, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **Aviavox**, puis sélectionnez **Suivant**.
   </Step>
-  <Step title="Saisir les paramètres généraux">
-    Saisissez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Next**.
+
+  <Step title="Entrer les paramètres généraux">
+    Entrez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Suivant**.
   </Step>
-  <Step title="Saisir le serveur">
-    Saisissez l'adresse IP et le numéro de port du serveur Aviavox, et sélectionnez l'encodage du texte.
+
+  <Step title="Entrer le serveur">
+    Entrez l'adresse IP et le numéro de port du serveur Aviavox, et sélectionnez l'encodage du texte.
 
     <Frame>
-      <img
-        src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-Aviavox1.png"
-        alt="Les paramètres de connexion du fournisseur Aviavox"
-      />
+      <img src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-Aviavox1.png" alt="The connection settings of the Aviavox provider" />
     </Frame>
   </Step>
+
   <Step title="Terminer l'assistant">
-    Sélectionnez **Next** et effectuez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+    Sélectionnez **Suivant** et complétez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
   </Step>
 </Steps>
 
-## Affichage des annonces dans les données
+## Comment les annonces apparaissent dans les données
 
-Lorsque Aviavox est sur le point d'annoncer un message, il envoie le message au fournisseur de données. PADS4 supprime le message des données après l'annonce. Les données peuvent contenir plusieurs messages en même temps, pour différentes zones.
+Lorsqu'Aviavox est sur le point d'annoncer un message, il envoie le message au fournisseur de données. PADS4 supprime le message des données après l'annonce. Les données peuvent contenir plusieurs messages en même temps, pour différentes zones.
 
 <table>
   <colgroup>
     <col width="230" />
+
     <col width="489" />
   </colgroup>
+
   <thead>
     <tr>
       <th>Colonne</th>
       <th>Description</th>
     </tr>
   </thead>
+
   <tbody>
     <tr>
       <td>**ID**</td>
       <td>L'ID du message.</td>
     </tr>
+
     <tr>
-      <td>**Language**</td>
-      <td>La langue du message, en deux lettres dont la première est une majuscule, comme `En` ou `Fr`.</td>
+      <td>**Langue**</td>
+      <td>La langue du message, en deux lettres commençant par une majuscule, comme `En` ou `Fr`.</td>
     </tr>
+
     <tr>
-      <td>**Text**</td>
+      <td>**Texte**</td>
       <td>Le texte de l'annonce.</td>
     </tr>
+
     <tr>
-      <td>**Duration**</td>
+      <td>**Durée**</td>
       <td>La durée de l'annonce en secondes.</td>
     </tr>
+
     <tr>
       <td>**Zones**</td>
       <td>Les zones de l'annonce, séparées par des virgules.</td>
     </tr>
+
     <tr>
       <td>**Description**</td>
       <td>La description de l'annonce.</td>
     </tr>
+
     <tr>
       <td>**TextPlaylistitem**</td>
       <td>Le texte dans la structure d'une playlist PADS4.</td>
     </tr>
+
     <tr>
       <td>**DescriptionPlaylistitem**</td>
       <td>La description dans la structure d'une playlist PADS4.</td>
@@ -83,7 +94,7 @@ Lorsque Aviavox est sur le point d'annoncer un message, il envoie le message au 
 
 ## Exemple de message
 
-Aviavox envoie les messages dans cette structure :
+Aviavox envoie des messages dans cette structure :
 
 ```xml
 <Announcements>
