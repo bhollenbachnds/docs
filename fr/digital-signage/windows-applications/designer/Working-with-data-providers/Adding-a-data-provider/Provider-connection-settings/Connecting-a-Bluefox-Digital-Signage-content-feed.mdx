@@ -1,63 +1,44 @@
 ---
-title: "Connecter un flux Bluefox Digital Signage"
-description: "Connectez PADS4 à un flux de contenu Bluefox Digital Signage pour afficher son contenu en temps réel."
+title: "Connecter un flux de contenu Bluefox"
+sidebarTitle: "Bluefox"
+description: "Affichez du contenu Bluefox dans une présentation PADS4 : sélectionnez un flux sur le site Bluefox et saisissez son URL dans l'assistant."
 ---
 
-Le fournisseur **Bluefox Digital Signage Content Feed** permet **l'intégration de contenu en temps réel** avec **Bluefox**, une entreprise spécialisée dans les **flux d'affichage dynamique**.
+[Bluefox](http://www.bluefoxcontent.com/) fournit des flux de contenu pour l'affichage dynamique. Utilisez le type de fournisseur Bluefox pour afficher un flux de votre compte Bluefox.
 
-***
+## Saisir les paramètres de connexion
 
-## **Étapes pour connecter un flux de contenu Bluefox**
+<Steps>
+  <Step title="Sélectionner le type de fournisseur">
+    Démarrez l'assistant **Data Provider Wizard**, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **Bluefox**, puis **Next**.
+  </Step>
+  <Step title="Saisir les paramètres généraux">
+    Saisissez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Next**.
+  </Step>
+  <Step title="Trouver votre flux">
+    Sélectionnez **Open bluefox content selector...** pour ouvrir le site Web Bluefox. Sur la page de vos flux, sélectionnez le type de flux et la taille. Copiez l'URL du flux qui s'ouvre.
+  </Step>
+  <Step title="Saisir le flux">
+    Collez l'URL dans **Bluefox feed**.
 
-### **1. Démarrer l'Assistant de fournisseur de données**
+    <Frame>
+      <img
+        src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviders-Bluefox.png"
+        alt="Les paramètres Bluefox dans l'assistant Data Provider Wizard"
+      />
+    </Frame>
+  </Step>
+  <Step title="Définir le serveur proxy">
+    Si la connexion passe par un serveur proxy, sélectionnez **Use a Proxy Server** et saisissez le **Server**, le **Port Number** et, si nécessaire, le **User ID** et le **Password**.
+  </Step>
+  <Step title="Vérifier les données">
+    Sélectionnez **Preview...** pour afficher le flux sous forme de table.
+  </Step>
+  <Step title="Terminer l'assistant">
+    Sélectionnez **Next** et effectuez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>
 
-* Suivez les étapes dans **Adding a Data Provider** ou **Editing a Data Provider**.
-* Sélectionnez **Bluefox** comme type de fournisseur.
+## Rendre la source accessible
 
-### **2. Configurer les paramètres de connexion Bluefox**
-
-* Saisissez l'**Bluefox Feed URL** à utiliser.
-* Cliquez sur **Preview** pour visualiser la sortie du flux sous forme de **data table**.
-
-### **3. Récupérer le flux depuis votre compte Bluefox**
-
-* Cliquez sur **Open Bluefox Content Selector** pour ouvrir le **site web Bluefox**.
-* Sur la **feeds page**, sélectionnez le **feed type** et la **size**.
-* Copiez l'**feed URL** et collez-le dans le champ **Bluefox feed field** dans PADS4.
-
-### **4. (Facultatif) Configurer un serveur proxy**
-
-* Si un **proxy** est requis, saisissez les **proxy details**.
-
-### **5. Terminer l'assistant**
-
-* Cliquez sur **Next** pour continuer.
-* Terminez l'assistant comme décrit dans **Adding a Data Provider**.
-
-***
-
-## **Considérations importantes**
-
-* **Si vous utilisez PADS4 Data Server :**
-  * Assurez-vous que le **Bluefox feed** est **accessible** depuis le réseau du **PADS4 Data Server's network**.
-  * Le **Data Server** va **récupérer le flux** et le distribuer à tous les **PADS4 Viewers** connectés.
-
-* **Si vous n'utilisez pas PADS4 Data Server :**
-  * Assurez-vous que **each PADS4 Viewer** et **PADS4 Designer** ont un accès direct au **Bluefox feed**.
-
-***
-
-## **Dépannage**
-
-* **Le flux ne se charge pas ?**
-  * Vérifiez l'**feed URL** pour son exactitude.
-  * Assurez-vous que votre **connexion internet** est active.
-  * Si vous utilisez un **proxy**, vérifiez les **proxy settings**.
-
-* **L'aperçu n'affiche aucune donnée ?**
-  * Assurez-vous que le **feed is active** dans votre **Bluefox account**.
-  * Essayez de rafraîchir l'**feed URL** sur le site web Bluefox.
-
-***
-
-Une fois configuré, le **Bluefox content feed** se mettra à jour automatiquement, garantissant un **contenu dynamique et attrayant** pour votre **affichage dynamique**.
+Si vous utilisez le [Data Server](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), le PADS4 Server doit pouvoir accéder au flux Bluefox. Si vous ne l'utilisez pas, PADS4 Designer (pour l'aperçu) et chaque Viewer doivent pouvoir y accéder.

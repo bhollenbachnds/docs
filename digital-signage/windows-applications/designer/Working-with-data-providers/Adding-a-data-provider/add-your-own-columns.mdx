@@ -1,0 +1,59 @@
+---
+title: "Add your own columns to a data provider"
+sidebarTitle: "Add your own columns"
+description: "Add calculated columns to a data provider in PADS4 Designer, combine columns, and use Viewer Variables in expressions."
+---
+
+Add your own columns if you need values that the data source doesn't deliver. For example, you can combine two columns or calculate a price. You don't have to change the data source.
+
+## Add a calculated column
+
+<Steps>
+  <Step title="Open the wizard page">
+    Start the wizard as described in [Add a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) or [Edit a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider), and select **Next** until you see the **Expressions** section.
+  </Step>
+  <Step title="Add a column">
+    Select **Add**. The **Expression Columns** window opens.
+
+    <Frame>
+      <img
+        src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-CalculatedColumns-Add.png"
+        alt="The Expression Columns window with the column name, the data type, the expression, and the available columns"
+      />
+    </Frame>
+  </Step>
+  <Step title="Name the column">
+    In **Column Name**, enter a unique name.
+  </Step>
+  <Step title="Select the data type">
+    In **Data Type**, select the type of the result. The correct type is important if you want to show the value in a specific format.
+  </Step>
+  <Step title="Enter the expression">
+    In **Expression**, enter the expression that calculates the value. To insert a column of the data provider, double-click it in **Available Columns**. To insert a Viewer Variable, select it in **Viewer Variables** and select the arrow button.
+  </Step>
+  <Step title="Test the expression">
+    Select **Test** to check the syntax, and then select **OK**.
+  </Step>
+</Steps>
+
+## Write expressions
+
+You can use every expression that the Microsoft .NET framework accepts for a data column. See [DataColumn.Expression](https://learn.microsoft.com/dotnet/api/system.data.datacolumn.expression) in the Microsoft documentation.
+
+For example, this expression combines the columns Title and Description, with a new line between them:
+
+```text
+Title + convert(12, System.Char) + Description
+```
+
+### Viewer Variables in expressions
+
+You create and manage [Viewer Variables](/ctrl-centre/viewer-variables/introduction) in PADS4 CTRL Center. PADS4 puts a Viewer Variable between `#` characters and replaces it with the value of the Viewer during playback. Put single quotes around the Viewer Variable. Otherwise PADS4 reads it as the name of a column:
+
+```text
+'#viewername#'
+```
+
+## When PADS4 calculates the values
+
+PADS4 calculates the values during playback. For the current date and time, it uses the system time of the PC.

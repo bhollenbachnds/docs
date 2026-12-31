@@ -1,87 +1,57 @@
 ---
-title: "Connecter un fournisseur de données .NET Framework"
-description: "Connectez PADS4 à MySQL, Oracle, SQL Server et d'autres bases de données avec un fournisseur .NET Framework."
+title: "Connecter un fournisseur de données .NET framework"
+sidebarTitle: ".NET framework"
+description: "Connectez PADS4 à MySQL, Oracle, SQL Server et d'autres bases de données avec un fournisseur .NET framework et une instruction SQL."
 ---
 
-Le **.NET framework provider** permet **des connexions haute performance** à **MySQL, Oracle, SQL Server**, et autres bases de données. Il réduit les frais généraux tout en maintenant une fonctionnalité complète.
+Utilisez le type de fournisseur .NET framework pour vous connecter à des bases de données comme MySQL, Oracle et Microsoft SQL Server.
 
-***
+## Avant de commencer
 
-## **Prérequis**
+Installez le pilote .NET pour votre type de base de données. Consultez [Installer le pilote](#installer-le-pilote).
 
-* Installez le **.NET driver** pour votre base de données avant de continuer.
-* Assurez-vous que votre base de données est **accessible** depuis le **PADS4 Data Server** ou les Viewers individuels.
+## Saisir les paramètres de connexion
 
-***
+<Steps>
+  <Step title="Sélectionner le type de fournisseur">
+    Démarrez l'assistant **Data Provider Wizard**, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **.NET framework**, puis **Next**.
+  </Step>
+  <Step title="Saisir les paramètres généraux">
+    Saisissez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Next**.
+  </Step>
+  <Step title="Sélectionner le fournisseur de données .NET">
+    Dans **Provider**, sélectionnez un fournisseur de données .NET framework installé. Si votre fournisseur ne figure pas dans la liste, son pilote n'est pas installé correctement.
+  </Step>
+  <Step title="Saisir la chaîne de connexion">
+    Dans **Connection String**, saisissez la chaîne de connexion à la base de données. Le format dépend du fournisseur de données .NET. Consultez la documentation du fournisseur ou [connectionstrings.com](https://www.connectionstrings.com).
 
-## **Étapes pour connecter une base de données via .NET Framework**
+    Par exemple, pour une base de données MySQL :
 
-### **1. Démarrer l'Assistant de fournisseur de données**
+    ```text
+    Server=192.168.1.10;Port=3306;Database=mysampledb;Uid=myuser;Pwd=mypassword;pooling=false;
+    ```
+  </Step>
+  <Step title="Masquer la chaîne de connexion">
+    (Facultatif) Dans **Optional Password**, saisissez un mot de passe. La prochaine fois qu'une personne modifie le fournisseur de données, la chaîne de connexion n'est visible qu'après la saisie de ce mot de passe.
+  </Step>
+  <Step title="Saisir l'instruction SQL">
+    Dans **SQL Statement**, saisissez l'instruction qui récupère les données. Par exemple :
 
-* Suivez les étapes dans **Adding a Data Provider** ou **Editing a Data Provider**.
-* Choisissez **.NET Framework** comme type de fournisseur.
+    ```sql
+    SELECT * FROM MyTable
+    ```
+  </Step>
+  <Step title="Tester la connexion">
+    Sélectionnez **Test**.
+  </Step>
+  <Step title="Terminer l'assistant">
+    Sélectionnez **Next** et effectuez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>
 
-### **2. Configurer les paramètres de connexion .NET**
+## Installer le pilote
 
-* Sélectionnez le **.NET Data Provider** dans la liste des fournisseurs installés.
-  * Si votre fournisseur est manquant, assurez-vous que le **.NET driver** correct est installé.
-* Saisissez la **Connection String** pour vous connecter à votre base de données.
-  * Référez-vous à la **.NET provider documentation** ou consultez **[www.connectionstrings.com](http://www.connectionstrings.com)** pour des exemples.
-* Sécuriser la chaîne de connexion (Optionnel)
-  * Utilisez **"Optional Password"** pour masquer la chaîne de connexion lors de l'édition.
+L'ordinateur qui récupère les données a besoin du pilote .NET et d'un accès à la base de données :
 
-**Exemple de chaîne de connexion pour MySQL :**
-
-```
-Server=192.168.1.10;Port=3306;Database=mysampledb;Uid=root;Pwd=mypassword;pooling=false;
-```
-
-### **3. Saisir une requête SQL pour récupérer les données**
-
-* Définissez une **instruction SQL** spécifiant les données à récupérer.
-
-**Exemple de requête pour sélectionner toutes les données :**
-
-```sql
-SELECT * FROM MyTable
-```
-
-* Personnalisez la requête en fonction des filtres, du tri ou des jointures.
-
-### **4. Tester la connexion**
-
-* Cliquez sur **Test** pour vérifier la connexion.
-
-### **5. Terminer l'Assistant**
-
-* Cliquez sur **Next** pour continuer.
-* Terminez l'assistant comme décrit dans **Adding a Data Provider**.
-
-***
-
-## **Considérations importantes**
-
-* **Si vous utilisez PADS4 Data Server :**
-  * Assurez-vous que le **.NET driver is installed** sur le **server**.
-  * La **base de données doit être accessible** depuis le **réseau du PADS4 Data Server**.
-
-* **Si vous n'utilisez pas PADS4 Data Server :**
-  * Installez le **.NET driver** sur **all PADS4 Viewers** et **PADS4 Designer** machines.
-  * Vérifiez que **chaque Viewer** peut accéder à la **base de données** directement.
-
-***
-
-## **Dépannage**
-
-* **La connexion à la base de données échoue ?**
-  * Vérifiez les **paramètres du pare-feu** et les **identifiants de la base de données**.
-  * Assurez-vous de l'**accès réseau** au **serveur de base de données**.
-  * Vérifiez que le **.NET driver** est **correctement installé**.
-
-* **La requête ne renvoie aucune donnée ?**
-  * Exécutez la **requête SQL manuellement** dans un outil de base de données pour vérifier les erreurs.
-  * Vérifiez que les **noms de table et de colonne** sont corrects.
-
-***
-
-Votre base de données est maintenant connectée. Si vous avez besoin de filtrage avancé, de tri ou de mises à jour en temps réel, explorez les **options du Data Provider** dans PADS4.
+- **Avec le [Data Server](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings)** : le PADS4 Server.
+- **Sans le Data Server** : l'ordinateur avec PADS4 Designer (pour l'aperçu) et chaque Viewer.

@@ -1,0 +1,77 @@
+---
+title: "Filter and sort the data of a data provider"
+sidebarTitle: "Filter and sort data"
+description: "Limit the rows of a data provider in PADS4 Designer with filters, date and time offsets, or a maximum, and set the sort order."
+---
+
+Filters limit the data to the rows that you need. Sorting sets the order of the rows. PADS4 applies both after it retrieves the data, so you don't have to change the data source.
+
+To open this page, start the wizard as described in [Add a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) or [Edit a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider), and select **Next** until you see the filter and sort options.
+
+<Frame>
+  <img
+    src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-SortFilter.png"
+    alt="The page of the Data Provider Wizard with the options for rows, date and time offset, filtering, and sorting"
+  />
+</Frame>
+
+## Limit the number of rows
+
+- **Skip first number of Rows from result**: removes the first rows from the result.
+- **Maximum number of rows**: sets the highest number of rows in the result.
+
+## Filter on a date and time offset
+
+Under **Date time offset filtering**, select **Add** to filter on a column with a date and time, compared with an offset that you add or subtract.
+
+<Frame>
+  <img
+    src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DP-filteroffset.png"
+    alt="The window for a filter with a date and time offset"
+  />
+</Frame>
+
+## Filter on values
+
+<Steps>
+  <Step title="Open the Filter Editor">
+    Under **Filtering**, select **Filter data**, and then select **Edit**.
+
+    <Frame>
+      <img
+        src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-FilerEditorWindow.png"
+        alt="The Filter Editor with the column, the operation, and the value of a condition"
+      />
+    </Frame>
+  </Step>
+  <Step title="Add a condition">
+    Select **Insert**. Select the **Column** and the **Operation**, and choose what to compare it with:
+
+    - **Value**: a value that you enter.
+    - **Column**: the content of another column.
+    - **Viewer variable**: the value of a [Viewer Variable](/ctrl-centre/viewer-variables/introduction) on the Viewer that plays the presentation.
+  </Step>
+  <Step title="Save the condition">
+    Select **Update**. To make a filter with several conditions (AND or OR), insert more conditions.
+  </Step>
+  <Step title="Close the editor">
+    Select **OK**.
+  </Step>
+</Steps>
+
+## Sort the rows
+
+Under **Sorting**, select **Sort data**, and then select **Edit**. Set the sort order and select **OK**.
+
+<Frame>
+  <img
+    src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-SortingWindow.png"
+    alt="The window to set the sort order"
+  />
+</Frame>
+
+This sort order replaces any sort order of the data source.
+
+## Check the result
+
+Select **Preview** to see the data with the filters and the sort order.

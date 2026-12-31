@@ -1,92 +1,181 @@
 ---
 title: "Connecter un flux Newmarket Delphi"
-description: "Connectez PADS4 à un flux hôtelier Newmarket Delphi pour afficher ses données dans vos présentations."
+sidebarTitle: "Newmarket Delphi"
+description: "Affichez des données hôtelières de Newmarket Delphi dans PADS4, comme les lieux, les réservations et les fonctions des salles."
 ---
 
-Le **Newmarket Delphi** fournisseur dans **PADS4** vous permet de vous connecter aux **Delphi hospitality feeds** pour récupérer des informations relatives aux emplacements, réservations et fonctions des salles.
+Utilisez le type de fournisseur Newmarket Delphi pour afficher des données hôtelières, comme les réservations et les fonctions des salles. Les paramètres dépendent de la version de votre serveur Delphi.
 
-***
+## Saisir les paramètres de connexion
 
-### **Étapes pour ajouter ou modifier une connexion Newmarket Delphi Feed**
+<Steps>
+  <Step title="Sélectionner le type de fournisseur">
+    Démarrez l'assistant **Data Provider Wizard**, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **Newmarket Delphi**, puis **Next**.
+  </Step>
+  <Step title="Saisir les paramètres généraux">
+    Saisissez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Next**.
+  </Step>
+  <Step title="Sélectionner la version">
+    Sous **Version**, sélectionnez **NewMarket Delphi NWS** ou **NewMarket Delphi Server (until version 9.6)**.
+  </Step>
+  <Step title="Saisir les paramètres de votre version">
+    Consultez [Paramètres de Delphi NWS](#settings-for-delphi-nws) ou [Paramètres des anciens serveurs Delphi](#settings-for-older-delphi-servers). Sélectionnez ensuite **Next**.
+  </Step>
+  <Step title="Sélectionner la période">
+    Définissez le début sous **From** et la fin sous **Until**. Consultez [Période](#period).
+  </Step>
+  <Step title="Terminer l'assistant">
+    Sélectionnez **Next** et effectuez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>
 
-#### **1. Démarrer l'Assistant de fournisseur de données**
+## Paramètres de Delphi NWS {#settings-for-delphi-nws}
 
-* Ouvrez **PADS4** et accédez à l'**Assistant de fournisseur de données**.
-* Sélectionnez **Newmarket Delphi Feed** comme **type de fournisseur**.
-* Cliquez sur **Suivant** pour continuer.
+Saisissez les identifiants et sélectionnez **Connect**. Si le fournisseur de données a déjà des identifiants, PADS4 se connecte automatiquement. Sélectionnez ensuite le type de données dans **Request** :
 
-#### **2. Sélectionner la version du serveur**
+<table>
+  <colgroup>
+    <col width="230" />
+    <col width="489" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Request</th>
+      <th>Paramètres</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Location**</td>
+      <td>Sélectionnez l'ID du lieu.</td>
+    </tr>
+    <tr>
+      <td>**Booking Events**</td>
+      <td>Sélectionnez l'ID du lieu et la période. Sélectionnez **Only show posted events** pour masquer les événements qui ne sont pas publiés.</td>
+    </tr>
+    <tr>
+      <td>**Room Functions** et **Room Group Functions**</td>
+      <td>Sélectionnez un ou plusieurs lieux. Sélectionnez **External ID** si les ID des lieux sont externes.</td>
+    </tr>
+  </tbody>
+</table>
 
-* Choisissez la **version du serveur** :
-  * **Versions plus anciennes** nécessitent des identifiants différents.
-  * **Versions plus récentes** peuvent offrir de meilleures performances et sécurité.
+Pour ajouter des colonnes avec plus d'informations, sélectionnez **Include location data** ou **Include room data**. Ces options peuvent ralentir le fournisseur de données.
 
-#### **3. S'authentifier auprès de Newmarket Delphi**
+## Paramètres des anciens serveurs Delphi {#settings-for-older-delphi-servers}
 
-* Saisissez les **identifiants Delphi NWS (Newmarket Web Services)**.
-* Cliquez sur **Connecter** (si les identifiants sont enregistrés, le système peut se connecter automatiquement).
+<Frame>
+  <img
+    src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-newmarketdelphi.png"
+    alt="Les paramètres de Newmarket Delphi Server jusqu'à la version 9.6"
+  />
+</Frame>
 
-#### **4. Choisir le type de données à récupérer**
+<table>
+  <colgroup>
+    <col width="230" />
+    <col width="489" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Paramètre</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Delphi service url**</td>
+      <td>L'adresse du serveur Delphi dans votre réseau, par exemple `http://<ip-address>/MeetingSpaceServices/Request.asmx`.</td>
+    </tr>
+    <tr>
+      <td>**Property Key**</td>
+      <td>L'ID (numéro) du bâtiment.</td>
+    </tr>
+    <tr>
+      <td>**Username**</td>
+      <td>Le nom d'utilisateur, aussi appelé vendor system.</td>
+    </tr>
+    <tr>
+      <td>**Password**</td>
+      <td>Le mot de passe, aussi appelé clé de licence.</td>
+    </tr>
+    <tr>
+      <td>**Get room characteristics**</td>
+      <td>Récupère les propriétés de toutes les salles, comme le nom, l'étage et la description.</td>
+    </tr>
+    <tr>
+      <td>**Get room information**</td>
+      <td>Récupère des informations sur l'utilisation des salles, par exemple si une salle est disponible. Sélectionnez **Include characteristics** pour ajouter les propriétés des salles.</td>
+    </tr>
+  </tbody>
+</table>
 
-* **Obtenir l'emplacement**
-  * Sélectionnez l'**ID d'emplacement** dans la liste déroulante.
+Vous pouvez limiter les données avec ces filtres :
 
-* **Événements de réservation**
-  * Sélectionnez l'**ID d'emplacement**.
-  * Définissez la **période** *(De/Jusqu'à)*.
-  * Activez **Afficher uniquement les événements publiés** *(facultatif)*.
-  * Activez **Inclure les données d'emplacement** *(ajoute des colonnes liées à l'emplacement)*.
-  * Activez **Inclure les données de salle** *(ajoute des colonnes liées aux salles, peut affecter les performances)*.
+<table>
+  <colgroup>
+    <col width="230" />
+    <col width="489" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Filtre</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Event key**</td>
+      <td>Filtre sur le nom de l'événement.</td>
+    </tr>
+    <tr>
+      <td>**Room group**</td>
+      <td>Filtre sur le groupe de salles. Ce filtre respecte la casse.</td>
+    </tr>
+    <tr>
+      <td>**Exhibit**</td>
+      <td>Affiche uniquement les salles avec des expositions.</td>
+    </tr>
+    <tr>
+      <td>**Postable**</td>
+      <td>Filtre sur les événements qui peuvent être publiés.</td>
+    </tr>
+    <tr>
+      <td>**Alternate language**</td>
+      <td>Utilise un autre modèle de langue.</td>
+    </tr>
+  </tbody>
+</table>
 
-* **Fonctions de salle / Fonctions de groupe de salles**
-  * Sélectionnez un ou plusieurs **Emplacements**.
-  * Cochez **ID externe** si vous utilisez des ID d'emplacement externes.
-  * Activez **Inclure les données d'emplacement** *(ajoute des colonnes liées à l'emplacement, peut affecter les performances)*.
+## Période {#period}
 
-#### **5. Configurer les paramètres Delphi Feed plus anciens (version 9.6 et antérieures)**
-
-* Saisissez l'**URL du service Delphi** *(par exemple, [http://your-ip-address/MeetingSpaceServices/Request.asmx](http://your-ip-address/MeetingSpaceServices/Request.asmx))*.
-* Saisissez la **Clé de propriété** *(numéro d'identification du bâtiment)*.
-* Fournissez un **Nom d'utilisateur** *(Système fournisseur)* et un **Mot de passe** *(Clé de licence)*.
-* Choisissez entre :
-  * **Obtenir les caractéristiques de la salle** *(récupère les détails de la salle : nom, étage, description, etc.)*.
-  * **Obtenir les informations de la salle** *(récupère les détails de disponibilité de la salle)*.
-  * **Inclure les caractéristiques** *(associe automatiquement les détails de la salle)*.
-
-#### **6. Appliquer des filtres optionnels**
-
-* **Clé d'événement** – Filtrer par nom d'événement.
-* **Groupe de salles** – Filtrer par groupe de salles *(sensible à la casse)*.
-* **Exposition** – Filtrer les salles avec des expositions programmées.
-* **Publiable** – Filtrer selon le statut de publication.
-* **Langue alternative** – Sélectionner un modèle de langue alternative.
-
-#### **7. Définir la plage de date/heure pour la récupération des données**
-
-* **Aujourd'hui** – Récupère les données pour le jour actuel.
-  * Optionnellement, définissez un **décalage en jours**.
-* **Maintenant** – Récupère les données actuelles.
-  * Optionnellement, spécifiez un **décalage avant ou après l'heure actuelle**.
-* **Date et heure** – Définissez une **période fixe**.
-* **Prédéfini** – Sélectionnez **Semaine, Semaine prochaine ou Mois**.
-
-Cliquez sur **Suivant** pour continuer.
-
-#### **8. Terminer la configuration**
-
-* **Vérifiez** les paramètres de connexion.
-* Cliquez sur **Terminer** pour enregistrer le fournisseur de données.
-
-***
-
-### **Remarques importantes**
-
-* **Considérations de performance** :
-  * L'activation de **Inclure les données de salle** peut **ralentir les performances** en raison du traitement supplémentaire.
-  * Les versions plus anciennes de Delphi nécessitent une **saisie manuelle** des URL de service.
-* **Sécurité et authentification** :
-  * Assurez-vous que les **identifiants Delphi** sont corrects pour une intégration fluide.
-* **Personnalisation** :
-  * Utilisez des **filtres** pour **limiter la récupération de données**, évitant les **charges importantes en mémoire**.
-
-Cette configuration garantit que **PADS4** peut récupérer efficacement des **données d'hôtellerie en temps réel**, ce qui est utile pour **la gestion d'événements, la planification des salles et les informations opérationnelles**.
+<table>
+  <colgroup>
+    <col width="200" />
+    <col width="519" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Option</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Today**</td>
+      <td>Commence ou se termine aujourd'hui à l'heure que vous définissez. Vous pouvez déplacer la période avec un décalage en jours.</td>
+    </tr>
+    <tr>
+      <td>**Now**</td>
+      <td>Commence ou se termine à la date et à l'heure actuelles. Vous pouvez définir un décalage avant ou après.</td>
+    </tr>
+    <tr>
+      <td>**Date and Time**</td>
+      <td>Une date et une heure fixes.</td>
+    </tr>
+    <tr>
+      <td>**Predefined**</td>
+      <td>Une période prédéfinie, par exemple cette semaine, la semaine prochaine ou un mois.</td>
+    </tr>
+  </tbody>
+</table>

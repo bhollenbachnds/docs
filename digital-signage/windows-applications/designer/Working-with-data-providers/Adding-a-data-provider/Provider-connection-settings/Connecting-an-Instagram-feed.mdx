@@ -1,56 +1,43 @@
 ---
-description: "Show Instagram posts, comments, or content of a specific user in a PADS4 presentation with the Instagram feed data provider."
+title: "Connect an Instagram feed"
+sidebarTitle: "Instagram"
+description: "Show Instagram posts in a PADS4 presentation by popularity, search word, or user name with the Instagram data provider."
 ---
 
-The **Instagram feed** provider in **PADS4** allows you to connect to **Instagram** and retrieve posts, comments, or user-specific content for digital signage.
+Use the Instagram provider type to show posts from Instagram.
 
----
+## Enter the connection settings
 
-## **Steps to add/modify an Instagram feed connection in PADS4**
+<Steps>
+  <Step title="Select the provider type">
+    Start the Data Provider Wizard, as described in [Add a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) or [Edit a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Select **Instagram**, and then select **Next**.
+  </Step>
+  <Step title="Enter the general settings">
+    Enter the [general provider settings](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), and then select **Next**.
+  </Step>
+  <Step title="Sign in to Instagram">
+    Select **Authenticate**. Sign in on the Instagram website and give PADS4 access. When PADS4 has the token, you can close the browser. Select **Next**.
+  </Step>
+  <Step title="Select the posts">
+    Choose one of these options:
 
-### **1. Start the Data Provider Wizard**
-- Open the **Data Provider Wizard** using the steps in **Adding a Data Provider** or **Editing a Data Provider**.
-- Select **Instagram Feed** as the **provider type**.
+    - **Popular on Instagram**: the most popular posts.
+    - **Search**: posts that match a search text. You can enter a part of a word.
+    - **User Name**: the posts of a user. Enter the complete user name.
+    - **Get image text comments from the image 'dataid'**: the comments on an image. Enter the ID of the image.
 
----
+    <Frame>
+      <img
+        src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-Instagram.png"
+        alt="The filter options for Instagram"
+      />
+    </Frame>
+  </Step>
+  <Step title="Finish the wizard">
+    Select **Next** and complete the other [steps of the wizard](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>
 
-### **2. Authenticate with Instagram**
-- Click the **Authenticate** button to open Instagram's login page.
-- Enter your **Instagram credentials** and complete the **authentication process**.
-- Grant **PADS4 access** to retrieve Instagram data.
-- Once authentication is successful, **PADS4 will generate an access token**.
+## Make the source available
 
-Close the browser once authentication is complete.
-
----
-
-### **3. Configure Instagram feed settings**
-Select one of the following options:
-
-- **Popular on Instagram:** Retrieves the **most popular posts** from Instagram.
-- **Search:** Fetches posts related to a **specific keyword or hashtag**.
-- **User Name:** Displays posts from a **specific Instagram user** (must be the exact username).
-- **Get Image Comments:** Retrieves **comments** for a specified **image ID**.
-
-Click **Next** to proceed.
-
----
-
-### **4. Complete the setup**
-- Click **Finish** to finalize the Instagram feed connection.
-- The **PADS4 Viewer** will now display **real-time Instagram content**.
-
----
-
-## **Important considerations**
-- **Internet Access Required:**  
-  - If using a **PADS4 Data Server**, ensure it has **internet access** to fetch Instagram data.
-  - If **not using a Data Server**, each **PADS4 Designer and Viewer** must be able to connect to Instagram.
-- **Authentication Token Expiry:**  
-  - Instagram authentication tokens **expire periodically** and need **re-authentication**.
-- **Username Matching:**  
-  - When filtering by **user**, you must enter the **exact username** (partial usernames are not supported).
-- **Content Limitations:**  
-  - Instagram’s API restricts access to **private accounts**, so ensure the account you are retrieving data from is **public**.
-
-By following these steps, **PADS4** can successfully retrieve **Instagram content** for real-time display in **digital signage presentations**.
+If you use the [Data Server](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), the PADS4 Server must be able to reach the Instagram website. If you don't use it, PADS4 Designer (for the preview) and every Viewer must be able to reach it.

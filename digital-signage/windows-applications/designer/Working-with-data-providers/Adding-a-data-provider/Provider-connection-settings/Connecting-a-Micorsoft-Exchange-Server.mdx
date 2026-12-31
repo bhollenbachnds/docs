@@ -1,111 +1,131 @@
 ---
-title: "Connecting a Microsoft Exchange Server"
-description: "Connect PADS4 to a Microsoft Exchange Server data provider to retrieve calendar, inbox, contacts, or public folder data for live presentations."
+title: "Connect a Microsoft Exchange Server"
+sidebarTitle: "Microsoft Exchange Server"
+description: "Show calendars, inbox messages, contacts, public folders, or availability from a Microsoft Exchange Server in PADS4."
 ---
 
-The **Microsoft Exchange Server** provider in **PADS4** allows you to connect to **Microsoft Exchange Servers** (Office 2010 or 2007 SP1) to retrieve **calendar, inbox, or contacts** data.
+Use the Microsoft Exchange Server provider type for an Exchange Server in your own network. For Exchange Online, use the [Office 365 Exchange](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-to-Office-365-Exchange) provider type.
 
----
+## Enter the connection settings
 
-### **Steps to add or modify a Microsoft Exchange Server connection**
+<Steps>
+  <Step title="Select the provider type">
+    Start the Data Provider Wizard, as described in [Add a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) or [Edit a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Select **Microsoft Exchange Server**, and then select **Next**.
+  </Step>
+  <Step title="Enter the general settings">
+    Enter the [general provider settings](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), and then select **Next**.
+  </Step>
+  <Step title="Select the version">
+    Under **Microsoft Exchange Software Version**, select the version of your Exchange Server.
 
-#### **1. Start the Data Provider Wizard**
+    <Frame>
+      <img
+        src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-Exchange-03.png"
+        alt="The connection settings of the Microsoft Exchange Server provider"
+      />
+    </Frame>
+  </Step>
+  <Step title="Enter the location">
+    Under **Microsoft Exchange Location**, choose one of these options:
 
-- Open the **Data Provider Wizard** in **PADS4**.
-- Follow the steps for **Adding a Data Provider** or **Editing a Data Provider**.
-- Select **Microsoft Exchange Server** as the **provider type**.
+    - **Automatic**: enter the email address of a valid account on the Exchange Server.
+    - **Manual**: enter the URL of the Exchange Server, for example `https://<server>/EWS/Exchange.asmx`.
+  </Step>
+  <Step title="Enter the account">
+    Under **Connection Information**, enter the **User Name**, **Password**, and **Domain** of a valid account on the Exchange Server.
+  </Step>
+  <Step title="Use another mailbox">
+    (Optional) To retrieve data from the mailbox of another user, enter the email address under **Access folders in other User mailbox**. To act as another user, enter the email address under **Impersonate other User**. Then select **Next**.
+  </Step>
+  <Step title="Select the data source">
+    Select the data that you need. See [Data sources](#data-sources).
+  </Step>
+  <Step title="Select the period">
+    Set the start under **From** and the end under **Until**. See [Period](#period).
+  </Step>
+  <Step title="Finish the wizard">
+    Select **Next** and complete the other [steps of the wizard](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>
 
----
+## Data sources
 
-#### **2. Configure connection settings**
+<table>
+  <colgroup>
+    <col width="200" />
+    <col width="519" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Data source</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Calendar**</td>
+      <td>The calendar of the account. See the [columns of the calendar table](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-a-Micorsoft-Exchange-Server-Calendar-Table).</td>
+    </tr>
+    <tr>
+      <td>**Inbox**</td>
+      <td>The messages in the inbox. You can select a folder and include its subfolders.</td>
+    </tr>
+    <tr>
+      <td>**Contacts**</td>
+      <td>The contacts of the user.</td>
+    </tr>
+    <tr>
+      <td>**Public Folders**</td>
+      <td>The content of a public folder. Select the folder from the list. PADS4 connects to public folders with the EWS API. Ask your Exchange administrator for help if you need this.</td>
+    </tr>
+    <tr>
+      <td>**Resource Calendar**</td>
+      <td>The calendars of resources, such as meeting rooms. Enter one or more email addresses.</td>
+    </tr>
+    <tr>
+      <td>**User Availability**</td>
+      <td>The free/busy information of one or more users. Enter the email addresses.</td>
+    </tr>
+  </tbody>
+</table>
 
-- **Select the Microsoft Exchange Server Version**
-  - Select the appropriate **Exchange Server version** from the available options.
-- **Select Automatic or Manual Configuration**
-  - **Automatic**:
-    - Enter the **E-mail Address** of a valid **Exchange account**.
-  - **Manual**:
-    - Enter the **Exchange Server URL** to establish a connection.
+If you enter more than one email address, PADS4 combines the data.
 
-  **Example URL:**
+For **Calendar**, **Inbox**, and **Resource Calendar**, you can select **Include message text** to also retrieve the text. This can make the data provider slower.
 
-  ```
-  https://YourSmallBusinessServer/EWX/Exchange.asmx
-  ```
-- **Enter Login Credentials**
-  - Provide a **User Name, Password, and Domain** of a valid Exchange Server account.
-- **Access Other User Mailbox (Optional)**
-  - Enter an **E-mail Address** to retrieve data from another user’s mailbox.
-- **Impersonate Another User (Optional)**
-  - Enter an **E-mail Address** to impersonate a different user.
+## Period
 
-Click **Next** to continue.
+<table>
+  <colgroup>
+    <col width="200" />
+    <col width="519" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Option</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Today**</td>
+      <td>Starts or ends today at the time that you set. You can move the period with an offset in days.</td>
+    </tr>
+    <tr>
+      <td>**Now**</td>
+      <td>Starts or ends at the current date and time. You can set an offset before or after it.</td>
+    </tr>
+    <tr>
+      <td>**Date and Time**</td>
+      <td>A fixed date and time.</td>
+    </tr>
+    <tr>
+      <td>**Predefined**</td>
+      <td>A predefined period, such as this week, next week, or a month.</td>
+    </tr>
+  </tbody>
+</table>
 
----
-
-#### **3. Select data source to connect to**
-
-- **Calendar**
-  - Retrieves calendar data.
-  - Optionally, enable **Include Message Text** to retrieve event details.
-  - _Note:_ Retrieving the message body **may cause performance issues**.
-- **Inbox**
-  - Retrieves emails from the **Inbox**.
-  - Optionally, specify:
-    - A specific **(sub)folder** to retrieve emails from.
-    - **Include Message Text** (for email body).
-- **Contacts**
-  - Retrieves the contact list from the Exchange account.
-- **Public Folders**
-  - Access **public folders** used for shared information within an organization.
-  - _Note:_ Public folders do not have an **SMTP address** and are accessed via the **EWS API**.
-- **Resource Calendar**
-  - Retrieves **room and meeting** resource data.
-  - Specify **one or more e-mail addresses** to access multiple resource calendars.
-  - Optionally, enable **Include Message Text** to retrieve details.
-- **User Availability**
-  - Retrieves the **free/busy status** of users.
-  - Specify **one or more e-mail addresses** to get merged availability data.
-
----
-
-#### **4. Set the time range for data retrieval**
-
-- **Today**
-  - Retrieves data from **today’s** schedule.
-  - Optionally, apply an **offset** in days.
-- **Now**
-  - Retrieves data from the **current date and time**.
-  - Optionally, specify an **offset before or after** the current time.
-- **Date and Time**
-  - Retrieves data for a **fixed period**.
-- **Predefined**
-  - Select a predefined period:
-    - **This Week**
-    - **Next Week**
-    - **This Month**
-
-**Important Note:**
-
-- Retrieving data for **long periods** may cause **performance issues** due to large amounts of stored data.
-- Use **filters** or **limit the number of rows** to prevent excessive data retrieval.
-
-Click **Next** to continue.
-
----
-
-#### **5. Complete the setup**
-
-- Follow the remaining steps in the **Data Provider Wizard**.
-- Click **Finish** to finalize the setup.
-
----
-
-### **Additional notes**
-
-- **Using a PADS4 Data Server?**
-  - Ensure that the **Exchange Server URL** is **accessible from the PADS4 Server**.
-- **Not Using a PADS4 Data Server?**
-  - Make sure **PADS4 Designer** (for previewing) and all **PADS4 Viewers** can access the Exchange Server.
-- **Avoid Large Data Loads**
-  - When retrieving **long periods of data**, use filters to limit memory usage.
+<Note>
+  A long period can load a very large amount of data into memory. To prevent this, set a filter or a maximum number of rows on the [filter page](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/filter-and-sort-data) of the wizard.
+</Note>

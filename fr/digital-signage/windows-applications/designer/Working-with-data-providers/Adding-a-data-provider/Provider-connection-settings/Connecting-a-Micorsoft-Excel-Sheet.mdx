@@ -1,72 +1,66 @@
 ---
 title: "Connecter une feuille Microsoft Excel"
-description: "Connectez un fichier Microsoft Excel à PADS4 : emplacement dans la bibliothèque de contenu, en-têtes de colonnes et choix de la feuille à utiliser."
+sidebarTitle: "Microsoft Excel"
+description: "Connectez PADS4 à une feuille d'un fichier Microsoft Excel sur un disque ou dans la Content Library et affichez ses données."
 ---
 
-Le **Microsoft Excel provider** dans **PADS4** vous permet de vous connecter à des **Excel files** (Office 2010 et versions antérieures) pour récupérer des données pour des présentations en temps réel.
+Utilisez le type de fournisseur Microsoft Excel pour les fichiers Excel d'Office 2010 ou d'une version antérieure. Pour un fichier dans SharePoint ou OneDrive for Business, utilisez le type de fournisseur [Office 365 Excel](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-to-Office-365-Excel).
 
-***
+## Avant de commencer
 
-### **Étapes pour ajouter ou modifier une connexion Microsoft Excel**
+Certains systèmes Windows n'ont pas les pilotes Office System. Si nécessaire, téléchargez-les sur le site Web de Microsoft et installez-les. Consultez [Installer le pilote](#installer-le-pilote).
 
-#### **1. Démarrer l'Assistant Fournisseur de données**
+## Saisir les paramètres de connexion
 
-* Ouvrez l'**Data Provider Wizard** dans **PADS4**.
-* Suivez les étapes pour **Adding a Data Provider** ou **Editing a Data Provider**.
-* Sélectionnez **Microsoft Excel** comme **provider type**.
+<Steps>
+  <Step title="Sélectionner le type de fournisseur">
+    Démarrez l'assistant **Data Provider Wizard**, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **Microsoft Excel**, puis **Next**.
+  </Step>
+  <Step title="Saisir les paramètres généraux">
+    Saisissez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Next**.
+  </Step>
+  <Step title="Sélectionner le fichier">
+    Choisissez **Content Library** pour un fichier de la PADS4 Content Library, ou **File Name** pour un fichier situé ailleurs. Saisissez le chemin et le nom du fichier, ou sélectionnez **Browse...**.
 
-***
+    <Frame>
+      <img
+        src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-Excel-01.png"
+        alt="La page pour sélectionner le fichier Microsoft Excel"
+      />
+    </Frame>
+  </Step>
+  <Step title="Définir les noms des colonnes">
+    Si la première ligne contient les noms des colonnes, sélectionnez **First Row contains Column Information**. PADS4 n'affiche alors pas cette ligne comme données. Sélectionnez **Next**.
+  </Step>
+  <Step title="Sélectionner la feuille">
+    Dans **Sheets**, sélectionnez la feuille qui contient les données.
 
-#### **2. Configurer les paramètres de connexion**
+    <Frame>
+      <img
+        src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-Excel-02.png"
+        alt="La page pour sélectionner la feuille"
+      />
+    </Frame>
+  </Step>
+  <Step title="Terminer l'assistant">
+    Sélectionnez **Next** et effectuez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>
 
-* **Spécifier l'emplacement du fichier Excel**
-  * **Option 1 : Utiliser la bibliothèque de contenu PADS4 (Recommandé)**
-    * La bibliothèque de contenu **synchronizes files across all computers** dans le système PADS4.
-  * **Option 2 : Utiliser un fichier en dehors de la bibliothèque de contenu**
-    * Si vous sélectionnez cette option, vous devez manuellement **distribute the Excel file** pour vous assurer qu'il est disponible pour tous les PADS4 Viewers.
+<Tip>
+  Si vous n'utilisez pas le [Data Server](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), utilisez la Content Library. PADS4 la synchronise sur tous les ordinateurs de votre système PADS4. Si vous utilisez un fichier en dehors de la Content Library, vous devez le copier vous-même sur les autres ordinateurs.
+</Tip>
 
-* **Sélectionner le fichier**
-  * Cliquez sur **Browse** pour localiser le **Excel file**.
+PADS4 crée une copie interne du fichier Excel et lit cette copie. Cela évite les problèmes de fichiers verrouillés.
 
-* **Activer "First Row Contains Column Information"**
-  * Si votre feuille Excel **includes column headers**, activez cette option pour supprimer la première ligne de votre ensemble de données.
+## Éviter les dossiers réseau partagés
 
-Cliquez sur **Next** pour continuer.
+Nous déconseillons de placer un fichier Microsoft Excel dans un dossier partagé de votre réseau (un lecteur mappé ou un chemin UNC). Cela peut générer un trafic réseau important à chaque actualisation du fournisseur de données.
 
-***
+## Installer le pilote
 
-#### **3. Sélectionner la feuille Excel à laquelle se connecter**
+L'ordinateur qui récupère les données a besoin des pilotes Office System et d'un accès au fichier Microsoft Excel :
 
-* PADS4 **automatically detects** toutes les **sheets** disponibles dans le fichier Excel.
-* Cliquez sur la **drop-down box** et **select** la feuille souhaitée.
+* **Avec le [Data Server](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings)** : le PADS4 Server.
 
-Cliquez sur **Next** pour continuer.
-
-***
-
-#### **4. Terminer la configuration**
-
-* Suivez les étapes restantes dans le **Data Provider Wizard**.
-* Cliquez sur **Finish** pour finaliser la configuration.
-
-***
-
-### **Notes supplémentaires**
-
-* **Utilisation d'un PADS4 Data Server ?**
-  * Assurez-vous que les **Office System drivers** sont installés sur le **PADS4 Server**.
-  * L'**Excel file location must be accessible** depuis le **Data Server's point of view**.
-
-* **Pas d'utilisation d'un PADS4 Data Server ?**
-  * Assurez-vous que **PADS4 Designer** (pour la prévisualisation) et tous les **PADS4 Viewers** have:
-    * Les **Office System drivers** installés.
-    * **Accès** à l'emplacement du **Excel file** spécifié.
-
-* **Éviter les dossiers réseau partagés**
-  * Référencer un **Excel file in a shared network folder** peut causer :
-    * **High network traffic** lors de l'actualisation des données.
-    * **File locking issues** si plusieurs utilisateurs accèdent au fichier simultanément.
-
-* **Copie automatique de fichier**
-  * PADS4 **creates an internal copy** du fichier Excel avant de lire les données.
-  * Cela empêche les **file locking conflicts** et assure une **smooth data retrieval**.
+* **Sans le Data Server** : l'ordinateur avec PADS4 Designer (pour l'aperçu) et chaque Viewer.

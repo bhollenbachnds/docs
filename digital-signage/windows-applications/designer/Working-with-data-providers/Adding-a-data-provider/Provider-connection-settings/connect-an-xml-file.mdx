@@ -1,0 +1,65 @@
+---
+title: "Connect an XML file"
+sidebarTitle: "XML file"
+description: "Connect PADS4 to an XML file in the Content Library or on a disk, select a table in it, and show the data in your presentation."
+---
+
+Use the XML File provider type for a file that PADS4 can read as an XML data table.
+
+- If the file follows the official RSS 2.0 specification, use the [RSS file](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/connect-an-rss-file) provider type.
+- For a feed on the internet, use the [XML feed](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/connect-an-xml-feed) provider type.
+
+## Enter the connection settings
+
+<Steps>
+  <Step title="Select the provider type">
+    Start the Data Provider Wizard, as described in [Add a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) or [Edit a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Select **XML File**, and then select **Next**.
+  </Step>
+  <Step title="Enter the general settings">
+    Enter the [general provider settings](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), and then select **Next**.
+  </Step>
+  <Step title="Select the file">
+    Choose **Content Library** for a file in the PADS4 Content Library, or **File Name** for a file outside it. Enter the path and the name of the file, or select **Browse...**. Then select **Next**.
+
+    <Frame>
+      <img src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-XMLFile-01.png" alt="The page to select the XML file" />
+    </Frame>
+  </Step>
+  <Step title="Select the table">
+    In **Tables**, select a table. PADS4 finds the tables in the XML file automatically.
+
+    <Frame>
+      <img src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-XMLFeed-02.png" alt="The page to select a table in the XML file" />
+    </Frame>
+  </Step>
+  <Step title="Finish the wizard">
+    Select **Next** and complete the other [steps of the wizard](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>
+
+<Tip>
+  If you don't use the [Data Server](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), use the Content Library. PADS4 synchronizes it to all computers in your PADS4 system. If you use a file outside the Content Library, you must copy it to the other computers yourself.
+</Tip>
+
+## Data from parent nodes
+
+PADS4 adds the values of parent nodes to the table. If you select the table `books` in this example, the result also contains the value of `releasedate` and the property `category`:
+
+```xml
+<?xml version="1.0"?>
+<library>
+  <releasedate>01-01-2016</releasedate>
+  <books category="guides">
+    <book>
+      <title>PADS4 Designer Guide</title>
+    </book>
+    <book>
+      <title>PADS4 Agent Guide</title>
+    </book>
+  </books>
+</library>
+```
+
+## Make the source available
+
+If you use the [Data Server](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), the PADS4 Server must be able to reach the XML file. If you don't use it, PADS4 Designer (for the preview) and every Viewer must be able to reach it.

@@ -1,0 +1,52 @@
+---
+title: "Connect a text file"
+sidebarTitle: "Text file"
+description: "Connect PADS4 to a text file, such as a CSV file, and split the text into columns and rows for your presentation."
+---
+
+Use the Text File provider type to read a text file as a table with columns and rows. For a text feed on the internet, use the [Text feed](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/connect-a-text-feed) provider type.
+
+## Enter the connection settings
+
+<Steps>
+  <Step title="Select the provider type">
+    Start the Data Provider Wizard, as described in [Add a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) or [Edit a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Select **Text File**, and then select **Next**.
+  </Step>
+  <Step title="Enter the general settings">
+    Enter the [general provider settings](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), and then select **Next**.
+  </Step>
+  <Step title="Select the file">
+    Choose **Content Library** for a file in the PADS4 Content Library, or **File Name** for a file outside it. Enter the path and the name of the file, or select **Browse...**.
+
+    <Frame>
+      <img src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-TextFile.png" alt="The settings of the text file provider" />
+    </Frame>
+  </Step>
+  <Step title="Set the text encoding">
+    If special characters are not correct in the data, select the text encoding of the source.
+  </Step>
+  <Step title="Split the text">
+    Set how PADS4 reads the text:
+
+    - **Data starts at line**: the first line with data. Use this to skip lines at the start.
+    - **The first line of data contains Column Information**: select this if the first line contains the names of the columns, as in many CSV files.
+    - **Delimiters**: the character that separates the columns, such as a comma, semicolon, space, or tab.
+    - **Row Delimiter**: the characters that separate the rows.
+  </Step>
+  <Step title="Enter the authorization">
+    If the source is secured, select **Authorization required** and enter the **User ID**, the **Password**, and, if necessary, the **Domain**.
+  </Step>
+  <Step title="Finish the wizard">
+    Select **Next** and complete the other [steps of the wizard](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>
+
+<Tip>
+  If you don't use the [Data Server](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), use the Content Library. PADS4 synchronizes it to all computers in your PADS4 system. If you use a file outside the Content Library, you must copy it to the other computers yourself.
+</Tip>
+
+PADS4 makes an internal copy of the text file and reads that copy. This prevents problems with locked files.
+
+## Make the source available
+
+If you use the [Data Server](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), the PADS4 Server must be able to reach the text file. If you don't use it, PADS4 Designer (for the preview) and every Viewer must be able to reach it.

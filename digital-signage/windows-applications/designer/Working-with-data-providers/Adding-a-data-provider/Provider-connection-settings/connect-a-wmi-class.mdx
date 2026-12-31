@@ -1,0 +1,39 @@
+---
+title: "Connect a WMI class"
+sidebarTitle: "WMI class"
+description: "Show system information of a Windows PC in a PADS4 presentation, or use it in rules, with the WMI data provider."
+---
+
+Windows Management Instrumentation (WMI) gives access to system information of a Windows PC. Use the WMI provider type to show system information of the Viewer PC or to use it in the conditions of rules.
+
+## Enter the connection settings
+
+<Steps>
+  <Step title="Select the provider type">
+    Start the Data Provider Wizard, as described in [Add a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) or [Edit a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Select **WMI**, and then select **Next**.
+  </Step>
+  <Step title="Enter the general settings">
+    Enter the [general provider settings](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), and then select **Next**.
+  </Step>
+  <Step title="Enter the authorization">
+    If the source is secured, select **Authorization required** and enter the **User ID**, the **Password**, and, if necessary, the **Domain**. Then select **Next**.
+
+    <Frame>
+      <img src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-WMI-01.png" alt="The authorization settings of the WMI provider" />
+    </Frame>
+  </Step>
+  <Step title="Select the data">
+    Choose **Win32 Class**, **Msft Class**, **Cim Class**, or **Other Classes**, and select a class from the list. Or choose **Manual Query** and enter a WMI query.
+
+    <Frame>
+      <img src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-WMI-02.png" alt="The page to select a WMI class or enter a query" />
+    </Frame>
+  </Step>
+  <Step title="Finish the wizard">
+    Select **Next** and complete the other [steps of the wizard](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>
+
+<Warning>
+  Don't use the [Data Server](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings) for this provider type. All Viewers would then show the system information of the PADS4 Server instead of their own PC.
+</Warning>

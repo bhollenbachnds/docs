@@ -1,53 +1,64 @@
 ---
-description: "Use the PADS4 Sensors data provider to show information from cameras that are registered on your PADS4 Server."
+title: "Connect to PADS4 Sensors"
+sidebarTitle: "PADS4 Sensors"
+description: "Show events, incidents, areas, and statistics from the cameras and sensors on your PADS4 Server in a presentation."
 ---
 
-PADS4 Sensors data provider allows you to retrieve all camera-related information registered on the PADS4 Server. Use the PADS4 CTRL Center to add Sensors to PADS4.
+Use the PADS4 Sensors provider type to show information from the cameras and sensors that are registered on your PADS4 Server.
 
-### Steps to add or modify a sensor data provider
+## Before you begin
 
-#### 1. Start the Data Provider Wizard
-- Open the **Data Provider Wizard** in **PADS4**.
-- Follow the steps for **Adding a Data Provider** or **Editing a Data Provider**.
-- Select **PADS4 Sensors** as the **provider type**.
+Add the sensors in PADS4 CTRL Center. See [How to use Sensors](/ctrl-centre/sensors/How-to-use-Sensors).
 
----
+## Enter the connection settings
 
-#### 2. Configure sensor information settings
-- **Select the type of information to retrieve:**
-  - **Events**: Real-time data provided by the sensor.
-  - **Incidents**: Notifications triggered when a predefined condition is met.
-  - **Areas**: Real-time data on the number of people in an area.
-  - **Statistics**: Statistical insights on incidents and areas.
+<Steps>
+  <Step title="Select the provider type">
+    Start the Data Provider Wizard, as described in [Add a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) or [Edit a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Select **PADS4 Sensors**, and then select **Next**.
+  </Step>
+  <Step title="Enter the general settings">
+    Enter the [general provider settings](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), and then select **Next**.
+  </Step>
+  <Step title="Select the type of information">
+    Select **Events**, **Incidents**, **Areas**, or **Statistics**. See [Types of information](#types-of-information).
+  </Step>
+  <Step title="Enter the settings for this type">
+    The settings depend on the type of information.
+  </Step>
+  <Step title="Finish the wizard">
+    Select **Next** and complete the other [steps of the wizard](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>
 
----
+## Types of information
 
-#### 3. Configure data retrieval options
-
-- **If Events is selected:**
-  - Select the specific event type you want to retrieve.
-  - Not all cameras support all event types; verify compatibility with your camera.
-  
-- **If Incidents is selected:**
-  - Set a filter to retrieve incidents from the last **x** seconds.
-  - Optionally, select a specific area to filter incidents.
-
-- **If Areas is selected:**
-  - Retrieve real-time occupancy data for a specified area.
-
-- **If Statistics is selected:**
-  - Select the **view type** (day, week, or month).
-  - Define the **time period** for data retrieval.
-
----
-
-#### 4. Finalize the setup
-- Complete the remaining steps in the **Data Provider Wizard**.
-- Click **Finish** to finalize the setup.
-
----
-
-### Additional notes
-- **Check camera compatibility**: Not all sensors support all functions. Refer to the **Certified Sensors** page for details.
-- **Use filters**: Setting filters optimizes data retrieval and minimizes unnecessary data load.
-- **Verify access permissions**: Ensure proper authorization and connectivity settings to retrieve sensor data successfully.
+<table>
+  <colgroup>
+    <col width="150" />
+    <col width="569" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Type</th>
+      <th>Description and settings</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Events**</td>
+      <td>Real-time information from the sensor. Select the event that you want to retrieve. Not every camera supports all events. See [Certified Sensors](/ctrl-centre/sensors/certified-sensors/Certified-Sensors).</td>
+    </tr>
+    <tr>
+      <td>**Incidents**</td>
+      <td>Notifications when a condition that you defined is met. Enter a number of seconds to retrieve only recent incidents. You can also select an area.</td>
+    </tr>
+    <tr>
+      <td>**Areas**</td>
+      <td>Real-time information about an area, such as the number of people in it.</td>
+    </tr>
+    <tr>
+      <td>**Statistics**</td>
+      <td>Statistics about incidents and areas. Select the view (day, week, or month) and the period.</td>
+    </tr>
+  </tbody>
+</table>

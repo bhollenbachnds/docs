@@ -1,134 +1,215 @@
 ---
-description: "Connect PADS4 to Cognimatics devices to use audience data, such as people counting, queue monitoring, and demographics."
+title: "Connect a Cognimatics feed"
+sidebarTitle: "Cognimatics"
+description: "Connect PADS4 to a Cognimatics device to use people counting, queue, occupancy, and demographic data in your presentation."
 ---
 
-The **Cognimatics feed provider** allows integration with **Cognimatics devices** for **audience measurement data**, such as **people counting**, **queue monitoring**, and **demographics analysis**.
+Use the Cognimatics provider type to retrieve audience measurement data from a Cognimatics device.
 
----
+## Before you begin
 
-## **Steps to add or modify a Cognimatics data provider**  
+Check which source is active on the device. Only one source can run at a time.
 
-### **1. Start the Data Provider Wizard**  
-- Follow the steps in **Adding a Data Provider** or **Editing a Data Provider**.  
-- Select **Cognimatics** as the provider type.  
+## Enter the connection settings
 
-### **2. Configure Cognimatics connection settings**  
-- Enter the **HTTP Address (IP Address)** of the **Cognimatics application**.  
-- Alternatively, specify a **manual URL** with all parameters.  
+<Steps>
+  <Step title="Select the provider type">
+    Start the Data Provider Wizard, as described in [Add a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) or [Edit a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Select **Cognimatics**, and then select **Next**.
+  </Step>
+  <Step title="Enter the general settings">
+    Enter the [general provider settings](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), and then select **Next**.
+  </Step>
+  <Step title="Enter the address">
+    Choose one of these options:
 
-### **3. Select the active source**  
-- Select the **installed and active source** from the list.  
-- Only **one source** can be active at a time.  
-- Selecting an **inactive source** will result in a **404 error** when testing.  
+    - **IP Address**: enter the address of the device that runs the Cognimatics application.
+    - **Url**: enter a complete URL with all options as parameters.
 
-### **4. Select data type: Real-time or period**  
+    <Frame>
+      <img
+        src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviders-cognimatics.png"
+        alt="The Cognimatics settings in the Data Provider Wizard"
+      />
+    </Frame>
+  </Step>
+  <Step title="Select the source">
+    In **Source**, select the active source on the device. If you select an inactive source, **Preview** shows a 404 error (not found).
+  </Step>
+  <Step title="Select the type of data">
+    Choose one of these options:
 
-#### **Real-time data**  
-- Displays **current people count** entering or leaving a location.  
+    - **Realtime Data**: the number of people who entered or left until now.
+    - **Period**: statistics for a period. Select the **Summary** interval, and then select **None**, **Today**, **Yesterday**, or **Manual**.
+  </Step>
+  <Step title="Enter the authorization">
+    If the source is secured, select **Authorization required** and enter the **User ID**, the **Password**, and, if necessary, the **Domain**.
+  </Step>
+  <Step title="Finish the wizard">
+    Select **Next** and complete the other [steps of the wizard](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>
 
-#### **Period-based data**  
-- Retrieves **statistical results** for a specific period:  
+## Columns in the data
 
-| Period Option | Description |
-|--------------|-------------|
-| **None** | No time range is applied. |
-| **Today** | Data for **today** only. |
-| **Yesterday** | Data for **yesterday** only. |
-| **Manual** | Custom date range selection. |
+The columns depend on the source. For more information, see the Cognimatics documentation.
 
----
+### People counter, one-way, and occupancy
 
-## **5. Data fields returned by the Cognimatics feed**  
+<table>
+  <colgroup>
+    <col width="200" />
+    <col width="130" />
+    <col width="389" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Column</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Name**</td>
+      <td>String</td>
+      <td>The name of the reader.</td>
+    </tr>
+    <tr>
+      <td>**Serial**</td>
+      <td>String</td>
+      <td>The serial number of the software.</td>
+    </tr>
+    <tr>
+      <td>**in**</td>
+      <td>Integer</td>
+      <td>The number of people who entered.</td>
+    </tr>
+    <tr>
+      <td>**out**</td>
+      <td>Integer</td>
+      <td>The number of people who left.</td>
+    </tr>
+    <tr>
+      <td>**people_inside**</td>
+      <td>Integer</td>
+      <td>The difference between **in** and **out**.</td>
+    </tr>
+    <tr>
+      <td>**timestamp**</td>
+      <td>Date/time</td>
+      <td>The time of the measurement.</td>
+    </tr>
+  </tbody>
+</table>
 
-### **People counter**  
-| Field | Type | Description |
-|--------|------|-------------|
-| **Name** | String | Name of the reader. |
-| **Serial** | String | Serial number of the software. |
-| **In** | Integer | Number of people who entered. |
-| **Out** | Integer | Number of people who left. |
-| **People Inside** | Integer | Difference between `In` and `Out` values. |
-| **Timestamp** | Date/Time | Time of data recording. |
+### Queue
 
-### **One-way flow monitoring**  
-| Field | Type | Description |
-|--------|------|-------------|
-| **Name** | String | Name of the reader. |
-| **Serial** | String | Serial number of the software. |
-| **In** | Integer | Number of people who entered. |
-| **Out** | Integer | Number of people who left. |
-| **People Inside** | Integer | Difference between `In` and `Out` values. |
-| **Timestamp** | Date/Time | Time of data recording. |
+<table>
+  <colgroup>
+    <col width="200" />
+    <col width="130" />
+    <col width="389" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Column</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Serial**</td>
+      <td>String</td>
+      <td>The serial number of the software.</td>
+    </tr>
+    <tr>
+      <td>**Name**</td>
+      <td>String</td>
+      <td>The name of the device.</td>
+    </tr>
+    <tr>
+      <td>**region1name**, **region2name**, **region3name**</td>
+      <td>String</td>
+      <td>The name of the region.</td>
+    </tr>
+    <tr>
+      <td>**region1people**, **region2people**, **region3people**</td>
+      <td>Integer</td>
+      <td>The number of people in the region.</td>
+    </tr>
+    <tr>
+      <td>**people_inside**</td>
+      <td>Integer</td>
+      <td>The total number of people in all regions.</td>
+    </tr>
+    <tr>
+      <td>**time_stamp**</td>
+      <td>Date/time</td>
+      <td>The time of the measurement.</td>
+    </tr>
+  </tbody>
+</table>
 
-### **Queue monitoring**  
-| Field | Type | Description |
-|--------|------|-------------|
-| **Serial** | String | Serial number of the software. |
-| **Name** | String | Device name. |
-| **Region 1 Name** | String | Name of **Region 1**. |
-| **Region 1 People** | Integer | People in **Region 1**. |
-| **People Inside** | Integer | Total number of people in all regions. |
-| **Region 2 Name** | String | Name of **Region 2**. |
-| **Region 2 People** | Integer | People in **Region 2**. |
-| **Region 3 Name** | String | Name of **Region 3**. |
-| **Region 3 People** | Integer | People in **Region 3**. |
-| **Timestamp** | Date/Time | Time of data recording. |
+### Demographics
 
-### **Occupancy monitoring**  
-| Field | Type | Description |
-|--------|------|-------------|
-| **Name** | String | Name of the reader. |
-| **Serial** | String | Serial number of the software. |
-| **In** | Integer | Number of people who entered. |
-| **Out** | Integer | Number of people who left. |
-| **People Inside** | Integer | Difference between `In` and `Out` values. |
-| **Timestamp** | Date/Time | Time of data recording. |
+<table>
+  <colgroup>
+    <col width="200" />
+    <col width="130" />
+    <col width="389" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Column</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Time_start**</td>
+      <td>Date/time</td>
+      <td>The first time that the face was detected.</td>
+    </tr>
+    <tr>
+      <td>**Time_end**</td>
+      <td>Date/time</td>
+      <td>The last time that the face was detected.</td>
+    </tr>
+    <tr>
+      <td>**Gender_average**</td>
+      <td>Integer</td>
+      <td>-1 = female, 1 = male.</td>
+    </tr>
+    <tr>
+      <td>**Age_average**</td>
+      <td>Integer</td>
+      <td>The estimated age, based on all observations.</td>
+    </tr>
+    <tr>
+      <td>**Boxsize_average**</td>
+      <td>Integer</td>
+      <td>The estimated box size, based on all observations.</td>
+    </tr>
+    <tr>
+      <td>**Gender_last**</td>
+      <td>Integer</td>
+      <td>The gender in the last observation.</td>
+    </tr>
+    <tr>
+      <td>**Age_last**</td>
+      <td>Integer</td>
+      <td>The age in the last observation.</td>
+    </tr>
+    <tr>
+      <td>**Boxsize_last**</td>
+      <td>Integer</td>
+      <td>The box size in the last observation.</td>
+    </tr>
+  </tbody>
+</table>
 
-### **Demographics analysis**  
-| Field | Type | Description |
-|--------|------|-------------|
-| **Time Start** | Date/Time | First recorded face observation. |
-| **Time End** | Date/Time | Last recorded face observation. |
-| **Gender Average** | Integer | -1 = Female, 1 = Male. |
-| **Age Average** | Integer | Estimated average age. |
-| **Boxsize Average** | Integer | Estimated average **face box size**. |
-| **Gender Last** | Integer | Last recorded **gender**. |
-| **Age Last** | Integer | Last recorded **age**. |
-| **Boxsize Last** | Integer | Last recorded **box size**. |
+## Make the source available
 
----
-
-## **6. Finish the setup**  
-- Click **Next** to proceed.  
-- Complete the wizard as described in **Adding a Data Provider**.  
-
----
-
-## **Important considerations**  
-
-- **Ensure the Correct Source is Selected:**  
-  - If an **inactive source** is selected, the **Preview** button will return a **404 error**.  
-
-- **Verify Network Access:**  
-  - If using **PADS4 Data Server**, ensure the **Cognimatics feed** is **accessible** from the **server’s network**.  
-  - If **not** using a **Data Server**, each **PADS4 Viewer** must have **direct access** to the Cognimatics feed.  
-
-- **Review Cognimatics Documentation:**  
-  - For **detailed field descriptions** and **device configurations**, refer to **Cognimatics official documentation**.  
-
----
-
-## **Troubleshooting**  
-
-- **No data appearing?**  
-  - Verify the **HTTP Address/IP** is correct.  
-  - Ensure the **Cognimatics device** is powered on and active.  
-  - Check if the **correct source** is selected.  
-
-- **Unexpected data values?**  
-  - Confirm the **selected time range** matches the data you expect.  
-  - If using **Real-Time Mode**, ensure the data feed is updating.  
-
----
-
-By setting up a **Cognimatics data feed** in **PADS4**, businesses can **analyze customer flow, queue times, and demographic insights** in **real-time**, optimizing their **digital signage content and operations**.
+If you use the [Data Server](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), the PADS4 Server must be able to reach the Cognimatics device. If you don't use it, PADS4 Designer (for the preview) and every Viewer must be able to reach it.

@@ -1,77 +1,63 @@
 ---
-title: "Connecter une base de données via OData"
-description: "Connectez une source de données OData dans PADS4 : URL du service Web, authentification, test de connexion et sélection d'une table ou d'une entité."
+title: "Connecter une source de données via OData"
+sidebarTitle: "OData"
+description: "Connectez PADS4 à une source de données compatible avec l'Open Data Protocol (OData) et affichez ses données dans votre présentation."
 ---
 
-**OData (Open Data Protocol)** est un protocole basé sur le web utilisé pour **interroger et récupérer des données structurées** à partir de diverses sources telles que des bases de données relationnelles, des systèmes de fichiers et des systèmes de gestion de contenu. Il utilise **HTTP, JSON, et AtomPub** pour exposer les données sous forme de service web.
+L'Open Data Protocol (OData) est un protocole Web pour demander des données. Des bases de données, des systèmes de fichiers, des systèmes de gestion de contenu et des sites Web peuvent l'utiliser pour partager des données.
 
-***
+PADS4 accepte uniquement les données qui respectent les spécifications officielles de [odata.org](https://www.odata.org/).
 
-## **Étapes pour se connecter à une source de données OData**
+## Saisir les paramètres de connexion
 
-### **1. Démarrer l'Assistant de fournisseur de données**
+<Steps>
+  <Step title="Sélectionner le type de fournisseur">
+    Démarrez l'assistant **Data Provider Wizard**, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **OData**, puis **Next**.
+  </Step>
+  <Step title="Saisir les paramètres généraux">
+    Saisissez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Next**.
+  </Step>
+  <Step title="Saisir le service Web">
+    Dans **OData Web Service**, saisissez l'URL de la source de données. Par exemple, voici la base de données d'exemple Northwind :
 
-* Suivez les étapes décrites dans **Adding a Data Provider** ou **Editing a Data Provider**.
-* Sélectionnez **OData** comme type de fournisseur.
+    ```text
+    https://services.odata.org/Northwind/Northwind.svc/
+    ```
 
-### **2. Spécifier l'URL du service Web OData**
+    <Frame>
+      <img
+        src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-OData-01.png"
+        alt="Les paramètres de connexion du fournisseur OData"
+      />
+    </Frame>
+  </Step>
+  <Step title="Saisir l'autorisation">
+    Si la source est sécurisée, sélectionnez **Authorization required** et saisissez le **User ID**, le **Password** et, si nécessaire, le **Domain**.
+  </Step>
+  <Step title="Tester la connexion">
+    Sélectionnez **Test**, puis **Next**.
+  </Step>
+  <Step title="Sélectionner la source de données">
+    Choisissez l'une de ces options :
 
-* Entrez l'**URL** où se trouve la **source de données OData**.
-* Le système n'acceptera que les données qui suivent les **spécifications officielles OData** de [www.odata.org](http://www.odata.org).
+    - **Predefined** : sélectionnez une source de données trouvée par PADS4.
+    - **Manual** : saisissez le nom de la table, de la requête ou d'une autre source de données.
 
-#### **Exemple d'URL**
+    <Frame>
+      <img
+        src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-OData-02.png"
+        alt="La page pour sélectionner une source de données OData"
+      />
+    </Frame>
+  </Step>
+  <Step title="Ignorer des lignes">
+    (Facultatif) Pour supprimer les premières lignes du résultat, utilisez **Skip first number of Rows from result**.
+  </Step>
+  <Step title="Terminer l'assistant">
+    Sélectionnez **Next** et effectuez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>
 
-Un exemple couramment utilisé est la **base de données exemple Northwind**:
+## Rendre la source accessible
 
-```plaintext
-http://services.odata.org/Northwind/Northwind.svc/
-```
-
-* Si votre **source OData est sécurisée**, activez **Authorization Required** et entrez le :
-  * **User ID**
-  * **Password**
-  * **Domain** (optionnel)
-
-* Cliquez sur le bouton **Test** pour vérifier la connexion.
-
-* Cliquez sur **Next** pour continuer.
-
-***
-
-### **3. Sélectionner la source de données**
-
-* Si la **source de données est automatiquement détectée**, sélectionnez **Predefined** et choisissez la table ou l'entité appropriée dans la liste.
-
-* Si **aucune source de données prédéfinie n'est détectée**, sélectionnez **Manual** et entrez manuellement le **nom de la table, la requête ou le nom de l'entité**.
-
-* Optionnellement, utilisez **Skip first number of rows** pour supprimer un nombre spécifié de lignes de l'ensemble de données récupéré.
-
-* Cliquez sur **Next** pour continuer.
-
-***
-
-### **4. Terminer la configuration**
-
-* Suivez les étapes restantes dans le guide **Adding a Data Provider**.
-* Cliquez sur **Finish** pour enregistrer les paramètres de connexion.
-
-***
-
-## **Considérations importantes**
-
-* **Assurer l'Accès Réseau :**
-  * Si vous utilisez un **PADS4 Data Server**, vérifiez que la **source OData est accessible** du point de vue du serveur.
-  * Si **vous n'utilisez pas de Data Server**, assurez-vous que **chaque PADS4 Viewer et le Designer peuvent accéder directement à la source OData**.
-
-* **Sécurité et Authentification :**
-  * Si le **service OData nécessite une authentification**, fournissez des **identifiants de connexion valides**.
-
-* **Test de la Connexion :**
-  * Utilisez le bouton **Test** avant de continuer pour vous assurer que les détails saisis sont corrects.
-
-* **Saut de lignes :**
-  * Si votre **source OData contient des en-têtes** ou des premières lignes non pertinentes, utilisez l'option **Skip first number of rows**.
-
-***
-
-En intégrant **OData avec PADS4**, les entreprises peuvent se connecter efficacement aux **bases de données cloud, API REST et applications d'entreprise** pour récupérer **des données structurées en temps réel** pour **l'affichage dynamique et la signalisation numérique**.
+Si vous utilisez le [Data Server](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), le PADS4 Server doit pouvoir accéder à la source OData. Si vous ne l'utilisez pas, PADS4 Designer (pour l'aperçu) et chaque Viewer doivent pouvoir y accéder.

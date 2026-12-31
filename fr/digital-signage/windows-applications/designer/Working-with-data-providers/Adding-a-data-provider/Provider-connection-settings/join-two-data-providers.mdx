@@ -1,0 +1,395 @@
+---
+title: "Joindre deux fournisseurs de données"
+sidebarTitle: "Jointure de deux fournisseurs"
+description: "Combinez les tables de deux fournisseurs de données en une seule dans PADS4 Designer, avec des exemples de tous les types de jointure."
+---
+
+Utilisez le type de fournisseur Join pour combiner les tables de deux fournisseurs de données. Par exemple, une table contient l'état de la météo sous forme de nombre, et l'autre contient une image pour chaque nombre. Après la jointure, l'état et l'image se trouvent dans la même ligne.
+
+## Joindre les fournisseurs de données
+
+<Steps>
+  <Step title="Sélectionner le type de fournisseur">
+    Démarrez l'assistant **Data Provider Wizard**, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **Join**, puis **Next**.
+  </Step>
+  <Step title="Saisir les paramètres généraux">
+    Saisissez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Next**.
+  </Step>
+  <Step title="Sélectionner le fournisseur de données principal">
+    Sous **Primary Data Provider**, sélectionnez **Use** pour choisir un fournisseur de données stocké ou un Data Vault Provider. Ou sélectionnez **Edit** pour en créer un nouveau.
+
+    <Frame>
+      <img src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-Dataproviders-Joins.png" alt="La page pour sélectionner les fournisseurs de données principal et secondaire" />
+    </Frame>
+  </Step>
+  <Step title="Sélectionner le fournisseur de données secondaire">
+    Sous **Secundary Data Provider**, sélectionnez **Use** ou **Edit**. Pour échanger les deux fournisseurs de données, sélectionnez **Swap Data Providers**. Sélectionnez ensuite **Next**.
+  </Step>
+  <Step title="Sélectionner le type de jointure">
+    Dans **Join type**, sélectionnez la façon de combiner les tables. Pour certains types, vous sélectionnez aussi dans chaque table la colonne qui contient les valeurs correspondantes. Sélectionnez **Preview** pour vérifier le résultat.
+  </Step>
+  <Step title="Terminer l'assistant">
+    Sélectionnez **Next** et effectuez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>
+
+<Tip>
+  Des colonnes calculées dans le fournisseur principal ou secondaire peuvent ralentir la jointure. [Ajoutez ces colonnes](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/add-your-own-columns) plutôt au fournisseur de données joint.
+</Tip>
+
+## Types de jointure
+
+<table>
+  <colgroup>
+    <col width="160" />
+    <col width="559" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Type de jointure</th>
+      <th>Résultat</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Left Join**</td>
+      <td>Toutes les lignes de la table principale, avec les valeurs correspondantes de la table secondaire. Les lignes de la table secondaire sans correspondance sont supprimées.</td>
+    </tr>
+    <tr>
+      <td>**Inner Join**</td>
+      <td>Uniquement les lignes avec une valeur correspondante dans les deux tables.</td>
+    </tr>
+    <tr>
+      <td>**Merge**</td>
+      <td>Toutes les lignes des deux tables. Les colonnes du même nom sont combinées, avec les données de la table principale.</td>
+    </tr>
+    <tr>
+      <td>**Natural Join**</td>
+      <td>Toutes les lignes des deux tables, y compris les lignes en double. On parle aussi d'outer join (jointure externe).</td>
+    </tr>
+    <tr>
+      <td>**Parallel Join**</td>
+      <td>Toutes les données des deux tables, combinées par numéro de ligne.</td>
+    </tr>
+    <tr>
+      <td>**Cross Join**</td>
+      <td>Chaque ligne de la table principale combinée avec chaque ligne de la table secondaire. Le résultat peut être très volumineux. PADS4 le limite à 100 000 lignes.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Exemples
+
+Les exemples utilisent ces deux tables.
+
+Table principale :
+
+<table>
+  <colgroup>
+    <col width="120" />
+    <col width="599" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Weather Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>Sunny</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>Cloudy</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Raining</td>
+    </tr>
+  </tbody>
+</table>
+
+Table secondaire :
+
+<table>
+  <colgroup>
+    <col width="120" />
+    <col width="599" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Weather Image</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>`c:\content\sun.jpg`</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>`c:\content\cloud.jpg`</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>`c:\content\rain.jpg`</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>`c:\content\fog.jpg`</td>
+    </tr>
+  </tbody>
+</table>
+
+<AccordionGroup>
+<Accordion title="Left Join">
+<table>
+  <colgroup>
+    <col width="80" />
+    <col width="200" />
+    <col width="80" />
+    <col width="359" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Weather Status</th>
+      <th>ID1</th>
+      <th>Weather Image</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>Sunny</td>
+      <td>0</td>
+      <td>`c:\content\sun.jpg`</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>Cloudy</td>
+      <td>1</td>
+      <td>`c:\content\cloud.jpg`</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Raining</td>
+      <td>2</td>
+      <td>`c:\content\rain.jpg`</td>
+    </tr>
+  </tbody>
+</table>
+</Accordion>
+<Accordion title="Inner Join">
+<table>
+  <colgroup>
+    <col width="80" />
+    <col width="240" />
+    <col width="399" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Weather Status</th>
+      <th>Weather Image</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>Sunny</td>
+      <td>`c:\content\sun.jpg`</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>Cloudy</td>
+      <td>`c:\content\cloud.jpg`</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Raining</td>
+      <td>`c:\content\rain.jpg`</td>
+    </tr>
+  </tbody>
+</table>
+</Accordion>
+<Accordion title="Merge et Natural Join">
+Dans cet exemple, les deux types donnent le même résultat.
+
+<table>
+  <colgroup>
+    <col width="80" />
+    <col width="240" />
+    <col width="399" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Weather Status</th>
+      <th>Weather Image</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>Sunny</td>
+      <td>`c:\content\sun.jpg`</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>Cloudy</td>
+      <td>`c:\content\cloud.jpg`</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Raining</td>
+      <td>`c:\content\rain.jpg`</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td></td>
+      <td>`c:\content\fog.jpg`</td>
+    </tr>
+  </tbody>
+</table>
+</Accordion>
+<Accordion title="Parallel Join">
+<table>
+  <colgroup>
+    <col width="80" />
+    <col width="200" />
+    <col width="80" />
+    <col width="359" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Weather Status</th>
+      <th>ID1</th>
+      <th>Weather Image</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>Sunny</td>
+      <td>0</td>
+      <td>`c:\content\sun.jpg`</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>Cloudy</td>
+      <td>1</td>
+      <td>`c:\content\cloud.jpg`</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Raining</td>
+      <td>2</td>
+      <td>`c:\content\rain.jpg`</td>
+    </tr>
+    <tr>
+      <td></td>
+      <td></td>
+      <td>3</td>
+      <td>`c:\content\fog.jpg`</td>
+    </tr>
+  </tbody>
+</table>
+</Accordion>
+<Accordion title="Cross Join">
+<table>
+  <colgroup>
+    <col width="80" />
+    <col width="200" />
+    <col width="80" />
+    <col width="359" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Weather Status</th>
+      <th>ID1</th>
+      <th>Weather Image</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>Sunny</td>
+      <td>0</td>
+      <td>`c:\content\sun.jpg`</td>
+    </tr>
+    <tr>
+      <td>0</td>
+      <td>Sunny</td>
+      <td>1</td>
+      <td>`c:\content\cloud.jpg`</td>
+    </tr>
+    <tr>
+      <td>0</td>
+      <td>Sunny</td>
+      <td>2</td>
+      <td>`c:\content\rain.jpg`</td>
+    </tr>
+    <tr>
+      <td>0</td>
+      <td>Sunny</td>
+      <td>3</td>
+      <td>`c:\content\fog.jpg`</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>Cloudy</td>
+      <td>0</td>
+      <td>`c:\content\sun.jpg`</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>Cloudy</td>
+      <td>1</td>
+      <td>`c:\content\cloud.jpg`</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>Cloudy</td>
+      <td>2</td>
+      <td>`c:\content\rain.jpg`</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>Cloudy</td>
+      <td>3</td>
+      <td>`c:\content\fog.jpg`</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Raining</td>
+      <td>0</td>
+      <td>`c:\content\sun.jpg`</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Raining</td>
+      <td>1</td>
+      <td>`c:\content\cloud.jpg`</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Raining</td>
+      <td>2</td>
+      <td>`c:\content\rain.jpg`</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Raining</td>
+      <td>3</td>
+      <td>`c:\content\fog.jpg`</td>
+    </tr>
+  </tbody>
+</table>
+</Accordion>
+</AccordionGroup>

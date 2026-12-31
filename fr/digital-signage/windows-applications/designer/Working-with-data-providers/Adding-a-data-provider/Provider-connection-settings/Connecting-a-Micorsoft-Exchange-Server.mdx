@@ -1,126 +1,131 @@
 ---
-title: "Connecter un serveur Microsoft Exchange"
-description: "Connectez PADS4 à Microsoft Exchange Server pour récupérer calendrier, boîte de réception ou contacts, avec configuration automatique ou manuelle."
+title: "Connecter un Microsoft Exchange Server"
+sidebarTitle: "Microsoft Exchange Server"
+description: "Affichez des calendriers, des messages, des contacts, des dossiers publics ou la disponibilité d'un Microsoft Exchange Server."
 ---
 
-Le fournisseur **Microsoft Exchange Server** dans **PADS4** vous permet de vous connecter aux **Microsoft Exchange Servers** (Office 2010 ou 2007 SP1) pour récupérer des données de **calendrier, boîte de réception ou contacts**.
+Utilisez le type de fournisseur Microsoft Exchange Server pour un Exchange Server de votre propre réseau. Pour Exchange Online, utilisez le type de fournisseur [Office 365 Exchange](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-to-Office-365-Exchange).
 
-***
+## Saisir les paramètres de connexion
 
-### **Étapes pour ajouter ou modifier une connexion Microsoft Exchange Server**
+<Steps>
+  <Step title="Sélectionner le type de fournisseur">
+    Démarrez l'assistant **Data Provider Wizard**, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **Microsoft Exchange Server**, puis **Next**.
+  </Step>
+  <Step title="Saisir les paramètres généraux">
+    Saisissez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Next**.
+  </Step>
+  <Step title="Sélectionner la version">
+    Sous **Microsoft Exchange Software Version**, sélectionnez la version de votre Exchange Server.
 
-#### **1. Démarrer l'Assistant de fournisseur de données**
+    <Frame>
+      <img
+        src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-Exchange-03.png"
+        alt="Les paramètres de connexion du fournisseur Microsoft Exchange Server"
+      />
+    </Frame>
+  </Step>
+  <Step title="Saisir l'emplacement">
+    Sous **Microsoft Exchange Location**, choisissez l'une de ces options :
 
-* Ouvrez **Data Provider Wizard** dans **PADS4**.
-* Suivez les étapes pour **Ajouter un Fournisseur de Données** ou **Modifier un Fournisseur de Données**.
-* Sélectionnez **Microsoft Exchange Server** comme **type de fournisseur**.
+    - **Automatic** : saisissez l'adresse e-mail d'un compte valide sur l'Exchange Server.
+    - **Manual** : saisissez l'URL de l'Exchange Server, par exemple `https://<server>/EWS/Exchange.asmx`.
+  </Step>
+  <Step title="Saisir le compte">
+    Sous **Connection Information**, saisissez le **User Name**, le **Password** et le **Domain** d'un compte valide sur l'Exchange Server.
+  </Step>
+  <Step title="Utiliser une autre boîte aux lettres">
+    (Facultatif) Pour récupérer les données de la boîte aux lettres d'un autre utilisateur, saisissez l'adresse e-mail sous **Access folders in other User mailbox**. Pour agir en tant qu'un autre utilisateur, saisissez l'adresse e-mail sous **Impersonate other User**. Sélectionnez ensuite **Next**.
+  </Step>
+  <Step title="Sélectionner la source de données">
+    Sélectionnez les données dont vous avez besoin. Consultez [Sources de données](#data-sources).
+  </Step>
+  <Step title="Sélectionner la période">
+    Définissez le début sous **From** et la fin sous **Until**. Consultez [Période](#period).
+  </Step>
+  <Step title="Terminer l'assistant">
+    Sélectionnez **Next** et effectuez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>
 
-***
+## Sources de données {#data-sources}
 
-#### **2. Configurer les paramètres de connexion**
+<table>
+  <colgroup>
+    <col width="200" />
+    <col width="519" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Source de données</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Calendar**</td>
+      <td>Le calendrier du compte. Consultez les [colonnes de la table de calendrier](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-a-Micorsoft-Exchange-Server-Calendar-Table).</td>
+    </tr>
+    <tr>
+      <td>**Inbox**</td>
+      <td>Les messages de la boîte de réception. Vous pouvez sélectionner un dossier et inclure ses sous-dossiers.</td>
+    </tr>
+    <tr>
+      <td>**Contacts**</td>
+      <td>Les contacts de l'utilisateur.</td>
+    </tr>
+    <tr>
+      <td>**Public Folders**</td>
+      <td>Le contenu d'un dossier public. Sélectionnez le dossier dans la liste. PADS4 se connecte aux dossiers publics avec l'API EWS. Si vous en avez besoin, demandez de l'aide à votre administrateur Exchange.</td>
+    </tr>
+    <tr>
+      <td>**Resource Calendar**</td>
+      <td>Les calendriers des ressources, comme les salles de réunion. Saisissez une ou plusieurs adresses e-mail.</td>
+    </tr>
+    <tr>
+      <td>**User Availability**</td>
+      <td>Les informations de disponibilité d'un ou plusieurs utilisateurs. Saisissez les adresses e-mail.</td>
+    </tr>
+  </tbody>
+</table>
 
-* **Sélectionner la Version du Microsoft Exchange Server**
-  * Choisissez la **version d'Exchange Server** appropriée parmi les options disponibles.
+Si vous saisissez plusieurs adresses e-mail, PADS4 combine les données.
 
-* **Choisir la Configuration Automatique ou Manuelle**
+Pour **Calendar**, **Inbox** et **Resource Calendar**, vous pouvez sélectionner **Include message text** pour récupérer aussi le texte. Cela peut ralentir le fournisseur de données.
 
-  * **Automatique**:
-    * Saisissez l'**Adresse E-mail** d'un **compte Exchange**.
-  * **Manuel**:
-    * Saisissez l'**URL du Serveur Exchange** pour établir une connexion.
+## Période {#period}
 
-  **Exemple d'URL:**
+<table>
+  <colgroup>
+    <col width="200" />
+    <col width="519" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Option</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Today**</td>
+      <td>Commence ou se termine aujourd'hui à l'heure que vous définissez. Vous pouvez déplacer la période avec un décalage en jours.</td>
+    </tr>
+    <tr>
+      <td>**Now**</td>
+      <td>Commence ou se termine à la date et à l'heure actuelles. Vous pouvez définir un décalage avant ou après.</td>
+    </tr>
+    <tr>
+      <td>**Date and Time**</td>
+      <td>Une date et une heure fixes.</td>
+    </tr>
+    <tr>
+      <td>**Predefined**</td>
+      <td>Une période prédéfinie, par exemple cette semaine, la semaine prochaine ou un mois.</td>
+    </tr>
+  </tbody>
+</table>
 
-  ```
-  https://YourSmallBusinessServer/EWX/Exchange.asmx
-  ```
-
-* **Saisir les Identifiants de Connexion**
-  * Fournissez un **Nom d'Utilisateur, Mot de Passe et Domaine** d'un compte valide du Serveur Exchange.
-
-* **Accéder à la Boîte aux Lettres d'un Autre Utilisateur (Optionnel)**
-  * Saisissez une **Adresse E-mail** pour récupérer les données de la boîte aux lettres d'un autre utilisateur.
-
-* **Usurper l'Identité d'un Autre Utilisateur (Optionnel)**
-  * Saisissez une **Adresse E-mail** pour usurper l'identité d'un utilisateur différent.
-
-Cliquez sur **Suivant** pour continuer.
-
-***
-
-#### **3. Sélectionner la source de données à connecter**
-
-* **Calendrier**
-  * Récupère les données du calendrier.
-  * En option, activez **Inclure le Texte du Message** pour récupérer les détails des événements.
-  * *Note:* La récupération du corps du message **peut causer des problèmes de performance**.
-
-* **Boîte de Réception**
-  * Récupère les emails de la **Boîte de Réception**.
-  * En option, spécifiez:
-    * Un **(sous-)dossier** spécifique pour récupérer les emails.
-    * **Inclure le Texte du Message** (pour le corps de l'email).
-
-* **Contacts**
-  * Récupère la liste des contacts du compte Exchange.
-
-* **Dossiers Publics**
-  * Accédez aux **dossiers publics** utilisés pour le partage d'informations au sein d'une organisation.
-  * *Note:* Les dossiers publics n'ont pas d'**adresse SMTP** et sont accessibles via l'**API EWS**.
-
-* **Calendrier de Ressources**
-  * Récupère les données des ressources **de salles et de réunions**.
-  * Spécifiez **une ou plusieurs adresses e-mail** pour accéder à plusieurs calendriers de ressources.
-  * En option, activez **Inclure le Texte du Message** pour récupérer les détails.
-
-* **Disponibilité des Utilisateurs**
-  * Récupère le **statut de disponibilité** des utilisateurs.
-  * Spécifiez **une ou plusieurs adresses e-mail** pour obtenir des données de disponibilité fusionnées.
-
-***
-
-#### **4. Définir la plage horaire pour la récupération des données**
-
-* **Aujourd'hui**
-  * Récupère les données de l'emploi du temps **d'aujourd'hui**.
-  * En option, appliquez un **décalage** en jours.
-
-* **Maintenant**
-  * Récupère les données à partir de **la date et l'heure actuelles**.
-  * En option, spécifiez un **décalage avant ou après** l'heure actuelle.
-
-* **Date et Heure**
-  * Récupère les données pour une **période fixe**.
-
-* **Prédéfini**
-  * Sélectionnez une période prédéfinie:
-    * **Cette Semaine**
-    * **Semaine Prochaine**
-    * **Ce Mois**
-
-**Note Importante:**
-
-* La récupération de données pour des **longues périodes** peut causer des **problèmes de performance** en raison de grandes quantités de données stockées.
-* Utilisez des **filtres** ou **limitez le nombre de lignes** pour éviter une récupération excessive de données.
-
-Cliquez sur **Suivant** pour continuer.
-
-***
-
-#### **5. Terminer la configuration**
-
-* Suivez les étapes restantes dans l'**Assistant de Fournisseur de Données**.
-* Cliquez sur **Terminer** pour finaliser la configuration.
-
-***
-
-### **Notes supplémentaires**
-
-* **Utilisation d'un Serveur de Données PADS4?**
-  * Assurez-vous que l'**URL du Serveur Exchange** est **accessible depuis le Serveur PADS4**.
-
-* **Pas d'Utilisation d'un Serveur de Données PADS4?**
-  * Assurez-vous que **PADS4 Designer** (pour la prévisualisation) et tous les **PADS4 Viewers** peuvent accéder au Serveur Exchange.
-
-* **Éviter les Charges de Données Importantes**
-  * Lors de la récupération de **longues périodes de données**, utilisez des filtres pour limiter l'utilisation de la mémoire.
+<Note>
+  Une longue période peut charger une très grande quantité de données en mémoire. Pour l'éviter, définissez un filtre ou un nombre maximal de lignes sur la [page des filtres](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/filter-and-sort-data) de l'assistant.
+</Note>

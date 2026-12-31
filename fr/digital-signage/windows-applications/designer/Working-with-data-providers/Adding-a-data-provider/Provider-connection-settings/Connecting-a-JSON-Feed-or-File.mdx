@@ -1,97 +1,121 @@
 ---
 title: "Connecter un flux ou un fichier JSON"
-description: "Connectez PADS4 à un flux ou à un fichier JSON pour afficher des données structurées dans vos présentations."
+sidebarTitle: "Flux ou fichier JSON"
+description: "Connectez PADS4 à un flux ou un fichier JSON, sélectionnez le bon niveau de la structure et définissez les options de requête."
 ---
 
-**JSON (JavaScript Object Notation)** est un format de données léger et structuré largement utilisé pour **l'échange de données entre services web et applications**. PADS4 permet l'intégration avec **des flux JSON (depuis internet) ou des fichiers JSON (stockage local)** comme fournisseurs de données.
+JavaScript Object Notation (JSON) est un format d'échange de données. Utilisez ce type de fournisseur pour un flux JSON sur Internet et pour un fichier JSON. Pour les fournisseurs de données créés avec les anciens types, consultez [Flux JSON (ancien)](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-a-legacy-JSON-Feed) et [Fichier JSON (ancien)](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-a-legacy-JSON-File).
 
-***
+## Saisir les paramètres de connexion
 
-## **Étapes pour ajouter ou modifier une connexion JSON dans PADS4**
+<Steps>
+  <Step title="Sélectionner le type de fournisseur">
+    Démarrez l'assistant **Data Provider Wizard**, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **Json**, puis **Next**.
+  </Step>
+  <Step title="Saisir les paramètres généraux">
+    Saisissez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Next**.
+  </Step>
+  <Step title="Sélectionner la source">
+    Dans **Type**, sélectionnez un flux ou un fichier :
 
-### **1. Démarrer l'assistant de fournisseur de données**
+    - **Json feed** : saisissez l'URL du flux dans **Json feed URI**.
+    - **Json file** : saisissez l'emplacement et le nom du fichier. Le fichier peut se trouver dans la PADS4 Content Library ou sur un disque local.
+  </Step>
+  <Step title="Sélectionner les données">
+    Une source JSON peut contenir plusieurs tables. Sélectionnez **Select** pour ouvrir la structure. Sélectionnez un niveau à gauche pour voir ses données à droite. Sélectionnez **OK** lorsque vous avez trouvé les bonnes données.
 
-* Ouvrez le **Data Provider Wizard** en suivant les étapes dans **Adding a Data Provider** ou **Editing a Data Provider**.
-* Choisissez **JSON Feed** (pour une source en ligne) ou **JSON File** (pour une source locale).
+    Si vous connaissez JSONPath, vous pouvez aussi modifier l'expression du chemin dans la zone de texte à côté de **Select**.
+  </Step>
+  <Step title="Définir la méthode de requête">
+    Pour un flux, sélectionnez la méthode **Get** ou **Post**. Pour **Post**, saisissez aussi le corps.
+  </Step>
+  <Step title="Définir l'encodage du texte">
+    Si des caractères spéciaux sont incorrects dans les données, sélectionnez l'encodage de texte de la source.
+  </Step>
+  <Step title="Configurer les colonnes">
+    Sélectionnez les options nécessaires :
 
-***
+    - **Flatten hierarchical data for child level** : utilisez cette option si les données ont plusieurs niveaux et si vous avez besoin de données d'un niveau inférieur.
+    - **Include parent levels column name for the current column** : ajoute les noms des niveaux parents aux noms des colonnes.
+    - **Create additional columns without html tags** : pour chaque colonne de texte, ajoute une colonne dont le nom se termine par `_nohtml` et qui contient du texte brut.
+  </Step>
+  <Step title="Saisir l'autorisation">
+    Si la source est sécurisée, sélectionnez **Authorization required** et saisissez le **User ID**, le **Password** et, si nécessaire, le **Domain**.
+  </Step>
+  <Step title="Définir le serveur proxy">
+    Si la connexion passe par un serveur proxy, sélectionnez **Use a Proxy Server** et saisissez le **Server**, le **Port Number** et, si nécessaire, le **User ID** et le **Password**.
+  </Step>
+  <Step title="Définir l'agent utilisateur">
+    Si le serveur exige un agent utilisateur précis, sélectionnez **Custom** sous **Application identification** et saisissez le **User Agent**.
+  </Step>
+  <Step title="Terminer l'assistant">
+    Sélectionnez **Next** et effectuez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>
 
-### **2. Spécifier la source JSON**
+<Warning>
+  PADS4 ne synchronise pas les fichiers situés en dehors de la Content Library avec les Viewers. Le Viewer risque de ne pas pouvoir lire le fichier au démarrage de la présentation.
+</Warning>
 
-* **Pour les flux JSON (En ligne)**
-  * Saisissez l'**URL (URI)** du flux JSON.
-  * Assurez-vous que l'URL est **accessible publiquement** ou dispose des paramètres d'authentification appropriés.
-* **Pour les fichiers JSON (Local)**
-  * Spécifiez le **chemin du fichier**.
-  * Le fichier peut être situé dans la **PADS4 Content Library** ou dans un **emplacement externe**.
-  * Si stocké **en dehors de la PADS4 Content Library**, il **ne se synchronisera pas automatiquement** avec le visualiseur.
+## Niveaux dans une structure JSON {#levels-in-a-json-structure}
 
-Cliquez sur **Next** pour continuer.
+L'option **Flatten hierarchical data for child level** a besoin d'un numéro de niveau. Chaque objet ou tableau imbriqué dans un autre est un nouveau niveau. Cet exemple a cinq niveaux, de 0 à 4 :
 
-***
+```json
+[{
+  "City": "Amsterdam",
+  "Country": "The Netherlands",
+  "forecast": [
+    {
+      "date": "2017-08-03",
+      "minimumTemperature": 12,
+      "maximumTemperature": 22,
+      "details": [
+        { "validTime": "2017-08-03T08:00:00+00:00", "value": 16 },
+        { "validTime": "2017-08-03T12:00:00+00:00", "value": 19 }
+      ]
+    }
+  ]
+}]
+```
 
-### **3. Sélectionnez la source de données**
+<table>
+  <colgroup>
+    <col width="120" />
+    <col width="599" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Niveau</th>
+      <th>Champs</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>`City` et `Country`.</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>Le tableau `forecast`. Il n'a pas de champs propres.</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>`date`, `minimumTemperature` et `maximumTemperature` pour chaque jour.</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>Le tableau `details`.</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>`validTime` et `value` pour chaque heure.</td>
+    </tr>
+  </tbody>
+</table>
 
-* **JSON structures** peuvent contenir plusieurs **tables et données imbriquées**.
-* Cliquez sur **Select** pour ouvrir une **vue arborescente** de la structure JSON.
-* Parcourez les **différents niveaux** pour trouver les bonnes données.
-* Une fois trouvées, cliquez sur **OK** pour confirmer.
+Pour combiner les données de deux tables distinctes, utilisez une [jointure de deux fournisseurs de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/join-two-data-providers).
 
-#### **Sélection avancée (pour utilisateurs techniques)**
+## Rendre la source accessible
 
-* Modifiez l'**JSON Path Expression** manuellement.
-* Utilisez la **JSONPath syntax** pour le filtrage et la sélection avancés.
-* Consultez la **JSONPath documentation** pour plus de détails.
-
-***
-
-### **4. Configurer les paramètres de gestion des données**
-
-* **Include Parent Level Column Name** → Ajoute des identifiants de niveau parent pour les relations hiérarchiques.
-* **Create Additional Columns Without HTML5 Tags** → Supprime le **formatage HTML** et extrait le texte brut.
-* **Flatten Hierarchical Data** → Convertit les **structures JSON imbriquées** en un tableau de données plat.
-
-Cliquez sur **Next** pour continuer.
-
-***
-
-### **5. Configurer la méthode de requête**
-
-* **GET (par défaut)** → Récupère les données sans les modifier.
-* **POST** → Utilisé pour envoyer des paramètres supplémentaires (remplissez le **request body** si nécessaire).
-* **Specify Encoding** → Choisissez un format d'encodage de texte si nécessaire.
-
-***
-
-### **6. Configurer la sécurité et l'authentification**
-
-* **Authorization (si nécessaire)**
-  * Activez **Authorization Required**.
-  * Saisissez **UserID, Password, and Domain**.
-
-* **Proxy Server (si applicable)**
-  * Configurez les paramètres du proxy si l'accès à Internet nécessite une authentification.
-
-* **User-Agent Identification**
-  * Certains serveurs nécessitent une **specific User-Agent string** (par exemple, pour l'accès API).
-
-Cliquez sur **Next** pour continuer.
-
-***
-
-### **7. Finalisation de la configuration du fournisseur JSON**
-
-* Cliquez sur **Finish** pour terminer la configuration.
-
-***
-
-## **Considérations importantes**
-
-* **PADS4 Data Server**
-  * Si vous utilisez un **Data Server**, assurez-vous que la source JSON est **accessible depuis le serveur**.
-  * Si vous n'utilisez pas de Data Server, le **Designer and Viewers** doivent avoir un **accès direct** au flux ou fichier JSON.
-
-* **Joindre plusieurs tables de données**
-  * Si vous devez **combiner des données** provenant de plusieurs sources JSON, utilisez le **Join Data Provider**.
-
-En suivant ces étapes, **PADS4 can seamlessly integrate JSON data sources** dans des **présentations d'affichage dynamique en temps réel**.
+Si vous utilisez le [Data Server](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), le PADS4 Server doit pouvoir accéder au flux ou au fichier JSON. Si vous ne l'utilisez pas, PADS4 Designer (pour l'aperçu) et chaque Viewer doivent pouvoir y accéder.

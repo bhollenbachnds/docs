@@ -1,53 +1,90 @@
 ---
-description: "Connect PADS4 to the Aviavox Artificial Voice System for real-time, automated voice announcements."
+title: "Connect to Aviavox"
+sidebarTitle: "Aviavox"
+description: "Show the voice announcements of the Aviavox Artificial Voice System as text on your PADS4 screens at the time of the announcement."
 ---
 
-The **Aviavox provider** in **PADS4** enables integration with the **Aviavox Artificial Voice System**, allowing real-time automated voice announcements.
+The Aviavox Artificial Voice System makes voice announcements, for example at airports. Use the Aviavox provider type to show the text of an announcement on your screens at the same time.
 
----
+## Enter the connection settings
 
-### **Steps to add or modify an Aviavox connection**
+<Steps>
+  <Step title="Select the provider type">
+    Start the Data Provider Wizard, as described in [Add a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) or [Edit a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Select **Aviavox**, and then select **Next**.
+  </Step>
+  <Step title="Enter the general settings">
+    Enter the [general provider settings](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), and then select **Next**.
+  </Step>
+  <Step title="Enter the server">
+    Enter the IP address and the port number of the Aviavox server, and select the text encoding.
 
-#### **1. Start the Data Provider Wizard**
-- Open **PADS4** and navigate to the **Data Provider Wizard**.
-- Select **Aviavox** as the **provider type**.
-- Click **Next** to continue.
+    <Frame>
+      <img
+        src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-Aviavox1.png"
+        alt="The connection settings of the Aviavox provider"
+      />
+    </Frame>
+  </Step>
+  <Step title="Finish the wizard">
+    Select **Next** and complete the other [steps of the wizard](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>
 
-#### **2. Configure the Aviavox connection settings**
-- Enter the **Server IP Address** where the **Aviavox server** is running.
-- Enter the **Port Number** for communication.
-- Select the appropriate **Text Encoding** format.
-- Click **Next** to proceed.
+## How announcements appear in the data
 
-#### **3. Complete the setup**
-- Review the connection settings.
-- Click **Finish** to save the data provider.
+When Aviavox is about to announce a message, it sends the message to the data provider. PADS4 removes the message from the data after the announcement. The data can contain more than one message at the same time, for different zones.
 
----
+<table>
+  <colgroup>
+    <col width="230" />
+    <col width="489" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Column</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**ID**</td>
+      <td>The ID of the message.</td>
+    </tr>
+    <tr>
+      <td>**Language**</td>
+      <td>The language of the message, as two letters that start with a capital, such as `En` or `Fr`.</td>
+    </tr>
+    <tr>
+      <td>**Text**</td>
+      <td>The text of the announcement.</td>
+    </tr>
+    <tr>
+      <td>**Duration**</td>
+      <td>The duration of the announcement in seconds.</td>
+    </tr>
+    <tr>
+      <td>**Zones**</td>
+      <td>The zones of the announcement, separated by commas.</td>
+    </tr>
+    <tr>
+      <td>**Description**</td>
+      <td>The description of the announcement.</td>
+    </tr>
+    <tr>
+      <td>**TextPlaylistitem**</td>
+      <td>The text in the structure of a PADS4 playlist.</td>
+    </tr>
+    <tr>
+      <td>**DescriptionPlaylistitem**</td>
+      <td>The description in the structure of a PADS4 playlist.</td>
+    </tr>
+  </tbody>
+</table>
 
-### **How Aviavox works in PADS4**
-- The **Aviavox system** pushes announcements to the **PADS4 Aviavox data provider**.
-- Each message includes **duration**, **language**, **zones**, and **text content**.
-- Once the message is announced, it is **removed from the data provider table**.
-- Multiple messages can be announced **simultaneously** in **different zones**.
+## Example of a message
 
----
+Aviavox sends messages in this structure:
 
-### **Aviavox data structure**
-| **Column Name**       | **Description** |
-|----------------------|--------------------------------------------|
-| **ID** | Unique message identifier |
-| **Language** | Language of the message (e.g., `En`, `Fr`) |
-| **Text** | Announcement message |
-| **Duration** | Time required to announce the message (in seconds) |
-| **Zones** | Comma-separated list of zones where the message will be announced |
-| **Description** | Additional details about the announcement |
-| **TextPlaylistitem** | Text announcement in PADS4 playlist structure |
-| **DescriptionPlaylistitem** | Description in PADS4 playlist structure |
-
----
-
-### **Example of an Aviavox message structure**
 ```xml
 <Announcements>
   <Announcement>
@@ -62,11 +99,3 @@ The **Aviavox provider** in **PADS4** enables integration with the **Aviavox Art
   </Announcement>
 </Announcements>
 ```
----
-
-### **Key considerations**
-- **Real-time updates**: Messages arrive dynamically from **Aviavox** and are removed after playback.
-- **Multi-zone support**: Messages can be played **simultaneously** in different zones.
-- **Language support**: Each message can be **multilingual**, with different translations.
-
-This setup ensures **seamless integration** of **Aviavox voice announcements** into your **PADS4 digital signage system**.

@@ -1,78 +1,65 @@
 ---
-title: "Connecting a database via ODBC"
-description: "Connect PADS4 to a database with an ODBC driver and show its data in your presentation."
+title: "Connect a database via ODBC"
+sidebarTitle: "ODBC"
+description: "Connect PADS4 to a database with an ODBC driver and select a table, view, stored procedure, or SQL statement."
 ---
 
-**ODBC (Open Database Connectivity)** is a widely used method for accessing various **industry-standard databases**. Many database manufacturers support **ODBC drivers** to enable seamless connectivity.
+Open Database Connectivity (ODBC) is a standard to access databases. Many manufacturers have an ODBC driver for their database. ODBC is lighter than [OLEDB](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-a-Database-via-OLEDB), but has fewer functions.
 
-**Key Differences Between ODBC and OLEDB:**
-- **ODBC** has **less overhead**, making it more **lightweight and efficient**.
-- **OLEDB** offers **more functionality**, but with increased overhead.
+## Before you begin
 
----
+Install the ODBC driver for your type of database. See [Install the driver](#install-the-driver).
 
-## **Prerequisites**
-Before setting up an **ODBC connection** in **PADS4**, ensure:
-- The **ODBC driver** for the required database **is installed** on your system.
-- The **database is accessible** from the **PADS4 Data Server** or **local machine**.
+## Enter the connection settings
 
----
+<Steps>
+  <Step title="Select the provider type">
+    Start the Data Provider Wizard, as described in [Add a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) or [Edit a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Select **Generic ODBC**, and then select **Next**.
+  </Step>
+  <Step title="Enter the general settings">
+    Enter the [general provider settings](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), and then select **Next**.
+  </Step>
+  <Step title="Enter the connection string">
+    In **Data Link**, enter the connection string. The format depends on the ODBC driver. See the documentation of the driver or [connectionstrings.com](https://www.connectionstrings.com).
 
-## **Steps to add/modify an ODBC connection in PADS4**
+    For example, for a Microsoft Access database:
 
-### **1. Start the Data Provider Wizard**
-- Follow the steps outlined in **Adding a Data Provider** or **Editing a Data Provider**.
-- Select **ODBC** as the provider type.
+    ```text
+    Driver={Microsoft Access Driver (*.mdb, *.accdb)};Dbq=C:\MyDatabase.accdb;Uid=Admin;Pwd=;
+    ```
 
-### **2. Enter the ODBC connection string**
-- Provide the **ODBC connection string** to establish a link with your database.
-- The format of this string depends on the **ODBC driver** in use.
-- Visit [www.connectionstrings.com](https://www.connectionstrings.com) for reference.
+    <Frame>
+      <img
+        src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-ODBC-01.png"
+        alt="The page for the ODBC connection string"
+      />
+    </Frame>
+  </Step>
+  <Step title="Test the connection">
+    Select **Test**, and then select **Next**.
+  </Step>
+  <Step title="Select the data">
+    Choose **Tables**, **Views**, or **Stored Procedures**, and select an item from the list. If the data that you need is not in the lists, choose **SQL Statement** and enter a statement.
 
-#### **Example connection string for Microsoft Access**
-```plaintext
-Driver={Microsoft Access Driver (*.mdb, *.accdb)};Dbq=C:\MyDatabase.accdb;Uid=Admin;Pwd=;
-```
+    <Frame>
+      <img
+        src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-ODBC-02.png"
+        alt="The page to select a table, view, stored procedure, or SQL statement"
+      />
+    </Frame>
+  </Step>
+  <Step title="Finish the wizard">
+    Select **Next** and complete the other [steps of the wizard](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>
 
-- Click **Test** to validate the connection.
-- Click **Next** to proceed.
+<Tip>
+  Use an SQL statement only if you can't use one of the lists. PADS4 validates SQL statements each time, which can be slower.
+</Tip>
 
----
+## Install the driver
 
-### **3. Select the data source**
-- Select one of the detected data sources:
-  - **Tables**
-  - **Views**
-  - **Stored Procedures**
-- If no predefined data sources are available, select **SQL Statement** and manually enter an **SQL query**.
+The computer that retrieves the data needs the ODBC driver and access to the database:
 
-#### **Example SQL query**
-```sql
-SELECT * FROM Customers
-```
-
-**Tip:**  
-Only use **SQL statements** when necessary. Manually written queries need to be validated during execution, which may **affect performance**.
-
-- Click **Next** to continue.
-
----
-
-### **4. Complete the setup**
-- Follow the remaining steps in the **Adding a Data Provider** guide.
-- Click **Finish** to save the connection settings.
-
----
-
-## **Important considerations**
-- **Ensure Network Access:**  
-  - If using a **PADS4 Data Server**, the **ODBC driver must be installed** on the **server**, and the database **must be accessible**.
-  - If **not using a Data Server**, ensure that **each PADS4 Viewer and Designer** has the **correct ODBC driver installed**.
-
-- **Testing the Connection:**  
-  - Use the **Test** button to verify the connection **before proceeding**.
-
-- **Performance Considerations:**  
-  - Use **predefined Tables, Views, or Stored Procedures** for **better performance** instead of raw **SQL queries**.
-
-By following these steps, you can successfully **connect an ODBC database to PADS4** and retrieve **real-time data** for **digital signage and automated content updates**.
+- **With the [Data Server](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings)**: the PADS4 Server.
+- **Without the Data Server**: the computer with PADS4 Designer (for the preview) and every Viewer.

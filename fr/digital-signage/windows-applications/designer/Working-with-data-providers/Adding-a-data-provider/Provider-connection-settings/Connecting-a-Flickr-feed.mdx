@@ -1,40 +1,35 @@
 ---
 title: "Connecter un flux Flickr"
-description: "Ajoutez un fournisseur Flickr Feed dans PADS4 pour récupérer des images selon des tags, un ID utilisateur, une plage de dates ou un ordre de tri."
+sidebarTitle: "Flickr"
+description: "Affichez des images Flickr dans une présentation PADS4 : saisissez vos mots de recherche dans l'assistant et prévisualisez le résultat."
 ---
 
-Le **Flickr feed provider** dans **PADS4** vous permet de **récupérer des images** de **Flickr**, une plateforme de partage de photos en ligne.
+Utilisez le type de fournisseur Flickr pour afficher des images Flickr qui correspondent à vos mots de recherche.
 
-***
+## Saisir les paramètres de connexion
 
-## **Étapes pour ajouter/modifier une connexion Flickr Feed dans PADS4**
+<Steps>
+  <Step title="Sélectionner le type de fournisseur">
+    Démarrez l'assistant **Data Provider Wizard**, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **Flickr**, puis **Next**.
+  </Step>
+  <Step title="Saisir les paramètres généraux">
+    Saisissez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Next**.
+  </Step>
+  <Step title="Saisir les mots de recherche">
+    Dans **Flickr image search arguments**, saisissez les mots à rechercher.
 
-### **1. Démarrer l'Assistant de fournisseur de données**
+    <Frame>
+      <img
+        src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-Flickr.png"
+        alt="La page pour saisir les arguments de recherche Flickr"
+      />
+    </Frame>
+  </Step>
+  <Step title="Terminer l'assistant">
+    Sélectionnez **Next** et effectuez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>
 
-* Ouvrez l'**Assistant de Fournisseur de Données** en suivant les instructions dans **Ajouter un Fournisseur de Données** ou **Modifier un Fournisseur de Données**.
-* Sélectionnez **Flickr Feed** comme **type de fournisseur**.
+## Rendre la source accessible
 
-### **2. Spécifier les arguments de recherche Flickr**
-
-* Saisissez les **termes de recherche Flickr** pour **récupérer des images** correspondant à des mots-clés spécifiques.
-* Vous pouvez filtrer les images selon :
-  * **Tags** (mots-clés pour trouver des photos pertinentes).
-  * **ID utilisateur** (récupérer des images d'un utilisateur Flickr spécifique).
-  * **Plage de dates** (filtrer les photos par date de téléchargement).
-  * **Ordre de tri** (plus récentes, plus pertinentes, etc.).
-* Cliquez sur **Suivant** pour continuer.
-
-### **3. Terminer l'Assistant**
-
-* Cliquez sur **Terminer** pour finaliser le **fournisseur de données Flickr feed**.
-* Le **PADS4 Viewer** récupérera et affichera les **images Flickr** en temps réel.
-
-***
-
-## **Considérations importantes**
-
-* **Accès au Serveur de Données :**
-  * Si vous utilisez un **PADS4 Data Server**, assurez-vous que **Flickr est accessible** depuis le **point de vue du serveur**.
-  * Si vous **n'utilisez pas de Data Server**, vérifiez que chaque **PADS4 Designer et Viewer** dispose d'une **connexion internet active**.
-
-En suivant ces étapes, vous pouvez réussir à **connecter PADS4 à Flickr** et **afficher du contenu d'images dynamique** dans vos **présentations d'affichage dynamique**.
+Si vous utilisez le [Data Server](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), le PADS4 Server doit pouvoir accéder au site Web Flickr. Si vous ne l'utilisez pas, PADS4 Designer (pour l'aperçu) et chaque Viewer doivent pouvoir y accéder.

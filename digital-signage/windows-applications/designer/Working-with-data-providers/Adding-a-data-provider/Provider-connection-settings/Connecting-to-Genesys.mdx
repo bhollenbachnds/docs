@@ -1,50 +1,48 @@
 ---
-description: "Connect PADS4 to a Genesys WSDL web service with the Genesys data provider and show its real-time data on your screens."
+title: "Connect to Genesys"
+sidebarTitle: "Genesys"
+description: "Show contact center data from a Genesys server in a PADS4 presentation: connect to the server and select the data that you need."
 ---
 
-The **Genesys provider** in **PADS4** allows you to connect to a **Genesys WSDL web service** to retrieve data for **real-time digital signage integration**.
+[Genesys](https://www.genesys.com/) is a contact center solution. Use the Genesys provider type to connect to the WSDL web service of a Genesys server.
 
----
+## Enter the connection settings
 
-## **Steps to add/modify a Genesys connection in PADS4**
+<Steps>
+  <Step title="Select the provider type">
+    Start the Data Provider Wizard, as described in [Add a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) or [Edit a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Select **Genesys**, and then select **Next**.
+  </Step>
+  <Step title="Enter the general settings">
+    Enter the [general provider settings](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), and then select **Next**.
+  </Step>
+  <Step title="Enter the server">
+    In **Server** and **Port Number**, enter the address and the port of the Genesys server. If necessary, enter the **User Name**, **Password**, and **Tenant**.
 
-### **1. Start the Data Provider Wizard**
-- Open the **Data Provider Wizard** using the steps in **Adding a Data Provider** or **Editing a Data Provider**.
-- Select **Genesys** as the **provider type**.
+    <Frame>
+      <img
+        src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataproviderWizard-Genesys1.png"
+        alt="The page for the Genesys server and credentials"
+      />
+    </Frame>
+  </Step>
+  <Step title="Test the connection">
+    Select **Test**, and then select **Next**.
+  </Step>
+  <Step title="Select the data">
+    Enter the settings for the data that you need. See your Genesys documentation for the meaning of these settings.
 
-### **2. Configure the Genesys connection**
-- **Enter the Genesys Server URL** (e.g., `https://yourgenesysserver.com/wsdl`).
-- **Authentication (if required):**
-  - Enter the **username** and **password** if the Genesys web service requires login credentials.
-- **Proxy Settings (if needed):**
-  - Configure a **proxy server** if your network setup requires it.
+    <Frame>
+      <img
+        src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataproviderWizard-Genesys2.png"
+        alt="The page with the Genesys data settings"
+      />
+    </Frame>
+  </Step>
+  <Step title="Finish the wizard">
+    Select **Next** and complete the other [steps of the wizard](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>
 
-Click **Next** to proceed.
+## Make the source available
 
----
-
-### **3. Configure Genesys service settings**
-- Review **service settings** based on your **Genesys documentation**.
-- Select the **relevant data endpoints** to retrieve information.
-
-Click **Next** to continue.
-
----
-
-### **4. Complete the wizard**
-- Click **Finish** to finalize the Genesys connection.
-- The **PADS4 Viewer** will now retrieve **real-time data** from the Genesys web service.
-
----
-
-## **Important considerations**
-- **Ensure Correct Authentication:**
-  - If credentials are required, make sure you **have the correct access rights** for the Genesys API.
-- **PADS4 Data Server Access:**
-  - If using a **PADS4 Data Server**, the Genesys service **must be accessible** from the **server's location**.
-  - If **not using a Data Server**, ensure that each **PADS4 Designer and Viewer** has **internet access** to the **Genesys web service**.
-- **Follow Genesys API Documentation:**
-  - Some data fields may require **custom query parameters** or **specific API calls**.
-  - Refer to **Genesys documentation** for detailed integration instructions.
-
-By following these steps, you can **successfully integrate Genesys data** into your **PADS4 digital signage presentations**.
+If you use the [Data Server](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), the PADS4 Server must be able to reach the Genesys server. If you don't use it, PADS4 Designer (for the preview) and every Viewer must be able to reach it.

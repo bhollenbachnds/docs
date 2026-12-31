@@ -1,0 +1,45 @@
+---
+title: "Connect a SOAP web service"
+sidebarTitle: "SOAP web service"
+description: "Connect PADS4 to a SOAP web service, enter the request, and use the table that it returns in your presentation."
+---
+
+Use the Soap provider type to send a request to a SOAP web service and use the answer as data. If the web service has a WSDL description, the [WSDL web service](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/connect-a-wsdl-web-service) provider type needs fewer settings.
+
+## Enter the connection settings
+
+<Steps>
+  <Step title="Select the provider type">
+    Start the Data Provider Wizard, as described in [Add a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) or [Edit a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Select **Soap**, and then select **Next**.
+  </Step>
+  <Step title="Enter the general settings">
+    Enter the [general provider settings](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), and then select **Next**.
+  </Step>
+  <Step title="Enter the web service">
+    In **Soap**, select the version. In **Url**, enter the address of the web service. For version 1.1, you might also have to enter the **Action**.
+
+    <Frame>
+      <img src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-SOAP.png" alt="The page for the SOAP version, URL, and action" />
+    </Frame>
+  </Step>
+  <Step title="Enter advanced settings">
+    (Optional) Under **Advanced Connection Settings**, select **Edit...**. See [Advanced connection settings](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/advanced-connection-settings). Then select **Next**.
+  </Step>
+  <Step title="Enter the request">
+    In **Body**, enter the SOAP request. If necessary, also enter the **Header**. Select **Next**.
+  </Step>
+  <Step title="Select the table">
+    Select the table with the data. Select **Preview** to check it.
+
+    <Frame>
+      <img src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataproviderWizard-Soap2.png" alt="The page to select the table" />
+    </Frame>
+  </Step>
+  <Step title="Finish the wizard">
+    Select **Next** and complete the other [steps of the wizard](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>
+
+## Make the source available
+
+If you use the [Data Server](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), the PADS4 Server must be able to reach the web service. If you don't use it, PADS4 Designer (for the preview) and every Viewer must be able to reach it.

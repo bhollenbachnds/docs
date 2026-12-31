@@ -1,0 +1,65 @@
+---
+title: "Filtrer et trier les données d'un fournisseur de données"
+sidebarTitle: "Filtrer et trier les données"
+description: "Limitez les lignes d'un fournisseur de données avec des filtres, des décalages de date et d'heure ou un maximum, et définissez l'ordre de tri."
+---
+
+Les filtres limitent les données aux lignes dont vous avez besoin. Le tri définit l'ordre des lignes. PADS4 applique les deux après la récupération des données. Vous n'avez donc pas à modifier la source de données.
+
+Pour ouvrir cette page, démarrez l'assistant comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider), puis sélectionnez **Next** jusqu'à ce que les options de filtre et de tri s'affichent.
+
+<Frame>
+  <img src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-SortFilter.png" alt="La page de l'assistant avec les options pour les lignes, le décalage de date et d'heure, le filtrage et le tri" />
+</Frame>
+
+## Limiter le nombre de lignes
+
+- **Skip first number of Rows from result** : supprime les premières lignes du résultat.
+- **Maximum number of rows** : définit le nombre maximal de lignes dans le résultat.
+
+## Filtrer avec un décalage de date et d'heure
+
+Sous **Date time offset filtering**, sélectionnez **Add** pour filtrer sur une colonne de date et d'heure, par rapport à un décalage que vous ajoutez ou soustrayez.
+
+<Frame>
+  <img src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DP-filteroffset.png" alt="La fenêtre d'un filtre avec un décalage de date et d'heure" />
+</Frame>
+
+## Filtrer sur des valeurs
+
+<Steps>
+  <Step title="Ouvrir le Filter Editor">
+    Sous **Filtering**, sélectionnez **Filter data**, puis **Edit**.
+
+    <Frame>
+      <img src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-FilerEditorWindow.png" alt="Le Filter Editor avec la colonne, l'opération et la valeur d'une condition" />
+    </Frame>
+  </Step>
+  <Step title="Ajouter une condition">
+    Sélectionnez **Insert**. Sélectionnez la **Column** et l'**Operation**, puis choisissez l'élément de comparaison :
+
+    - **Value** : une valeur que vous saisissez.
+    - **Column** : le contenu d'une autre colonne.
+    - **Viewer variable** : la valeur d'une [Viewer Variable](/fr/ctrl-centre/viewer-variables/introduction) sur le Viewer qui lit la présentation.
+  </Step>
+  <Step title="Enregistrer la condition">
+    Sélectionnez **Update**. Pour créer un filtre avec plusieurs conditions (AND ou OR), insérez d'autres conditions.
+  </Step>
+  <Step title="Fermer l'éditeur">
+    Sélectionnez **OK**.
+  </Step>
+</Steps>
+
+## Trier les lignes
+
+Sous **Sorting**, sélectionnez **Sort data**, puis **Edit**. Définissez l'ordre de tri et sélectionnez **OK**.
+
+<Frame>
+  <img src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-SortingWindow.png" alt="La fenêtre pour définir l'ordre de tri" />
+</Frame>
+
+Cet ordre de tri remplace tout ordre de tri de la source de données.
+
+## Vérifier le résultat
+
+Sélectionnez **Preview** pour voir les données avec les filtres et l'ordre de tri.

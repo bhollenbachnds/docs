@@ -1,0 +1,169 @@
+---
+title: "Réorganiser les données d'un fournisseur de données"
+sidebarTitle: "Réorganiser les données"
+description: "Inversez les lignes et les colonnes, ajoutez des numéros de ligne ou des colonnes de date et d'heure, et convertissez du texte en dates."
+---
+
+Utilisez les options de cette page de l'assistant **Data Provider Wizard** si la source fournit les bonnes données, mais pas dans la structure dont vous avez besoin.
+
+Pour ouvrir cette page, démarrez l'assistant comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider), puis sélectionnez **Next** jusqu'à ce que les options ci-dessous s'affichent.
+
+## Inverser les lignes et les colonnes
+
+Activez **Switch rows to columns and columns to rows** pour transformer chaque ligne en colonne et chaque colonne en ligne.
+
+Si la première colonne de la table contient les noms des champs, activez aussi **Use first column as column name**. Les nouvelles colonnes portent alors ces noms au lieu des noms par défaut.
+
+Par exemple, voici la table d'origine :
+
+<table>
+  <colgroup>
+    <col width="240" />
+    <col width="240" />
+    <col width="239" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Champ</th>
+      <th>Valeur 1</th>
+      <th>Valeur 2</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Ville</td>
+      <td>Amsterdam</td>
+      <td>Paris</td>
+    </tr>
+    <tr>
+      <td>Température</td>
+      <td>18</td>
+      <td>22</td>
+    </tr>
+  </tbody>
+</table>
+
+Avec les deux options activées, voici le résultat :
+
+<table>
+  <colgroup>
+    <col width="360" />
+    <col width="359" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Ville</th>
+      <th>Température</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Amsterdam</td>
+      <td>18</td>
+    </tr>
+    <tr>
+      <td>Paris</td>
+      <td>22</td>
+    </tr>
+  </tbody>
+</table>
+
+## Ajouter des numéros de ligne
+
+Activez **Create row numbers** pour ajouter une colonne avec le numéro de chaque ligne. Vous pouvez utiliser ce numéro lorsque vous [joignez des fournisseurs de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/join-two-data-providers) ou [ajoutez des expressions](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/add-your-own-columns).
+
+## Ajouter des colonnes de date
+
+Activez **Add Current Date columns** pour ajouter ces colonnes aux données :
+
+<table>
+  <colgroup>
+    <col width="260" />
+    <col width="459" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Colonne</th>
+      <th>Valeur</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Current_Date**</td>
+      <td>La date actuelle.</td>
+    </tr>
+    <tr>
+      <td>**Current_DateTime**</td>
+      <td>La date et l'heure actuelles.</td>
+    </tr>
+    <tr>
+      <td>**Current_Year**</td>
+      <td>L'année en cours.</td>
+    </tr>
+    <tr>
+      <td>**Current_Month**</td>
+      <td>Le numéro du mois en cours.</td>
+    </tr>
+    <tr>
+      <td>**Current_Day**</td>
+      <td>Le numéro du jour dans le mois en cours.</td>
+    </tr>
+    <tr>
+      <td>**Current_Days_of_this_Year**</td>
+      <td>Le nombre de jours depuis le 1er janvier de cette année.</td>
+    </tr>
+    <tr>
+      <td>**Current_Day_of_Week**</td>
+      <td>Le nom du jour de la semaine.</td>
+    </tr>
+    <tr>
+      <td>**Current_Week_Number**</td>
+      <td>Le numéro de la semaine en cours, selon la culture.</td>
+    </tr>
+    <tr>
+      <td>**Current_Total_Seconds**</td>
+      <td>La date actuelle sous forme de nombre.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Ajouter des colonnes d'heure
+
+Activez **Add Current Time columns** pour ajouter ces colonnes aux données :
+
+<table>
+  <colgroup>
+    <col width="260" />
+    <col width="459" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Colonne</th>
+      <th>Valeur</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Current_Time**</td>
+      <td>L'heure actuelle.</td>
+    </tr>
+    <tr>
+      <td>**Current_Time_String**</td>
+      <td>L'heure actuelle sous forme de texte au format HH:MM, par exemple `08:00` ou `23:30`.</td>
+    </tr>
+    <tr>
+      <td>**Current_Hour**</td>
+      <td>L'heure actuelle de la journée.</td>
+    </tr>
+    <tr>
+      <td>**Current_Minute**</td>
+      <td>La minute actuelle de l'heure.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Convertir du texte en date et heure
+
+Certaines sources de données fournissent la date et l'heure sous forme de texte. Vous ne pouvez alors pas séparer la date de l'heure ni l'afficher dans un autre format. Utilisez l'option **Convert text column to detect type for** pour convertir ces colonnes de texte au type date et heure.
+
+Si le texte utilise le format de date d'une autre langue que celle de votre système, sélectionnez cette culture pour la conversion. Si une colonne reste du texte après la conversion, PADS4 n'a pas reconnu son format.

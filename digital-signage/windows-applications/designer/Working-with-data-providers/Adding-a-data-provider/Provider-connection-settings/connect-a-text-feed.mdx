@@ -1,0 +1,56 @@
+---
+title: "Connect a text feed"
+sidebarTitle: "Text feed"
+description: "Connect PADS4 to a text feed on the internet, such as a CSV feed, and split the text into columns and rows."
+---
+
+Use the Text provider type to read a text feed from a network or the internet as a table with columns and rows. For a file in the Content Library or on a disk, use the [Text file](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/connect-a-text-file) provider type.
+
+## Enter the connection settings
+
+<Steps>
+  <Step title="Select the provider type">
+    Start the Data Provider Wizard, as described in [Add a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) or [Edit a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Select **Text**, and then select **Next**.
+  </Step>
+  <Step title="Enter the general settings">
+    Enter the [general provider settings](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), and then select **Next**.
+  </Step>
+  <Step title="Enter the feed">
+    Enter the URL of the text feed.
+
+    <Frame>
+      <img src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-TextFeed.png" alt="The connection settings of the text feed provider" />
+    </Frame>
+  </Step>
+  <Step title="Set the text encoding">
+    If special characters are not correct in the data, select the text encoding of the source.
+  </Step>
+  <Step title="Enter the authorization">
+    If the source is secured, select **Authorization required** and enter the **User ID**, the **Password**, and, if necessary, the **Domain**.
+  </Step>
+  <Step title="Set the proxy server">
+    If the connection goes through a proxy server, select **Use a Proxy Server** and enter the **Server**, the **Port Number**, and, if necessary, the **User ID** and the **Password**.
+  </Step>
+  <Step title="Set the user agent">
+    If the server requires a specific user agent, select **Custom** under **Application identification** and enter the **User Agent**. Then select **Next**.
+  </Step>
+  <Step title="Split the text">
+    Set how PADS4 reads the text:
+
+    - **Data starts at line**: the first line with data. Use this to skip lines at the start.
+    - **The first line of data contains Column Information**: select this if the first line contains the names of the columns, as in many CSV files.
+    - **Delimiters**: the character that separates the columns, such as a comma, semicolon, space, or tab.
+    - **Row Delimiter**: the characters that separate the rows.
+
+    <Frame>
+      <img src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-TextFeed1.png" alt="The page with the settings to split the text into columns and rows" />
+    </Frame>
+  </Step>
+  <Step title="Finish the wizard">
+    Select **Next** and complete the other [steps of the wizard](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>
+
+## Make the source available
+
+If you use the [Data Server](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), the PADS4 Server must be able to reach the text feed. If you don't use it, PADS4 Designer (for the preview) and every Viewer must be able to reach it.

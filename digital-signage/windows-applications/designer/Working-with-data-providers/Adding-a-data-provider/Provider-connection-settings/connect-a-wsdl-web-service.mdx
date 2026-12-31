@@ -1,0 +1,48 @@
+---
+title: "Connect a WSDL web service"
+sidebarTitle: "WSDL web service"
+description: "Connect PADS4 to a WSDL web service, select an operation and its parameters, and use the data in your presentation."
+---
+
+Use the WSDL provider type to connect to a web service that describes itself with the Web Services Description Language (WSDL). PADS4 finds the available services and operations automatically.
+
+## Enter the connection settings
+
+<Steps>
+  <Step title="Select the provider type">
+    Start the Data Provider Wizard, as described in [Add a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) or [Edit a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Select **WSDL**, and then select **Next**.
+  </Step>
+  <Step title="Enter the general settings">
+    Enter the [general provider settings](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), and then select **Next**.
+  </Step>
+  <Step title="Enter the web service">
+    In **Webservice URI**, enter the address of the web service.
+
+    <Frame>
+      <img src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviders-wsdl1.png" alt="The page for the address of the WSDL web service" />
+    </Frame>
+  </Step>
+  <Step title="Enter the authorization">
+    If the source is secured, select **Authorization required** and enter the **User ID**, the **Password**, and, if necessary, the **Domain**.
+  </Step>
+  <Step title="Set the proxy server">
+    If the connection goes through a proxy server, select **Use a Proxy Server** and enter the **Server**, the **Port Number**, and, if necessary, the **User ID** and the **Password**. Then select **Next**.
+  </Step>
+  <Step title="Select the operation">
+    Select the service, the protocol, and the **Operation** from the lists.
+
+    <Frame>
+      <img src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviders-wsdl2.png" alt="The page to select the service, the protocol, and the operation" />
+    </Frame>
+  </Step>
+  <Step title="Enter the parameters">
+    If the operation has **Parameters**, enter the values. If a parameter is a combination of values, select **...** to enter the list. Select **Preview** to check the data.
+  </Step>
+  <Step title="Finish the wizard">
+    Select **Next** and complete the other [steps of the wizard](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>
+
+## Make the source available
+
+If you use the [Data Server](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), the PADS4 Server must be able to reach the web service. If you don't use it, PADS4 Designer (for the preview) and every Viewer must be able to reach it.

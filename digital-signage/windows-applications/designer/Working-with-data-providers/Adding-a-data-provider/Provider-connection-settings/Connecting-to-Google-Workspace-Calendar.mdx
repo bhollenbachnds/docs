@@ -1,57 +1,47 @@
 ---
-description: "Show real-time calendar data from Google Workspace in a PADS4 presentation with the Google Workspace Calendar data provider."
+title: "Connect to Google Workspace Calendar"
+sidebarTitle: "Google Workspace Calendar"
+description: "Show events from a Google Workspace calendar in a PADS4 presentation, and filter them by text and by period in the wizard."
 ---
 
-The **Google Workspace Calendar** data provider in **PADS4** allows you to retrieve real-time calendar data from **Google Workspace** for digital signage scheduling.
+Use the Google Workspace Calendar provider type to show the events of a Google calendar.
 
----
+## Before you begin
 
-## **Steps to add/modify a Google Workspace Calendar connection in PADS4**
+You need a Google Workspace account with access to the calendar.
 
-### **1. Start the Data Provider Wizard**
-- Open the **Data Provider Wizard** by following the steps in **Adding a Data Provider** or **Editing a Data Provider**.
-- Select **Google Workspace Calendar** as the **provider type**.
+## Enter the connection settings
 
----
+<Steps>
+  <Step title="Select the provider type">
+    Start the Data Provider Wizard, as described in [Add a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) or [Edit a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Select **Google Workspace Calendar**, and then select **Next**.
+  </Step>
+  <Step title="Enter the general settings">
+    Enter the [general provider settings](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), and then select **Next**.
+  </Step>
+  <Step title="Set the proxy server">
+    If the connection goes through a proxy server, select **Use a Proxy Server** and enter the **Server**, the **Port Number**, and, if necessary, the **User ID** and the **Password**.
+  </Step>
+  <Step title="Sign in to Google">
+    Select **Authentication**. A browser opens. Sign in to Google Workspace, go back to the wizard, and select **Next**.
+  </Step>
+  <Step title="Select the calendar">
+    Select the Google calendar that you want to use.
+  </Step>
+  <Step title="Choose how to show recurring events">
+    Select **Group recurrent events** to retrieve each recurring event once, instead of each occurrence.
+  </Step>
+  <Step title="Filter the events">
+    (Optional) Enter a text to retrieve only events that contain this text.
+  </Step>
+  <Step title="Select the period">
+    Select the period to retrieve events for.
+  </Step>
+  <Step title="Finish the wizard">
+    Select **Next** and complete the other [steps of the wizard](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>
 
-### **2. Authenticate with Google Workspace**
-- Click **Authentication** to open a web browser.
-- **Log in to your Google Workspace account**.
-- Grant **PADS4 access** to retrieve calendar information.
+## Make the source available
 
-If your network requires a **proxy server**, configure the **Proxy Server settings** for authentication.
-
-Click **Next** to proceed.
-
----
-
-### **3. Select a Google Calendar**
-- Select the **Google Calendar** from which you want to retrieve event data.
-- Enable **Group Recurrent Events** if you want to retrieve **only recurring events** instead of each individual instance.
-- **Filter Events (Optional):** 
-  - Enter a **text substring** to filter events based on keywords.
-- **Set the Retrieval Period:**
-  - Select a **specific time range** to fetch calendar events.
-
-Click **Next** to proceed.
-
----
-
-### **4. Complete the setup**
-- Click **Finish** to finalize the Google Workspace Calendar connection.
-- The **PADS4 Viewer** will now pull **real-time Google Calendar events** for display.
-
----
-
-## **Important considerations**
-- **Ensure Internet Access:**
-  - If using a **PADS4 Data Server**, ensure that the **Google Calendar API** is **accessible** from the server.
-  - If **not using a Data Server**, each **PADS4 Designer and Viewer** must have **direct internet access** to connect to Google.
-- **Google Workspace Permissions:**
-  - The authenticated user must have **sufficient access** to view the selected calendar.
-- **Event Filtering:**
-  - Use the **text substring filter** to show **only relevant calendar entries**.
-- **Handling Recurring Events:**
-  - Enabling **Group Recurrent Events** ensures that **only the main event** is shown, avoiding **duplicate instances**.
-
-By completing these steps, you can successfully integrate **Google Workspace Calendar** with **PADS4** for real-time scheduling and event displays.
+If you use the [Data Server](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), the PADS4 Server must be able to reach the Google Calendar service. If you don't use it, PADS4 Designer (for the preview) and every Viewer must be able to reach it.

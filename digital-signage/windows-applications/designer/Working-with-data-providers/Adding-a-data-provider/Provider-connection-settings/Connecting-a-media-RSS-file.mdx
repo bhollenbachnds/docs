@@ -1,42 +1,40 @@
 ---
-description: "Connect PADS4 to a local Media RSS file to show the videos and images from the file in your presentation."
+title: "Connect a Media RSS file"
+sidebarTitle: "Media RSS file"
+description: "Connect PADS4 to a Media RSS file in the Content Library or on a disk, and show its videos and images in your presentation."
 ---
 
-Media RSS (**Rich Site Summary**) extends the **RSS web feed format** to support **multimedia content** such as **videos and images** stored in a local file.
+Media RSS is an extension of RSS for multimedia files, such as videos and images. For a feed on the internet, use the [Media RSS feed](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-a-media-RSS-feed) provider type.
 
----
+## Enter the connection settings
 
-### **Steps to add or modify a Media RSS file connection**  
+<Steps>
+  <Step title="Select the provider type">
+    Start the Data Provider Wizard, as described in [Add a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) or [Edit a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Select **Media RSS File**, and then select **Next**.
+  </Step>
+  <Step title="Enter the general settings">
+    Enter the [general provider settings](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), and then select **Next**.
+  </Step>
+  <Step title="Select the file">
+    Choose **Content Library** for a file in the PADS4 Content Library, or **File Name** for a file outside it. Enter the path and the name of the file, or select **Browse...**.
+  </Step>
+  <Step title="Finish the wizard">
+    Select **Next** and complete the other [steps of the wizard](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>
 
-#### **1. Start the Data Provider Wizard**  
-- Open the **Data Provider Wizard** by following the instructions in **Adding a Data Provider** or **Editing a Data Provider**.  
-- Select **Media RSS File** as the provider type.  
+<Tip>
+  If you don't use the [Data Server](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), use the Content Library. PADS4 synchronizes it to all computers in your PADS4 system. If you use a file outside the Content Library, you must copy it to the other computers yourself.
+</Tip>
 
----
+## Save a feed as a file
 
-#### **2. Specify the Media RSS file location**  
-- Choose between:  
-  - **Content Library** (Recommended) → Uses a file stored in the **PADS4 Content Library**.  
-  - **File Name** → Uses a file **outside the Content Library** (must specify the full file path).  
-- Click **Browse** to locate and select the Media RSS file.  
+You can save a Media RSS feed from the internet and use it as a file:
 
----
+1. Open the URL of the feed in a web browser.
+2. Right-click the page and view the page source.
+3. Save the source as a file.
 
-#### **3. Finalize the connection**  
-- Click **Next** to proceed.  
-- Complete the setup by finishing the **Data Provider Wizard**.  
+## Make the source available
 
----
-
-### **Important considerations**  
-- **Using a PADS4 Data Server**  
-  - If a **PADS4 Data Server** is in use, ensure that the **Media RSS file is accessible** from the **server’s point of view**.  
-  - If **not using a Data Server**, confirm that **PADS4 Designer and PADS4 Viewers** can locate the Media RSS file.  
-- **Using a Downloaded Media RSS File**  
-  - To save a Media RSS feed from the internet:  
-    1. Open **Microsoft Internet Explorer**.  
-    2. Navigate to the **Media RSS feed**.  
-    3. **Right-click** the browser window and select **"View Source"**.  
-    4. Save the content as a **.xml file** for local use.  
-
-By following these steps, PADS4 will successfully retrieve and display **multimedia content from a Media RSS file**.  
+If you use the [Data Server](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), the PADS4 Server must be able to reach the Media RSS file. If you don't use it, PADS4 Designer (for the preview) and every Viewer must be able to reach it.

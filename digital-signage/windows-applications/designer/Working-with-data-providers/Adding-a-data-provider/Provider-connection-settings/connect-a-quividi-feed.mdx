@@ -1,0 +1,197 @@
+---
+title: "Connect a Quividi feed"
+sidebarTitle: "Quividi"
+description: "Show audience data from a Quividi server in a PADS4 presentation, such as age, gender, and attention time."
+---
+
+Use the Quividi provider type to retrieve audience measurement data from a Quividi server.
+
+## Before you begin
+
+By default, the Quividi server (VidiReports service) blocks the socket that PADS4 uses. Turn it on in the configuration file `vidireports.local.cfg`:
+
+```ini
+#uncomment to enable socket
+enable_socket = 1
+#socket port number
+tcp_listen_port=1974
+```
+
+For more information, see the Quividi help.
+
+## Enter the connection settings
+
+<Steps>
+  <Step title="Select the provider type">
+    Start the Data Provider Wizard, as described in [Add a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) or [Edit a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Select **Quividi**, and then select **Next**.
+  </Step>
+  <Step title="Enter the general settings">
+    Enter the [general provider settings](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), and then select **Next**.
+  </Step>
+  <Step title="Enter the server">
+    In **IP Address**, enter the address of the Quividi server. The default **Port Number** is 1974.
+
+    <Frame>
+      <img src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-Quividi.png" alt="The Quividi settings in the Data Provider Wizard" />
+    </Frame>
+  </Step>
+  <Step title="Select the type of data">
+    Choose one of these options:
+
+    - **Audience detection**: the gender and age of the people, and how often and how long they look at the screen.
+    - **Audience location detection**: the position and size of the people.
+    - **Statistics**: the same columns as **Audience detection**, for the time that you set in **History period**.
+  </Step>
+  <Step title="Finish the wizard">
+    Select **Next** and complete the other [steps of the wizard](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>
+
+You can't change the **Version**.
+
+## Columns for Audience detection and Statistics
+
+<table>
+  <colgroup>
+    <col width="230" />
+    <col width="90" />
+    <col width="399" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Column</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**TimeStamp**</td>
+      <td>Date</td>
+      <td>The date and time.</td>
+    </tr>
+    <tr>
+      <td>**WatcherID**</td>
+      <td>String</td>
+      <td>The unique ID of the person.</td>
+    </tr>
+    <tr>
+      <td>**Age**</td>
+      <td>String</td>
+      <td>unknown, child, youngadult, adult, or senior.</td>
+    </tr>
+    <tr>
+      <td>**Gender**</td>
+      <td>String</td>
+      <td>unknown, male, or female.</td>
+    </tr>
+    <tr>
+      <td>**AttentionTime**</td>
+      <td>Integer</td>
+      <td>The number of seconds that the person looked at the camera.</td>
+    </tr>
+    <tr>
+      <td>**ViewingTimeInSeconds**</td>
+      <td>Integer</td>
+      <td>The number of seconds that the person was in front of the camera.</td>
+    </tr>
+    <tr>
+      <td>**EstimatedDistance**</td>
+      <td>Integer</td>
+      <td>The distance to the camera in centimeters, rounded to 25 cm.</td>
+    </tr>
+    <tr>
+      <td>**NumberofGlances**</td>
+      <td>Integer</td>
+      <td>How many times the person looked at the camera.</td>
+    </tr>
+    <tr>
+      <td>**Date**</td>
+      <td>Date</td>
+      <td>The date of the timestamp.</td>
+    </tr>
+    <tr>
+      <td>**Time**, **Hours**, **Minutes**</td>
+      <td>Integer</td>
+      <td>The parts of the time.</td>
+    </tr>
+    <tr>
+      <td>**DayOfWeek**, **Day**, **Month**, **Year**</td>
+      <td>Integer</td>
+      <td>The parts of the date.</td>
+    </tr>
+    <tr>
+      <td>**Total_MaleViewers**, **Total_FemaleViewers**</td>
+      <td>Integer</td>
+      <td>The number of males and females at this time.</td>
+    </tr>
+    <tr>
+      <td>**Total_Children**, **Total_YoungAdults**, **Total_Adults**, **Total_Seniors**</td>
+      <td>Integer</td>
+      <td>The number of people in each age group at this time.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Columns for Audience location detection
+
+<table>
+  <colgroup>
+    <col width="230" />
+    <col width="90" />
+    <col width="399" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Column</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**WatcherID**</td>
+      <td>String</td>
+      <td>The unique ID of the person.</td>
+    </tr>
+    <tr>
+      <td>**Age**</td>
+      <td>String</td>
+      <td>unknown, child, youngadult, adult, or senior.</td>
+    </tr>
+    <tr>
+      <td>**Gender**</td>
+      <td>String</td>
+      <td>unknown, male, or female.</td>
+    </tr>
+    <tr>
+      <td>**EstimatedDistance**</td>
+      <td>Integer</td>
+      <td>The distance to the camera in centimeters, rounded to 25 cm.</td>
+    </tr>
+    <tr>
+      <td>**Width**, **Height**</td>
+      <td>Long</td>
+      <td>The width and height of the person.</td>
+    </tr>
+    <tr>
+      <td>**X_position**, **Y_position**</td>
+      <td>Long</td>
+      <td>The X and Y position of the person.</td>
+    </tr>
+    <tr>
+      <td>**Total_MaleViewers**, **Total_FemaleViewers**</td>
+      <td>Integer</td>
+      <td>The number of males and females at this time.</td>
+    </tr>
+    <tr>
+      <td>**Total_Children**, **Total_YoungAdults**, **Total_Adults**, **Total_Seniors**</td>
+      <td>Integer</td>
+      <td>The number of people in each age group at this time.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Make the source available
+
+If you use the [Data Server](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), the PADS4 Server must be able to reach the Quividi server. If you don't use it, PADS4 Designer (for the preview) and every Viewer must be able to reach it.

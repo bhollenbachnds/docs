@@ -1,0 +1,169 @@
+---
+title: "Rearrange the data of a data provider"
+sidebarTitle: "Rearrange data"
+description: "Switch rows and columns, add row numbers or date and time columns, and convert text to dates in the Data Provider Wizard."
+---
+
+Use the options on this page of the Data Provider Wizard if the data source delivers the correct data, but not in the structure that you need.
+
+To open this page, start the wizard as described in [Add a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) or [Edit a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider), and select **Next** until you see the options below.
+
+## Switch rows and columns
+
+Turn on **Switch rows to columns and columns to rows** to turn each row into a column and each column into a row.
+
+If the first column of the table contains the names of the fields, also turn on **Use first column as column name**. The new columns then have these names instead of default names.
+
+For example, this is the original table:
+
+<table>
+  <colgroup>
+    <col width="240" />
+    <col width="240" />
+    <col width="239" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Field</th>
+      <th>Value 1</th>
+      <th>Value 2</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>City</td>
+      <td>Amsterdam</td>
+      <td>Paris</td>
+    </tr>
+    <tr>
+      <td>Temperature</td>
+      <td>18</td>
+      <td>22</td>
+    </tr>
+  </tbody>
+</table>
+
+With both options on, this is the result:
+
+<table>
+  <colgroup>
+    <col width="360" />
+    <col width="359" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>City</th>
+      <th>Temperature</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Amsterdam</td>
+      <td>18</td>
+    </tr>
+    <tr>
+      <td>Paris</td>
+      <td>22</td>
+    </tr>
+  </tbody>
+</table>
+
+## Add row numbers
+
+Turn on **Create row numbers** to add a column with the number of each row. You can use this number when you [join data providers](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/join-two-data-providers) or [add expressions](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/add-your-own-columns).
+
+## Add date columns
+
+Turn on **Add Current Date columns** to add these columns to the data:
+
+<table>
+  <colgroup>
+    <col width="260" />
+    <col width="459" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Column</th>
+      <th>Value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Current_Date**</td>
+      <td>The current date.</td>
+    </tr>
+    <tr>
+      <td>**Current_DateTime**</td>
+      <td>The current date and time.</td>
+    </tr>
+    <tr>
+      <td>**Current_Year**</td>
+      <td>The current year.</td>
+    </tr>
+    <tr>
+      <td>**Current_Month**</td>
+      <td>The number of the current month.</td>
+    </tr>
+    <tr>
+      <td>**Current_Day**</td>
+      <td>The number of the current day in the month.</td>
+    </tr>
+    <tr>
+      <td>**Current_Days_of_this_Year**</td>
+      <td>The number of days since 1 January of this year.</td>
+    </tr>
+    <tr>
+      <td>**Current_Day_of_Week**</td>
+      <td>The name of the current day of the week.</td>
+    </tr>
+    <tr>
+      <td>**Current_Week_Number**</td>
+      <td>The current week number, according to the culture.</td>
+    </tr>
+    <tr>
+      <td>**Current_Total_Seconds**</td>
+      <td>The current date as a number.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Add time columns
+
+Turn on **Add Current Time columns** to add these columns to the data:
+
+<table>
+  <colgroup>
+    <col width="260" />
+    <col width="459" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Column</th>
+      <th>Value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Current_Time**</td>
+      <td>The current time.</td>
+    </tr>
+    <tr>
+      <td>**Current_Time_String**</td>
+      <td>The current time as text in the format HH:MM, for example `08:00` or `23:30`.</td>
+    </tr>
+    <tr>
+      <td>**Current_Hour**</td>
+      <td>The current hour of the day.</td>
+    </tr>
+    <tr>
+      <td>**Current_Minute**</td>
+      <td>The current minute of the hour.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Convert text to date and time
+
+Some data sources deliver a date and time as text. Then you can't separate the date from the time or show it in another format. Use the option **Convert text column to detect type for** to convert these text columns to the date and time type.
+
+If the text uses the date format of another language than your system, select that culture for the conversion. If a column is still text after the conversion, PADS4 did not recognize its format.

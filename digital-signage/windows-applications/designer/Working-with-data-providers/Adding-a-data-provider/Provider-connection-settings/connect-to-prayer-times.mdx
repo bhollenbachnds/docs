@@ -1,0 +1,83 @@
+---
+title: "Connect to Prayer Times"
+sidebarTitle: "Prayer Times"
+description: "Show daily, weekly, or monthly prayer times for a location in a PADS4 presentation, with a countdown to the next prayer."
+---
+
+Use the Prayer Times provider type to calculate the prayer times for a location. PADS4 calculates the times itself, so an internet connection is only necessary to search for a location.
+
+## Enter the connection settings
+
+<Steps>
+  <Step title="Select the provider type">
+    Start the Data Provider Wizard, as described in [Add a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) or [Edit a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Select **Prayer Times**, and then select **Next**.
+  </Step>
+  <Step title="Enter the general settings">
+    Enter the [general provider settings](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), and then select **Next**.
+  </Step>
+  <Step title="Enter the location">
+    Enter the name of the location and select **Search**. PADS4 fills in the latitude and longitude. Point to the location to check that it is the correct one, because several places can have the same name.
+
+    Without an internet connection, enter the **latitude** and **longitude** yourself in degrees, minutes, and seconds.
+  </Step>
+  <Step title="Select the period">
+    In **Period**, select **Today**, **Week** (Monday to Sunday), or **Month**.
+  </Step>
+  <Step title="Select the time zone">
+    In **Timezone**, select the time zone of the location.
+  </Step>
+  <Step title="Select the juristic method">
+    The method only changes the time of the Asr prayer:
+
+    - **Standard** (Shafii, Hanbali, and Maliki): Asr starts when the shadow of an object is as long as its height.
+    - **Hanafi**: Asr starts when the shadow of an object is twice as long as its height.
+  </Step>
+  <Step title="Select the calculation method">
+    Select the calculation method to use.
+  </Step>
+  <Step title="Check the prayer times">
+    Select **Preview**.
+  </Step>
+  <Step title="Finish the wizard">
+    Select **Next** and complete the other [steps of the wizard](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>
+
+## Columns in the data
+
+<table>
+  <colgroup>
+    <col width="330" />
+    <col width="389" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Column</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Fajr**, **Sunrise**, **Dhuhr**, **Asr**, **Sunset**, **Maghrib**, **Isha**</td>
+      <td>The date and time of the prayer, sunrise, or sunset.</td>
+    </tr>
+    <tr>
+      <td>**Today**</td>
+      <td>True in the row of today. Only available for the periods **Week** and **Month**.</td>
+    </tr>
+    <tr>
+      <td>**Countdown_Next_prayer_Minutes**</td>
+      <td>The number of minutes until the next prayer.</td>
+    </tr>
+    <tr>
+      <td>**Countdown_Next_prayer_Seconds**</td>
+      <td>The number of seconds until the next prayer.</td>
+    </tr>
+    <tr>
+      <td>**Fajr_CountdownMinutes**, **Sunrise_CountdownMinutes**, **Dhuhr_CountdownMinutes**, **Asr_CountdownMinutes**, **Sunset_CountdownMinutes**, **Maghrib_CountdownMinutes**, **Isha_CountdownMinutes**</td>
+      <td>The number of minutes until this time. The value is 0 if the time has passed.</td>
+    </tr>
+  </tbody>
+</table>
+
+You can use the countdown columns in rules or in a Formatted Text element.

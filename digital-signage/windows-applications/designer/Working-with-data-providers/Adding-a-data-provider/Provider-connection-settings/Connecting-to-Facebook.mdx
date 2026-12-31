@@ -1,71 +1,71 @@
 ---
-description: "Connect PADS4 to a Facebook Business Page with the Facebook data provider and show its content on your screens."
+title: "Connect to Facebook"
+sidebarTitle: "Facebook"
+description: "Show content from a Facebook page, such as photos, in a PADS4 presentation with the Facebook data provider."
 ---
 
-The **Facebook provider** in **PADS4** allows you to **connect to a Facebook Business Page** and retrieve content using the **Facebook Graph API (v15.0)**.
+Use the Facebook provider type to show content from a Facebook page. PADS4 uses the [Facebook Graph API](https://developers.facebook.com/docs/graph-api/).
 
-### **Requirements**
-- A **Facebook/Meta Business Page**.
-- A valid **Facebook account** with access to the page.
-- **Internet access** for authentication and data retrieval.
+## Before you begin
 
----
+- You need a Facebook (Meta) Business Page.
+- Write down the Page ID of each Facebook page that you want to use. You find the Page ID in the settings of the page, below the page name.
 
-## **Steps to add/modify a Facebook connection in PADS4**
+## Enter the connection settings
 
-### **1. Start the Data Provider Wizard**
-- Open the **Data Provider Wizard** by following the instructions in **Adding a Data Provider** or **Editing a Data Provider**.
-- Select **Facebook** as the **provider type**.
+<Steps>
+  <Step title="Select the provider type">
+    Start the Data Provider Wizard, as described in [Add a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) or [Edit a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Select **Facebook**, and then select **Next**.
+  </Step>
+  <Step title="Enter the general settings">
+    Enter the [general provider settings](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), and then select **Next**.
+  </Step>
+  <Step title="Set the proxy server">
+    If the connection goes through a proxy server, select **Use a Proxy Server** and enter the **Server**, the **Port Number**, and, if necessary, the **User ID** and the **Password**.
+  </Step>
+  <Step title="Sign in to Facebook">
+    Select **Authenticate**. Sign in on the Facebook website and give PADS4 access to your pages. PADS4 receives a token and closes the website. **Expiration Date** shows how long the token is valid. Select **Next**.
 
-### **2. Authenticate your Facebook account**
-- Click **Authenticate** to open the **Facebook login page**.
-- Enter your **credentials** and click **OK**.
-- PADS4 will generate a **token** and automatically close the window.
-- The **expiration date** of the token will be displayed.
+    <Frame>
+      <img
+        src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-Facebook.png"
+        alt="The page to authenticate with Facebook"
+      />
+    </Frame>
+  </Step>
+  <Step title="Enter the page">
+    In **Page ID**, enter the Page ID of your Facebook page.
 
-**Important Notes on Authentication:**
-- Each time you edit the **Facebook Data Provider**, you must **re-authenticate**.
-- If the **credentials are saved** in the browser, the process will be **automatic**.
-- The **token is valid for 60 days** and is **automatically extended** as long as it is used within that time.
-- If the **token expires**, Facebook will **no longer return data**, and you must **re-authenticate manually**.
+    <Frame>
+      <img
+        src="/images/digital-signage/windows-applications/designer/data-providers/Facebook-page-ID-2.png"
+        alt="The page to enter the Page ID and select the source"
+      />
+    </Frame>
+  </Step>
+  <Step title="Load the page details">
+    Select **Refresh**.
+  </Step>
+  <Step title="Select the content">
+    In **Source**, select the type of content. For photos, you can select **Select Album** and choose an album. Otherwise you get the default album. If two albums have the same name, PADS4 uses the first one.
+  </Step>
+  <Step title="Finish the wizard">
+    Select **Next** and complete the other [steps of the wizard](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>
 
-### **3. Select the Facebook account and page**
-- **Select the account type**:
-  - **My account** (retrieves data from your own Facebook account).
-  - **Page** (retrieves data from a **Facebook Business Page**).
-- If selecting a **Page**, enter the **Page ID** (recommended) or select it from the list.
+<Tip>
+  To retrieve the data faster, limit the number of rows on the [filter page](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/filter-and-sort-data) of the wizard.
+</Tip>
 
-**Important:**  
-- The **Page ID number** is found under the **Page Name** in **Facebook settings**.  
-- **Album names in Facebook are not unique**—PADS4 will select the **first matching album name**.
+## Keep the connection active
 
-### **4. Load page details and specify content source**
-- Click **Load** to retrieve **page-specific details**.
-- Select the type of **content to retrieve**:
-  - **Photos** (you can specify an album).
-  - **Other Facebook content** (such as posts or events).
-- **Limit the number of rows returned** for **better performance**.
+<Warning>
+  The Facebook token expires after 60 days. PADS4 extends it automatically each time that the data provider retrieves data. If PADS4 doesn't use the data provider for more than 60 days, Facebook returns no data, and you must authenticate again.
+</Warning>
 
-### **5. Finalize the connection**
-- Click **Next** to proceed.
-- Complete the wizard as described in **Adding a Data Provider**.
+You must also authenticate again each time that you edit the data provider.
 
----
+## Make the source available
 
-## **Best practices**
-- **Use the Page ID** instead of the **Page Name** to ensure the correct page is selected.
-- **Keep the authentication active** by ensuring the **data provider is used at least once every 60 days**.
-- **Limit the number of rows** for **faster data retrieval** and **better performance**.
-
----
-
-## **Important considerations**
-- **Token Expiration:**  
-  - Facebook authentication tokens **expire after 60 days**.  
-  - If a **presentation** is **not used for more than 60 days**, **re-authentication** is required.
-
-- **Data Server Access:**  
-  - If using a **PADS4 Data Server**, ensure that **Facebook is accessible** from the **server's point of view**.  
-  - If **not using a Data Server**, verify that each **PADS4 Designer and Viewer** has an **active internet connection**.
-
-By following these steps, you can successfully **connect PADS4 to Facebook** and **display dynamic social media content** in your **digital signage presentations**.
+If you use the [Data Server](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), the PADS4 Server must be able to reach the Facebook website. If you don't use it, PADS4 Designer (for the preview) and every Viewer must be able to reach it.

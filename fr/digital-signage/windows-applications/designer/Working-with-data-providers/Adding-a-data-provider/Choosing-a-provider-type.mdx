@@ -1,86 +1,397 @@
 ---
 title: "Choisir un type de fournisseur de données"
 sidebarTitle: "Choisir un type de fournisseur"
-description: "Sélectionnez le type de fournisseur à la première étape de l'assistant Fournisseur de données de PADS4 Designer."
+description: "Consultez tous les types de fournisseur de données de PADS4 Designer, ce à quoi ils se connectent et leurs paramètres de connexion."
 ---
 
-La **première étape** dans l'**Assistant Fournisseur de Données** consiste à sélectionner le type de fournisseur qui fournira **des données en temps réel** à votre présentation.
+Sur la première page de l'assistant **Data Provider Wizard**, vous sélectionnez le type de source de données. Le type de fournisseur détermine les étapes suivantes de l'assistant.
 
-***
+## Sélectionner le type de fournisseur
 
-## **Étapes pour sélectionner un type de fournisseur**
+<Steps>
+  <Step title="Ouvrir l'assistant">
+    Démarrez l'assistant **Data Provider Wizard**, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider).
+  </Step>
+  <Step title="Sélectionner le type">
+    Sélectionnez un type de fournisseur, puis **Next**.
+  </Step>
+  <Step title="Poursuivre l'assistant">
+    Continuez avec les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings).
+  </Step>
+</Steps>
 
-1. Ouvrez l'**Assistant Fournisseur de Données**
-   * Suivez les instructions dans **Ajouter un Fournisseur de Données**
-2. Choisissez un **Type de Fournisseur**
-3. Cliquez sur **Suivant** pour procéder à la configuration
-4. Complétez l'**Assistant Fournisseur de Données**
+## Types de fournisseur
 
-***
+Sélectionnez un type de fournisseur pour voir ses paramètres de connexion. Les types affichés dépendent de votre version de PADS4.
 
-## **Types de fournisseurs disponibles**
+### Flux Web et services Web
 
-Chaque type de fournisseur se connecte à une **source de données**.
+<table>
+  <colgroup>
+    <col width="260" />
+    <col width="459" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Type de fournisseur</th>
+      <th>Se connecte à</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>[Flux ou fichier JSON](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-a-JSON-Feed-or-File)</td>
+      <td>Un flux JSON sur Internet ou un fichier JSON.</td>
+    </tr>
+    <tr>
+      <td>[Flux JSON (ancien)](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-a-legacy-JSON-Feed)</td>
+      <td>Un flux JSON sur Internet, avec l'ancien type de fournisseur.</td>
+    </tr>
+    <tr>
+      <td>[Flux RSS](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/connect-an-rss-feed)</td>
+      <td>Un flux RSS sur Internet.</td>
+    </tr>
+    <tr>
+      <td>[Flux Media RSS](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-a-media-RSS-feed)</td>
+      <td>Un flux Media RSS avec des vidéos et des images.</td>
+    </tr>
+    <tr>
+      <td>[Flux XML](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/connect-an-xml-feed)</td>
+      <td>Un flux XML sur Internet.</td>
+    </tr>
+    <tr>
+      <td>[Flux de texte](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/connect-a-text-feed)</td>
+      <td>Un flux de texte sur Internet, par exemple au format CSV.</td>
+    </tr>
+    <tr>
+      <td>[OData](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-a-Database-via-OData)</td>
+      <td>Une source de données compatible avec l'Open Data Protocol.</td>
+    </tr>
+    <tr>
+      <td>[Service Web SOAP](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/connect-a-soap-web-service)</td>
+      <td>Un service Web SOAP.</td>
+    </tr>
+    <tr>
+      <td>[Service Web WSDL](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/connect-a-wsdl-web-service)</td>
+      <td>Un service Web avec une description WSDL.</td>
+    </tr>
+    <tr>
+      <td>[Dossier FTP](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-a-FTP-Folder)</td>
+      <td>Les fichiers d'un dossier sur un serveur FTP.</td>
+    </tr>
+  </tbody>
+</table>
 
-| **Type de Fournisseur**       | **Description**                                                             |
-| ----------------------------- | --------------------------------------------------------------------------- |
-| **.NET Framework**            | Se connecte aux sources de données en utilisant **Microsoft .NET**.         |
-| **Bluefox**                   | Récupère du contenu depuis **Bluefox**.                                     |
-| **Cognimatics**               | Récupère **des données de mesure d'audience** depuis **Cognimatics**.       |
-| **Facebook**                  | Se connecte aux **Facebook** flux de données.                               |
-| **Flux Flickr**               | Récupère **des images** depuis **Flickr**.                                  |
-| **Contenu de dossier**        | Récupère des fichiers depuis un **dossier local**.                          |
-| **Dossier FTP**               | Se connecte à un **répertoire FTP** pour récupérer des fichiers.            |
-| **ODBC Générique**            | Se connecte à une **source de données** en utilisant un **pilote ODBC**.    |
-| **OLEDB Générique**           | Se connecte à une **source de données** en utilisant un **pilote OLEDB**.   |
-| **Flux Google Calendar**      | Se connecte aux **Google Calendar** événements.                             |
-| **Flux Google+**              | Récupère **Google+** données.                                               |
-| **Intel AIM**                 | Récupère **des données de reconnaissance faciale** depuis **Intel AIM**.    |
-| **Flux Instagram**            | Récupère **des images** depuis **Instagram**.                               |
-| **Flux JSON**                 | Se connecte à un **flux JSON en ligne**.                                    |
-| **Fichier JSON**              | Récupère **des données JSON** depuis un fichier local.                      |
-| **Microsoft Access**          | Se connecte à une **base de données Microsoft Access**.                     |
-| **Microsoft Excel**           | Récupère des données depuis une **feuille de calcul Excel**.                |
-| **Microsoft Exchange Server** | Se connecte à **Microsoft Exchange**.                                       |
-| **Microsoft SQL Server**      | Se connecte à **Bases de données, vues ou procédures stockées SQL Server**. |
-| **Microsoft SQL Server CE**   | Se connecte à **des bases de données SQL Server Compact Edition**.          |
-| **Media RSS Feed**            | Récupère des données depuis une source **Media RSS**.                       |
-| **Media RSS File**            | Récupère du contenu **Media RSS** à partir d'un fichier local.              |
-| **Newmarket Delphi Feed**     | Se connecte à **Newmarket Delphi**.                                         |
-| **OData**                     | Se connecte à une source de données **Open Data Protocol**.                 |
-| **Office 365 Exchange**       | Se connecte à **Microsoft Exchange Online**.                                |
-| **Office 365 Excel**          | Se connecte à un **classeur Excel stocké dans Office 365**.                 |
-| **Open Office**               | Se connecte à un **fichier Open Office Calc**.                              |
-| **PADS4 Viewer Connections**  | Récupère le **statut de tous les PADS4 Viewers**.                           |
-| **PADS4FIDS**                 | Se connecte au **PADS4 Flight Information Display System (FIDS)**.          |
-| **Picasa Feed**               | Récupère des **images** depuis **Picasa**.                                  |
-| **PostgreSQL**                | Se connecte à une **base de données PostgreSQL**.                           |
-| **Quividi Feed**              | Récupère des **données de mesure d'audience** depuis **Quividi**.           |
-| **Seenspire**                 | Récupère du contenu depuis **Seenspire**.                                   |
-| **Static Table**              | Utilise un **tableau intégré** dans votre présentation.                     |
-| **SQL Server Database**       | Se connecte à une **base de données SQL Server**.                           |
-| **SQL Server CE Database**    | Se connecte à une **base de données SQL Server Compact Edition**.           |
-| **Text Feed**                 | Récupère des données depuis un **flux web basé sur du texte**.              |
-| **Text File**                 | Récupère des **données texte brut** depuis un fichier local.                |
-| **Twitter Feed**              | Se connecte à **Twitter** pour des publications en temps réel.              |
-| **RSS Feed**                  | Récupère du **contenu RSS** depuis le web.                                  |
-| **RSS File**                  | Récupère des **données RSS** depuis un fichier local.                       |
-| **SOAP Web Service**          | Se connecte à un **service web basé sur SOAP**.                             |
-| **WMI Class**                 | Récupère des **données Windows Management Instrumentation (WMI)**.          |
-| **XML Feed**                  | Récupère des **données XML** depuis internet.                               |
-| **XML File**                  | Récupère des **données XML** depuis un fichier local.                       |
-| **YouTube Feed**              | Se connecte à **YouTube** pour la récupération de vidéos.                   |
+### Fichiers et dossiers
 
-***
+<table>
+  <colgroup>
+    <col width="260" />
+    <col width="459" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Type de fournisseur</th>
+      <th>Se connecte à</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>[Contenu d'un dossier](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-a-Folder)</td>
+      <td>Tous les fichiers d'un dossier, ou une sélection.</td>
+    </tr>
+    <tr>
+      <td>[Microsoft Excel](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-a-Micorsoft-Excel-Sheet)</td>
+      <td>Une feuille d'un fichier Microsoft Excel.</td>
+    </tr>
+    <tr>
+      <td>[Microsoft Access](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-a-Microsoft-Access-Database)</td>
+      <td>Une table ou une requête d'une base de données Microsoft Access.</td>
+    </tr>
+    <tr>
+      <td>[OpenOffice](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-an-OpenOffice-Calc-File)</td>
+      <td>Une feuille d'un fichier OpenOffice Calc.</td>
+    </tr>
+    <tr>
+      <td>[Fichier texte](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/connect-a-text-file)</td>
+      <td>Un fichier texte, par exemple au format CSV.</td>
+    </tr>
+    <tr>
+      <td>[Fichier XML](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/connect-an-xml-file)</td>
+      <td>Un fichier XML.</td>
+    </tr>
+    <tr>
+      <td>[Fichier RSS](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/connect-an-rss-file)</td>
+      <td>Un fichier au contenu RSS.</td>
+    </tr>
+    <tr>
+      <td>[Fichier Media RSS](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-a-media-RSS-file)</td>
+      <td>Un fichier au contenu Media RSS.</td>
+    </tr>
+    <tr>
+      <td>[Fichier JSON (ancien)](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-a-legacy-JSON-File)</td>
+      <td>Un fichier JSON, avec l'ancien type de fournisseur.</td>
+    </tr>
+  </tbody>
+</table>
 
-## **Étapes suivantes**
+### Bases de données
 
-* Cliquez sur **Suivant** pour continuer l'**Assistant de fournisseur de données**
-* Suivez les étapes dans **Configuration des paramètres de connexion**
+<table>
+  <colgroup>
+    <col width="260" />
+    <col width="459" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Type de fournisseur</th>
+      <th>Se connecte à</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>[Microsoft SQL Server](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-a-Microsoft-SQL-Server-Database)</td>
+      <td>Une table, une vue ou une procédure stockée d'une base de données Microsoft SQL Server.</td>
+    </tr>
+    <tr>
+      <td>[Microsoft SQL Server CE](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-a-Microsoft-SQL-Server-CE-Database)</td>
+      <td>Une table d'une base de données Microsoft SQL Server Compact Edition.</td>
+    </tr>
+    <tr>
+      <td>[PostgreSQL](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/connect-a-postgresql-database)</td>
+      <td>Une table, une vue ou une fonction d'une base de données PostgreSQL.</td>
+    </tr>
+    <tr>
+      <td>[.NET framework](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-a-.NET-framework-data-provider)</td>
+      <td>Une base de données avec un fournisseur de données .NET framework, comme MySQL ou Oracle.</td>
+    </tr>
+    <tr>
+      <td>[Generic ODBC](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-a-Database-via-ODBC)</td>
+      <td>Une base de données avec un pilote ODBC.</td>
+    </tr>
+    <tr>
+      <td>[Generic OLEDB](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-a-Database-via-OLEDB)</td>
+      <td>Une base de données avec un pilote OLEDB.</td>
+    </tr>
+  </tbody>
+</table>
 
-***
+### Microsoft 365, Google et applications professionnelles
 
-## **Notes supplémentaires**
+<table>
+  <colgroup>
+    <col width="260" />
+    <col width="459" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Type de fournisseur</th>
+      <th>Se connecte à</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>[Office 365 Excel](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-to-Office-365-Excel)</td>
+      <td>Un fichier Excel dans SharePoint ou OneDrive for Business.</td>
+    </tr>
+    <tr>
+      <td>[Office 365 Exchange](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-to-Office-365-Exchange)</td>
+      <td>Les calendriers, boîtes de réception et disponibilités dans Exchange Online.</td>
+    </tr>
+    <tr>
+      <td>[Microsoft Exchange Server](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-a-Micorsoft-Exchange-Server)</td>
+      <td>Les calendriers, boîtes de réception, contacts et dossiers de votre propre Exchange Server.</td>
+    </tr>
+    <tr>
+      <td>[Microsoft Teams](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-to-Micorosft-Teams)</td>
+      <td>Les réunions d'un utilisateur Microsoft Teams.</td>
+    </tr>
+    <tr>
+      <td>[Microsoft SharePoint](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-to-Microsoft-Sharepoint)</td>
+      <td>Un dossier dans SharePoint.</td>
+    </tr>
+    <tr>
+      <td>[Microsoft Dynamics CRM](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-to-Micorosft-Dynamics-CRM)</td>
+      <td>Une vue dans Dynamics 365 (en ligne).</td>
+    </tr>
+    <tr>
+      <td>[Google Workspace Calendar](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-to-Google-Workspace-Calendar)</td>
+      <td>Un agenda Google.</td>
+    </tr>
+    <tr>
+      <td>[Google Workspace Sheets](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-to-Google-Workspace-Sheets)</td>
+      <td>Un fichier Google Sheets.</td>
+    </tr>
+    <tr>
+      <td>[Newmarket Delphi](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-a-Newmarket-Delphi-feed)</td>
+      <td>Des données hôtelières, comme les réservations et les fonctions des salles.</td>
+    </tr>
+    <tr>
+      <td>[Genesys](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-to-Genesys)</td>
+      <td>Les données de centre de contact d'un serveur Genesys.</td>
+    </tr>
+    <tr>
+      <td>[Zendesk](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/connect-to-zendesk)</td>
+      <td>Les tickets dans Zendesk.</td>
+    </tr>
+  </tbody>
+</table>
 
-* Le **type de fournisseur** que vous sélectionnez détermine les **prochaines étapes de configuration**
-* **Certains types de fournisseurs nécessitent des pilotes supplémentaires** (par exemple, ODBC, OLEDB, OData)
+### Réseaux sociaux et services de contenu
+
+<table>
+  <colgroup>
+    <col width="260" />
+    <col width="459" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Type de fournisseur</th>
+      <th>Se connecte à</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>[Facebook](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-to-Facebook)</td>
+      <td>Une page Facebook.</td>
+    </tr>
+    <tr>
+      <td>[Instagram](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-an-Instagram-feed)</td>
+      <td>Des publications Instagram.</td>
+    </tr>
+    <tr>
+      <td>[LinkedIn](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-to-Micorosft-LinkedIn)</td>
+      <td>Les publications d'une organisation LinkedIn.</td>
+    </tr>
+    <tr>
+      <td>[Twitter](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/connect-a-twitter-feed)</td>
+      <td>Les publications d'un utilisateur Twitter (X) ou d'une recherche.</td>
+    </tr>
+    <tr>
+      <td>[YouTube](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/connect-a-youtube-feed)</td>
+      <td>Des vidéos YouTube.</td>
+    </tr>
+    <tr>
+      <td>[Flickr](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-a-Flickr-feed)</td>
+      <td>Des images Flickr.</td>
+    </tr>
+    <tr>
+      <td>[Yammer](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/connect-to-yammer)</td>
+      <td>Des messages Yammer.</td>
+    </tr>
+    <tr>
+      <td>[Bluefox](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-a-Bluefox-Digital-Signage-content-feed)</td>
+      <td>Du contenu d'affichage dynamique Bluefox.</td>
+    </tr>
+    <tr>
+      <td>Seenspire</td>
+      <td>Du contenu Seenspire.</td>
+    </tr>
+  </tbody>
+</table>
+
+### PADS4
+
+<table>
+  <colgroup>
+    <col width="260" />
+    <col width="459" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Type de fournisseur</th>
+      <th>Se connecte à</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>[PADS4FIDS](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-to-PADS4FIDS)</td>
+      <td>Les informations de vol de PADS4 FIDS.</td>
+    </tr>
+    <tr>
+      <td>[PADS4 Sensors](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-to-PADS4-Sensors)</td>
+      <td>Les événements, incidents, zones et statistiques de PADS4 Sensors.</td>
+    </tr>
+    <tr>
+      <td>[PADS4 Viewer Connections](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/connect-to-pads4-viewer-connections)</td>
+      <td>L'état de connexion des Viewers de votre système PADS4.</td>
+    </tr>
+  </tbody>
+</table>
+
+### Mesure d'audience et appareils
+
+<table>
+  <colgroup>
+    <col width="260" />
+    <col width="459" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Type de fournisseur</th>
+      <th>Se connecte à</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>[Quividi](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/connect-a-quividi-feed)</td>
+      <td>Les données d'audience d'un serveur Quividi.</td>
+    </tr>
+    <tr>
+      <td>[Cognimatics](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-a-Cognimatics-feed)</td>
+      <td>Le comptage de personnes, les files d'attente et les données démographiques.</td>
+    </tr>
+    <tr>
+      <td>[Intel AIM](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-an-Intel-AIM-Device)</td>
+      <td>Les données d'audience du logiciel Intel AIM.</td>
+    </tr>
+    <tr>
+      <td>[Aviavox](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-to-Aviavox)</td>
+      <td>Les messages de l'Aviavox Artificial Voice System.</td>
+    </tr>
+    <tr>
+      <td>[Invue](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-to-Invue-POD)</td>
+      <td>Un dispositif antivol Invue pour les produits exposés.</td>
+    </tr>
+    <tr>
+      <td>[RS232](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/connect-to-an-rs232-port)</td>
+      <td>Un appareil sur un port COM du PC.</td>
+    </tr>
+  </tbody>
+</table>
+
+### Autres types
+
+<table>
+  <colgroup>
+    <col width="260" />
+    <col width="459" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Type de fournisseur</th>
+      <th>Se connecte à</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>[Table statique](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/connect-a-static-table)</td>
+      <td>Une table qui fait partie de votre présentation.</td>
+    </tr>
+    <tr>
+      <td>[Jointure de deux fournisseurs de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/join-two-data-providers)</td>
+      <td>Les données combinées de deux fournisseurs de données.</td>
+    </tr>
+    <tr>
+      <td>[Prayer Times](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/connect-to-prayer-times)</td>
+      <td>Les heures de prière calculées pour un lieu.</td>
+    </tr>
+    <tr>
+      <td>[Classe WMI](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/connect-a-wmi-class)</td>
+      <td>Les informations système d'un PC Windows.</td>
+    </tr>
+  </tbody>
+</table>
+
+<Note>
+  .NET framework, ODBC et OLEDB sont des types génériques. Vous pouvez les utiliser pour de nombreuses sources de données, mais vous devez d'abord installer le pilote adapté à la source.
+</Note>

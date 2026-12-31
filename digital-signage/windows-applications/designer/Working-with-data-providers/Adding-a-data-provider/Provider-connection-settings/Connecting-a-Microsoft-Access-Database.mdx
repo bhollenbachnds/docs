@@ -1,68 +1,59 @@
 ---
-title: "Connecting a Microsoft Access database"
-description: "Connect PADS4 to a Microsoft Access database (Office 2010 or earlier), and check the required Office drivers."
+title: "Connect a Microsoft Access database"
+sidebarTitle: "Microsoft Access"
+description: "Connect PADS4 to a Microsoft Access database (Office 2010 or earlier) and select a table, query, or SQL statement."
 ---
 
-The **Microsoft Access provider type** allows **PADS4** to connect to **Microsoft Access databases** (**Office 2010 or earlier**).  
+Use the Microsoft Access provider type to connect to a Microsoft Access database of Office 2010 or earlier.
 
----
+## Before you begin
 
-### **Requirements**  
-- **Office System Drivers**  
-  - If you're using **Windows 7** or certain other Windows versions, you may need to **install the Office System drivers** before connecting to a **Microsoft Access database**.  
-  - These drivers are available **for free** on the **Microsoft website**.  
+Some Windows systems don't have the Office System drivers. If necessary, download them from the Microsoft website and install them. See [Install the driver](#install-the-driver).
 
----
+## Enter the connection settings
 
-### **Steps to connect to a Microsoft Access database**  
+<Steps>
+  <Step title="Select the provider type">
+    Start the Data Provider Wizard, as described in [Add a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) or [Edit a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Select **Microsoft Access**, and then select **Next**.
+  </Step>
+  <Step title="Enter the general settings">
+    Enter the [general provider settings](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), and then select **Next**.
+  </Step>
+  <Step title="Select the file">
+    Choose **Content Library** for a file in the PADS4 Content Library, or **File Name** for a file outside it. Enter the path and the name of the file, or select **Browse...**.
 
-#### **1. Start the Data Provider Wizard**  
-- Open the **Data Provider Wizard** by following the instructions in **Adding a Data Provider** or **Editing a Data Provider**.  
-- Select **Microsoft Access** as the **provider type**.  
+    <Frame>
+      <img
+        src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-Access-01.png"
+        alt="The page to select the Microsoft Access database"
+      />
+    </Frame>
+  </Step>
+  <Step title="Sign in to the database">
+    If the database is protected, enter the **Login Name** and the **Password**.
+  </Step>
+  <Step title="Test the connection">
+    Select **Test**, and then select **Next**.
+  </Step>
+  <Step title="Select the data">
+    Choose **Tables**, **Queries**, or **Parameter Queries**, and select an item from the list. If the data that you need is not in the lists, choose **SQL Statement** and enter a statement.
+  </Step>
+  <Step title="Finish the wizard">
+    Select **Next** and complete the other [steps of the wizard](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>
 
----
+<Tip>
+  Use an SQL statement only if you can't use one of the lists. PADS4 validates SQL statements each time, which can be slower.
+</Tip>
 
-#### **2. Specify the Access database file location**  
-- Choose between:  
-  - **Content Library** (Recommended) → Uses a database stored in the **PADS4 Content Library**.  
-  - **File Name** → Uses a database **outside the Content Library** (must specify the full file path).  
-- Click **Browse** to locate and select the **.mdb** or **.accdb** file.  
+## Avoid shared network folders
 
-**For Protected Databases:**  
-- If your database requires authentication, enter the **Login Name** and **Password**.  
-- Click **Test** to verify the connection.  
+We don't recommend a Microsoft Access database in a shared folder on your network (a mapped drive or a UNC path). It can cause a lot of network traffic each time that the data provider refreshes.
 
----
+## Install the driver
 
-#### **3. Select the data source**  
-- Select the type of data to retrieve:  
-  - **Tables** – Select a table from the dropdown list.  
-  - **Queries** – Select a query that already exists in the database.  
-  - **Parameter Queries** – If your query requires parameters, configure them accordingly.  
-  - **SQL Statement** – Manually enter an **SQL query** (Only use this if no predefined tables or queries meet your needs).  
+The computer that retrieves the data needs the Office System drivers and access to the Microsoft Access database:
 
-**Tip:**  
-Using **SQL Statements** may reduce performance since they need to be **validated every time** data is retrieved.  
-
----
-
-#### **4. Complete the setup**  
-- Click **Next** to proceed.  
-- Finish the setup by completing the **Data Provider Wizard**.  
-
----
-
-### **Important considerations**  
-- **Using a PADS4 Data Server**  
-  - If a **PADS4 Data Server** is in use, ensure that the **Office System drivers** are **installed on the server**.  
-  - The **Access database must be accessible** from the **server’s point of view**.  
-- **Without a PADS4 Data Server**  
-  - Ensure that **PADS4 Designer** (for previewing) and **PADS4 Viewers** have the **Office System drivers installed**.  
-  - Confirm that **each Viewer can access the database**.  
-- **Avoid Using Shared Network Folders**  
-  - **Using a shared network folder** (via a **mapped drive** or **UNC path**) for an **Access database** can cause **high network traffic** whenever data is refreshed.  
-  - It's **recommended** to **store the database in the PADS4 Content Library** or use **a centralized SQL database** for better performance.  
-
----
-
-By following these steps, PADS4 can successfully connect to a **Microsoft Access database** and retrieve real-time data.
+- **With the [Data Server](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings)**: the PADS4 Server.
+- **Without the Data Server**: the computer with PADS4 Designer (for the preview) and every Viewer.

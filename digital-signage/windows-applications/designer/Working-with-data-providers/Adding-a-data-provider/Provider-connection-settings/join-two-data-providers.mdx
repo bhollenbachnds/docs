@@ -1,0 +1,395 @@
+---
+title: "Join two data providers"
+sidebarTitle: "Join of two data providers"
+description: "Combine the tables of two data providers into one in PADS4 Designer, with an overview and examples of all join types."
+---
+
+Use the Join provider type to combine the tables of two data providers. For example, one table contains the weather status as a number, and the other table contains an image for each number. After the join, the status and the image are in the same row.
+
+## Join the data providers
+
+<Steps>
+  <Step title="Select the provider type">
+    Start the Data Provider Wizard, as described in [Add a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) or [Edit a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Select **Join**, and then select **Next**.
+  </Step>
+  <Step title="Enter the general settings">
+    Enter the [general provider settings](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), and then select **Next**.
+  </Step>
+  <Step title="Select the primary data provider">
+    Under **Primary Data Provider**, select **Use** to select a stored data provider or a Data Vault Provider. Or select **Edit** to create a new one.
+
+    <Frame>
+      <img src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-Dataproviders-Joins.png" alt="The page to select the primary and the secondary data provider" />
+    </Frame>
+  </Step>
+  <Step title="Select the secondary data provider">
+    Under **Secundary Data Provider**, select **Use** or **Edit**. To exchange the two data providers, select **Swap Data Providers**. Then select **Next**.
+  </Step>
+  <Step title="Select the join type">
+    In **Join type**, select how to combine the tables. For some types, you also select the column in each table that contains the matching values. Select **Preview** to check the result.
+  </Step>
+  <Step title="Finish the wizard">
+    Select **Next** and complete the other [steps of the wizard](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>
+
+<Tip>
+  Calculated columns in the primary or secondary data provider can make the join slower. [Add these columns](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/add-your-own-columns) to the joined data provider instead.
+</Tip>
+
+## Join types
+
+<table>
+  <colgroup>
+    <col width="160" />
+    <col width="559" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Join type</th>
+      <th>Result</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Left Join**</td>
+      <td>All rows of the primary table, with the matching values of the secondary table. Rows of the secondary table without a match are removed.</td>
+    </tr>
+    <tr>
+      <td>**Inner Join**</td>
+      <td>Only rows with a matching value in both tables.</td>
+    </tr>
+    <tr>
+      <td>**Merge**</td>
+      <td>All rows of both tables. Columns with the same name are combined, with the data of the primary table.</td>
+    </tr>
+    <tr>
+      <td>**Natural Join**</td>
+      <td>All rows of both tables, including duplicate rows. This is also called an outer join.</td>
+    </tr>
+    <tr>
+      <td>**Parallel Join**</td>
+      <td>All data of both tables, combined by row number.</td>
+    </tr>
+    <tr>
+      <td>**Cross Join**</td>
+      <td>Each row of the primary table combined with each row of the secondary table. The result can be very large. PADS4 limits it to 100,000 rows.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Examples
+
+The examples use these two tables.
+
+Primary table:
+
+<table>
+  <colgroup>
+    <col width="120" />
+    <col width="599" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Weather Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>Sunny</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>Cloudy</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Raining</td>
+    </tr>
+  </tbody>
+</table>
+
+Secondary table:
+
+<table>
+  <colgroup>
+    <col width="120" />
+    <col width="599" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Weather Image</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>`c:\content\sun.jpg`</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>`c:\content\cloud.jpg`</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>`c:\content\rain.jpg`</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>`c:\content\fog.jpg`</td>
+    </tr>
+  </tbody>
+</table>
+
+<AccordionGroup>
+<Accordion title="Left Join">
+<table>
+  <colgroup>
+    <col width="80" />
+    <col width="200" />
+    <col width="80" />
+    <col width="359" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Weather Status</th>
+      <th>ID1</th>
+      <th>Weather Image</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>Sunny</td>
+      <td>0</td>
+      <td>`c:\content\sun.jpg`</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>Cloudy</td>
+      <td>1</td>
+      <td>`c:\content\cloud.jpg`</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Raining</td>
+      <td>2</td>
+      <td>`c:\content\rain.jpg`</td>
+    </tr>
+  </tbody>
+</table>
+</Accordion>
+<Accordion title="Inner Join">
+<table>
+  <colgroup>
+    <col width="80" />
+    <col width="240" />
+    <col width="399" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Weather Status</th>
+      <th>Weather Image</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>Sunny</td>
+      <td>`c:\content\sun.jpg`</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>Cloudy</td>
+      <td>`c:\content\cloud.jpg`</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Raining</td>
+      <td>`c:\content\rain.jpg`</td>
+    </tr>
+  </tbody>
+</table>
+</Accordion>
+<Accordion title="Merge and Natural Join">
+In this example, both types have the same result.
+
+<table>
+  <colgroup>
+    <col width="80" />
+    <col width="240" />
+    <col width="399" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Weather Status</th>
+      <th>Weather Image</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>Sunny</td>
+      <td>`c:\content\sun.jpg`</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>Cloudy</td>
+      <td>`c:\content\cloud.jpg`</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Raining</td>
+      <td>`c:\content\rain.jpg`</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td></td>
+      <td>`c:\content\fog.jpg`</td>
+    </tr>
+  </tbody>
+</table>
+</Accordion>
+<Accordion title="Parallel Join">
+<table>
+  <colgroup>
+    <col width="80" />
+    <col width="200" />
+    <col width="80" />
+    <col width="359" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Weather Status</th>
+      <th>ID1</th>
+      <th>Weather Image</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>Sunny</td>
+      <td>0</td>
+      <td>`c:\content\sun.jpg`</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>Cloudy</td>
+      <td>1</td>
+      <td>`c:\content\cloud.jpg`</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Raining</td>
+      <td>2</td>
+      <td>`c:\content\rain.jpg`</td>
+    </tr>
+    <tr>
+      <td></td>
+      <td></td>
+      <td>3</td>
+      <td>`c:\content\fog.jpg`</td>
+    </tr>
+  </tbody>
+</table>
+</Accordion>
+<Accordion title="Cross Join">
+<table>
+  <colgroup>
+    <col width="80" />
+    <col width="200" />
+    <col width="80" />
+    <col width="359" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Weather Status</th>
+      <th>ID1</th>
+      <th>Weather Image</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>Sunny</td>
+      <td>0</td>
+      <td>`c:\content\sun.jpg`</td>
+    </tr>
+    <tr>
+      <td>0</td>
+      <td>Sunny</td>
+      <td>1</td>
+      <td>`c:\content\cloud.jpg`</td>
+    </tr>
+    <tr>
+      <td>0</td>
+      <td>Sunny</td>
+      <td>2</td>
+      <td>`c:\content\rain.jpg`</td>
+    </tr>
+    <tr>
+      <td>0</td>
+      <td>Sunny</td>
+      <td>3</td>
+      <td>`c:\content\fog.jpg`</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>Cloudy</td>
+      <td>0</td>
+      <td>`c:\content\sun.jpg`</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>Cloudy</td>
+      <td>1</td>
+      <td>`c:\content\cloud.jpg`</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>Cloudy</td>
+      <td>2</td>
+      <td>`c:\content\rain.jpg`</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>Cloudy</td>
+      <td>3</td>
+      <td>`c:\content\fog.jpg`</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Raining</td>
+      <td>0</td>
+      <td>`c:\content\sun.jpg`</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Raining</td>
+      <td>1</td>
+      <td>`c:\content\cloud.jpg`</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Raining</td>
+      <td>2</td>
+      <td>`c:\content\rain.jpg`</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Raining</td>
+      <td>3</td>
+      <td>`c:\content\fog.jpg`</td>
+    </tr>
+  </tbody>
+</table>
+</Accordion>
+</AccordionGroup>

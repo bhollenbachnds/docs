@@ -1,61 +1,60 @@
 ---
-title: "Connecter une base Microsoft SQL Server"
-description: "Connectez une base Microsoft SQL Server à PADS4 : nom du serveur, authentification Windows ou SQL Server, puis tables, vues, procédures ou requêtes."
+title: "Connecter une base de données Microsoft SQL Server"
+sidebarTitle: "Microsoft SQL Server"
+description: "Connectez PADS4 à une base de données Microsoft SQL Server et sélectionnez une table, une vue, une procédure stockée ou une requête SQL."
 ---
 
-Le **Microsoft SQL Server** fournisseur dans **PADS4** vous permet de vous connecter à une **SQL Server database**, de récupérer des données et de les utiliser dans votre présentation.
+Utilisez le type de fournisseur Microsoft SQL Server pour vous connecter à une base de données d'un Microsoft SQL Server avec le pilote SQL Server natif.
 
-***
+## Saisir les paramètres de connexion
 
-### **Étapes pour ajouter ou modifier une connexion Microsoft SQL Server**
+<Steps>
+  <Step title="Sélectionner le type de fournisseur">
+    Démarrez l'assistant **Data Provider Wizard**, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **Microsoft SQL Server**, puis **Next**.
+  </Step>
+  <Step title="Saisir les paramètres généraux">
+    Saisissez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Next**.
+  </Step>
+  <Step title="Sélectionner le serveur">
+    Dans **Microsoft SQL Server Name**, saisissez le nom du serveur ou sélectionnez-le dans la liste des serveurs de votre réseau.
 
-#### **1. Démarrer l'Assistant Fournisseur de données**
+    <Frame>
+      <img
+        src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-SQLServer-01.png"
+        alt="La page du nom du SQL Server et de l'authentification"
+      />
+    </Frame>
+  </Step>
+  <Step title="Saisir l'authentification">
+    Sous **Logon to the Server**, choisissez **Use Windows Authentication**, ou choisissez **Use SQL Server Authentication** et saisissez le **User Name** et le **Password**.
+  </Step>
+  <Step title="Sélectionner les options de connexion">
+    Si votre SQL Server l'exige, sélectionnez **Encrypt**, **Integrated Security**, **Persist Security Info** ou **Trusted Server Certificate**. Sélectionnez **Next**.
+  </Step>
+  <Step title="Sélectionner la base de données">
+    Dans **Database**, sélectionnez la base de données.
 
-* Ouvrez **PADS4** et accédez à l'**Data Provider Wizard**.
-* Sélectionnez **Microsoft SQL Server** comme **type de fournisseur**.
-* Cliquez sur **Next** pour continuer.
+    <Frame>
+      <img
+        src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-SQLServer-02.png"
+        alt="La page pour sélectionner la base de données et les données"
+      />
+    </Frame>
+  </Step>
+  <Step title="Sélectionner les données">
+    Choisissez **Tables**, **Views** ou **Stored Procedures**, puis sélectionnez un élément dans la liste. Si les données nécessaires ne figurent pas dans les listes, choisissez **SQL Statement** et saisissez une instruction.
+  </Step>
+  <Step title="Terminer l'assistant">
+    Sélectionnez **Next** et effectuez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>
 
-#### **2. Spécifier les paramètres de connexion SQL Server**
+<Tip>
+  Utilisez une instruction SQL uniquement si vous ne pouvez pas utiliser l'une des listes. PADS4 valide les instructions SQL à chaque fois, ce qui peut être plus lent.
+</Tip>
 
-* Saisissez le **SQL Server Name**:
-  * Tapez manuellement le **nom du serveur**.
-  * Cliquez sur le **bouton déroulant** pour rechercher et sélectionner un serveur disponible sur votre réseau.
-* Dans la section **Logon to the Server**, choisissez l'une des méthodes d'authentification :
-  * **Windows Authentication** *(utilise les identifiants de l'utilisateur actuel)*.
-  * **SQL Server Authentication** *(nécessite un nom d'utilisateur et un mot de passe)*.
-* Cliquez sur **Next** pour continuer.
+Microsoft SQL Server optimise lui-même les requêtes. Le [PADS4 Data Server](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings) n'apporte donc pas toujours d'avantage pour ce type de fournisseur.
 
-#### **3. Sélectionner la base de données et la source de données**
+## Rendre la source accessible
 
-* Choisissez la **base de données** dans la liste déroulante.
-
-* Sélectionnez la **source de données**:
-  * **Tables** – Récupérer des données à partir d'une table spécifique.
-  * **Views** – Utiliser une vue SQL Server prédéfinie.
-  * **Stored Procedures** – Exécuter une procédure stockée.
-  * **SQL Statement** – Saisir manuellement une requête SQL personnalisée.
-
-* Si vous utilisez **SQL Statement**, assurez-vous qu'elle est optimisée pour les performances.
-
-* Cliquez sur **Next** pour continuer.
-
-#### **4. Terminer la configuration**
-
-* **Vérifiez** les paramètres de connexion.
-* Cliquez sur **Finish** pour enregistrer le fournisseur de données.
-
-***
-
-### **Remarques importantes**
-
-* **SQL Server Authentication**:
-  * Si vous utilisez **Windows Authentication**, assurez-vous que le **PADS4 service** dispose des **autorisations appropriées**.
-  * Si vous utilisez **SQL Server Authentication**, utilisez un **nom d'utilisateur et mot de passe sécurisés**.
-* **Optimisation des requêtes**:
-  * L'utilisation de **Views** ou de **Stored Procedures** est recommandée pour l'efficacité.
-  * Évitez les **requêtes SQL complexes** dans les **SQL Statements** lorsque c'est possible.
-* **Considérations de performance**:
-  * **SQL Server est optimisé** pour traiter les requêtes en interne.
-  * L'utilisation d'un **PADS4 Data Server** peut ne pas fournir d'avantages supplémentaires.
-
-Cette configuration garantit que **PADS4** peut récupérer efficacement des **données SQL Server en temps réel**, ce qui est utile pour les **présentations dynamiques, tableaux de bord et automatisations**.
+Si vous utilisez le [Data Server](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), le PADS4 Server doit pouvoir accéder au SQL Server. Si vous ne l'utilisez pas, PADS4 Designer (pour l'aperçu) et chaque Viewer doivent pouvoir y accéder.

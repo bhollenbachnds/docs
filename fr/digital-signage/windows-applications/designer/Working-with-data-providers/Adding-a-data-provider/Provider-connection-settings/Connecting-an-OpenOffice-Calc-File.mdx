@@ -1,53 +1,49 @@
 ---
 title: "Connecter un fichier OpenOffice Calc"
-description: "Connectez PADS4 à un fichier OpenOffice Calc (.ods) pour afficher ses données dans vos présentations."
+sidebarTitle: "OpenOffice Calc"
+description: "Connectez PADS4 à un fichier OpenOffice Calc de la Content Library ou d'un disque et affichez les données d'une de ses feuilles."
 ---
 
-Le **OpenOffice** provider dans **PADS4** vous permet de vous connecter aux **OpenOffice Calc files (.ods)** pour récupérer et afficher des données de feuille de calcul.
+Utilisez le type de fournisseur Open Office pour afficher les données d'une feuille d'un fichier OpenOffice Calc.
 
-***
+## Saisir les paramètres de connexion
 
-### **Étapes pour ajouter ou modifier une connexion à un fichier OpenOffice**
+<Steps>
+  <Step title="Sélectionner le type de fournisseur">
+    Démarrez l'assistant **Data Provider Wizard**, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **Open Office**, puis **Next**.
+  </Step>
+  <Step title="Saisir les paramètres généraux">
+    Saisissez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Next**.
+  </Step>
+  <Step title="Sélectionner le fichier">
+    Choisissez **Content Library** pour un fichier de la PADS4 Content Library, ou **File Name** pour un fichier situé ailleurs. Saisissez le chemin et le nom du fichier, ou sélectionnez **Browse...**. Sélectionnez ensuite **Next**.
 
-#### **1. Démarrer l'assistant de fournisseur de données**
+    <Frame>
+      <img
+        src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-OpenOfficeFile.png"
+        alt="La page pour sélectionner le fichier OpenOffice"
+      />
+    </Frame>
+  </Step>
+  <Step title="Sélectionner la feuille">
+    Dans **Sheet**, sélectionnez la feuille. Sélectionnez **Preview** pour vérifier les données.
 
-* Ouvrez **PADS4** et naviguez vers l'**Data Provider Wizard**.
-* Sélectionnez **OpenOffice File** comme **type de fournisseur**.
-* Cliquez sur **Next** pour continuer.
+    <Frame>
+      <img
+        src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-OpenOfficeFile2.png"
+        alt="La page pour sélectionner la feuille"
+      />
+    </Frame>
+  </Step>
+  <Step title="Terminer l'assistant">
+    Sélectionnez **Next** et effectuez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>
 
-#### **2. Spécifier l'emplacement du fichier**
+<Tip>
+  Si vous n'utilisez pas le [Data Server](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), utilisez la Content Library. PADS4 la synchronise sur tous les ordinateurs de votre système PADS4. Si vous utilisez un fichier en dehors de la Content Library, vous devez le copier vous-même sur les autres ordinateurs.
+</Tip>
 
-* Choisissez où le fichier est stocké :
-  * **Content Library** – Recommandé, car il **se synchronise automatiquement** sur tous les appareils connectés à PADS4.
-  * **File Name** – Sélectionnez un fichier OpenOffice en dehors de la content library *(vous devrez gérer manuellement la distribution)*.
-* Cliquez sur **Browse** pour localiser le fichier, ou saisissez manuellement le chemin complet.
-* Cliquez sur **Next** pour continuer.
+## Rendre la source accessible
 
-#### **3. Sélectionner la feuille**
-
-* Choisissez la **feuille spécifique** du fichier OpenOffice Calc.
-* Cliquez sur **Preview** pour vérifier si les données sont correctement chargées.
-* Cliquez sur **Next** pour continuer.
-
-#### **4. Terminer la configuration**
-
-* Vérifiez les paramètres de connexion.
-* Cliquez sur **Finish** pour enregistrer le fournisseur de données.
-
-***
-
-### **Remarques importantes**
-
-* **Considérations de performance** :
-  * L'utilisation d'un **fichier OpenOffice externe** *(en dehors de la Content Library)* nécessite une **distribution manuelle des fichiers**.
-  * Si le fichier OpenOffice est volumineux, assurez-vous que **PADS4 dispose de ressources suffisantes** pour le traitement.
-* **Sécurité et accessibilité** :
-  * Si vous utilisez un **PADS4 Data Server**, le fichier **doit être accessible** depuis l'emplacement du serveur.
-  * Sans PADS4 Data Server, assurez-vous que **chaque PADS4 Viewer** peut localiser et accéder au fichier OpenOffice spécifié.
-* **Utilisation hors ligne** :
-  * Vous pouvez **télécharger** des données à partir d'un **Flux RSS** et l'enregistrer comme un **fichier OpenOffice Calc** pour un accès hors ligne.
-  * Pour ce faire, ouvrez le **flux RSS dans un navigateur**, sélectionnez **Afficher la source**, et enregistrez-le comme un fichier **.txt ou .csv** avant de l'importer dans OpenOffice.
-
-***
-
-Cette configuration assure **un accès en temps réel ou programmé** aux **données OpenOffice Calc** dans **PADS4**, ce qui le rend utile pour **les présentations dynamiques, la visualisation de données et les rapports**.
+Si vous utilisez le [Data Server](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), le PADS4 Server doit pouvoir accéder au fichier OpenOffice. Si vous ne l'utilisez pas, PADS4 Designer (pour l'aperçu) et chaque Viewer doivent pouvoir y accéder.

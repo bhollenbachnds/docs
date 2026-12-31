@@ -1,57 +1,44 @@
 ---
-description: "Show real-time Bluefox digital signage content in a PADS4 presentation with the Bluefox content feed data provider."
+title: "Connect a Bluefox content feed"
+sidebarTitle: "Bluefox"
+description: "Show Bluefox digital signage content in a PADS4 presentation: select a feed on the Bluefox website and enter its URL in the wizard."
 ---
 
-The **Bluefox Digital Signage Content Feed** provider allows **real-time content integration** with **Bluefox**, a company specializing in **digital signage feeds**.  
+[Bluefox](http://www.bluefoxcontent.com/) delivers content feeds for digital signage. Use the Bluefox provider type to show a feed from your Bluefox account.
 
----
+## Enter the connection settings
 
-## **Steps to connect a Bluefox content feed**  
+<Steps>
+  <Step title="Select the provider type">
+    Start the Data Provider Wizard, as described in [Add a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) or [Edit a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Select **Bluefox**, and then select **Next**.
+  </Step>
+  <Step title="Enter the general settings">
+    Enter the [general provider settings](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), and then select **Next**.
+  </Step>
+  <Step title="Find your feed">
+    Select **Open bluefox content selector...** to open the Bluefox website. On your feeds page, select the feed type and the size. Copy the URL of the feed that opens.
+  </Step>
+  <Step title="Enter the feed">
+    Paste the URL in **Bluefox feed**.
 
-### **1. Start the Data Provider Wizard**  
-- Follow the steps in **Adding a Data Provider** or **Editing a Data Provider**.  
-- Select **Bluefox** as the provider type.  
+    <Frame>
+      <img
+        src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviders-Bluefox.png"
+        alt="The Bluefox settings in the Data Provider Wizard"
+      />
+    </Frame>
+  </Step>
+  <Step title="Set the proxy server">
+    If the connection goes through a proxy server, select **Use a Proxy Server** and enter the **Server**, the **Port Number**, and, if necessary, the **User ID** and the **Password**.
+  </Step>
+  <Step title="Check the data">
+    Select **Preview...** to show the feed as a table.
+  </Step>
+  <Step title="Finish the wizard">
+    Select **Next** and complete the other [steps of the wizard](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>
 
-### **2. Configure Bluefox connection settings**  
-- Enter the **Bluefox Feed URL** to be used.  
-- Click **Preview** to view the feed output as a **data table**.  
+## Make the source available
 
-### **3. Retrieve the feed from your Bluefox account**  
-- Click **Open Bluefox Content Selector** to open the **Bluefox website**.  
-- On the **feeds page**, select the **feed type** and **size**.  
-- Copy the **feed URL** and paste it into the **Bluefox feed field** in PADS4.  
-
-### **4. (Optional) Configure a proxy server**  
-- If a **proxy** is required, enter the **proxy details**.  
-
-### **5. Complete the wizard**  
-- Click **Next** to continue.  
-- Finish the wizard as described in **Adding a Data Provider**.  
-
----
-
-## **Important considerations**  
-
-- **If Using PADS4 Data Server:**  
-  - Ensure the **Bluefox feed** is **accessible** from the **PADS4 Data Server's network**.  
-  - The **Data Server** will **retrieve the feed** and distribute it to all connected **PADS4 Viewers**.  
-
-- **If Not Using PADS4 Data Server:**  
-  - Ensure that **each PADS4 Viewer** and **PADS4 Designer** has direct access to the **Bluefox feed**.  
-
----
-
-## **Troubleshooting**  
-
-- **The feed is not loading?**  
-  - Check the **feed URL** for accuracy.  
-  - Ensure your **internet connection** is active.  
-  - If using a **proxy**, verify the **proxy settings**.  
-
-- **Preview shows no data?**  
-  - Make sure the **feed is active** in your **Bluefox account**.  
-  - Try refreshing the **feed URL** on the Bluefox website.  
-
----
-
-Once set up, the **Bluefox content feed** will automatically update, ensuring **dynamic and engaging content** for your **digital signage display**.
+If you use the [Data Server](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), the PADS4 Server must be able to reach the Bluefox feed. If you don't use it, PADS4 Designer (for the preview) and every Viewer must be able to reach it.

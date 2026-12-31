@@ -1,68 +1,89 @@
 ---
-title: "Adding a data provider"
-description: "Create a data provider with the Data Provider Wizard in PADS4 Designer before you connect a page element to real-time data."
+title: "Add a data provider"
+description: "Create a data provider with the Data Provider Wizard in PADS4 Designer, so that page elements can show real-time data."
 ---
 
-Before connecting a **presentation element** to a **real-time data source**, a **Data Provider** must be created. The **Data Provider Wizard** simplifies this process by guiding you through essential configuration steps.
+Before a page element can show real-time data, you must add a data provider to your presentation. The Data Provider Wizard guides you through the settings.
 
----
+## Add the data provider
 
-## **Steps to add a data provider**  
+<Steps>
+  <Step title="Open the Data Providers window">
+    On the **Home** menu, select **Data Providers**.
 
-### **1. Open data provider settings**  
-- Navigate to the **Home Menu**  
-- Click **Data Providers**  
-- Click **Add…** to start the **Data Provider Wizard**  
+    <Frame>
+      <img
+        src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProvidersWindow.png"
+        alt="The Data Providers window with the data providers of the presentation at the top and the stored data providers at the bottom"
+      />
+    </Frame>
+  </Step>
+  <Step title="Start the wizard">
+    Select **Add...**. The **Data Provider Wizard** opens.
+  </Step>
+  <Step title="Complete the steps of the wizard">
+    Enter the settings on each page and select **Next**. See [Steps of the wizard](#steps-of-the-wizard).
+  </Step>
+  <Step title="Finish the wizard">
+    Select **Finish**. The data provider appears in the list of data providers of your presentation.
+  </Step>
+</Steps>
 
-### **2. Follow the wizard steps**  
-The **Data Provider Wizard** consists of the following steps:  
+<Tip>
+  You can select **Finish** as soon as the button is available. The steps after the connection settings are optional.
+</Tip>
 
-#### **Choosing a provider type**  
-- Select the **source type** for your real-time data  
-- Options include:  
-  - **Databases** (Microsoft SQL Server, MySQL, Oracle, etc.)  
-  - **XML & RSS Feeds**  
-  - **Microsoft Excel**  
-  - **Text & CSV Files**  
-  - **Web-based APIs & JSON Files**  
+## Steps of the wizard
 
-#### **General provider settings**  
-- Assign a **unique name** to the provider  
-- Choose whether to use **PADS4 Data Server** for real-time retrieval  
+<table>
+  <colgroup>
+    <col width="260" />
+    <col width="459" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Step</th>
+      <th>What you do</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>[Choose a provider type](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Choosing-a-provider-type)</td>
+      <td>Select the type of data source, for example an RSS feed, an XML file, or a Microsoft SQL Server database.</td>
+    </tr>
+    <tr>
+      <td>[General provider settings](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings)</td>
+      <td>Enter a unique name, and choose whether the PADS4 Data Server retrieves the data.</td>
+    </tr>
+    <tr>
+      <td>Provider connection settings</td>
+      <td>Enter the settings to connect to the data source. These settings are different for each provider type. See [Choose a provider type](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Choosing-a-provider-type) for the page of your provider type.</td>
+    </tr>
+    <tr>
+      <td>[Rearrange data](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/rearrange-data)</td>
+      <td>Switch rows and columns, and add columns with row numbers or the current date and time.</td>
+    </tr>
+    <tr>
+      <td>[Add regular expressions](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/add-regular-expressions)</td>
+      <td>Search for patterns in text, and remove or replace them.</td>
+    </tr>
+    <tr>
+      <td>[Add your own columns](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/add-your-own-columns)</td>
+      <td>Add columns with calculated values.</td>
+    </tr>
+    <tr>
+      <td>[Filter and sort data](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/filter-and-sort-data)</td>
+      <td>Limit the rows and set their order.</td>
+    </tr>
+    <tr>
+      <td>[Advanced provider settings](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/advanced-provider-settings)</td>
+      <td>Set how often PADS4 retrieves the data, and set a backup data provider.</td>
+    </tr>
+  </tbody>
+</table>
 
-#### **Provider connection settings**  
-- Enter specific connection settings based on the selected **data source**  
-- Configure **authentication credentials** (if required)  
+For a Data Vault Provider, only the steps for expressions, filters, and sorting are available in PADS4 Designer.
 
-#### **Rearrange data**  
-- Switch **rows and columns** as needed  
+## Check the data
 
-#### **Adding regular expressions**  
-- Apply **text pattern matching** and **optional text replacements**  
-
-#### **Adding custom columns**  
-- Define **calculated fields** to extend the dataset  
-
-#### **Applying filters & sorting**  
-- Set up **conditions** to refine **data selection**  
-- Define **sorting rules**  
-
-#### **Advanced provider settings**  
-- Configure **backup data sources**  
-- Specify **advanced retrieval options**  
-
----
-
-## **Finalizing the data provider setup**  
-- Click **Finish** to complete the setup  
-- The Data Provider is now **available for use in the presentation**  
-
----
-
-## **Additional notes**  
-
-- **Data Vault Providers** do not support all wizard steps (**only expressions, sorting, and filtering are available**)  
-- **Preview** your Data Provider to **verify real-time data retrieval**  
-
-### **Tip**  
-To speed up setup, click **Finish** after completing the **essential** steps.  
+After you add the data provider, [preview it](/digital-signage/windows-applications/designer/Working-with-data-providers/preview-a-data-provider) to check that it delivers the data that you expect.

@@ -1,94 +1,72 @@
 ---
 title: "Data providers in PADS4 Designer"
 sidebarTitle: "Introduction"
-description: "Learn how data providers show real-time data in PADS4 presentations from databases, XML feeds, spreadsheets, and other sources."
+description: "Learn how data providers show real-time data in PADS4 presentations from databases, web feeds, spreadsheets, and other sources."
 ---
 
-Data Providers allow **PADS4 presentations** to display **real-time data** from various sources, ensuring that content remains **dynamic and automatically updated**. These providers enable elements to pull data from **databases, XML feeds, spreadsheets, text files, and other external sources** without manual intervention.  
+A _data provider_ connects your presentation to a data source, such as a database, an XML feed, or a Microsoft Excel file. Page elements use the data provider to show real-time data, so you don't have to update the presentation yourself.
 
----
+## How data providers work
 
-## **Defining data providers**  
+You define data providers in the presentation. All page elements in that presentation can use them, and one presentation can have many data providers.
 
-### **Key features**  
-- **Connects presentations to real-time data sources**  
-- **Multiple data providers** can be linked to a single presentation  
-- **Data scrolling** allows automatic cycling through multiple rows of data  
-- **Property bindings** enable dynamic control of element properties  
-- **Rules** trigger content changes based on real-time conditions  
+To show real-time data in a page element:
 
-### **Supported data sources**  
-A **Data Provider** can retrieve information from:  
-- **SQL Databases** – queries, views, stored procedures  
-- **XML Files** – structured data feeds  
-- **Microsoft Excel Spreadsheets**  
-- **Text Files** – CSV, JSON, and other structured formats  
-- **Web Services & APIs** – custom integrations  
+1. [Add a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) to your presentation.
+2. In the [data provider properties](/digital-signage/windows-applications/designer/Page-elements/Page-element-properties/Data-provider-properties) of the page element, select the data provider, the column, and the row that the element shows.
+3. (Optional) Turn on [data scrolling](/digital-signage/windows-applications/designer/Page-elements/Page-element-properties/Data-scrolling-properties) to go through all rows of the data source automatically.
 
----
+You can also use data providers for more than content:
 
-## **Using Data Vault providers**  
+- **Property bindings**: a property of an element, such as its color or size, follows a value in the data source. See [Property bindings of a page element](/digital-signage/windows-applications/designer/Page-elements/Page-element-properties/Property-bindings-properties).
+- **Rules**: a presentation, a page, or a page element responds to a condition in the data. For example, a warning appears when a value is too low. See [Rules properties of a page element](/digital-signage/windows-applications/designer/Page-elements/Page-element-properties/Rules-properties).
 
-Data Vault Providers are managed through **PADS4 System Management** and provide additional security and efficiency:  
+## Data providers and Data Vault Providers
 
-- **Encrypted Data** – ensures secure transmission  
-- **Continuous Availability** – stores and updates data automatically  
-- **Optimized Bandwidth Usage** – reduces duplicate data requests  
-- **Simplified Credential Management** – server-side storage eliminates local handling of passwords  
-- **Controlled Access**  
-  - **PADS4 Designers** can access data but **cannot modify credentials**  
-  - **Sorting, filtering, and expressions** remain configurable  
+You create a normal data provider in PADS4 Designer. It is part of the presentation. An administrator creates a _Data Vault Provider_ in PADS4 System Management. It runs on a PADS4 Server all the time, and you can use it in every presentation.
 
----
+Use a Data Vault Provider if several presentations need the same data, if the source is slow, or if designers must not see the credentials. See [Use Data Vault Providers](/digital-signage/windows-applications/designer/Working-with-data-providers/use-data-vault-providers).
 
-## **Managing data providers**  
+## In this section
 
-### **Adding a data provider**  
-- Create a new **Data Provider** in a **presentation**  
-- Select the **source type** and configure **connection settings**  
-- Define **update intervals** for automatic synchronization  
+<CardGroup cols={2}>
+  <Card title="Add a data provider" icon="plus" href="/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider">
+    Create a data provider with the Data Provider Wizard.
+  </Card>
 
-### **Editing a data provider**  
-- Modify **existing data sources**, including queries, sorting, and filtering options  
+  <Card title="Choose a provider type" icon="database" href="/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Choosing-a-provider-type">
+    See all provider types and go to their connection settings.
+  </Card>
 
-### **Removing a data provider**  
-- **Delete** unused data providers from the presentation  
+  <Card title="Edit a data provider" icon="pen" href="/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider">
+    Change the settings of a data provider in your presentation.
+  </Card>
 
-### **Duplicating a data provider**  
-- **Copy an existing provider** for reuse with **modified settings**  
+  <Card title="Preview a data provider" icon="eye" href="/digital-signage/windows-applications/designer/Working-with-data-providers/preview-a-data-provider">
+    Check the data that a data provider delivers.
+  </Card>
 
-### **Importing a data provider**  
-- **Transfer providers** between different presentations  
+  <Card title="Duplicate a data provider" icon="copy" href="/digital-signage/windows-applications/designer/Working-with-data-providers/duplicate-a-data-provider">
+    Copy a data provider and change the copy.
+  </Card>
 
-### **Previewing a data provider**  
-- **Test** the provider to ensure **data integrity and formatting** before using it  
+  <Card title="Import a data provider" icon="file-import" href="/digital-signage/windows-applications/designer/Working-with-data-providers/import-a-data-provider">
+    Use a data provider from another presentation.
+  </Card>
 
-### **Reusing stored data providers**  
-- Save **frequently used data providers** for future use across multiple presentations  
+  <Card title="Reuse stored data providers" icon="box-archive" href="/digital-signage/windows-applications/designer/Working-with-data-providers/reuse-stored-data-providers">
+    Store data providers on your computer for other presentations.
+  </Card>
 
----
+  <Card title="Remove a data provider" icon="trash" href="/digital-signage/windows-applications/designer/Working-with-data-providers/remove-a-data-provider">
+    Remove data providers that your presentation no longer uses.
+  </Card>
 
-## **Integrating data providers into presentations**  
+  <Card title="Use Data Vault Providers" icon="lock" href="/digital-signage/windows-applications/designer/Working-with-data-providers/use-data-vault-providers">
+    Use central, encrypted data providers from the PADS4 Server.
+  </Card>
 
-### **Binding data to elements**  
-- Connect **text, images, tables, and scrolling elements** to **specific data fields**  
-- Assign **columns and rows dynamically** to update content automatically  
-
-### **Using data scrolling**  
-- Configure elements to **cycle through multiple rows of data**  
-- Define the **scroll interval** and set **how many rows are displayed**  
-
-### **Applying property bindings**  
-- Automatically **adjust properties** based on incoming data (e.g., **color, size, transparency**)  
-
-### **Setting rules for dynamic content**  
-- Define conditions that change **visibility, formatting, or layout** based on data  
-- Example: If a **stock price drops below a threshold**, display a **red warning message**  
-
----
-
-## **Advantages of using data providers**  
-- **Real-time content updates** without manual intervention  
-- **Scalability** – easily integrates with multiple data sources  
-- **Custom display options** using scrolling, filtering, and formatting  
-- **Secure and efficient performance** with **Data Vault Providers**  
+  <Card title="Data caching" icon="bolt" href="/digital-signage/windows-applications/designer/Working-with-presentations/Data-Caching-for-Data-Providers">
+    Design presentations when a data source is slow or not available.
+  </Card>
+</CardGroup>

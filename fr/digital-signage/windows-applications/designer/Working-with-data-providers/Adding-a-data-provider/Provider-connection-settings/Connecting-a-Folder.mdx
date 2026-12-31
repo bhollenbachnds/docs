@@ -1,66 +1,57 @@
 ---
 title: "Connecter un dossier"
-description: "Connectez PADS4 à un dossier pour récupérer et afficher les fichiers qu'il contient dans vos présentations."
+sidebarTitle: "Dossier"
+description: "Affichez les fichiers d'un dossier dans une présentation PADS4, incluez les sous-dossiers, filtrez par type de fichier et triez les fichiers."
 ---
 
-Le **Dossier** le type de fournisseur vous permet de vous connecter à un **dossier spécifique** pour récupérer et afficher son **contenu de fichiers**. Vous pouvez inclure **tous les fichiers** ou les filtrer en fonction des **extensions**. **Sous-dossiers** peuvent également être inclus si nécessaire.
+Utilisez le type de fournisseur Folder Content pour récupérer tous les fichiers d'un dossier, ou une sélection.
 
-***
+## Saisir les paramètres de connexion
 
-## **Étapes pour ajouter/modifier une connexion de dossier dans PADS4**
+<Steps>
+  <Step title="Sélectionner le type de fournisseur">
+    Démarrez l'assistant **Data Provider Wizard**, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **Folder Content**, puis **Next**.
+  </Step>
+  <Step title="Saisir les paramètres généraux">
+    Saisissez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Next**.
+  </Step>
+  <Step title="Sélectionner le dossier">
+    Choisissez l'une de ces options et saisissez le chemin, ou sélectionnez le bouton de navigation (**...**) :
 
-### **1. Démarrer l'Assistant de fournisseur de données**
+    - **Content Library** : un dossier de la PADS4 Content Library.
+    - **Folder** : un dossier en dehors de la Content Library.
 
-* Ouvrez l'**Assistant de fournisseur de données** en suivant les instructions dans **Ajout d'un fournisseur de données** ou **Modification d'un fournisseur de données**.
-* Sélectionnez **Dossier** comme **type de fournisseur**.
+    <Frame>
+      <img
+        src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-Folder.png"
+        alt="Les paramètres du fournisseur Folder Content"
+      />
+    </Frame>
+  </Step>
+  <Step title="Inclure les sous-dossiers">
+    (Facultatif) Sélectionnez **Include Subfolders** pour récupérer aussi les fichiers des sous-dossiers.
+  </Step>
+  <Step title="Filtrer les fichiers">
+    Sous **Search Extension Restriction**, sélectionnez le type de fichiers : **Text**, **Images**, **Video/Sound**, **PADS Presentations** ou **Custom Extensions**. Sélectionnez **None** pour récupérer tous les fichiers.
+  </Step>
+  <Step title="Trier les fichiers">
+    Sous **Sorting File List**, sélectionnez **Sort**, puis l'ordre et la propriété de tri.
+  </Step>
+  <Step title="Terminer l'assistant">
+    Sélectionnez **Next** et effectuez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>
 
-### **2. Spécifier les paramètres de connexion du dossier**
+<Tip>
+  Utilisez la Content Library. PADS4 la synchronise sur tous les ordinateurs de votre système PADS4. Si vous utilisez un autre dossier, vous devez copier vous-même les fichiers sur les autres ordinateurs.
+</Tip>
 
-* Choisissez l'une des **options de source** suivantes :
-  * **Bibliothèque de contenu :** Utilise un dossier de la **Bibliothèque de contenu PADS4** (Recommandé).
-  * **Folder:** Utilise un **dossier externe** à la bibliothèque de contenu.
+Si vous [triez aussi les données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/filter-and-sort-data) plus loin dans l'assistant, cet ordre de tri remplace l'ordre de tri des fichiers.
 
-* **Saisir le chemin du dossier** :
-  * Si vous utilisez la **Bibliothèque de contenu**, fournissez le **chemin relatif**.
-  * Si vous utilisez un **dossier externe**, fournissez le **chemin absolu** (par exemple, `C:\MyFolder`).
-  * Utilisez le bouton **Parcourir** pour localiser le dossier.
+## Éviter les dossiers réseau partagés
 
-* **Inclure les sous-dossiers** *(Optionnel)*
-  * Activez cette option pour inclure les fichiers **des sous-dossiers** du dossier sélectionné.
+Nous déconseillons d'utiliser un dossier partagé de votre réseau (un lecteur mappé ou un chemin UNC). Il génère du trafic réseau à chaque actualisation du fournisseur de données, et davantage lorsqu'une présentation ouvre les fichiers.
 
-* **Définir les filtres de fichiers**
-  * Utilisez **Restriction de recherche par extension** pour **filtrer des types de fichiers spécifiques** (par exemple, `.jpg`, `.png`, `.mp4`).
+## Rendre la source accessible
 
-* **Trier les fichiers**
-  * Utilisez les paramètres **Tri de la liste de fichiers** pour **définir l'ordre de tri**.
-
-### **3. Finaliser la connexion**
-
-* Cliquez sur **Suivant** pour continuer.
-* Complétez l'assistant comme décrit dans **Ajout d'un fournisseur de données**.
-
-***
-
-## **Meilleures pratiques**
-
-* **Utiliser la bibliothèque de contenu PADS4**
-  * Les fichiers dans la **Bibliothèque de contenu** sont **automatiquement synchronisés** sur **tous les systèmes PADS4**.
-  * Si vous utilisez un **dossier externe**, vous devez **distribuer manuellement** les fichiers sur tous les systèmes.
-
-* **Éviter les dossiers réseau partagés**
-  * **Le trafic réseau peut augmenter** lors de l'utilisation d'un **lecteur mappé** ou **chemin UNC** (`\\server\folder`).
-  * Cela peut **ralentir** les **performances du Viewer** lors de la récupération des listes de fichiers ou du chargement du contenu.
-
-* **Règles de tri**
-  * **Le tri spécifique au dossier** s'applique en premier.
-  * **Le tri générique** (défini dans les étapes ultérieures de l'assistant) **remplace le tri du dossier**.
-
-***
-
-## **Considérations importantes**
-
-* **Accès au serveur de données**
-  * Si vous utilisez un **PADS4 Data Server**, assurez-vous que le **dossier est accessible** du **point de vue du serveur**.
-  * Si vous **n'utilisez pas de Data Server**, chaque **PADS4 Designer et Viewer** doit avoir **un accès direct** au dossier.
-
-En suivant ces étapes, vous pouvez **connecter un dossier** et récupérer son contenu pour l'utiliser dans des **présentations d'affichage dynamique**.
+Si vous utilisez le [Data Server](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), le PADS4 Server doit pouvoir accéder au dossier. Si vous ne l'utilisez pas, PADS4 Designer (pour l'aperçu) et chaque Viewer doivent pouvoir y accéder.

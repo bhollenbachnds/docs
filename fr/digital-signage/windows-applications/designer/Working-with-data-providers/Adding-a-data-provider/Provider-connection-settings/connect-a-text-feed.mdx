@@ -1,0 +1,56 @@
+---
+title: "Connecter un flux de texte"
+sidebarTitle: "Flux de texte"
+description: "Connectez PADS4 à un flux de texte sur Internet, comme un flux CSV, et divisez le texte en colonnes et en lignes."
+---
+
+Utilisez le type de fournisseur Text pour lire un flux de texte d'un réseau ou d'Internet comme une table avec des colonnes et des lignes. Pour un fichier de la Content Library ou d'un disque, utilisez le type de fournisseur [Fichier texte](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/connect-a-text-file).
+
+## Saisir les paramètres de connexion
+
+<Steps>
+  <Step title="Sélectionner le type de fournisseur">
+    Démarrez l'assistant **Data Provider Wizard**, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **Text**, puis **Next**.
+  </Step>
+  <Step title="Saisir les paramètres généraux">
+    Saisissez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Next**.
+  </Step>
+  <Step title="Saisir le flux">
+    Saisissez l'URL du flux de texte.
+
+    <Frame>
+      <img src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-TextFeed.png" alt="Les paramètres de connexion du fournisseur de flux de texte" />
+    </Frame>
+  </Step>
+  <Step title="Définir l'encodage du texte">
+    Si des caractères spéciaux sont incorrects dans les données, sélectionnez l'encodage de texte de la source.
+  </Step>
+  <Step title="Saisir l'autorisation">
+    Si la source est sécurisée, sélectionnez **Authorization required** et saisissez le **User ID**, le **Password** et, si nécessaire, le **Domain**.
+  </Step>
+  <Step title="Définir le serveur proxy">
+    Si la connexion passe par un serveur proxy, sélectionnez **Use a Proxy Server** et saisissez le **Server**, le **Port Number** et, si nécessaire, le **User ID** et le **Password**.
+  </Step>
+  <Step title="Définir l'agent utilisateur">
+    Si le serveur exige un agent utilisateur précis, sélectionnez **Custom** sous **Application identification** et saisissez le **User Agent**. Sélectionnez ensuite **Next**.
+  </Step>
+  <Step title="Diviser le texte">
+    Définissez la façon dont PADS4 lit le texte :
+
+    - **Data starts at line** : la première ligne qui contient des données. Utilisez ce réglage pour ignorer des lignes au début.
+    - **The first line of data contains Column Information** : sélectionnez cette option si la première ligne contient les noms des colonnes, comme dans de nombreux fichiers CSV.
+    - **Delimiters** : le caractère qui sépare les colonnes, par exemple une virgule, un point-virgule, un espace ou une tabulation.
+    - **Row Delimiter** : les caractères qui séparent les lignes.
+
+    <Frame>
+      <img src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-TextFeed1.png" alt="La page des paramètres pour diviser le texte en colonnes et en lignes" />
+    </Frame>
+  </Step>
+  <Step title="Terminer l'assistant">
+    Sélectionnez **Next** et effectuez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>
+
+## Rendre la source accessible
+
+Si vous utilisez le [Data Server](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), le PADS4 Server doit pouvoir accéder au flux de texte. Si vous ne l'utilisez pas, PADS4 Designer (pour l'aperçu) et chaque Viewer doivent pouvoir y accéder.

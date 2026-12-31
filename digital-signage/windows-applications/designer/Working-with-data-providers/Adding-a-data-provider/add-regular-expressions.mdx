@@ -1,0 +1,74 @@
+---
+title: "Add regular expressions to a data provider"
+sidebarTitle: "Add regular expressions"
+description: "Search for patterns in the text of a data provider and remove or replace them, for example to remove HTML tags from a feed."
+---
+
+A regular expression is a search pattern for text. Use regular expressions if the data source delivers text with parts that you don't want, such as HTML tags. PADS4 puts the result in a new column.
+
+You need technical knowledge of regular expressions for this step. To learn about them and test them, use a website such as [regex101.com](https://regex101.com/).
+
+## Add a regular expression
+
+<Steps>
+  <Step title="Open the wizard page">
+    Start the wizard as described in [Add a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) or [Edit a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider), and select **Next** until you see the **Regular Expression** section.
+  </Step>
+  <Step title="Add an expression">
+    Select **Add**.
+  </Step>
+  <Step title="Name the new column">
+    In **Column Name**, enter a unique name for the column with the result.
+  </Step>
+  <Step title="Select the source">
+    In **Data Source**, select the column to search in.
+  </Step>
+  <Step title="Enter the pattern">
+    In **Expression**, enter the regular expression.
+  </Step>
+  <Step title="Choose what to do with the text that is found">
+    To replace the text, select **Replace with** and enter the new text. To remove the text, clear **Replace with**.
+  </Step>
+  <Step title="Check the result">
+    The preview shows the text after PADS4 applies the expression. Select **OK**.
+  </Step>
+</Steps>
+
+## Examples
+
+<table>
+  <colgroup>
+    <col width="200" />
+    <col width="519" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Expression</th>
+      <th>Finds</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>`[a]`</td>
+      <td>The letter a.</td>
+    </tr>
+    <tr>
+      <td>`\n`</td>
+      <td>Line feeds.</td>
+    </tr>
+    <tr>
+      <td>`<[^>]*>`</td>
+      <td>HTML tags. If you remove them, `<div>hello world</div>` becomes `hello world`.</td>
+    </tr>
+    <tr>
+      <td>`...-...`</td>
+      <td>Three characters, a hyphen, and three characters, such as `abc-xyz`.</td>
+    </tr>
+    <tr>
+      <td>`a{3}`</td>
+      <td>Exactly three times the letter a: `aaa`.</td>
+    </tr>
+  </tbody>
+</table>
+
+PADS4 calculates the values during playback, each time that it retrieves the data.

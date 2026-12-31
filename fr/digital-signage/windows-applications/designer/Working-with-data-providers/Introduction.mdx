@@ -1,109 +1,72 @@
 ---
-title: "Travailler avec les fournisseurs de données dans PADS4 Designer"
+title: "Fournisseurs de données dans PADS4 Designer"
 sidebarTitle: "Introduction"
 description: "Découvrez comment les fournisseurs de données affichent des données en temps réel dans vos présentations PADS4."
 ---
 
-Les fournisseurs de données permettent aux **présentations PADS4** d'afficher des **données en temps réel** provenant de diverses sources, garantissant que le contenu reste **dynamique et automatiquement mis à jour**. Ces fournisseurs permettent aux éléments d'extraire des données de **bases de données, flux XML, feuilles de calcul, fichiers texte et autres sources externes** sans intervention manuelle.
+Un _fournisseur de données_ connecte votre présentation à une source de données, par exemple une base de données, un flux XML ou un fichier Microsoft Excel. Les éléments de page utilisent le fournisseur de données pour afficher des données en temps réel. Vous n'avez donc pas à mettre à jour la présentation vous-même.
 
-***
+## Fonctionnement des fournisseurs de données
 
-## **Définition des fournisseurs de données**
+Vous définissez les fournisseurs de données dans la présentation. Tous les éléments de page de cette présentation peuvent les utiliser, et une présentation peut avoir plusieurs fournisseurs de données.
 
-### **Fonctionnalités clés**
+Pour afficher des données en temps réel dans un élément de page :
 
-* **Connecte les présentations à des sources de données en temps réel**
-* **Plusieurs fournisseurs de données** peuvent être liés à une seule présentation
-* **Le défilement des données** permet le parcours automatique de plusieurs lignes de données
-* **Les liaisons de propriétés** permettent le contrôle dynamique des propriétés des éléments
-* **Les règles** déclenchent des changements de contenu basés sur des conditions en temps réel
+1. [Ajoutez un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) à votre présentation.
+2. Dans les [propriétés du fournisseur de données](/fr/digital-signage/windows-applications/designer/Page-elements/Page-element-properties/proprietes-du-fournisseur-de-donnees) de l'élément de page, sélectionnez le fournisseur de données, la colonne et la ligne que l'élément affiche.
+3. (Facultatif) Activez le [défilement des données](/fr/digital-signage/windows-applications/designer/Page-elements/Page-element-properties/Data-scrolling-properties) pour parcourir automatiquement toutes les lignes de la source de données.
 
-### **Sources de données prises en charge**
+Vous pouvez aussi utiliser les fournisseurs de données pour autre chose que le contenu :
 
-A **Data Provider** peut récupérer des informations à partir de :
+* **Liaisons de propriétés** : une propriété d'un élément, comme sa couleur ou sa taille, suit une valeur de la source de données. Consultez [Liaisons de propriétés d'un élément de page](/fr/digital-signage/windows-applications/designer/Page-elements/Page-element-properties/proprietes-de-liaisons-de-proprietes).
+* **Règles** : une présentation, une page ou un élément de page réagit à une condition dans les données. Par exemple, un avertissement apparaît lorsqu'une valeur est trop basse. Consultez [Propriétés des règles d'un élément de page](/fr/digital-signage/windows-applications/designer/Page-elements/Page-element-properties/proprietes-de-regles).
 
-* **SQL Databases** – requêtes, vues, procédures stockées
-* **XML Files** – flux de données structurées
-* **Microsoft Excel Spreadsheets**
-* **Text Files** – CSV, JSON et autres formats structurés
-* **Web Services & APIs** – intégrations personnalisées
+## Fournisseurs de données et Data Vault Providers
 
-***
+Vous créez un fournisseur de données normal dans PADS4 Designer. Il fait partie de la présentation. Un administrateur crée un _Data Vault Provider_ dans PADS4 System Management. Celui-ci s'exécute en permanence sur un PADS4 Server, et vous pouvez l'utiliser dans toutes les présentations.
 
-## **Utilisation des Data Vault Providers**
+Utilisez un Data Vault Provider si plusieurs présentations ont besoin des mêmes données, si la source est lente ou si les concepteurs ne doivent pas voir les identifiants. Consultez [Utiliser des Data Vault Providers](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/use-data-vault-providers).
 
-Les Data Vault Providers sont gérés via **PADS4 System Management** et offrent une sécurité et une efficacité supplémentaires :
+## Dans cette section
 
-* **Encrypted Data** – assure une transmission sécurisée
-* **Continuous Availability** – stocke et met à jour les données automatiquement
-* **Optimized Bandwidth Usage** – réduit les demandes de données en double
-* **Simplified Credential Management** – le stockage côté serveur élimine la gestion locale des mots de passe
-* **Controlled Access**
-  * **PADS4 Designers** peuvent accéder aux données mais **cannot modify credentials**
-  * **Sorting, filtering, and expressions** restent configurables
+<CardGroup cols={2}>
+  <Card title="Ajouter un fournisseur de données" icon="plus" href="/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider">
+    Créez un fournisseur de données avec l'assistant Data Provider Wizard.
+  </Card>
 
-***
+  <Card title="Choisir un type de fournisseur" icon="database" href="/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Choosing-a-provider-type">
+    Consultez tous les types de fournisseur et leurs paramètres de connexion.
+  </Card>
 
-## **Gestion des Data Providers**
+  <Card title="Modifier un fournisseur de données" icon="pen" href="/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider">
+    Modifiez les paramètres d'un fournisseur de données de votre présentation.
+  </Card>
 
-### **Ajout d'un Data Provider**
+  <Card title="Prévisualiser un fournisseur de données" icon="eye" href="/fr/digital-signage/windows-applications/designer/Working-with-data-providers/preview-a-data-provider">
+    Vérifiez les données qu'un fournisseur de données fournit.
+  </Card>
 
-* Créer un nouveau **Data Provider** dans une **presentation**
-* Sélectionner le **source type** et configurer les **connection settings**
-* Définir les **update intervals** pour la synchronisation automatique
+  <Card title="Dupliquer un fournisseur de données" icon="copy" href="/fr/digital-signage/windows-applications/designer/Working-with-data-providers/duplicate-a-data-provider">
+    Copiez un fournisseur de données et modifiez la copie.
+  </Card>
 
-### **Modification d'un Data Provider**
+  <Card title="Importer un fournisseur de données" icon="file-import" href="/fr/digital-signage/windows-applications/designer/Working-with-data-providers/import-a-data-provider">
+    Utilisez un fournisseur de données d'une autre présentation.
+  </Card>
 
-* Modifier les **existing data sources**, y compris les requêtes, les options de tri et de filtrage
+  <Card title="Réutiliser des fournisseurs de données" icon="box-archive" href="/fr/digital-signage/windows-applications/designer/Working-with-data-providers/reuse-stored-data-providers">
+    Stockez des fournisseurs de données sur votre ordinateur pour d'autres présentations.
+  </Card>
 
-### **Suppression d'un Data Provider**
+  <Card title="Supprimer un fournisseur de données" icon="trash" href="/fr/digital-signage/windows-applications/designer/Working-with-data-providers/remove-a-data-provider">
+    Supprimez les fournisseurs de données que votre présentation n'utilise plus.
+  </Card>
 
-* **Supprimer** les fournisseurs de données inutilisés de la présentation
+  <Card title="Utiliser des Data Vault Providers" icon="lock" href="/fr/digital-signage/windows-applications/designer/Working-with-data-providers/use-data-vault-providers">
+    Utilisez des fournisseurs de données centralisés et chiffrés du PADS4 Server.
+  </Card>
 
-### **Duplication d'un Data Provider**
-
-* **Copier un fournisseur existant** pour le réutiliser avec des **modified settings**
-
-### **Importation d'un Data Provider**
-
-* **Transférer des fournisseurs** entre différentes présentations
-
-### **Prévisualisation d'un Data Provider**
-
-* **Tester** le fournisseur pour assurer **data integrity and formatting** avant de l'utiliser
-
-### **Réutilisation des Data Providers stockés**
-
-* Enregistrer les **frequently used data providers** pour une utilisation future dans plusieurs présentations
-
-***
-
-## **Intégration des Data Providers dans les présentations**
-
-### **Liaison des données aux éléments**
-
-* Connecter **text, images, tables, and scrolling elements** aux **specific data fields**
-* Assigner **columns and rows dynamically** pour mettre à jour le contenu automatiquement
-
-### **Utilisation du défilement de données**
-
-* Configurer les éléments pour **cycle through multiple rows of data**
-* Définir **scroll interval** et définir **how many rows are displayed**
-
-### **Application des liaisons de propriétés**
-
-* Ajuster automatiquement les **adjust properties** en fonction des données entrantes (par ex., **color, size, transparency**)
-
-### **Définition de règles pour le contenu dynamique**
-
-* Définir des conditions qui modifient la **visibility, formatting, or layout** en fonction des données
-* Example: If a **stock price drops below a threshold**, afficher un **red warning message**
-
-***
-
-## **Avantages de l'utilisation des Data Providers**
-
-* **Real-time content updates** sans intervention manuelle
-* **Scalability** – s'intègre facilement à plusieurs sources de données
-* **Custom display options** utilisant le défilement, le filtrage et le formatage
-* **Secure and efficient performance** avec **Data Vault Providers**
+  <Card title="Mise en cache des données" icon="bolt" href="/fr/digital-signage/windows-applications/designer/Working-with-presentations/Data-Caching-for-Data-Providers">
+    Concevez des présentations lorsqu'une source de données est lente ou indisponible.
+  </Card>
+</CardGroup>

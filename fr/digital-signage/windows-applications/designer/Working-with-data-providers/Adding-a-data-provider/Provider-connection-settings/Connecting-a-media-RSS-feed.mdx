@@ -1,53 +1,41 @@
 ---
 title: "Connecter un flux Media RSS"
-description: "Connectez PADS4 à un flux Media RSS pour afficher des vidéos et d'autres contenus multimédias."
+sidebarTitle: "Flux Media RSS"
+description: "Connectez PADS4 à un flux Media RSS sur Internet pour afficher ses vidéos et ses images dans votre présentation."
 ---
 
-Media RSS (**Rich Site Summary**) étend le **format de flux web RSS standard** pour prendre en charge le contenu multimédia, comme les **vidéos et les images**.
+Media RSS est une extension de RSS pour les fichiers multimédias, comme les vidéos et les images. Pour un fichier sur votre ordinateur, utilisez le type de fournisseur [Fichier Media RSS](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-a-media-RSS-file).
 
-***
+## Saisir les paramètres de connexion
 
-### **Étapes pour ajouter ou modifier une connexion de flux Media RSS**
+<Steps>
+  <Step title="Sélectionner le type de fournisseur">
+    Démarrez l'assistant **Data Provider Wizard**, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **Media RSS Feed**, puis **Next**.
+  </Step>
+  <Step title="Saisir les paramètres généraux">
+    Saisissez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Next**.
+  </Step>
+  <Step title="Saisir le flux">
+    Dans **Media RSS feed URI**, saisissez l'URL du flux.
 
-#### **1. Démarrer l'Assistant de fournisseur de données**
+    <Frame>
+      <img
+        src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-MRSSFeed.png"
+        alt="Les paramètres du fournisseur de flux Media RSS"
+      />
+    </Frame>
+  </Step>
+  <Step title="Saisir l'autorisation">
+    Si la source est sécurisée, sélectionnez **Authorization required** et saisissez le **User ID**, le **Password** et, si nécessaire, le **Domain**.
+  </Step>
+  <Step title="Définir l'agent utilisateur">
+    Si le serveur exige un agent utilisateur précis, sélectionnez **Custom** sous **Application identification** et saisissez le **User Agent**.
+  </Step>
+  <Step title="Terminer l'assistant">
+    Sélectionnez **Next** et effectuez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>
 
-* Ouvrez l'**Data Provider Wizard** en suivant les instructions dans **Adding a Data Provider** ou **Editing a Data Provider**.
-* Sélectionnez **Media RSS Feed** comme type de fournisseur.
+## Rendre la source accessible
 
-***
-
-#### **2. Spécifier l'URL du flux Media RSS**
-
-* Entrez l'**URL (URI)** du flux Media RSS.
-* Si nécessaire, cliquez sur **Preview** pour vérifier la sortie du flux.
-
-***
-
-#### **3. Configurer l'authentification (si nécessaire)**
-
-* Si le flux Media RSS **nécessite des identifiants de connexion**, activez **Authorization Required**.
-* Entrez le **User ID, Password, et (si nécessaire) un Domain**.
-
-***
-
-#### **4. Configurer l'User-Agent (si nécessaire)**
-
-* Certains serveurs peuvent exiger une **chaîne User-Agent spécifique** pour autoriser l'accès.
-* Si nécessaire, entrez la **chaîne d'identification User-Agent** requise.
-
-***
-
-#### **5. Finaliser et enregistrer la connexion**
-
-* Cliquez sur **Next** pour continuer.
-* Complétez la configuration en terminant l'assistant **Data Provider Wizard**.
-
-***
-
-### **Considérations importantes**
-
-* **Utilisation d'un PADS4 Data Server**
-  * Si un **PADS4 Data Server** est utilisé, assurez-vous que le **flux Media RSS est accessible** du **point de vue du serveur**.
-  * Si **vous n'utilisez pas de Data Server**, confirmez que **PADS4 Designer et PADS4 Viewers** ont un accès direct au flux Media RSS via internet.
-
-En suivant ces étapes, PADS4 récupérera et affichera avec succès **le contenu multimédia d'un flux Media RSS**.
+Si vous utilisez le [Data Server](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), le PADS4 Server doit pouvoir accéder au flux Media RSS. Si vous ne l'utilisez pas, PADS4 Designer (pour l'aperçu) et chaque Viewer doivent pouvoir y accéder.

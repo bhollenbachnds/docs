@@ -1,49 +1,52 @@
 ---
-title: "Connecting a Microsoft SQL Server CE database"
+title: "Connect a Microsoft SQL Server CE database"
+sidebarTitle: "Microsoft SQL Server CE"
 description: "Connect PADS4 to a Microsoft SQL Server Compact Edition (CE) database file and use its data in your presentation."
 ---
 
-The **Microsoft SQL Server Compact Edition (CE)** provider in **PADS4** allows you to connect to a **SQL Server CE database file** and retrieve data for use in your presentations.
+Use the SQL CE provider type to connect to a Microsoft SQL Server Compact Edition (CE) database file. For a database on a server, use the [Microsoft SQL Server](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-a-Microsoft-SQL-Server-Database) provider type.
 
----
+## Enter the connection settings
 
-### **Steps to add or modify a Microsoft SQL Server CE connection**  
+<Steps>
+  <Step title="Select the provider type">
+    Start the Data Provider Wizard, as described in [Add a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) or [Edit a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Select **SQL CE**, and then select **Next**.
+  </Step>
+  <Step title="Enter the general settings">
+    Enter the [general provider settings](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), and then select **Next**.
+  </Step>
+  <Step title="Select the file">
+    Choose **Content Library** for a file in the PADS4 Content Library, or **File Name** for a file outside it. Enter the path and the name of the file, or select **Browse...**.
 
-#### **1. Start the Data Provider Wizard**
-- Open **PADS4** and navigate to the **Data Provider Wizard**.
-- Select **Microsoft SQL Server CE** as the **provider type**.
-- Click **Next** to continue.
+    <Frame>
+      <img
+        src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-SQLServerCE-01.png"
+        alt="The page to select the SQL Server CE database"
+      />
+    </Frame>
+  </Step>
+  <Step title="Enter the password">
+    If the database is protected, enter the **Password**. Select **Next**.
+  </Step>
+  <Step title="Select the data">
+    Choose **Tables** and select a table from the list, or choose **SQL Statement** and enter a statement.
 
-#### **2. Specify database location and access settings**
-- Select one of the following options:
-  - **Content Library**: Use a **SQL Server CE database** stored in the **PADS4 Content Library** *(recommended for automatic synchronization)*.
-  - **File Name**: Use a **SQL Server CE database** stored **outside** the content library *(manual file distribution required)*.
-- Enter the **file path** or use the **Browse** button to locate the file.
-- If the database is **password-protected**, enter the **password**.
+    <Frame>
+      <img
+        src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-SQLServerCE-02.png"
+        alt="The page to select a table or enter an SQL statement"
+      />
+    </Frame>
+  </Step>
+  <Step title="Finish the wizard">
+    Select **Next** and complete the other [steps of the wizard](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>
 
-- Click **Next** to continue.
+<Tip>
+  If you don't use the [Data Server](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), use the Content Library. PADS4 synchronizes it to all computers in your PADS4 system. If you use a file outside the Content Library, you must copy it to the other computers yourself.
+</Tip>
 
-#### **3. Select the table or SQL query**
-- The system will automatically detect **available tables** in the database.
-- Select a table from the **drop-down list**.
-- Alternatively, select **SQL Statement** and enter a **custom SQL query** to retrieve specific data.
+## Make the source available
 
-- Click **Next** to continue.
-
-#### **4. Complete the setup**
-- **Review** the selected settings.
-- Click **Finish** to save the data provider.
-
----
-
-### **Important notes**
-- **PADS4 Data Server Considerations**:  
-  - If using a **PADS4 Data Server**, ensure the **database file is accessible from the server**.
-  - If **not** using a **PADS4 Data Server**, ensure **PADS4 Designer and Viewers** can access the **database file**.
-- **File Storage Recommendations**:  
-  - Using the **PADS4 Content Library** ensures **automatic file synchronization**.
-  - Storing the database **outside** the content library requires **manual file distribution**.
-- **SQL Queries**:  
-  - Manually entered **SQL statements** should be optimized for **performance and efficiency**.
-
-This setup allows **PADS4** to pull real-time data from a **SQL Server CE database**, integrating it seamlessly into digital signage, reports, or automation workflows. 
+If you use the [Data Server](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), the PADS4 Server must be able to reach the database file. If you don't use it, PADS4 Designer (for the preview) and every Viewer must be able to reach it.

@@ -1,84 +1,103 @@
 ---
-title: "Paramètres généraux d'un fournisseur de données"
+title: "Paramètres généraux du fournisseur de données"
 sidebarTitle: "Paramètres généraux du fournisseur"
-description: "Donnez un nom unique à un fournisseur de données PADS4 et configurez ses paramètres généraux dans l'assistant."
+description: "Nommez un fournisseur de données dans PADS4 Designer, choisissez si le Data Server récupère les données et réglez le cache de conception."
 ---
 
-À la **deuxième étape** du **Data Provider Wizard**, vous définissez un **nom unique** pour votre fournisseur de données et configurez les paramètres pour **la récupération de données en temps réel**.
+Sur la deuxième page de l'assistant **Data Provider Wizard**, vous nommez le fournisseur de données et choisissez comment PADS4 récupère les données.
 
-***
+<Frame>
+  <img
+    src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-Identification.png"
+    alt="La page des paramètres généraux de l'assistant avec le nom, le Data Server et le cache"
+  />
+</Frame>
 
-## **Étapes pour configurer les paramètres généraux du fournisseur**
+## Paramètres
 
-1. **Démarrer le Data Provider Wizard**
-   * Suivez les étapes dans **Adding a Data Provider** ou **Editing a Data Provider**
-2. **Saisir un nom unique pour le fournisseur**
-   * Attribuez un **Provider Name** (doit être unique dans votre présentation)
-   * Facultativement, saisissez une **Description**
-3. **Décider d'utiliser ou non le PADS4 Data Server**
-   * **Activer ou désactiver** l'option :\
-     **"Make use of the Data Server for retrieval of Data"**
-   * Si **activé**, les données en temps réel sont récupérées de manière centralisée via le **PADS4 Data Server**
-   * Si **désactivé**, chaque **PADS4 Viewer** récupère les données **individuellement**
-4. **Activer la mise en cache (Facultatif)**
-   * **Use Design Cache** : Stocke les données de la source pour **l'aperçu en phase de conception**
-   * **Generate Sample Values** : Crée des **valeurs d'espace réservé** si la source de données n'est pas disponible
-5. **Passer à l'étape suivante**
+<table>
+  <colgroup>
+    <col width="260" />
+    <col width="459" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Paramètre</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Provider Name**</td>
+      <td>Un nom unique pour le fournisseur de données dans votre présentation.</td>
+    </tr>
+    <tr>
+      <td>**Description**</td>
+      <td>(Facultatif) Une description du fournisseur de données.</td>
+    </tr>
+    <tr>
+      <td>**Make use of the Data Server for retrieval of Data**</td>
+      <td>Sélectionnez cette option pour que le PADS4 Data Server récupère les données et les envoie aux Viewers. Si vous la désélectionnez, chaque Viewer récupère lui-même les données.</td>
+    </tr>
+    <tr>
+      <td>**Use Design Cache with ... rows**</td>
+      <td>Sélectionnez cette option pour stocker des données de la source pendant la conception. Saisissez le nombre de lignes, jusqu'à 999.</td>
+    </tr>
+    <tr>
+      <td>**Generate sample values**</td>
+      <td>Sélectionnez cette option pour remplir le cache avec des exemples de valeurs au lieu de données réelles. Les colonnes de texte contiennent `Value_` et le numéro de ligne.</td>
+    </tr>
+  </tbody>
+</table>
 
-***
+## Choisir d'utiliser ou non le Data Server
 
-## **Utilisation du PADS4 Data Server**
+Le PADS4 Data Server fait partie du PADS4 Server. Il regroupe les demandes vers une même source en une seule demande. Par exemple, si 100 Viewers utilisent la même source, le Data Server récupère les données une seule fois et les envoie à tous les Viewers. Cela augmente la charge du serveur, mais limite le nombre de demandes vers la source de données.
 
-Le **PADS4 Data Server** récupère et distribue **des données en temps réel** à tous les Viewers connectés.
+<table>
+  <colgroup>
+    <col width="360" />
+    <col width="359" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Situation</th>
+      <th>Recommandation</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>De nombreux Viewers ont besoin des mêmes données en même temps.</td>
+      <td>Utilisez le Data Server.</td>
+    </tr>
+    <tr>
+      <td>Les Viewers ne peuvent pas accéder à la source de données, mais le PADS4 Server le peut.</td>
+      <td>Utilisez le Data Server.</td>
+    </tr>
+    <tr>
+      <td>Le fournisseur de données contient des valeurs différentes pour chaque Viewer, comme le nom du Viewer en paramètre d'une procédure stockée.</td>
+      <td>N'utilisez pas le Data Server.</td>
+    </tr>
+    <tr>
+      <td>La source de données optimise elle-même les requêtes, comme Microsoft SQL Server.</td>
+      <td>Le Data Server présente généralement peu d'avantages.</td>
+    </tr>
+  </tbody>
+</table>
 
-### **Comparaison des méthodes de récupération de données**
+Vous pouvez surveiller le Data Server dans PADS4 Agent. Consultez [Data Server](/fr/digital-signage/windows-applications/agent/remote-management-and-monitoring/serveur-de-donnees).
 
-| **Fonctionnalité**           | **Utilisation du PADS4 Data Server**                   | **Récupération individuelle des données**                          |
-| ---------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------ |
-| **Récupération des données** | Une seule requête pour tous les Viewers                | Chaque Viewer récupère les données séparément                      |
-| **Performance**              | Optimisée (réduit les requêtes de base de données)     | Plus de charge sur la source de données                            |
-| **Cas d'utilisation**        | Réseaux à grande échelle, sources de données lentes    | Requêtes spécifiques au Viewer (par ex., filtrage par Viewer Name) |
-| **Support de basculement**   | Bascule vers un serveur PADS4 de secours si nécessaire | Pas de redondance intégrée                                         |
+<Warning>
+  Si vous utilisez le Data Server, le PADS4 Server doit pouvoir accéder à la source de données. Si vous ne l'utilisez pas, PADS4 Designer (pour l'aperçu) et chaque Viewer doivent pouvoir y accéder. Si ce paramètre n'est pas correct, les étapes suivantes de l'assistant risquent de ne pas fonctionner.
+</Warning>
 
-### **Quand activer le PADS4 Data Server**
+Si vous avez un Backup Server et que la connexion au PADS4 Server principal échoue, PADS4 bascule automatiquement vers le Backup Server et son Data Server.
 
-✔ **Recommandé si :**
+## Utiliser le cache de conception
 
-* **Multiple Viewers** ont besoin des **mêmes données** en même temps
-* Votre **source de données est lente ou externe** (par ex., APIs, bases de données distantes)
-* Vous souhaitez **réduire le trafic réseau et la charge de la base de données**
+Le cache de conception est utile dans deux situations :
 
-✘ **Non recommandé si :**
+- La source de données est lente ou n'est pas toujours disponible. PADS4 Designer ouvre la présentation avec les données du cache et charge les nouvelles données en arrière-plan.
+- Une autre personne conçoit la mise en page et n'a pas accès à la source de données. Elle peut utiliser les données en cache pour connecter des éléments et tester des règles.
 
-* Chaque **Viewer nécessite des données différentes** (par ex., filtrées par emplacement)
-* La **base de données optimise déjà les requêtes** pour plusieurs connexions
-
-***
-
-## **Options de mise en cache dans PADS4**
-
-La mise en cache peut **améliorer les performances** et **permettre la conception hors ligne** lorsque les données en direct ne sont pas disponibles.
-
-| **Option de mise en cache** | **Fonction**                                                                 |
-| --------------------------- | ---------------------------------------------------------------------------- |
-| **Use Design Cache**        | Enregistre **jusqu'à 999 lignes** de données pour une utilisation hors ligne |
-| **Generate Sample Values**  | Remplace les données manquantes par du **texte d'espace réservé**            |
-| **Idéal pour**              | Concevoir des présentations **sans accès aux données en direct**             |
-
-### **Exemple de cas d'utilisation**
-
-Un **concepteur** doit créer une **mise en page basée sur des données** mais n'a pas **d'accès à la base de données**. En utilisant des **données mises en cache**, il peut toujours **concevoir et tester** la mise en page.
-
-***
-
-## **Considérations de basculement et de sauvegarde**
-
-* Si le **PADS4 Data Server** tombe en panne, un **Backup PADS4 Server** (si configuré) prend le relais.
-* Si le **Data Server est désactivé**, assurez-vous que **chaque Viewer** peut **accéder indépendamment** à la source de données.
-
-***
-
-## **Étapes finales**
-
-* **Cliquez sur Next** pour passer aux **Connection Settings**
-* Complétez le **Data Provider Wizard**
+Les Viewers n'utilisent jamais le cache de conception. Consultez [Mise en cache des données pour les fournisseurs de données](/fr/digital-signage/windows-applications/designer/Working-with-presentations/Data-Caching-for-Data-Providers).

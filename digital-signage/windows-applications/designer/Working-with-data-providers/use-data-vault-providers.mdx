@@ -1,0 +1,51 @@
+---
+title: "Use Data Vault Providers"
+description: "Use central, encrypted Data Vault Providers from the PADS4 Server in your presentation and filter the data for each Viewer."
+---
+
+A Data Vault Provider is a data provider that an administrator creates in PADS4 System Management. It runs all the time on a PADS4 Server or Sub Server, and all presentations can use it.
+
+## Benefits of Data Vault Providers
+
+- **Security**: PADS4 encrypts the data and only decrypts it in the memory of the Viewer. Designers can't see or change the credentials.
+- **No waiting time**: the data is available as soon as a presentation starts, also if the source is slow.
+- **Less network traffic**: the server reads the source once for all Viewers. Only that server needs access to the source.
+- **Central management**: if a password changes, the administrator changes only the Data Vault Provider. You don't have to change presentations.
+- **Offline data**: the Viewer stores the data in a cache and uses it when there is no network connection.
+
+## Add a Data Vault Provider to your presentation
+
+<Steps>
+  <Step title="Open the Data Providers window">
+    On the **Home** menu, select **Data Providers**.
+  </Step>
+  <Step title="Open the Data Vault Providers">
+    At the bottom of the window, select the **Data Vault Providers** tab. It shows all available Data Vault Providers.
+
+    <Frame>
+      <img
+        src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviders-DataVault.png"
+        alt="The Data Providers window with the Data Vault Providers tab open"
+      />
+    </Frame>
+  </Step>
+  <Step title="Add it to your presentation">
+    Select one or more Data Vault Providers, and then select **Use**.
+  </Step>
+</Steps>
+
+A Data Vault Provider has a lock in its icon. Point to a data provider in the list to see its details.
+
+## Use Viewer Variables with a Data Vault Provider
+
+You manage [Viewer Variables](/ctrl-centre/viewer-variables/introduction) in PADS4 CTRL Center. You can't use them in the Data Vault Provider itself, because the server would have to retrieve the data for each Viewer separately. Use the Viewer Variable in your presentation instead:
+
+1. In the list at the top of the **Data Providers** window, select the Data Vault Provider, and then select **Edit...**.
+2. Add a [filter](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/filter-and-sort-data) with a Viewer Variable.
+
+The Data Vault Provider retrieves the data for all Viewers. Each Viewer then filters the data that it needs.
+
+## Related
+
+- [About Data Vault Providers](/digital-signage/windows-applications/system-management/data-vault-providers/about-data-vault-providers)
+- [Add a Data Vault Provider](/digital-signage/windows-applications/system-management/data-vault-providers/add-a-data-vault-provider) in PADS4 System Management

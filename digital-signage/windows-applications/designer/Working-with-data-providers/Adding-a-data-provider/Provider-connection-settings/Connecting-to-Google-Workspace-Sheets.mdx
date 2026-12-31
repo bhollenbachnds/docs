@@ -1,55 +1,44 @@
 ---
-description: "Connect PADS4 to a Google Sheet and show its real-time data in your digital signage presentation."
+title: "Connect to Google Workspace Sheets"
+sidebarTitle: "Google Workspace Sheets"
+description: "Connect PADS4 to a Google Sheets file with your Google Workspace account, and show the data from a sheet or range in your presentation."
 ---
 
-The **Google Workspace Sheets** data provider in **PADS4** allows you to connect to a **Google Sheet** and retrieve real-time spreadsheet data for digital signage.
+Use the Google Workspace Sheets provider type to show data from a Google Sheets file.
 
----
+## Before you begin
 
-## **Steps to add/modify a Google Workspace Sheets connection in PADS4**
+You need a Google Workspace account with access to the file.
 
-### **1. Start the Data Provider Wizard**
-- Open the **Data Provider Wizard** following the steps in **Adding a Data Provider** or **Editing a Data Provider**.
-- Select **Google Workspace Sheets** as the **provider type**.
+## Enter the connection settings
 
----
+<Steps>
+  <Step title="Select the provider type">
+    Start the Data Provider Wizard, as described in [Add a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) or [Edit a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Select **Google Workspace Sheets**, and then select **Next**.
+  </Step>
+  <Step title="Enter the general settings">
+    Enter the [general provider settings](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), and then select **Next**.
+  </Step>
+  <Step title="Set the proxy server">
+    If the connection goes through a proxy server, select **Use a Proxy Server** and enter the **Server**, the **Port Number**, and, if necessary, the **User ID** and the **Password**.
+  </Step>
+  <Step title="Sign in to Google">
+    Select **Authentication**. A browser opens. Sign in to Google Workspace, go back to the wizard, and select **Next**.
+  </Step>
+  <Step title="Select the file and the sheet">
+    Select the Google Sheets file, and then select the sheet in this file.
+  </Step>
+  <Step title="Select a range">
+    (Optional) Enter the range for the columns and the range for the data.
+  </Step>
+  <Step title="Check the data">
+    Select **Preview**.
+  </Step>
+  <Step title="Finish the wizard">
+    Select **Next** and complete the other [steps of the wizard](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>
 
-### **2. Authenticate with Google Workspace**
-- Click **Authentication** to open a web browser.
-- **Log in to your Google Workspace account**.
-- Grant **PADS4 access** to retrieve Google Sheets data.
+## Make the source available
 
-If your network requires a **proxy server**, configure the **Proxy Server settings** for authentication.
-
-Click **Next** to proceed.
-
----
-
-### **3. Select a Google Sheets file**
-- Select the **Google Sheets file** from which you want to retrieve data.
-- Select the **specific Sheet** (tab) inside the file.
-- Optionally, specify the **column and data range** to pull only relevant data.
-- Click **Preview** to check how the data will be displayed.
-
-Click **Next** to proceed.
-
----
-
-### **4. Complete the setup**
-- Click **Finish** to finalize the Google Workspace Sheets connection.
-- The **PADS4 Viewer** will now retrieve **real-time spreadsheet data** for display.
-
----
-
-## **Important considerations**
-- **Ensure Internet Access:**
-  - If using a **PADS4 Data Server**, ensure that **Google Sheets API** is **accessible** from the server.
-  - If **not using a Data Server**, each **PADS4 Designer and Viewer** must have **direct internet access**.
-- **Google Workspace Permissions:**
-  - The authenticated user must have **sufficient access** to view the Google Sheet.
-- **Data Filtering:**
-  - Specify a **data range** to limit the number of rows retrieved.
-- **Preview Function:**
-  - Use **Preview** to verify how the data will be structured before finalizing the connection.
-
-By completing these steps, you can successfully integrate **Google Workspace Sheets** with **PADS4** to display **live spreadsheet data** dynamically.
+If you use the [Data Server](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), the PADS4 Server must be able to reach the Google Sheets service. If you don't use it, PADS4 Designer (for the preview) and every Viewer must be able to reach it.

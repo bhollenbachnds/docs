@@ -1,0 +1,65 @@
+---
+title: "Connecter un fichier XML"
+sidebarTitle: "Fichier XML"
+description: "Connectez PADS4 à un fichier XML de la Content Library ou d'un disque, sélectionnez une table et affichez ses données."
+---
+
+Utilisez le type de fournisseur XML File pour un fichier que PADS4 peut lire comme une table de données XML.
+
+- Si le fichier respecte la spécification RSS 2.0 officielle, utilisez le type de fournisseur [Fichier RSS](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/connect-an-rss-file).
+- Pour un flux sur Internet, utilisez le type de fournisseur [Flux XML](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/connect-an-xml-feed).
+
+## Saisir les paramètres de connexion
+
+<Steps>
+  <Step title="Sélectionner le type de fournisseur">
+    Démarrez l'assistant **Data Provider Wizard**, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **XML File**, puis **Next**.
+  </Step>
+  <Step title="Saisir les paramètres généraux">
+    Saisissez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Next**.
+  </Step>
+  <Step title="Sélectionner le fichier">
+    Choisissez **Content Library** pour un fichier de la PADS4 Content Library, ou **File Name** pour un fichier situé ailleurs. Saisissez le chemin et le nom du fichier, ou sélectionnez **Browse...**. Sélectionnez ensuite **Next**.
+
+    <Frame>
+      <img src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-XMLFile-01.png" alt="La page pour sélectionner le fichier XML" />
+    </Frame>
+  </Step>
+  <Step title="Sélectionner la table">
+    Dans **Tables**, sélectionnez une table. PADS4 trouve automatiquement les tables du fichier XML.
+
+    <Frame>
+      <img src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-XMLFeed-02.png" alt="La page pour sélectionner une table du fichier XML" />
+    </Frame>
+  </Step>
+  <Step title="Terminer l'assistant">
+    Sélectionnez **Next** et effectuez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>
+
+<Tip>
+  Si vous n'utilisez pas le [Data Server](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), utilisez la Content Library. PADS4 la synchronise sur tous les ordinateurs de votre système PADS4. Si vous utilisez un fichier en dehors de la Content Library, vous devez le copier vous-même sur les autres ordinateurs.
+</Tip>
+
+## Données des nœuds parents
+
+PADS4 ajoute les valeurs des nœuds parents à la table. Si vous sélectionnez la table `books` dans cet exemple, le résultat contient aussi la valeur de `releasedate` et la propriété `category` :
+
+```xml
+<?xml version="1.0"?>
+<library>
+  <releasedate>01-01-2016</releasedate>
+  <books category="guides">
+    <book>
+      <title>PADS4 Designer Guide</title>
+    </book>
+    <book>
+      <title>PADS4 Agent Guide</title>
+    </book>
+  </books>
+</library>
+```
+
+## Rendre la source accessible
+
+Si vous utilisez le [Data Server](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), le PADS4 Server doit pouvoir accéder au fichier XML. Si vous ne l'utilisez pas, PADS4 Designer (pour l'aperçu) et chaque Viewer doivent pouvoir y accéder.

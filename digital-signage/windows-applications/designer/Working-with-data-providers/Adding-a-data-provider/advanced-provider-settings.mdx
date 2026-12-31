@@ -1,0 +1,62 @@
+---
+title: "Advanced data provider settings"
+sidebarTitle: "Advanced provider settings"
+description: "Set how often PADS4 retrieves data, clear outdated data when a source is lost, and set a backup data provider."
+---
+
+On the last page of the Data Provider Wizard, you set how often PADS4 retrieves the data and what happens if the data source is not available.
+
+<Frame>
+  <img
+    src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-Options.png"
+    alt="The page with the advanced options of the Data Provider Wizard"
+  />
+</Frame>
+
+## Settings
+
+<table>
+  <colgroup>
+    <col width="260" />
+    <col width="459" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Setting</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Retrieve data from data source, every ... Seconds**</td>
+      <td>How often PADS4 retrieves the data during playback.</td>
+    </tr>
+    <tr>
+      <td>**Clear Data ... seconds after connection with the data source has been lost**</td>
+      <td>Removes the data from the screen if the data source is not available for this number of seconds. Use this if old data is wrong or confusing, such as flight information or stock prices.</td>
+    </tr>
+    <tr>
+      <td>**Use a Backup Data Provider when the default Data Provider fails**</td>
+      <td>Switches to a second data provider if the data source is not available. Select **Edit...** to define the backup data provider.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Choose the interval
+
+A short interval increases the load on the CPU of the Viewer. It can also increase the network traffic. If you use the Data Server, a short interval also increases the load on the PADS4 Server.
+
+With the Data Server, the interval sets how often the Data Server retrieves the data. If Viewers need the same data with different intervals, the Data Server uses the shortest interval. It only sends data to the Viewers when the data has changed.
+
+## Set up a backup data provider
+
+<Warning>
+  The backup data provider must deliver exactly the same data structure as the primary data provider. PADS4 does not check this. If the structure is different, page elements might not show data.
+</Warning>
+
+Use a source that is always available as the backup. For example, use an [XML file](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/connect-an-xml-file) or a [static table](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/connect-a-static-table) as the backup of an RSS feed on the internet.
+
+## Data Server and lost connections
+
+- **Clear Data** only applies when the Data Server can't reach the data source. PADS4 does not clear the data when a Viewer loses its connection to the Data Server.
+- If a Viewer loses its connection to the Data Server, PADS4 switches to the Backup Server, if you have one, and uses the Data Server on it.

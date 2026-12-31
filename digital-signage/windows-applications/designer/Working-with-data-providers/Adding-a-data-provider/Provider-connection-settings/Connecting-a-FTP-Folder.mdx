@@ -1,54 +1,56 @@
 ---
-title: "Connecting an FTP folder"
-description: "Connect PADS4 to a folder on a remote FTP server and use its files in your digital signage presentations."
+title: "Connect an FTP folder"
+sidebarTitle: "FTP folder"
+description: "Connect PADS4 to a folder on an FTP server and use the files in your presentation, with filters and a sort order."
 ---
 
-The **FTP folder provider** in **PADS4** allows you to connect to a **remote FTP server** and access its files for use in your **digital signage presentations**.
+Use the FTP Folder Content provider type to retrieve all files, or a selection of files, from a folder on an FTP server. The server must accept anonymous access or access with a password.
 
----
+## Enter the connection settings
 
-## **Steps to add/modify an FTP folder connection in PADS4**
+<Steps>
+  <Step title="Select the provider type">
+    Start the Data Provider Wizard, as described in [Add a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) or [Edit a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Select **FTP Folder Content**, and then select **Next**.
+  </Step>
+  <Step title="Enter the general settings">
+    Enter the [general provider settings](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), and then select **Next**.
+  </Step>
+  <Step title="Enter the link">
+    In **Link**, enter the address of the FTP folder, for example `ftp://yourdestination.com`.
 
-### **1. Start the Data Provider Wizard**
-- Open the **Data Provider Wizard** using the steps in **Adding a Data Provider** or **Editing a Data Provider**.
-- Select **FTP Folder** as the **provider type**.
+    <Frame>
+      <img
+        src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-FTPFolder-01.png"
+        alt="The page for the FTP link and connection options"
+      />
+    </Frame>
+  </Step>
+  <Step title="Enter the authorization">
+    If the source is secured, select **Authorization required** and enter the **User ID**, the **Password**, and, if necessary, the **Domain**.
+  </Step>
+  <Step title="Set the proxy server">
+    If the connection goes through a proxy server, select **Use a Proxy Server** and enter the **Server**, the **Port Number**, and, if necessary, the **User ID** and the **Password**.
+  </Step>
+  <Step title="Select the options">
+    Select **Use SSL (Secure Sockets Layer)** if the server requires a secure connection. Select **Passive mode** if the client must use a port above 1024 when it connects to command port 21 of the server. Then select **Next**.
+  </Step>
+  <Step title="Select and sort the files">
+    Select **Include Subfolders** to also retrieve files from subfolders. Use **Search Extension Restriction** to filter the files by type and **Sorting File List** to sort them.
 
-### **2. Specify FTP server and connection settings**
-- **Enter the FTP URL** (e.g., `ftp://yourserver.com/folder/`).
-- **Authentication (if required):**
-  - Enter the **username** and **password** if the FTP server requires login credentials.
-- **Proxy Settings (if needed):**
-  - Configure a proxy server if required for internet access.
-- **Security Options:**
-  - Enable **Use SSL** for secure FTP connections (**FTPS**).
-  - Enable **Passive Mode** if the client needs to use a port above **1024** when connecting to port **21**.
+    <Frame>
+      <img
+        src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-FTPFolder-02.png"
+        alt="The page to filter and sort the files of the FTP folder"
+      />
+    </Frame>
+  </Step>
+  <Step title="Finish the wizard">
+    Select **Next** and complete the other [steps of the wizard](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>
 
-Click **Next** to proceed.
+If you also [sort the data](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/filter-and-sort-data) later in the wizard, that sort order replaces the sort order of the files.
 
----
+## Make the source available
 
-### **3. Configure folder and file retrieval settings**
-- **Include Subfolders** if you want to retrieve files from subdirectories.
-- **File Filtering:**
-  - Use **Search Extension Restriction** to filter files by type (e.g., `.jpg`, `.pdf`).
-- **Sorting Options:**
-  - Select sorting preferences for **file retrieval order**.
-
-Click **Next** to continue.
-
----
-
-### **4. Complete the wizard**
-- Click **Finish** to finalize the FTP connection.
-- The **PADS4 Viewer** will now retrieve **files** from the FTP folder in real time.
-
----
-
-## **Important considerations**
-- **PADS4 Data Server Access:**
-  - If using a **PADS4 Data Server**, the FTP folder **must be accessible** from the **server's location**.
-  - If **not using a Data Server**, ensure that each **PADS4 Designer and Viewer** has **internet access** to the **FTP folder**.
-- **Sorting Behavior:**
-  - Generic **sorting options** in the **last steps** of the wizard will **override** folder-specific sorting settings.
-
-By following these steps, you can **successfully integrate FTP folder content** into your **PADS4 digital signage presentations**.
+If you use the [Data Server](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), the PADS4 Server must be able to reach the FTP folder. If you don't use it, PADS4 Designer (for the preview) and every Viewer must be able to reach it.

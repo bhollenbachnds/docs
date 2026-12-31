@@ -1,61 +1,57 @@
 ---
-title: "Connecting a folder"
-description: "Show the files from a folder in a PADS4 presentation with the Folder data provider, and filter the files by extension."
+title: "Connect a folder"
+sidebarTitle: "Folder"
+description: "Show the files from a folder in a PADS4 presentation, include subfolders, filter by file type, and set the order of the files."
 ---
 
-The **Folder** provider type allows you to connect to a **specific folder** to retrieve and display its **file content**. You can include **all files** or filter them based on **extensions**. **Subfolders** can also be included if needed.
+Use the Folder Content provider type to retrieve all files, or a selection of files, from a folder.
 
----
+## Enter the connection settings
 
-## **Steps to add/modify a folder connection in PADS4**
+<Steps>
+  <Step title="Select the provider type">
+    Start the Data Provider Wizard, as described in [Add a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) or [Edit a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Select **Folder Content**, and then select **Next**.
+  </Step>
+  <Step title="Enter the general settings">
+    Enter the [general provider settings](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), and then select **Next**.
+  </Step>
+  <Step title="Select the folder">
+    Choose one of these options and enter the path, or select the browse button (**...**):
 
-### **1. Start the Data Provider Wizard**
-- Open the **Data Provider Wizard** by following the instructions in **Adding a Data Provider** or **Editing a Data Provider**.
-- Select **Folder** as the **provider type**.
+    - **Content Library**: a folder in the PADS4 Content Library.
+    - **Folder**: a folder outside the Content Library.
 
-### **2. Specify folder connection settings**
-- Select one of the following **source options**:
-  - **Content Library:** Uses a folder from the **PADS4 Content Library** (Recommended).
-  - **Folder:** Uses a **folder outside** the content library.
+    <Frame>
+      <img
+        src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-Folder.png"
+        alt="The settings of the Folder Content provider"
+      />
+    </Frame>
+  </Step>
+  <Step title="Include subfolders">
+    (Optional) Select **Include Subfolders** to also retrieve the files from subfolders.
+  </Step>
+  <Step title="Filter the files">
+    Under **Search Extension Restriction**, select the type of files: **Text**, **Images**, **Video/Sound**, **PADS Presentations**, or **Custom Extensions**. Select **None** to retrieve all files.
+  </Step>
+  <Step title="Sort the files">
+    Under **Sorting File List**, select **Sort**, and then select the order and the property to sort by.
+  </Step>
+  <Step title="Finish the wizard">
+    Select **Next** and complete the other [steps of the wizard](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>
 
-- **Enter the Folder Path**:
-  - If using **Content Library**, provide the **relative path**.
-  - If using an **external folder**, provide the **absolute path** (e.g., `C:\MyFolder`).
-  - Use the **Browse** button to locate the folder.
+<Tip>
+  Use the Content Library. PADS4 synchronizes it to all computers in your PADS4 system. If you use another folder, you must copy the files to the other computers yourself.
+</Tip>
 
-- **Include Subfolders** *(Optional)*
-  - Enable this option to include files **from subfolders** of the selected folder.
+If you also [sort the data](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/filter-and-sort-data) later in the wizard, that sort order replaces the sort order of the files.
 
-- **Set File Filters**
-  - Use **Search Extension Restriction** to **filter specific file types** (e.g., `.jpg`, `.png`, `.mp4`).
+## Avoid shared network folders
 
-- **Sort Files**
-  - Use **Sorting File List** settings to **define the sorting order**.
+We don't recommend a shared folder on your network (a mapped drive or a UNC path). It causes network traffic each time that the data provider refreshes, and more traffic when a presentation opens the files.
 
-### **3. Finalize the connection**
-- Click **Next** to proceed.
-- Complete the wizard as described in **Adding a Data Provider**.
+## Make the source available
 
----
-
-## **Best practices**
-- **Use the PADS4 Content Library**  
-  - Files in the **Content Library** are **automatically synchronized** across **all PADS4 systems**.  
-  - If you use an **external folder**, you must **manually distribute** the files across systems.
-
-- **Avoid Shared Network Folders**  
-  - **Network traffic may increase** when using a **mapped drive** or **UNC path** (`\\server\folder`).
-  - This can **slow down** the **Viewer performance** when retrieving file lists or loading content.
-
-- **Sorting Rules**  
-  - **Folder-specific sorting** applies first.
-  - **Generic sorting** (set in later wizard steps) **overrides folder sorting**.
-
----
-
-## **Important considerations**
-- **Data Server Access**  
-  - If using a **PADS4 Data Server**, ensure the **folder is accessible** from the **server's point of view**.
-  - If **not using a Data Server**, each **PADS4 Designer and Viewer** must have **direct access** to the folder.
-
-By following these steps, you can successfully **connect a folder** and retrieve its contents for use in **digital signage presentations**.
+If you use the [Data Server](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), the PADS4 Server must be able to reach the folder. If you don't use it, PADS4 Designer (for the preview) and every Viewer must be able to reach it.

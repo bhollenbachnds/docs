@@ -1,0 +1,39 @@
+---
+title: "Connecter une classe WMI"
+sidebarTitle: "Classe WMI"
+description: "Affichez les informations système d'un PC Windows dans une présentation PADS4, ou utilisez-les dans des règles, avec WMI."
+---
+
+Windows Management Instrumentation (WMI) donne accès aux informations système d'un PC Windows. Utilisez le type de fournisseur WMI pour afficher les informations système du PC du Viewer ou pour les utiliser dans les conditions de règles.
+
+## Saisir les paramètres de connexion
+
+<Steps>
+  <Step title="Sélectionner le type de fournisseur">
+    Démarrez l'assistant **Data Provider Wizard**, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **WMI**, puis **Next**.
+  </Step>
+  <Step title="Saisir les paramètres généraux">
+    Saisissez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Next**.
+  </Step>
+  <Step title="Saisir l'autorisation">
+    Si la source est sécurisée, sélectionnez **Authorization required** et saisissez le **User ID**, le **Password** et, si nécessaire, le **Domain**. Sélectionnez ensuite **Next**.
+
+    <Frame>
+      <img src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-WMI-01.png" alt="Les paramètres d'autorisation du fournisseur WMI" />
+    </Frame>
+  </Step>
+  <Step title="Sélectionner les données">
+    Choisissez **Win32 Class**, **Msft Class**, **Cim Class** ou **Other Classes**, puis sélectionnez une classe dans la liste. Ou choisissez **Manual Query** et saisissez une requête WMI.
+
+    <Frame>
+      <img src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-WMI-02.png" alt="La page pour sélectionner une classe WMI ou saisir une requête" />
+    </Frame>
+  </Step>
+  <Step title="Terminer l'assistant">
+    Sélectionnez **Next** et effectuez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>
+
+<Warning>
+  N'utilisez pas le [Data Server](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings) pour ce type de fournisseur. Tous les Viewers afficheraient alors les informations système du PADS4 Server au lieu de celles de leur propre PC.
+</Warning>

@@ -1,67 +1,72 @@
 ---
-title: "Connecting to Microsoft SharePoint"
-description: "Connect PADS4 to a Microsoft SharePoint site, document library, or list and use its data in your presentation."
+title: "Connect to Microsoft SharePoint"
+sidebarTitle: "Microsoft SharePoint"
+description: "Connect PADS4 to a folder on a Microsoft SharePoint site, filter by published date, and use the data in your presentation."
 ---
 
-The **Microsoft SharePoint** provider in **PADS4** allows you to connect and retrieve data from a **SharePoint site, document library, or list**.
+Use the Microsoft SharePoint provider type to show data from a SharePoint folder. PADS4 supports SharePoint 2013 and later.
 
----
+## Enter the connection settings
 
-### **Steps to add or modify a Microsoft SharePoint connection**
+<Steps>
+  <Step title="Select the provider type">
+    Start the Data Provider Wizard, as described in [Add a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) or [Edit a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Select **Microsoft SharePoint**, and then select **Next**.
+  </Step>
+  <Step title="Enter the general settings">
+    Enter the [general provider settings](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), and then select **Next**.
+  </Step>
+  <Step title="Enter the location">
+    Under **Location**, enter the URL of the SharePoint site. Use the URL of the site, not the URL of a folder. You select the folder in a later step.
+  </Step>
+  <Step title="Select the authentication method">
+    Under **Connection Information**, select the method that your SharePoint environment uses. See [Authentication methods](#authentication-methods).
+  </Step>
+  <Step title="Set the proxy server">
+    If the connection goes through a proxy server, select **Use a Proxy Server** and enter the **Server**, the **Port Number**, and, if necessary, the **User ID** and the **Password**. Then select **Next**.
+  </Step>
+  <Step title="Select the folder">
+    Select **Browse...** and select the folder. If your SharePoint environment is large, this can take some time.
+  </Step>
+  <Step title="Filter on date">
+    (Optional) Turn on **Published date** and select the period.
+  </Step>
+  <Step title="Select the columns">
+    By default, PADS4 retrieves only commonly used columns. To retrieve all columns, change the setting under **Columns**. To add columns with plain text without HTML, select **Add nohtml columns**.
+  </Step>
+  <Step title="Finish the wizard">
+    Select **Next** and complete the other [steps of the wizard](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>
 
-#### **1. Start the Data Provider Wizard**
+## Authentication methods
 
-- Open **PADS4** and navigate to the **Data Provider Wizard**.
-- Select **Microsoft SharePoint** as the **provider type**.
-- Click **Next** to continue.
-
-#### **2. Specify SharePoint connection settings**
-
-- Enter the **SharePoint URL** to connect to your SharePoint environment.
-
-  <Info>
-    Make sure you use the site URL and not the complete URL of a specific folder location.
-
-    In step 3 "Select the Data Source" you can specify the exact directory you would like to use.
-  </Info>
-- Select the **authentication method** based on your organization's setup:
-
-  | **Authentication Method**                  | **Description**                                  |
-  | ------------------------------------------ | ------------------------------------------------ |
-  | **SharePoint Online Credentials**          | Requires a **username** and **password**.        |
-  | **NTLM Authentication**                    | Requires **username, password, and domain**.     |
-  | **Basic Authentication**                   | No credentials required.                         |
-  | **Active Directory Authentication (ADAL)** | Authenticate via **Microsoft Active Directory**. |
-- If your system uses a **Proxy Server**, specify the proxy settings.
-- Click **Next** to continue.
-
-#### **3. Select the data source**
-
-- The **data source** must be a **folder** within SharePoint.
-- Click the **Browse** button to search and select the correct **SharePoint folder**. _(This process may take time depending on the size of the SharePoint environment.)_
-
-#### **4. Apply optional filters**
-
-- **Enable Published Date**: Filter files based on the date they were published.
-- **Select a time period**: Select the range of files you want to retrieve.
-
-#### **5. Define data retrieval options**
-
-- **Commonly Used Columns** _(Default)_: Limits the amount of retrieved data by only returning essential columns.
-- **Retrieve All Columns**: Returns **all available columns** (may increase data load).
-- **Add "NoHTML" Columns**: Converts **string-based columns** to **plain text** (removes HTML content).
-
-#### **6. Complete the setup**
-
-- Click **Next** to continue.
-- **Finish** the wizard to save the data provider.
-
----
-
-### **Important notes**
-
-- **Supported SharePoint Versions**: Only **SharePoint 2013 and newer** are supported. _(Older versions are not implemented.)_
-- **Performance Considerations**: Selecting **all available columns** may **increase load time** and **data size**.
-- **Proxy Settings**: If your system uses a **proxy server**, ensure that it allows SharePoint connections.
-
-This setup allows **PADS4** to retrieve and use **real-time data from SharePoint** for digital signage, reports, or automation.
+<table>
+  <colgroup>
+    <col width="300" />
+    <col width="419" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Method</th>
+      <th>What you enter</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**SharePoint Online credentials**</td>
+      <td>A user name and password.</td>
+    </tr>
+    <tr>
+      <td>**NTLM**</td>
+      <td>A user name, password, and domain.</td>
+    </tr>
+    <tr>
+      <td>**Basic**</td>
+      <td>No credentials.</td>
+    </tr>
+    <tr>
+      <td>**Active Directory Authentication (ADAL)**</td>
+      <td>Your Microsoft account, on the Microsoft sign-in page.</td>
+    </tr>
+  </tbody>
+</table>

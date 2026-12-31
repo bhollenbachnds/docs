@@ -1,78 +1,160 @@
 ---
-title: "Connecting an Intel AIM device"
-description: "Connect PADS4 to an Intel Audience Impression Metric (AIM) device to collect real-time, camera-based audience data."
+title: "Connect an Intel AIM device"
+sidebarTitle: "Intel AIM"
+description: "Connect PADS4 to Intel Audience Impression Metric (AIM) software to use real-time audience data from a camera."
 ---
 
-The **Intel AIM (Audience Impression Metric)** provider in **PADS4** enables the collection of real-time **audience analytics** using **camera-based facial recognition technology**. This allows businesses to gather insights on **gender, age group, viewing duration, and audience engagement**.
+Intel Audience Impression Metric (AIM) software uses a camera to recognize the people in front of a screen. Use the Intel AIM provider type to retrieve data about your audience, such as gender, age range, and viewing time.
 
----
+PADS4 does not store this data permanently. It removes the data when the data provider is no longer in use.
 
-## **Steps to add/modify an Intel AIM connection in PADS4**
+## Enter the connection settings
 
-### **1. Start the Data Provider Wizard**
-- Open the **Data Provider Wizard** using the steps in **Adding a Data Provider** or **Editing a Data Provider**.
-- Select **Intel AIM** as the **provider type**.
+<Steps>
+  <Step title="Select the provider type">
+    Start the Data Provider Wizard, as described in [Add a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) or [Edit a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Select **Intel AIM**, and then select **Next**.
+  </Step>
+  <Step title="Enter the general settings">
+    Enter the [general provider settings](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), and then select **Next**.
+  </Step>
+  <Step title="Enter the server">
+    Enter the settings of the AIM software:
 
----
+    - **Version**: the version of the AIM software. PADS4 supports only version 1.
+    - **Server**: the name or IP address of the PC that runs the AIM software.
+    - **Port Number**: the port of the AIM software. The default port is 12500.
 
-### **2. Configure Intel AIM connection settings**
-#### **Specify the AIM software location**
-- **Version:** Currently, only **version 1** is supported.
-- **Server:** Enter the **network address** (IP address or hostname) of the PC where the AIM software is running.
-- **Port Number:** The **default port** for AIM communication is **12500**.
+    <Frame>
+      <img
+        src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-AIM.png"
+        alt="The Intel AIM settings in the Data Provider Wizard"
+      />
+    </Frame>
+  </Step>
+  <Step title="Test the connection">
+    Select **Test**.
+  </Step>
+  <Step title="Select the type of data">
+    Choose one of these options:
 
-Click **Test** to verify the connection.
+    - **Real-time audience**: only the people who are in front of the camera now.
+    - **Real-time audience and history information**: also the people who were there before.
+  </Step>
+  <Step title="Limit the history">
+    (Optional) Select **Remove data after a specific period** and enter the number of minutes. If you don't, the data contains all people since the data provider started.
+  </Step>
+  <Step title="Finish the wizard">
+    Select **Next** and complete the other [steps of the wizard](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>
 
----
+<Warning>
+  Set a short interval on the [advanced settings page](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/advanced-provider-settings) of the wizard. If the interval is too long, PADS4 can miss people in front of the camera.
+</Warning>
 
-### **3. Select data collection mode**
-Choose how the **AIM provider** collects and processes data:
+## Columns in the data
 
-- **Real-time Audience:**  
-  - Retrieves data only for the **current moment**.
-- **Real-time Audience and History:**  
-  - Retrieves **both real-time and historical** data.
-- **Remove Audience Information After a Specific Period:**  
-  - Automatically **deletes data** after a specified **time period**.
-  - This ensures the **data table** remains focused on recent interactions.
+The rows are in descending order of ID. The first row contains the most recent person.
 
-⚠ **Note:**  
-If a time period is set, **total audience counts** (e.g., total male viewers) will reflect only the viewers within the **specified timeframe**.
+<table>
+  <colgroup>
+    <col width="220" />
+    <col width="90" />
+    <col width="409" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Column</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**ID**</td>
+      <td>Long</td>
+      <td>The unique ID.</td>
+    </tr>
+    <tr>
+      <td>**Gender**</td>
+      <td>Integer</td>
+      <td>0 = unknown, 1 = male, 2 = female.</td>
+    </tr>
+    <tr>
+      <td>**Age**</td>
+      <td>Integer</td>
+      <td>0 = unknown, 1 = child (younger than 16), 2 = teenager (16-19), 3 = young adult (19-34), 4 = older adult (34-64), 5 = senior (older than 65).</td>
+    </tr>
+    <tr>
+      <td>**Timestamp**</td>
+      <td>Date</td>
+      <td>The date and time when the camera detected the person.</td>
+    </tr>
+    <tr>
+      <td>**Date**</td>
+      <td>Date</td>
+      <td>The date of the timestamp.</td>
+    </tr>
+    <tr>
+      <td>**Time**</td>
+      <td>String</td>
+      <td>The time of the timestamp, in hours and minutes.</td>
+    </tr>
+    <tr>
+      <td>**Hours**, **Minutes**, **Seconds**</td>
+      <td>Long</td>
+      <td>The parts of the time.</td>
+    </tr>
+    <tr>
+      <td>**DayOfWeek**, **Day**, **Month**, **Year**</td>
+      <td>Integer</td>
+      <td>The parts of the date.</td>
+    </tr>
+    <tr>
+      <td>**ViewingTimeInSeconds**</td>
+      <td>Long</td>
+      <td>How long the person was in front of the camera, in seconds.</td>
+    </tr>
+    <tr>
+      <td>**ViewingTimeInMilliSeconds**</td>
+      <td>Long</td>
+      <td>How long the person was in front of the camera, in milliseconds.</td>
+    </tr>
+    <tr>
+      <td>**TopLeftX**, **TopLeftY**</td>
+      <td>Long</td>
+      <td>The X and Y position of the person.</td>
+    </tr>
+    <tr>
+      <td>**Quadrant**</td>
+      <td>Integer</td>
+      <td>The quadrant in which the person is.</td>
+    </tr>
+    <tr>
+      <td>**FaceWidth**, **FaceHeight**</td>
+      <td>Long</td>
+      <td>The width and height of the face.</td>
+    </tr>
+    <tr>
+      <td>**NumberOfViewers**</td>
+      <td>Long</td>
+      <td>The number of people in front of the camera now.</td>
+    </tr>
+    <tr>
+      <td>**TotalMaleViewers**, **TotalFemaleViewers**</td>
+      <td>Long</td>
+      <td>The total number of males and females.</td>
+    </tr>
+    <tr>
+      <td>**TotalChildren**, **TotalTeenagers**, **TotalYoungAdults**, **TotalOlderAdults**, **TotalSeniors**</td>
+      <td>Long</td>
+      <td>The total number of people in each age range.</td>
+    </tr>
+  </tbody>
+</table>
 
-Click **Next** to proceed.
+The totals are the same in all rows. If you limit the history, the totals only include the people in that period.
 
----
+## Make the source available
 
-### **4. Complete the setup**
-- Click **Finish** to finalize the Intel AIM connection.
-- The **PADS4 Viewer** will now display real-time **audience analytics**.
-
----
-
-## **Important considerations**
-### **High data refresh frequency**
-- To **accurately detect** viewers, set a **high refresh frequency**.
-- A **low refresh rate** may cause **missed detections**.
-
-### **Data structure overview**
-Each row of the **Intel AIM data table** represents an individual detected viewer. The system captures details like **gender, age range, timestamp, viewing duration, and position**.
-
-| Column                 | Data Type  | Description |
-|------------------------|------------|------------|
-| **ID**                 | Long        | Unique ID for each viewer. |
-| **Gender**             | Integer     | 0 = Unknown, 1 = Male, 2 = Female |
-| **Age Group**          | Integer     | 0 = Unknown, 1 = Child (\<16), 2 = Teen (16-19), 3 = Young Adult (19-34), 4 = Older Adult (34-64), 5 = Senior (\>65) |
-| **Timestamp**          | Date        | Date and time of detection. |
-| **Viewing Time (s)**   | Long        | Time spent in front of the camera (seconds). |
-| **Face Width/Height**  | Long        | Size of detected face. |
-| **Total Male Viewers** | Long        | Total males detected. |
-| **Total Female Viewers** | Long      | Total females detected. |
-
-The **most recent viewer** is listed in the **first row**.
-
----
-
-## **Use cases**
-- **Retail & Advertising:** Measure **audience engagement** for digital signage.
-- **Events & Exhibitions:** Understand attendee **demographics**.
-- **Security & Analytics:** Improve **crowd monitoring** in public spaces.
+If you use the [Data Server](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), the PADS4 Server must be able to reach the PC with the AIM software. If you don't use it, PADS4 Designer (for the preview) and every Viewer must be able to reach it.

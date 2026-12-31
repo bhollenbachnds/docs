@@ -1,80 +1,89 @@
 ---
 title: "Ajouter un fournisseur de données"
-description: "Créez un fournisseur de données dans PADS4 Designer avant de connecter un élément de page à des données en temps réel."
+description: "Créez un fournisseur de données avec l'assistant Data Provider Wizard de PADS4 Designer pour afficher des données en temps réel."
 ---
 
-Avant de connecter un **presentation element** à une **source de données en temps réel**, un **Data Provider** doit être créé. L'**Data Provider Wizard** simplifie ce processus en guidant les utilisateurs à travers les étapes de configuration essentielles.
+Avant qu'un élément de page puisse afficher des données en temps réel, vous devez ajouter un fournisseur de données à votre présentation. L'assistant **Data Provider Wizard** vous guide dans les paramètres.
 
-***
+## Ajouter le fournisseur de données
 
-## **Étapes pour ajouter un fournisseur de données**
+<Steps>
+  <Step title="Ouvrir la fenêtre Data Providers">
+    Dans le menu **Home**, sélectionnez **Data Providers**.
 
-### **1. Ouvrir les paramètres du fournisseur de données**
+    <Frame>
+      <img
+        src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProvidersWindow.png"
+        alt="La fenêtre Data Providers avec les fournisseurs de données de la présentation en haut et les fournisseurs de données stockés en bas"
+      />
+    </Frame>
+  </Step>
+  <Step title="Démarrer l'assistant">
+    Sélectionnez **Add...**. L'assistant **Data Provider Wizard** s'ouvre.
+  </Step>
+  <Step title="Effectuer les étapes de l'assistant">
+    Saisissez les paramètres de chaque page et sélectionnez **Next**. Consultez [Étapes de l'assistant](#steps-of-the-wizard).
+  </Step>
+  <Step title="Terminer l'assistant">
+    Sélectionnez **Finish**. Le fournisseur de données apparaît dans la liste des fournisseurs de données de votre présentation.
+  </Step>
+</Steps>
 
-* Naviguez vers le **Home Menu**
-* Cliquez sur **Data Providers**
-* Cliquez sur **Add…** pour démarrer l'**Data Provider Wizard**
+<Tip>
+  Vous pouvez sélectionner **Finish** dès que le bouton est disponible. Les étapes qui suivent les paramètres de connexion sont facultatives.
+</Tip>
 
-### **2. Suivre les étapes de l'assistant**
+## Étapes de l'assistant {#steps-of-the-wizard}
 
-L'**Data Provider Wizard** comprend les étapes suivantes:
+<table>
+  <colgroup>
+    <col width="260" />
+    <col width="459" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Étape</th>
+      <th>Ce que vous faites</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>[Choisir un type de fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Choosing-a-provider-type)</td>
+      <td>Sélectionnez le type de source de données, par exemple un flux RSS, un fichier XML ou une base de données Microsoft SQL Server.</td>
+    </tr>
+    <tr>
+      <td>[Paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings)</td>
+      <td>Saisissez un nom unique et choisissez si le PADS4 Data Server récupère les données.</td>
+    </tr>
+    <tr>
+      <td>Paramètres de connexion du fournisseur</td>
+      <td>Saisissez les paramètres de connexion à la source de données. Ils sont différents pour chaque type de fournisseur. Consultez [Choisir un type de fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Choosing-a-provider-type) pour trouver la page de votre type de fournisseur.</td>
+    </tr>
+    <tr>
+      <td>[Réorganiser les données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/rearrange-data)</td>
+      <td>Inversez les lignes et les colonnes, et ajoutez des colonnes avec des numéros de ligne ou la date et l'heure actuelles.</td>
+    </tr>
+    <tr>
+      <td>[Ajouter des expressions régulières](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/add-regular-expressions)</td>
+      <td>Recherchez des modèles dans le texte, puis supprimez-les ou remplacez-les.</td>
+    </tr>
+    <tr>
+      <td>[Ajouter vos propres colonnes](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/add-your-own-columns)</td>
+      <td>Ajoutez des colonnes avec des valeurs calculées.</td>
+    </tr>
+    <tr>
+      <td>[Filtrer et trier les données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/filter-and-sort-data)</td>
+      <td>Limitez les lignes et définissez leur ordre.</td>
+    </tr>
+    <tr>
+      <td>[Paramètres avancés du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/advanced-provider-settings)</td>
+      <td>Définissez la fréquence de récupération des données et un fournisseur de données de secours.</td>
+    </tr>
+  </tbody>
+</table>
 
-#### **Choisir un type de fournisseur**
+Pour un Data Vault Provider, seules les étapes des expressions, des filtres et du tri sont disponibles dans PADS4 Designer.
 
-* Sélectionnez le **source type** pour vos données en temps réel
-* Les options incluent:
-  * **Databases** (Microsoft SQL Server, MySQL, Oracle, etc.)
-  * **XML & RSS Feeds**
-  * **Microsoft Excel**
-  * **Text & CSV Files**
-  * **Web-based APIs & JSON Files**
+## Vérifier les données
 
-#### **Paramètres généraux du fournisseur**
-
-* Attribuez un **nom unique** au fournisseur
-* Choisissez d'utiliser ou non le **PADS4 Data Server** pour la récupération en temps réel
-
-#### **Paramètres de connexion du fournisseur**
-
-* Saisissez les paramètres de connexion spécifiques en fonction de la **source de données**
-* Configurer **les identifiants d'authentification** (si nécessaire)
-
-#### **Réorganiser les données**
-
-* Permuter **lignes et colonnes** si nécessaire
-
-#### **Ajout d'expressions régulières**
-
-* Appliquer **la correspondance de motifs de texte** et **les remplacements de texte optionnels**
-
-#### **Ajout de colonnes personnalisées**
-
-* Définir **des champs calculés** pour étendre l'ensemble de données
-
-#### **Application de filtres et de tri**
-
-* Configurer **des conditions** pour affiner **la sélection des données**
-* Définir **des règles de tri**
-
-#### **Paramètres avancés du fournisseur**
-
-* Configurer **des sources de données de secours**
-* Spécifier **des options de récupération avancées**
-
-***
-
-## **Finalisation de la configuration du fournisseur de données**
-
-* Cliquez sur **Terminer** pour compléter la configuration
-* Le fournisseur de données est maintenant **disponible pour utilisation dans la présentation**
-
-***
-
-## **Notes supplémentaires**
-
-* **Data Vault Providers** ne prennent pas en charge toutes les étapes de l'assistant (**seules les expressions, le tri et le filtrage sont disponibles**)
-* **Aperçu** de votre fournisseur de données pour **vérifier la récupération des données en temps réel**
-
-### **Conseil**
-
-Pour accélérer la configuration, cliquez sur **Terminer** après avoir complété les étapes **essentielles**.
+Après avoir ajouté le fournisseur de données, [prévisualisez-le](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/preview-a-data-provider) pour vérifier qu'il fournit les données attendues.

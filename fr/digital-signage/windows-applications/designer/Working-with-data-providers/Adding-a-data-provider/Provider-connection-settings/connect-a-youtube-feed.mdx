@@ -1,0 +1,52 @@
+---
+title: "Connecter un flux YouTube"
+sidebarTitle: "YouTube"
+description: "Affichez des vidéos YouTube dans une présentation PADS4 selon leur popularité, un texte de recherche ou une playlist."
+---
+
+Utilisez le type de fournisseur YouTube pour afficher des vidéos populaires, les résultats d'une recherche ou une playlist.
+
+## Saisir les paramètres de connexion
+
+<Steps>
+  <Step title="Sélectionner le type de fournisseur">
+    Démarrez l'assistant **Data Provider Wizard**, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **YouTube**, puis **Next**.
+  </Step>
+  <Step title="Saisir les paramètres généraux">
+    Saisissez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Next**.
+  </Step>
+  <Step title="Définir le serveur proxy">
+    Si la connexion passe par un serveur proxy, sélectionnez **Use a Proxy Server** et saisissez le **Server**, le **Port Number** et, si nécessaire, le **User ID** et le **Password**.
+  </Step>
+  <Step title="Se connecter à YouTube">
+    Sélectionnez **Authenticate** et connectez-vous sur le site Web YouTube.
+  </Step>
+  <Step title="Définir l'encodage du texte">
+    (Facultatif) Sélectionnez l'encodage des titres et des descriptions, si des utilisateurs ont ajouté du texte dans un autre encodage. Sélectionnez ensuite **Next**.
+  </Step>
+  <Step title="Sélectionner les vidéos">
+    Choisissez l'une de ces options :
+
+    - **Popular on YouTube** : les vidéos les plus populaires.
+    - **Search** : les vidéos qui correspondent à un texte de recherche.
+    - **Playlist ID** : les vidéos d'une playlist. Saisissez l'ID de la playlist.
+
+    <Frame>
+      <img src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-Youtube.png" alt="Les options de filtre pour YouTube" />
+    </Frame>
+  </Step>
+  <Step title="Vérifier les données">
+    Sélectionnez **Preview**.
+  </Step>
+  <Step title="Terminer l'assistant">
+    Sélectionnez **Next** et effectuez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>
+
+<Note>
+  Vous devez vous authentifier à nouveau chaque fois que vous modifiez ce fournisseur de données. Si le site Web a mémorisé vos identifiants, PADS4 le fait automatiquement.
+</Note>
+
+## Rendre la source accessible
+
+Si vous utilisez le [Data Server](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), le PADS4 Server doit pouvoir accéder au site Web YouTube. Si vous ne l'utilisez pas, PADS4 Designer (pour l'aperçu) et chaque Viewer doivent pouvoir y accéder.

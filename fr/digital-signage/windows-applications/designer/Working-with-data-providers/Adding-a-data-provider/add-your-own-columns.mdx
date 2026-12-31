@@ -1,0 +1,56 @@
+---
+title: "Ajouter vos propres colonnes à un fournisseur de données"
+sidebarTitle: "Ajouter vos propres colonnes"
+description: "Ajoutez des colonnes calculées à un fournisseur de données, combinez des colonnes et utilisez des Viewer Variables dans vos expressions."
+---
+
+Ajoutez vos propres colonnes si vous avez besoin de valeurs que la source de données ne fournit pas. Par exemple, vous pouvez combiner deux colonnes ou calculer un prix. Vous n'avez pas à modifier la source de données.
+
+## Ajouter une colonne calculée
+
+<Steps>
+  <Step title="Ouvrir la page de l'assistant">
+    Démarrez l'assistant comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider), puis sélectionnez **Next** jusqu'à ce que la section **Expressions** s'affiche.
+  </Step>
+  <Step title="Ajouter une colonne">
+    Sélectionnez **Add**. La fenêtre **Expression Columns** s'ouvre.
+
+    <Frame>
+      <img src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-CalculatedColumns-Add.png" alt="La fenêtre Expression Columns avec le nom de la colonne, le type de données, l'expression et les colonnes disponibles" />
+    </Frame>
+  </Step>
+  <Step title="Nommer la colonne">
+    Dans **Column Name**, saisissez un nom unique.
+  </Step>
+  <Step title="Sélectionner le type de données">
+    Dans **Data Type**, sélectionnez le type du résultat. Le bon type est important si vous voulez afficher la valeur dans un format précis.
+  </Step>
+  <Step title="Saisir l'expression">
+    Dans **Expression**, saisissez l'expression qui calcule la valeur. Pour insérer une colonne du fournisseur de données, double-cliquez dessus dans **Available Columns**. Pour insérer une Viewer Variable, sélectionnez-la dans **Viewer Variables**, puis sélectionnez le bouton fléché.
+  </Step>
+  <Step title="Tester l'expression">
+    Sélectionnez **Test** pour vérifier la syntaxe, puis **OK**.
+  </Step>
+</Steps>
+
+## Écrire des expressions
+
+Vous pouvez utiliser toutes les expressions que Microsoft .NET framework accepte pour une colonne de données. Consultez [DataColumn.Expression](https://learn.microsoft.com/dotnet/api/system.data.datacolumn.expression) dans la documentation Microsoft.
+
+Par exemple, cette expression combine les colonnes Title et Description, séparées par une nouvelle ligne :
+
+```text
+Title + convert(12, System.Char) + Description
+```
+
+### Viewer Variables dans les expressions
+
+Vous créez et gérez les [Viewer Variables](/fr/ctrl-centre/viewer-variables/introduction) dans PADS4 CTRL Center. PADS4 place une Viewer Variable entre des caractères `#` et la remplace par la valeur du Viewer pendant la lecture. Mettez la Viewer Variable entre guillemets simples. Sinon, PADS4 la lit comme le nom d'une colonne :
+
+```text
+'#viewername#'
+```
+
+## Quand PADS4 calcule les valeurs
+
+PADS4 calcule les valeurs pendant la lecture. Pour la date et l'heure actuelles, il utilise l'heure système du PC.

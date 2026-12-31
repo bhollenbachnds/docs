@@ -1,0 +1,165 @@
+---
+title: "PADS4 FIDS flight information options"
+sidebarTitle: "PADS4 FIDS options"
+description: "Reference of the flight, codeshare, stopover, gate, and baggage belt options in the PADS4 FIDS data provider."
+---
+
+When you [connect to PADS4 FIDS](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-to-PADS4FIDS), you choose which information the data provider adds to the data. The options depend on the type of flight information that you select.
+
+<Frame>
+  <img src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-pads4fidsarrivals.png" alt="The page with the options for arrivals" />
+</Frame>
+
+## Options for each type of flight information
+
+<table>
+  <colgroup>
+    <col width="200" />
+    <col width="519" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Type</th>
+      <th>Available options</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Arrivals**</td>
+      <td>Origin, status, translations, codeshares, stopovers, additional columns, and baggage belts.</td>
+    </tr>
+    <tr>
+      <td>**Departures**</td>
+      <td>Destination, status, translations, codeshares, stopovers, additional columns, and gates.</td>
+    </tr>
+    <tr>
+      <td>**Check-in**</td>
+      <td>Destination, status, translations, codeshares, stopovers, additional columns, and gates.</td>
+    </tr>
+    <tr>
+      <td>**Gates**</td>
+      <td>Destination, status, translations, codeshares, stopovers, and additional columns.</td>
+    </tr>
+    <tr>
+      <td>**Baggage belts**</td>
+      <td>Origin, status, translations, codeshares, stopovers, and additional columns.</td>
+    </tr>
+    <tr>
+      <td>**Flights (all)**</td>
+      <td>Flights, status, translations, codeshares, stopovers, additional columns, baggage belts, and gates.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Flight information
+
+<table>
+  <colgroup>
+    <col width="200" />
+    <col width="519" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Option</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Origin** or **Destination**</td>
+      <td>Information about the other airport of the flight. **Basic** adds the name and the description. **All** adds all available information.</td>
+    </tr>
+    <tr>
+      <td>**Flights**</td>
+      <td>Information about the flights. **Basic** adds the basic information. **All** adds all available information.</td>
+    </tr>
+    <tr>
+      <td>**Status**</td>
+      <td>The status of the flight. **Basic** adds the description. **All** adds all available status information.</td>
+    </tr>
+    <tr>
+      <td>**Translations**</td>
+      <td>One or more translations that are defined in PADS4 FIDS.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Codeshares
+
+Select **Codeshares** to add the codeshares of a flight, and select the names and codes that you need: **IATA**, **ICAO**, **Airline IATA**, **Airline ICAO**, or **Airline name**. A flight can have an unlimited number of codeshares.
+
+Select how PADS4 adds them. See [How PADS4 adds multiple values](#how-pads4-adds-multiple-values).
+
+## Stopovers
+
+Select **Stopovers** to add the stopovers of a flight, and select the names that you need: **City**, **Short name**, or **Long name**. A flight can have an unlimited number of stopovers.
+
+Select how PADS4 adds them. See [How PADS4 adds multiple values](#how-pads4-adds-multiple-values).
+
+## Gates and baggage belts
+
+Select **Gates** or **Baggage belts** to add them to the flight. **Basic** adds the name or code and the description. **All** adds all available information.
+
+Select how PADS4 adds them. See [How PADS4 adds multiple values](#how-pads4-adds-multiple-values).
+
+## Additional columns
+
+<table>
+  <colgroup>
+    <col width="200" />
+    <col width="519" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Option</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Aircraft capacity**</td>
+      <td>The capacity of the aircraft.</td>
+    </tr>
+    <tr>
+      <td>**Public remarks** and **Private remarks**</td>
+      <td>The remarks about the flight.</td>
+    </tr>
+    <tr>
+      <td>**International**, **Schengen**, and **Private**</td>
+      <td>Columns with the value true or false for the type of flight. You can use them in rules.</td>
+    </tr>
+  </tbody>
+</table>
+
+## How PADS4 adds multiple values
+
+A flight can have more than one codeshare, stopover, gate, or baggage belt. Select one of these options in the list:
+
+<table>
+  <colgroup>
+    <col width="200" />
+    <col width="519" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Option</th>
+      <th>Result</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**As Flight**</td>
+      <td>Each codeshare or stopover is a separate row in the data. This option is not available for gates and baggage belts.</td>
+    </tr>
+    <tr>
+      <td>**Play List**</td>
+      <td>The values are in a separate column of the same flight, in the structure of a PADS4 [playlist](/digital-signage/windows-applications/designer/Working-with-playlists/External-playlists).</td>
+    </tr>
+    <tr>
+      <td>**Concatenate**</td>
+      <td>The values are together in one text. Select the separator: a tab, a space, an enter, or your own characters. If there is only one value, PADS4 doesn't add the separator.</td>
+    </tr>
+  </tbody>
+</table>
+
+With **Play List** and **Concatenate**, each name or code that you select has its own column.

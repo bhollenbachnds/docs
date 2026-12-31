@@ -1,63 +1,229 @@
 ---
-title: "Connecting a Microsoft Exchange Server Calendar Table"
-description: "Reference for the Microsoft Exchange Server Calendar table in PADS4 data providers, including column names, data types, and event field descriptions."
+title: "Microsoft Exchange calendar table"
+sidebarTitle: "Exchange calendar table"
+description: "Reference of all columns in the Microsoft Exchange calendar table that PADS4 data providers return, with types and descriptions."
 ---
 
-The **Calendar table** in Microsoft Exchange Server contains detailed information about **scheduled events, meetings, and appointments**. Below is a breakdown of the table's **columns and data types**.
+The [Microsoft Exchange Server](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-a-Micorsoft-Exchange-Server) and [Office 365 Exchange](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-to-Office-365-Exchange) data providers return calendar data in a table with these columns.
 
----
-
-### **Calendar table columns and descriptions**
-
-| **Column Name**            | **Data Type** | **Description**                                                              |
-| -------------------------- | ------------- | ---------------------------------------------------------------------------- |
-| **Subject**                | String        | Title of the event.                                                          |
-| **Body**                   | String        | Description of the event (_Optionally included_).                            |
-| **UniqueBody**             | String        | Shows the body part that is unique to the conversation this item is part of. |
-| **Importance**             | String        | Priority of the event (**High, Normal, Low**).                               |
-| **Start**                  | Date          | Start date and time of the event.                                            |
-| **Start_DayOfWeek**        | Integer       | Numeric representation of the start day of the week.                         |
-| **End**                    | Date          | End date and time of the event.                                              |
-| **End_DayOfWeek**          | Integer       | Numeric representation of the end day of the week.                           |
-| **Location**               | String        | Physical or virtual location where the event occurs.                         |
-| **Duration**               | Integer       | Duration of the event (default unit: minutes).                               |
-| **DurationInSeconds**      | Integer       | Duration of the event in seconds.                                            |
-| **DurationInMinutes**      | Integer       | Duration of the event in minutes.                                            |
-| **DurationInHours**        | Integer       | Duration of the event in hours.                                              |
-| **DurationInDays**         | Integer       | Duration of the event in days.                                               |
-| **MinutesLeftBeforeStart** | Integer       | Number of minutes left before the event starts.                              |
-| **MinutesLeftBeforeEnd**   | Integer       | Number of minutes left before the event ends.                                |
-| **Organizer**              | String        | Name of the person who organized the event.                                  |
-| **IsAllDayEvent**          | Boolean       | Indicates if the event lasts the entire day (**True/False**).                |
-| **IsAssociated**           | Boolean       | Indicates if the event is associated with another item (**True/False**).     |
-| **IsMeeting**              | Boolean       | Indicates if the event is a meeting (**True/False**).                        |
-| **IsOnlineMeeting**        | Boolean       | Indicates if the event is an online meeting (**True/False**).                |
-| **IsRecurring**            | Boolean       | Indicates if the event is a recurring event (**True/False**).                |
-| **RecurrentStartDate**     | Date          | Start date of the **recurring event series**.                                |
-| **RecurrentEndDate**       | Date          | End date of the **recurring event series**.                                  |
-| **IsReminderSet**          | Boolean       | Indicates if a reminder is set for this event (**True/False**).              |
-| **NetShowUrl**             | String        | URL of the **Microsoft NetShow** online meeting.                             |
-| **OriginalStart**          | Date          | The original start date before any changes were made.                        |
-| **DateTimeCreated**        | Date          | The date and time the event was created.                                     |
-| **DateTimeSent**           | Date          | The date and time the event invitation was sent.                             |
-| **DateTimeReceived**       | Date          | The date and time the event invitation was received.                         |
-| **AppointmentType**        | String        | Type of appointment (**Single, RecurringMaster, Occurrence, Exception**).    |
-| **HasAttachments**         | Boolean       | Indicates if the event has attachments (**True/False**).                     |
-| **Sensitivity**            | String        | Visibility of the event (**Normal, Personal, Private, Confidential**).       |
-| **Status**                 | String        | **Legacy Free/Busy status** of the event.                                    |
-| **Categories**             | String        | Categories associated with this event.                                       |
-| **IsUnmodified**           | Boolean       | Indicates if the event has been modified after creation (**True/False**).    |
-| **LastModifiedTime**       | Date          | The date and time the event was last modified.                               |
-| **LastModifiedName**       | String        | The name of the person who last modified the event.                          |
-| **RequiredAttendees**      | String        | List of **mandatory** attendees.                                             |
-| **OptionalAttendees**      | String        | List of **optional** attendees.                                              |
-| **Resources**              | String        | List of **resources** (rooms, equipment) booked for this meeting.            |
-
----
-
-### **Notes:**
-
-- This table structure is used in **PADS4** when retrieving calendar data from **Microsoft Exchange Server**.
-- Some fields (like **Body, UniqueBody**) may be **optional** depending on your Exchange settings.
-- **Recurring events** have additional properties like **RecurrentStartDate, RecurrentEndDate**.
-- **Online meetings** have specific attributes like **IsOnlineMeeting and NetShowUrl**.
+<table>
+  <colgroup>
+    <col width="230" />
+    <col width="100" />
+    <col width="389" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Column</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Subject**</td>
+      <td>String</td>
+      <td>The title of the event.</td>
+    </tr>
+    <tr>
+      <td>**Body**</td>
+      <td>String</td>
+      <td>The description of the event. Only available if you select **Include message text**.</td>
+    </tr>
+    <tr>
+      <td>**UniqueBody**</td>
+      <td>String</td>
+      <td>The part of the body that is unique to this item in the conversation.</td>
+    </tr>
+    <tr>
+      <td>**Importance**</td>
+      <td>String</td>
+      <td>High, Normal, or Low.</td>
+    </tr>
+    <tr>
+      <td>**Start**</td>
+      <td>Date</td>
+      <td>The start of the event.</td>
+    </tr>
+    <tr>
+      <td>**Start_DayOfWeek**</td>
+      <td>Integer</td>
+      <td>The day of the week of the start.</td>
+    </tr>
+    <tr>
+      <td>**End**</td>
+      <td>Date</td>
+      <td>The end of the event.</td>
+    </tr>
+    <tr>
+      <td>**End_DayOfWeek**</td>
+      <td>Integer</td>
+      <td>The day of the week of the end.</td>
+    </tr>
+    <tr>
+      <td>**Location**</td>
+      <td>String</td>
+      <td>The location of the event.</td>
+    </tr>
+    <tr>
+      <td>**Duration**</td>
+      <td>Integer</td>
+      <td>The duration of the event.</td>
+    </tr>
+    <tr>
+      <td>**DurationInSeconds**</td>
+      <td>Integer</td>
+      <td>The duration in seconds.</td>
+    </tr>
+    <tr>
+      <td>**DurationInMinutes**</td>
+      <td>Integer</td>
+      <td>The duration in minutes.</td>
+    </tr>
+    <tr>
+      <td>**DurationInHours**</td>
+      <td>Integer</td>
+      <td>The duration in hours.</td>
+    </tr>
+    <tr>
+      <td>**DurationInDays**</td>
+      <td>Integer</td>
+      <td>The duration in days.</td>
+    </tr>
+    <tr>
+      <td>**MinutesLeftBeforeStart**</td>
+      <td>Integer</td>
+      <td>The number of minutes until the event starts.</td>
+    </tr>
+    <tr>
+      <td>**MinutesLeftBeforeEnd**</td>
+      <td>Integer</td>
+      <td>The number of minutes until the event ends.</td>
+    </tr>
+    <tr>
+      <td>**Organizer**</td>
+      <td>String</td>
+      <td>The person who organizes the event.</td>
+    </tr>
+    <tr>
+      <td>**IsAllDayEvent**</td>
+      <td>Boolean</td>
+      <td>Whether the event takes the whole day.</td>
+    </tr>
+    <tr>
+      <td>**IsAssociated**</td>
+      <td>Boolean</td>
+      <td>Whether the event is associated with another item.</td>
+    </tr>
+    <tr>
+      <td>**IsMeeting**</td>
+      <td>Boolean</td>
+      <td>Whether the event is a meeting.</td>
+    </tr>
+    <tr>
+      <td>**IsOnlineMeeting**</td>
+      <td>Boolean</td>
+      <td>Whether the event is an online meeting.</td>
+    </tr>
+    <tr>
+      <td>**IsRecurring**</td>
+      <td>Boolean</td>
+      <td>Whether the event is a recurring event.</td>
+    </tr>
+    <tr>
+      <td>**RecurrentStartDate**</td>
+      <td>Date</td>
+      <td>The start date of the recurring event.</td>
+    </tr>
+    <tr>
+      <td>**RecurrentEndDate**</td>
+      <td>Date</td>
+      <td>The end date of the recurring event.</td>
+    </tr>
+    <tr>
+      <td>**IsReminderSet**</td>
+      <td>Boolean</td>
+      <td>Whether the event has a reminder.</td>
+    </tr>
+    <tr>
+      <td>**NetShowUrl**</td>
+      <td>String</td>
+      <td>The URL of the Microsoft NetShow online meeting.</td>
+    </tr>
+    <tr>
+      <td>**OriginalStart**</td>
+      <td>Date</td>
+      <td>The original start of the event.</td>
+    </tr>
+    <tr>
+      <td>**DateTimeCreated**</td>
+      <td>Date</td>
+      <td>When the event was created.</td>
+    </tr>
+    <tr>
+      <td>**DateTimeSent**</td>
+      <td>Date</td>
+      <td>When the event was sent.</td>
+    </tr>
+    <tr>
+      <td>**DateTimeReceived**</td>
+      <td>Date</td>
+      <td>When the event was received.</td>
+    </tr>
+    <tr>
+      <td>**AppointmentType**</td>
+      <td>String</td>
+      <td>Single, RecurringMaster, Occurrence, or Exception.</td>
+    </tr>
+    <tr>
+      <td>**HasAttachments**</td>
+      <td>Boolean</td>
+      <td>Whether the event has attachments.</td>
+    </tr>
+    <tr>
+      <td>**Sensitivity**</td>
+      <td>String</td>
+      <td>Normal, Personal, Private, or Confidential.</td>
+    </tr>
+    <tr>
+      <td>**Status**</td>
+      <td>String</td>
+      <td>The free/busy status (LegacyFreeBusyStatus).</td>
+    </tr>
+    <tr>
+      <td>**Categories**</td>
+      <td>String</td>
+      <td>The categories of the event.</td>
+    </tr>
+    <tr>
+      <td>**IsUnmodified**</td>
+      <td>Boolean</td>
+      <td>Whether the event is unchanged since it was created.</td>
+    </tr>
+    <tr>
+      <td>**LastModifiedTime**</td>
+      <td>Date</td>
+      <td>When the event was last changed.</td>
+    </tr>
+    <tr>
+      <td>**LastModifiedName**</td>
+      <td>String</td>
+      <td>Who last changed the event.</td>
+    </tr>
+    <tr>
+      <td>**RequiredAttendees**</td>
+      <td>String</td>
+      <td>The required attendees.</td>
+    </tr>
+    <tr>
+      <td>**OptionalAttendees**</td>
+      <td>String</td>
+      <td>The optional attendees.</td>
+    </tr>
+    <tr>
+      <td>**Resources**</td>
+      <td>String</td>
+      <td>The resources for the meeting, such as rooms.</td>
+    </tr>
+  </tbody>
+</table>

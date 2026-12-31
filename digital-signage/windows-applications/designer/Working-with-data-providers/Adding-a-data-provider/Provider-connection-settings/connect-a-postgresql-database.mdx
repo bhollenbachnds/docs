@@ -1,0 +1,42 @@
+---
+title: "Connect a PostgreSQL database"
+sidebarTitle: "PostgreSQL"
+description: "Connect PADS4 to a PostgreSQL database and select a table, view, function, or SQL statement for your presentation."
+---
+
+Use the PostgreSQL provider type to connect to a table, view, or function in a PostgreSQL database.
+
+## Enter the connection settings
+
+<Steps>
+  <Step title="Select the provider type">
+    Start the Data Provider Wizard, as described in [Add a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) or [Edit a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Select **PostgreSQL**, and then select **Next**.
+  </Step>
+  <Step title="Enter the general settings">
+    Enter the [general provider settings](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), and then select **Next**.
+  </Step>
+  <Step title="Enter the server">
+    Enter the settings to connect to your PostgreSQL server, and then select **Next**.
+
+    <Frame>
+      <img src="/images/digital-signage/windows-applications/designer/data-providers/en_designer_dataprovider_postgresql.png" alt="The connection settings of the PostgreSQL provider" />
+    </Frame>
+  </Step>
+  <Step title="Select the database">
+    In **Database**, select the database.
+  </Step>
+  <Step title="Select the data">
+    Choose **Tables**, **Views**, or **PostgreSQL functions**, and select an item from the list. If the data that you need is not in the lists, choose **SQL Statement** and enter a statement.
+  </Step>
+  <Step title="Finish the wizard">
+    Select **Next** and complete the other [steps of the wizard](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>
+
+<Tip>
+  Use an SQL statement only if you can't use one of the lists. PADS4 validates SQL statements each time, which can be slower.
+</Tip>
+
+## Make the source available
+
+If you use the [Data Server](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), the PADS4 Server must be able to reach the PostgreSQL server. If you don't use it, PADS4 Designer (for the preview) and every Viewer must be able to reach it.

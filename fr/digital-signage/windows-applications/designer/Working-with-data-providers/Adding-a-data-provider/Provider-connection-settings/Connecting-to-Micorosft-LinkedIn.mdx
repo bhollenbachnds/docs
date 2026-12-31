@@ -1,60 +1,37 @@
 ---
-title: "Se connecter à Microsoft LinkedIn"
-description: "Connectez PADS4 à Microsoft LinkedIn comme fournisseur de données pour récupérer les publications de l'organisation et les statistiques d'engagement pour l'affichage dynamique en direct."
+title: "Se connecter à LinkedIn"
+sidebarTitle: "LinkedIn"
+description: "Affichez les publications d'une organisation LinkedIn dans PADS4, avec le nombre de mentions J'aime, commentaires, clics et partages."
 ---
 
-Le **Microsoft LinkedIn provider type** permet à **PADS4** de se connecter à **LinkedIn** et de récupérer les publications d'une organisation spécifiée.
+Utilisez le type de fournisseur Microsoft LinkedIn pour afficher les publications d'une organisation sur LinkedIn.
 
-***
+## Avant de commencer
 
-### **Étapes pour se connecter à Microsoft LinkedIn**
+Vous avez besoin d'un compte LinkedIn avec le rôle d'administrateur pour la page de l'organisation. Sans ce rôle, PADS4 ne peut pas récupérer les publications.
 
-#### **1. Démarrer l'Assistant de fournisseur de données**
+## Saisir les paramètres de connexion
 
-* Ouvrez l'**Assistant Fournisseur de données** en suivant les instructions dans **Ajouter un Fournisseur de données** ou **Modifier un Fournisseur de données**.
-* Sélectionnez **Microsoft LinkedIn** comme **type de fournisseur**.
-
-***
-
-#### **2. S'authentifier avec LinkedIn**
-
-* Cliquez sur **Authenticate with LinkedIn credentials** pour ouvrir une fenêtre de connexion.
-* Saisissez vos **identifiants LinkedIn** et suivez le processus d'authentification.
-* Une fois l'authentification **réussie**, vous pouvez continuer.
-
-***
-
-#### **3. Configurer les paramètres du proxy (Facultatif)**
-
-* Si votre système utilise un **serveur proxy**, saisissez les **détails d'authentification du serveur proxy**.
-
-***
-
-#### **4. Sélectionner l'organisation LinkedIn**
-
-* Choisissez l'**organisation** dont vous souhaitez récupérer les **publications**.
-* Si vous voyez le message :\
-  *"You do not have sufficient access rights to posts from any organization,"*\
-  assurez-vous que votre compte LinkedIn dispose d'un accès **ADMINISTRATOR** à la page de l'organisation.
-
-***
-
-#### **5. Récupérer les données d'engagement des publications (Facultatif)**
-
-* Cochez **Get number of likes, comments, clicks, and shares per post** pour récupérer les **statistiques d'engagement** pour chaque publication LinkedIn.
-
-***
-
-#### **6. Terminer la configuration**
-
-* Cliquez sur **Next** pour continuer.
-* Terminez la configuration en complétant l'**Assistant Fournisseur de données**.
-
-***
-
-### **Notes supplémentaires**
-
-* Vous devez avoir un **accès Administrateur** à la page de l'organisation LinkedIn pour récupérer les publications.
-* Si vous utilisez un **serveur proxy**, assurez-vous que les paramètres corrects sont appliqués.
-
-Cette configuration permet à **PADS4** de récupérer **des publications LinkedIn et des données d'engagement en temps réel** pour les afficher dans des présentations.
+<Steps>
+  <Step title="Sélectionner le type de fournisseur">
+    Démarrez l'assistant **Data Provider Wizard**, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **Microsoft LinkedIn**, puis **Next**.
+  </Step>
+  <Step title="Saisir les paramètres généraux">
+    Saisissez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Next**.
+  </Step>
+  <Step title="Définir le serveur proxy">
+    Si la connexion passe par un serveur proxy, sélectionnez **Use a Proxy Server** et saisissez le **Server**, le **Port Number** et, si nécessaire, le **User ID** et le **Password**.
+  </Step>
+  <Step title="Se connecter à LinkedIn">
+    Sélectionnez **Authenticate with LinkedIn credentials**. Connectez-vous dans la fenêtre qui s'ouvre. Lorsque le résultat est positif, sélectionnez **Next**.
+  </Step>
+  <Step title="Sélectionner l'organisation">
+    Sélectionnez l'organisation dont vous voulez afficher les publications. Si un message indique que vous n'avez pas de droits d'accès suffisants aux publications d'une organisation, votre compte n'a pas le rôle d'administrateur.
+  </Step>
+  <Step title="Ajouter des statistiques">
+    (Facultatif) Sélectionnez **Get number of likes, comments, clicks and shares per post**.
+  </Step>
+  <Step title="Terminer l'assistant">
+    Sélectionnez **Next** et effectuez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>

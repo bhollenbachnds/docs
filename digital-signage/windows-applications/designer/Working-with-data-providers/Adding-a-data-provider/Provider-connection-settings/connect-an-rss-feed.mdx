@@ -1,0 +1,51 @@
+---
+title: "Connect an RSS feed"
+sidebarTitle: "RSS feed"
+description: "Show news and other content from an RSS 2.0 feed on the internet in a PADS4 presentation, also through a proxy server."
+---
+
+RSS is a format for web content that changes often, such as news. Use the RSS provider type for feeds on the internet that follow the official [RSS 2.0 specification](https://www.rssboard.org/rss-specification).
+
+- For a feed that doesn't follow the specification, use the [XML feed](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/connect-an-xml-feed) provider type.
+- For a file in the Content Library or on a disk, use the [RSS file](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/connect-an-rss-file) provider type.
+
+## Enter the connection settings
+
+<Steps>
+  <Step title="Select the provider type">
+    Start the Data Provider Wizard, as described in [Add a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) or [Edit a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Select **RSS**, and then select **Next**.
+  </Step>
+  <Step title="Enter the general settings">
+    Enter the [general provider settings](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), and then select **Next**.
+  </Step>
+  <Step title="Enter the feed">
+    In **RSS Feed**, enter the URL of the feed.
+
+    <Frame>
+      <img src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-RSSFeed.png" alt="The settings of the RSS feed provider" />
+    </Frame>
+  </Step>
+  <Step title="Set the text encoding">
+    If special characters are not correct in the data, select the text encoding of the source.
+  </Step>
+  <Step title="Enter the authorization">
+    If the source is secured, select **Authorization required** and enter the **User ID**, the **Password**, and, if necessary, the **Domain**.
+  </Step>
+  <Step title="Set the proxy server">
+    If the connection goes through a proxy server, select **Use a Proxy Server** and enter the **Server**, the **Port Number**, and, if necessary, the **User ID** and the **Password**.
+  </Step>
+  <Step title="Set the user agent">
+    If the server requires a specific user agent, select **Custom** under **Application identification** and enter the **User Agent**.
+  </Step>
+  <Step title="Finish the wizard">
+    Select **Next** and complete the other [steps of the wizard](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>
+
+<Tip>
+  A feed on the internet is not always available. Set up a [backup data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/advanced-provider-settings) to always show content.
+</Tip>
+
+## Make the source available
+
+If you use the [Data Server](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), the PADS4 Server must be able to reach the RSS feed. If you don't use it, PADS4 Designer (for the preview) and every Viewer must be able to reach it.

@@ -1,57 +1,36 @@
 ---
-title: "Connecting to Microsoft Dynamics CRM"
-description: "Connect PADS4 to Microsoft Dynamics CRM, Dynamics 365 (online) version, and use its data in your presentation."
+title: "Connect to Microsoft Dynamics CRM"
+sidebarTitle: "Microsoft Dynamics CRM"
+description: "Connect PADS4 to Microsoft Dynamics 365 (online), select an organization and a view, and show the data in your presentation."
 ---
 
-The **Microsoft Dynamics CRM provider type** allows **PADS4** to connect to Microsoft Dynamics CRM, specifically the **Dynamics 365 (online) version**.  
+Use the Microsoft Dynamics CRM provider type to show data from a view in Dynamics CRM. PADS4 supports only Dynamics 365 (online).
 
----
+## Enter the connection settings
 
-### **Steps to connect to Microsoft Dynamics CRM**  
-
-#### **1. Start the Data Provider Wizard**  
-- Open the **Data Provider Wizard** by following the instructions in **Adding a Data Provider** or **Editing a Data Provider**.  
-- Select **Microsoft Dynamics CRM** as the **provider type**.  
-
----
-
-#### **2. Specify connection settings**  
-- Enter the **full URL** of your **Microsoft Dynamics CRM organization**.  
-- Click **Authenticate** (if not already done).  
-- Once authenticated, the **Authenticated As** field will display your credentials.  
-
----
-
-#### **3. Specify online region**  
-- Select the **region** where your **Microsoft Dynamics CRM server** is located.  
-- If you’re unsure, use the **Search** function to find the correct region.  
-
-**For Proxy Servers:**  
-- If your connection runs through a **proxy server**, enter the **proxy server authentication settings**.  
-
----
-
-#### **4. Select CRM organization**  
-- Select the **Microsoft Dynamics CRM organization** from the list of available options.  
-
----
-
-#### **5. Select data view**  
-- Select the **view** that contains the data you need.  
-- Use the **Preview** button to see a sample of the data.  
-- Optionally, **filter the view list** by entering a **substring** to narrow the results.  
-
----
-
-#### **6. Complete the setup**  
-- Click **Next** to proceed.  
-- Finish the setup by completing the **Data Provider Wizard**.  
-
----
-
-### **Additional notes**  
-- **Only Microsoft Dynamics 365 (online) is supported.**  
-- Ensure that your **CRM organization URL** is correct before authentication.  
-- If using a **proxy server**, ensure the correct settings are applied.  
-
-This process allows **PADS4** to retrieve **real-time data** from **Microsoft Dynamics CRM** and integrate it into presentations.
+<Steps>
+  <Step title="Select the provider type">
+    Start the Data Provider Wizard, as described in [Add a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) or [Edit a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Select **Microsoft Dynamics CRM**, and then select **Next**.
+  </Step>
+  <Step title="Enter the general settings">
+    Enter the [general provider settings](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), and then select **Next**.
+  </Step>
+  <Step title="Enter the organization">
+    In **URL**, enter the full URL of your organization.
+  </Step>
+  <Step title="Select the region">
+    Select the **Region** of your server. If you don't know the region, use the search.
+  </Step>
+  <Step title="Set the proxy server">
+    If the connection goes through a proxy server, select **Use a Proxy Server** and enter the **Server**, the **Port Number**, and, if necessary, the **User ID** and the **Password**.
+  </Step>
+  <Step title="Sign in">
+    Select **Authenticate**. **Authenticated as** shows the account when you are signed in. Select **Next**.
+  </Step>
+  <Step title="Select the organization and the view">
+    Select the CRM organization, and then select the view. To find a view, enter a part of its name in the filter. Select **Preview** to check the data.
+  </Step>
+  <Step title="Finish the wizard">
+    Select **Next** and complete the other [steps of the wizard](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>

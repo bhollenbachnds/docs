@@ -1,82 +1,181 @@
 ---
-description: "Connect PADS4 to a Newmarket Delphi hospitality feed to show locations, bookings, and room functions on your screens."
+title: "Connect a Newmarket Delphi feed"
+sidebarTitle: "Newmarket Delphi"
+description: "Show hospitality data from Newmarket Delphi in PADS4, such as locations, booking events, and room functions."
 ---
 
-The **Newmarket Delphi** provider in **PADS4** allows you to connect to **Delphi hospitality feeds** to retrieve information related to locations, bookings, and room functions.
+Use the Newmarket Delphi provider type to show hospitality data, such as bookings and room functions. The settings depend on the version of your Delphi server.
 
----
+## Enter the connection settings
 
-### **Steps to add or modify a Newmarket Delphi feed connection**  
+<Steps>
+  <Step title="Select the provider type">
+    Start the Data Provider Wizard, as described in [Add a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) or [Edit a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Select **Newmarket Delphi**, and then select **Next**.
+  </Step>
+  <Step title="Enter the general settings">
+    Enter the [general provider settings](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), and then select **Next**.
+  </Step>
+  <Step title="Select the version">
+    Under **Version**, select **NewMarket Delphi NWS** or **NewMarket Delphi Server (until version 9.6)**.
+  </Step>
+  <Step title="Enter the settings of your version">
+    See [Settings for Delphi NWS](#settings-for-delphi-nws) or [Settings for older Delphi servers](#settings-for-older-delphi-servers). Then select **Next**.
+  </Step>
+  <Step title="Select the period">
+    Set the start under **From** and the end under **Until**. See [Period](#period).
+  </Step>
+  <Step title="Finish the wizard">
+    Select **Next** and complete the other [steps of the wizard](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>
 
-#### **1. Start the Data Provider Wizard**
-- Open **PADS4** and go to the **Data Provider Wizard**.
-- Select **Newmarket Delphi Feed** as the **provider type**.
-- Click **Next** to continue.
+## Settings for Delphi NWS
 
-#### **2. Select the server version**
-- Select the **server version**:
-  - **Older versions** require different credentials.
-  - **Newer versions** may offer improved performance and security.
+Enter the credentials and select **Connect**. If the data provider already has credentials, PADS4 connects automatically. Then select the type of data in **Request**:
 
-#### **3. Authenticate with Newmarket Delphi**
-- Enter the **Delphi NWS (Newmarket Web Services) credentials**.
-- Click **Connect** (if credentials are saved, the system may connect automatically).
+<table>
+  <colgroup>
+    <col width="230" />
+    <col width="489" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Request</th>
+      <th>Settings</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Location**</td>
+      <td>Select the location ID.</td>
+    </tr>
+    <tr>
+      <td>**Booking Events**</td>
+      <td>Select the location ID and the period. Select **Only show posted events** to hide events that are not posted.</td>
+    </tr>
+    <tr>
+      <td>**Room Functions** and **Room Group Functions**</td>
+      <td>Select one or more locations. Select **External ID** if the location IDs are external.</td>
+    </tr>
+  </tbody>
+</table>
 
-#### **4. Select the data type to retrieve**
-- **Get Location**  
-  - Select the **Location ID** from the dropdown list.
+To add columns with more information, select **Include location data** or **Include room data**. These options can make the data provider slower.
 
-- **Booking Events**  
-  - Select the **Location ID**.
-  - Define the **time period** *(From/Until)*.
-  - Enable **Only show posted events** *(optional)*.
-  - Enable **Include location data** *(adds location-related columns)*.
-  - Enable **Include room data** *(adds room-related columns, may impact performance)*.
+## Settings for older Delphi servers
 
-- **Room Functions / Room Group Functions**  
-  - Select one or more **Locations**.
-  - Check **External ID** if using external Location IDs.
-  - Enable **Include location data** *(adds location-related columns, may impact performance)*.
+<Frame>
+  <img
+    src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-newmarketdelphi.png"
+    alt="The settings for Newmarket Delphi Server until version 9.6"
+  />
+</Frame>
 
-#### **5. Configure older Delphi feed settings (version 9.6 and earlier)**
-- Enter the **Delphi Service URL** *(e.g., http://your-ip-address/MeetingSpaceServices/Request.asmx)*.
-- Enter the **Property Key** *(building ID number)*.
-- Provide a **Username** *(Vendor System)* and **Password** *(License Key)*.
-- Choose between:
-  - **Get Room Characteristics** *(retrieves room details: name, floor, description, etc.)*.
-  - **Get Room Information** *(retrieves room availability details)*.
-  - **Include Characteristics** *(matches room details automatically)*.
+<table>
+  <colgroup>
+    <col width="230" />
+    <col width="489" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Setting</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Delphi service url**</td>
+      <td>The address of the Delphi server in your network, for example `http://<ip-address>/MeetingSpaceServices/Request.asmx`.</td>
+    </tr>
+    <tr>
+      <td>**Property Key**</td>
+      <td>The ID (number) of the building.</td>
+    </tr>
+    <tr>
+      <td>**Username**</td>
+      <td>The user name, also called the vendor system.</td>
+    </tr>
+    <tr>
+      <td>**Password**</td>
+      <td>The password, also called the license key.</td>
+    </tr>
+    <tr>
+      <td>**Get room characteristics**</td>
+      <td>Retrieves the properties of all rooms, such as the name, floor, and description.</td>
+    </tr>
+    <tr>
+      <td>**Get room information**</td>
+      <td>Retrieves information about the use of the rooms, for example if a room is available. Select **Include characteristics** to add the properties of the rooms.</td>
+    </tr>
+  </tbody>
+</table>
 
-#### **6. Apply optional filters**
-- **Event Key** – Filter by event name.
-- **Room Group** – Filter by room group *(case-sensitive)*.
-- **Exhibit** – Filter rooms with scheduled exhibitions.
-- **Postable** – Filter based on postable status.
-- **Alternate Language** – Select an alternative language template.
+You can limit the data with these filters:
 
-#### **7. Define the date/time range for data retrieval**
-- **Today** – Retrieves data for the current day.
-  - Optionally, set an **offset in days**.
-- **Now** – Retrieves current data.
-  - Optionally, specify an **offset before or after the current time**.
-- **Date and Time** – Define a **fixed period**.
-- **Predefined** – Select **Week, Next Week, or Month**.
+<table>
+  <colgroup>
+    <col width="230" />
+    <col width="489" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Filter</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Event key**</td>
+      <td>Filters on the name of the event.</td>
+    </tr>
+    <tr>
+      <td>**Room group**</td>
+      <td>Filters on the room group. This filter is case-sensitive.</td>
+    </tr>
+    <tr>
+      <td>**Exhibit**</td>
+      <td>Shows only rooms with exhibitions.</td>
+    </tr>
+    <tr>
+      <td>**Postable**</td>
+      <td>Filters on events that can be posted.</td>
+    </tr>
+    <tr>
+      <td>**Alternate language**</td>
+      <td>Uses another language template.</td>
+    </tr>
+  </tbody>
+</table>
 
-Click **Next** to continue.
+## Period
 
-#### **8. Complete the setup**
-- **Review** the connection settings.
-- Click **Finish** to save the data provider.
-
----
-
-### **Important notes**
-- **Performance Considerations**:
-  - Enabling **Include Room Data** may **slow performance** due to additional processing.
-  - Older Delphi versions require **manual entry** of service URLs.
-- **Security & Authentication**:
-  - Ensure **Delphi credentials** are correct for seamless integration.
-- **Customization**:
-  - Use **filters** to **limit data retrieval**, preventing **large memory loads**.
-  
-This setup ensures **PADS4** can efficiently retrieve **real-time hospitality data**, making it useful for **event management, room scheduling, and operational insights**.
+<table>
+  <colgroup>
+    <col width="200" />
+    <col width="519" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Option</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Today**</td>
+      <td>Starts or ends today at the time that you set. You can move the period with an offset in days.</td>
+    </tr>
+    <tr>
+      <td>**Now**</td>
+      <td>Starts or ends at the current date and time. You can set an offset before or after it.</td>
+    </tr>
+    <tr>
+      <td>**Date and Time**</td>
+      <td>A fixed date and time.</td>
+    </tr>
+    <tr>
+      <td>**Predefined**</td>
+      <td>A predefined period, such as this week, next week, or a month.</td>
+    </tr>
+  </tbody>
+</table>

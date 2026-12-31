@@ -1,0 +1,47 @@
+---
+title: "Connecter un fichier RSS"
+sidebarTitle: "Fichier RSS"
+description: "Affichez le contenu d'un fichier RSS 2.0 de la PADS4 Content Library ou d'un disque dans votre présentation PADS4 Designer."
+---
+
+Utilisez le type de fournisseur RSS File pour un fichier qui respecte la [spécification RSS 2.0](https://www.rssboard.org/rss-specification) officielle.
+
+- Pour un fichier qui ne respecte pas la spécification, utilisez le type de fournisseur [Fichier XML](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/connect-an-xml-file).
+- Pour un flux sur Internet, utilisez le type de fournisseur [Flux RSS](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/connect-an-rss-feed).
+
+## Saisir les paramètres de connexion
+
+<Steps>
+  <Step title="Sélectionner le type de fournisseur">
+    Démarrez l'assistant **Data Provider Wizard**, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **RSS File**, puis **Next**.
+  </Step>
+  <Step title="Saisir les paramètres généraux">
+    Saisissez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Next**.
+  </Step>
+  <Step title="Sélectionner le fichier">
+    Choisissez **Content Library** pour un fichier de la PADS4 Content Library, ou **File Name** pour un fichier situé ailleurs. Saisissez le chemin et le nom du fichier, ou sélectionnez **Browse...**.
+
+    <Frame>
+      <img src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-RSSFile.png" alt="Les paramètres du fournisseur de fichier RSS" />
+    </Frame>
+  </Step>
+  <Step title="Terminer l'assistant">
+    Sélectionnez **Next** et effectuez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>
+
+<Tip>
+  Si vous n'utilisez pas le [Data Server](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), utilisez la Content Library. PADS4 la synchronise sur tous les ordinateurs de votre système PADS4. Si vous utilisez un fichier en dehors de la Content Library, vous devez le copier vous-même sur les autres ordinateurs.
+</Tip>
+
+## Enregistrer un flux dans un fichier
+
+Vous pouvez enregistrer un flux RSS d'Internet et l'utiliser comme fichier :
+
+1. Ouvrez l'URL du flux dans un navigateur Web.
+2. Cliquez avec le bouton droit sur la page et affichez le code source.
+3. Enregistrez le code source dans un fichier.
+
+## Rendre la source accessible
+
+Si vous utilisez le [Data Server](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), le PADS4 Server doit pouvoir accéder au fichier RSS. Si vous ne l'utilisez pas, PADS4 Designer (pour l'aperçu) et chaque Viewer doivent pouvoir y accéder.

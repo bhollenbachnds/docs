@@ -1,146 +1,215 @@
 ---
 title: "Connecter un flux Cognimatics"
-description: "Connectez PADS4 à des appareils Cognimatics pour utiliser leurs données de mesure d'audience."
+sidebarTitle: "Cognimatics"
+description: "Connectez PADS4 à un appareil Cognimatics pour utiliser le comptage de personnes, les files d'attente et les données démographiques."
 ---
 
-Le **Cognimatics feed provider** permet l'intégration avec les **Cognimatics devices** pour les **données de mesure d'audience**, telles que le **comptage de personnes**, la **surveillance des files d'attente** et l'**analyse démographique**.
+Utilisez le type de fournisseur Cognimatics pour récupérer les données de mesure d'audience d'un appareil Cognimatics.
 
-***
+## Avant de commencer
 
-## **Étapes pour ajouter ou modifier un Cognimatics Data Provider**
+Vérifiez quelle source est active sur l'appareil. Une seule source peut fonctionner à la fois.
 
-### **1. Démarrer l'Assistant Data Provider**
+## Saisir les paramètres de connexion
 
-* Suivez les étapes dans **Adding a Data Provider** ou **Editing a Data Provider**.
-* Choisissez **Cognimatics** comme type de fournisseur.
+<Steps>
+  <Step title="Sélectionner le type de fournisseur">
+    Démarrez l'assistant **Data Provider Wizard**, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **Cognimatics**, puis **Next**.
+  </Step>
+  <Step title="Saisir les paramètres généraux">
+    Saisissez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Next**.
+  </Step>
+  <Step title="Saisir l'adresse">
+    Choisissez l'une de ces options :
 
-### **2. Configurer les paramètres de connexion Cognimatics**
+    - **IP Address** : saisissez l'adresse de l'appareil qui exécute l'application Cognimatics.
+    - **Url** : saisissez une URL complète avec toutes les options en paramètres.
 
-* Entrez l'**HTTP Address (IP Address)** de l'**application Cognimatics**.
-* Alternativement, spécifiez une **URL manuelle** avec tous les paramètres.
+    <Frame>
+      <img
+        src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviders-cognimatics.png"
+        alt="Les paramètres Cognimatics dans l'assistant Data Provider Wizard"
+      />
+    </Frame>
+  </Step>
+  <Step title="Sélectionner la source">
+    Dans **Source**, sélectionnez la source active sur l'appareil. Si vous sélectionnez une source inactive, **Preview** affiche une erreur 404 (introuvable).
+  </Step>
+  <Step title="Sélectionner le type de données">
+    Choisissez l'une de ces options :
 
-### **3. Sélectionner la source active**
+    - **Realtime Data** : le nombre de personnes entrées ou sorties jusqu'à maintenant.
+    - **Period** : des statistiques pour une période. Sélectionnez l'intervalle **Summary**, puis **None**, **Today**, **Yesterday** ou **Manual**.
+  </Step>
+  <Step title="Saisir l'autorisation">
+    Si la source est sécurisée, sélectionnez **Authorization required** et saisissez le **User ID**, le **Password** et, si nécessaire, le **Domain**.
+  </Step>
+  <Step title="Terminer l'assistant">
+    Sélectionnez **Next** et effectuez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>
 
-* Choisissez la **source installée et active** dans la liste.
-* Seulement **une source** peut être active à la fois.
-* La sélection d'une **source inactive** entraînera une **erreur 404** lors du test.
+## Colonnes des données
 
-### **4. Sélectionner le type de données : Temps réel ou Période**
+Les colonnes dépendent de la source. Pour plus d'informations, consultez la documentation Cognimatics.
 
-#### **Données en temps réel**
+### People counter, one-way et occupancy
 
-* Affiche le **nombre actuel de personnes** entrant ou sortant d'un lieu.
+<table>
+  <colgroup>
+    <col width="200" />
+    <col width="130" />
+    <col width="389" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Colonne</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Name**</td>
+      <td>String</td>
+      <td>Le nom du lecteur.</td>
+    </tr>
+    <tr>
+      <td>**Serial**</td>
+      <td>String</td>
+      <td>Le numéro de série du logiciel.</td>
+    </tr>
+    <tr>
+      <td>**in**</td>
+      <td>Integer</td>
+      <td>Le nombre de personnes entrées.</td>
+    </tr>
+    <tr>
+      <td>**out**</td>
+      <td>Integer</td>
+      <td>Le nombre de personnes sorties.</td>
+    </tr>
+    <tr>
+      <td>**people_inside**</td>
+      <td>Integer</td>
+      <td>La différence entre **in** et **out**.</td>
+    </tr>
+    <tr>
+      <td>**timestamp**</td>
+      <td>Date/time</td>
+      <td>L'heure de la mesure.</td>
+    </tr>
+  </tbody>
+</table>
 
-#### **Données basées sur une période**
+### Queue
 
-* Récupère les **résultats statistiques** pour une période spécifique :
+<table>
+  <colgroup>
+    <col width="200" />
+    <col width="130" />
+    <col width="389" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Colonne</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Serial**</td>
+      <td>String</td>
+      <td>Le numéro de série du logiciel.</td>
+    </tr>
+    <tr>
+      <td>**Name**</td>
+      <td>String</td>
+      <td>Le nom de l'appareil.</td>
+    </tr>
+    <tr>
+      <td>**region1name**, **region2name**, **region3name**</td>
+      <td>String</td>
+      <td>Le nom de la région.</td>
+    </tr>
+    <tr>
+      <td>**region1people**, **region2people**, **region3people**</td>
+      <td>Integer</td>
+      <td>Le nombre de personnes dans la région.</td>
+    </tr>
+    <tr>
+      <td>**people_inside**</td>
+      <td>Integer</td>
+      <td>Le nombre total de personnes dans toutes les régions.</td>
+    </tr>
+    <tr>
+      <td>**time_stamp**</td>
+      <td>Date/time</td>
+      <td>L'heure de la mesure.</td>
+    </tr>
+  </tbody>
+</table>
 
-| Option de période | Description                                   |
-| ----------------- | --------------------------------------------- |
-| **None**          | Aucune plage de temps n'est appliquée.        |
-| **Today**         | Données pour **aujourd'hui** uniquement.      |
-| **Yesterday**     | Données pour **hier** uniquement.             |
-| **Manual**        | Sélection personnalisée de la plage de dates. |
+### Demographics
 
-***
+<table>
+  <colgroup>
+    <col width="200" />
+    <col width="130" />
+    <col width="389" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Colonne</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Time_start**</td>
+      <td>Date/time</td>
+      <td>La première détection du visage.</td>
+    </tr>
+    <tr>
+      <td>**Time_end**</td>
+      <td>Date/time</td>
+      <td>La dernière détection du visage.</td>
+    </tr>
+    <tr>
+      <td>**Gender_average**</td>
+      <td>Integer</td>
+      <td>-1 = femme, 1 = homme.</td>
+    </tr>
+    <tr>
+      <td>**Age_average**</td>
+      <td>Integer</td>
+      <td>L'âge estimé, d'après toutes les observations.</td>
+    </tr>
+    <tr>
+      <td>**Boxsize_average**</td>
+      <td>Integer</td>
+      <td>La taille de cadre estimée, d'après toutes les observations.</td>
+    </tr>
+    <tr>
+      <td>**Gender_last**</td>
+      <td>Integer</td>
+      <td>Le sexe lors de la dernière observation.</td>
+    </tr>
+    <tr>
+      <td>**Age_last**</td>
+      <td>Integer</td>
+      <td>L'âge lors de la dernière observation.</td>
+    </tr>
+    <tr>
+      <td>**Boxsize_last**</td>
+      <td>Integer</td>
+      <td>La taille de cadre lors de la dernière observation.</td>
+    </tr>
+  </tbody>
+</table>
 
-## **5. Champs de données renvoyés par le flux Cognimatics**
+## Rendre la source accessible
 
-### **Compteur de personnes**
-
-| Champ             | Type      | Description                                 |
-| ----------------- | --------- | ------------------------------------------- |
-| **Name**          | String    | Nom du lecteur.                             |
-| **Serial**        | String    | Numéro de série du logiciel.                |
-| **In**            | Integer   | Nombre de personnes entrées.                |
-| **Out**           | Integer   | Nombre de personnes sorties.                |
-| **People Inside** | Integer   | Différence entre les valeurs `In` et `Out` |
-| **Timestamp**     | Date/Time | Heure d'enregistrement des données.         |
-
-### **Surveillance de flux unidirectionnel**
-
-| Champ             | Type      | Description                             |
-| ----------------- | --------- | --------------------------------------- |
-| **Name**          | String    | Nom du lecteur.                         |
-| **Serial**        | String    | Numéro de série du logiciel.            |
-| **In**            | Integer   | Nombre de personnes qui sont entrées.   |
-| **Out**           | Integer   | Nombre de personnes qui sont sorties.   |
-| **People Inside** | Integer   | Différence entre `In` et `Out` valeurs. |
-| **Timestamp**     | Date/Time | Heure d'enregistrement des données.     |
-
-### **Queue Monitoring**
-
-| Champ               | Type      | Description                                        |
-| ------------------- | --------- | -------------------------------------------------- |
-| **Serial**          | String    | Numéro de série du logiciel.                       |
-| **Name**            | String    | Nom de l'appareil.                                 |
-| **Region 1 Name**   | String    | Nom de **Region 1**.                               |
-| **Region 1 People** | Integer   | Personnes dans **Region 1**.                       |
-| **People Inside**   | Integer   | Nombre total de personnes dans toutes les régions. |
-| **Region 2 Name**   | String    | Nom de **Region 2**.                               |
-| **Region 2 People** | Integer   | Personnes dans **Region 2**.                       |
-| **Region 3 Name**   | String    | Nom de **Region 3**.                               |
-| **Region 3 People** | Integer   | Personnes dans **Region 3**.                       |
-| **Timestamp**       | Date/Time | Heure d'enregistrement des données.                |
-
-### **Occupancy Monitoring**
-
-| Champ             | Type      | Description                             |
-| ----------------- | --------- | --------------------------------------- |
-| **Name**          | String    | Nom du lecteur.                         |
-| **Serial**        | String    | Numéro de série du logiciel.            |
-| **In**            | Integer   | Nombre de personnes qui sont entrées.   |
-| **Out**           | Integer   | Nombre de personnes qui sont sorties.   |
-| **People Inside** | Integer   | Différence entre `In` et `Out` valeurs. |
-| **Timestamp**     | Date/Time | Heure d'enregistrement des données.     |
-
-### **Demographics Analysis**
-
-| Champ               | Type      | Description                                  |
-| ------------------- | --------- | -------------------------------------------- |
-| **Time Start**      | Date/Time | Première observation de visage enregistrée.  |
-| **Time End**        | Date/Time | Dernière observation de visage enregistrée.  |
-| **Gender Average**  | Integer   | -1 = Femme, 1 = Homme.                       |
-| **Age Average**     | Integer   | Âge moyen estimé.                            |
-| **Boxsize Average** | Integer   | Taille moyenne estimée de **face box size**. |
-| **Gender Last**     | Integer   | Dernier **gender** enregistré.               |
-| **Age Last**        | Integer   | Dernier **age** enregistré.                  |
-| **Boxsize Last**    | Integer   | Dernière **box size** enregistrée.           |
-
-***
-
-## **6. Terminer la configuration**
-
-* Cliquez sur **Next** pour continuer.
-* Complétez l'assistant comme décrit dans **Adding a Data Provider**.
-
-***
-
-## **Considérations importantes**
-
-* **Assurez-vous que la source correcte est sélectionnée :**
-  * Si une **inactive source** est sélectionnée, le bouton **Preview** renverra une **404 error**.
-
-* **Vérifiez l'accès réseau :**
-  * Si vous utilisez **PADS4 Data Server**, assurez-vous que le **Cognimatics feed** est **accessible** depuis le **server's network**.
-  * Si vous n'utilisez pas de **Data Server**, chaque **PADS4 Viewer** doit avoir **direct access** au flux Cognimatics.
-
-* **Consultez la documentation Cognimatics :**
-  * Pour les **detailed field descriptions** et les **device configurations**, consultez la **Cognimatics official documentation**.
-
-***
-
-## **Dépannage**
-
-* **Aucune donnée n'apparaît ?**
-  * Vérifiez que l'**HTTP Address/IP** est correcte.
-  * Assurez-vous que l'**Cognimatics device** est allumé et actif.
-  * Vérifiez si la **correct source** est sélectionnée.
-
-* **Valeurs de données inattendues ?**
-  * Confirmez que la **selected time range** correspond aux données que vous attendez.
-  * Si vous utilisez le **Real-Time Mode**, assurez-vous que le flux de données est mis à jour.
-
-***
-
-En configurant un **Cognimatics data feed** dans **PADS4**, les entreprises peuvent **analyser le flux de clients, les temps d'attente et les informations démographiques** en **real-time**, optimisant leurs **contenu et opérations d'affichage dynamique**.
+Si vous utilisez le [Data Server](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), le PADS4 Server doit pouvoir accéder à l'appareil Cognimatics. Si vous ne l'utilisez pas, PADS4 Designer (pour l'aperçu) et chaque Viewer doivent pouvoir y accéder.

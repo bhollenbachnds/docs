@@ -1,0 +1,83 @@
+---
+title: "Se connecter à Prayer Times"
+sidebarTitle: "Prayer Times"
+description: "Affichez les heures de prière du jour, de la semaine ou du mois pour un lieu, avec un compte à rebours jusqu'à la prochaine prière."
+---
+
+Utilisez le type de fournisseur Prayer Times pour calculer les heures de prière d'un lieu. PADS4 calcule lui-même les heures. Une connexion Internet n'est donc nécessaire que pour rechercher un lieu.
+
+## Saisir les paramètres de connexion
+
+<Steps>
+  <Step title="Sélectionner le type de fournisseur">
+    Démarrez l'assistant **Data Provider Wizard**, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **Prayer Times**, puis **Next**.
+  </Step>
+  <Step title="Saisir les paramètres généraux">
+    Saisissez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Next**.
+  </Step>
+  <Step title="Saisir le lieu">
+    Saisissez le nom du lieu et sélectionnez **Search**. PADS4 renseigne la latitude et la longitude. Pointez sur le lieu pour vérifier que c'est le bon, car plusieurs endroits peuvent porter le même nom.
+
+    Sans connexion Internet, saisissez vous-même la **latitude** et la **longitude** en degrés, minutes et secondes.
+  </Step>
+  <Step title="Sélectionner la période">
+    Dans **Period**, sélectionnez **Today**, **Week** (du lundi au dimanche) ou **Month**.
+  </Step>
+  <Step title="Sélectionner le fuseau horaire">
+    Dans **Timezone**, sélectionnez le fuseau horaire du lieu.
+  </Step>
+  <Step title="Sélectionner la méthode juridique">
+    La méthode modifie uniquement l'heure de la prière Asr :
+
+    - **Standard** (chaféite, hanbalite et malékite) : Asr commence lorsque l'ombre d'un objet est aussi longue que sa hauteur.
+    - **Hanafi** : Asr commence lorsque l'ombre d'un objet est deux fois plus longue que sa hauteur.
+  </Step>
+  <Step title="Sélectionner la méthode de calcul">
+    Sélectionnez la méthode de calcul à utiliser.
+  </Step>
+  <Step title="Vérifier les heures de prière">
+    Sélectionnez **Preview**.
+  </Step>
+  <Step title="Terminer l'assistant">
+    Sélectionnez **Next** et effectuez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>
+
+## Colonnes des données
+
+<table>
+  <colgroup>
+    <col width="330" />
+    <col width="389" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Colonne</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**Fajr**, **Sunrise**, **Dhuhr**, **Asr**, **Sunset**, **Maghrib**, **Isha**</td>
+      <td>La date et l'heure de la prière, du lever ou du coucher du soleil.</td>
+    </tr>
+    <tr>
+      <td>**Today**</td>
+      <td>Vrai dans la ligne d'aujourd'hui. Disponible uniquement pour les périodes **Week** et **Month**.</td>
+    </tr>
+    <tr>
+      <td>**Countdown_Next_prayer_Minutes**</td>
+      <td>Le nombre de minutes jusqu'à la prochaine prière.</td>
+    </tr>
+    <tr>
+      <td>**Countdown_Next_prayer_Seconds**</td>
+      <td>Le nombre de secondes jusqu'à la prochaine prière.</td>
+    </tr>
+    <tr>
+      <td>**Fajr_CountdownMinutes**, **Sunrise_CountdownMinutes**, **Dhuhr_CountdownMinutes**, **Asr_CountdownMinutes**, **Sunset_CountdownMinutes**, **Maghrib_CountdownMinutes**, **Isha_CountdownMinutes**</td>
+      <td>Le nombre de minutes jusqu'à cette heure. La valeur est 0 si l'heure est passée.</td>
+    </tr>
+  </tbody>
+</table>
+
+Vous pouvez utiliser les colonnes de compte à rebours dans des règles ou dans un élément Formatted Text.

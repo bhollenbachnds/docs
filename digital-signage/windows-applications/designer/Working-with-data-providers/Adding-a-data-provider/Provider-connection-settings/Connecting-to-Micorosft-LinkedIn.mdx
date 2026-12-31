@@ -1,60 +1,37 @@
 ---
-title: "Connecting to Microsoft LinkedIn"
-description: "Connect PADS4 to Microsoft LinkedIn as a data provider to retrieve organization posts and engagement statistics for live digital signage."
+title: "Connect to LinkedIn"
+sidebarTitle: "LinkedIn"
+description: "Show the posts of a LinkedIn organization in a PADS4 presentation, with the number of likes, comments, clicks, and shares."
 ---
 
-The **Microsoft LinkedIn provider type** allows **PADS4** to connect to **LinkedIn** and retrieve posts from a specified organization.
+Use the Microsoft LinkedIn provider type to show the posts of an organization on LinkedIn.
 
----
+## Before you begin
 
-### **Steps to connect to Microsoft LinkedIn**
+You need a LinkedIn account with the administrator role for the page of the organization. Without this role, PADS4 can't retrieve the posts.
 
-#### **1. Start the Data Provider Wizard**
+## Enter the connection settings
 
-- Open the **Data Provider Wizard** by following the instructions in **Adding a Data Provider** or **Editing a Data Provider**.
-- Select **Microsoft LinkedIn** as the **provider type**.
-
----
-
-#### **2. Authenticate with LinkedIn**
-
-- Click **Authenticate with LinkedIn credentials** to open a login window.
-- Enter your **LinkedIn credentials** and follow the authentication process.
-- Once authentication is **successful**, you can proceed.
-
----
-
-#### **3. Configure proxy settings (optional)**
-
-- If your system uses a **proxy server**, enter the **proxy server authentication details**.
-
----
-
-#### **4. Select the LinkedIn organization**
-
-- Select the **organization** from which you want to retrieve **posts**.
-- If you see the message:\
-  _"You do not have sufficient access rights to posts from any organization,"_\
-  ensure that your LinkedIn account has **ADMINISTRATOR** access to the organization’s page.
-
----
-
-#### **5. Retrieve post engagement data (optional)**
-
-- Check **Get number of likes, comments, clicks, and shares per post** to retrieve **engagement statistics** for each LinkedIn post.
-
----
-
-#### **6. Complete the setup**
-
-- Click **Next** to proceed.
-- Finish the setup by completing the **Data Provider Wizard**.
-
----
-
-### **Additional notes**
-
-- You must have **Administrator access** to the LinkedIn organization’s page to retrieve posts.
-- If using a **proxy server**, ensure the correct settings are applied.
-
-This setup allows **PADS4** to retrieve **real-time LinkedIn posts and engagement data** for display in presentations.
+<Steps>
+  <Step title="Select the provider type">
+    Start the Data Provider Wizard, as described in [Add a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) or [Edit a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Select **Microsoft LinkedIn**, and then select **Next**.
+  </Step>
+  <Step title="Enter the general settings">
+    Enter the [general provider settings](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), and then select **Next**.
+  </Step>
+  <Step title="Set the proxy server">
+    If the connection goes through a proxy server, select **Use a Proxy Server** and enter the **Server**, the **Port Number**, and, if necessary, the **User ID** and the **Password**.
+  </Step>
+  <Step title="Sign in to LinkedIn">
+    Select **Authenticate with LinkedIn credentials**. Sign in in the window that opens. When the result is successful, select **Next**.
+  </Step>
+  <Step title="Select the organization">
+    Select the organization to show posts from. If you see a message that you don't have sufficient access rights to posts from any organization, your account doesn't have the administrator role.
+  </Step>
+  <Step title="Add statistics">
+    (Optional) Select **Get number of likes, comments, clicks and shares per post**.
+  </Step>
+  <Step title="Finish the wizard">
+    Select **Next** and complete the other [steps of the wizard](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>

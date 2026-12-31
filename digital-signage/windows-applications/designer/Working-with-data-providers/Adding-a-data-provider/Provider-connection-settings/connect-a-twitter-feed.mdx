@@ -1,0 +1,215 @@
+---
+title: "Connect a Twitter (X) feed"
+sidebarTitle: "Twitter (X)"
+description: "Show posts of a Twitter (X) user or a search in a PADS4 presentation with the Twitter data provider and an app bearer token."
+---
+
+Use the Twitter provider type to show posts of a user or the results of a search. PADS4 uses the Twitter V2 API. Twitter is now called X, but the wizard still uses the name Twitter.
+
+## Before you begin
+
+You need a developer account and an app bearer token:
+
+1. On [developer.x.com](https://developer.x.com), sign in with a developer account. Your account must have a project with a standalone app, and the access level that the API requires.
+2. Open the app and go to the page with the keys and tokens.
+3. Copy the bearer token.
+
+## Enter the connection settings
+
+<Steps>
+  <Step title="Select the provider type">
+    Start the Data Provider Wizard, as described in [Add a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) or [Edit a data provider](/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Select **Twitter**, and then select **Next**.
+  </Step>
+  <Step title="Enter the general settings">
+    Enter the [general provider settings](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), and then select **Next**.
+  </Step>
+  <Step title="Select the posts">
+    Under **Tweets**, choose one of these options:
+
+    - **User name**: enter the user name of the account. Select **Exclude replies** to hide replies. PADS4 removes the replies after it retrieves the posts, so you can get fewer posts than you expect.
+    - **Search**: enter a text to search for.
+
+    <Frame>
+      <img src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-Twitter.png" alt="The Twitter settings in the Data Provider Wizard" />
+    </Frame>
+  </Step>
+  <Step title="Enter the token">
+    In **App bearer token**, paste the bearer token.
+  </Step>
+  <Step title="Set the proxy server">
+    If the connection goes through a proxy server, select **Use a Proxy Server** and enter the **Server**, the **Port Number**, and, if necessary, the **User ID** and the **Password**.
+  </Step>
+  <Step title="Finish the wizard">
+    Select **Next** and complete the other [steps of the wizard](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>
+
+## Limits
+
+- PADS4 always uses the [Data Server](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings) for this provider type. This limits the number of requests to Twitter.
+- Twitter limits the number of requests and blocks requests above that limit.
+- The shortest interval between two requests is 30 seconds.
+
+## Columns in the data
+
+<table>
+  <colgroup>
+    <col width="300" />
+    <col width="100" />
+    <col width="319" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Column</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**CreatedAt**</td>
+      <td>Datetime</td>
+      <td>When the post was created.</td>
+    </tr>
+    <tr>
+      <td>**CreatedAtString**</td>
+      <td>String</td>
+      <td>When the post was created, as text.</td>
+    </tr>
+    <tr>
+      <td>**UTC_Offset**</td>
+      <td>Integer</td>
+      <td>The UTC offset in hours.</td>
+    </tr>
+    <tr>
+      <td>**Text**</td>
+      <td>String</td>
+      <td>The text of the post.</td>
+    </tr>
+    <tr>
+      <td>**Text_NoUrl**</td>
+      <td>String</td>
+      <td>The text of the post without URLs.</td>
+    </tr>
+    <tr>
+      <td>**Text_Hyperlinks**</td>
+      <td>String</td>
+      <td>The URLs in the post, as a PADS4 playlist if possible.</td>
+    </tr>
+    <tr>
+      <td>**Source**</td>
+      <td>String</td>
+      <td>The application that posted the post.</td>
+    </tr>
+    <tr>
+      <td>**Source_NoHtml**</td>
+      <td>String</td>
+      <td>The application that posted the post, without the link.</td>
+    </tr>
+    <tr>
+      <td>**Reply_To**</td>
+      <td>String</td>
+      <td>The user to whom the post replies.</td>
+    </tr>
+    <tr>
+      <td>**ID**</td>
+      <td>String</td>
+      <td>The ID of the post.</td>
+    </tr>
+    <tr>
+      <td>**Retweeted**</td>
+      <td>Boolean</td>
+      <td>Whether the post was reposted.</td>
+    </tr>
+    <tr>
+      <td>**Retweet_count**</td>
+      <td>Integer</td>
+      <td>How many times the post was reposted.</td>
+    </tr>
+    <tr>
+      <td>**Media_display_url**</td>
+      <td>String</td>
+      <td>The URL of the media as shown in the post.</td>
+    </tr>
+    <tr>
+      <td>**Media_expanded_url**</td>
+      <td>String</td>
+      <td>The original URL of the media.</td>
+    </tr>
+    <tr>
+      <td>**Media_media_url**</td>
+      <td>String</td>
+      <td>The short URL of the media.</td>
+    </tr>
+    <tr>
+      <td>**User_Name**</td>
+      <td>String</td>
+      <td>The user name.</td>
+    </tr>
+    <tr>
+      <td>**User_Screen_name**</td>
+      <td>String</td>
+      <td>The name on the screen.</td>
+    </tr>
+    <tr>
+      <td>**User_Id**</td>
+      <td>String</td>
+      <td>The ID of the user.</td>
+    </tr>
+    <tr>
+      <td>**User_Location**</td>
+      <td>String</td>
+      <td>The location of the user.</td>
+    </tr>
+    <tr>
+      <td>**User_Description**</td>
+      <td>String</td>
+      <td>The description of the user.</td>
+    </tr>
+    <tr>
+      <td>**User_Url**</td>
+      <td>String</td>
+      <td>The website of the user.</td>
+    </tr>
+    <tr>
+      <td>**User_CreatedAt**</td>
+      <td>Datetime</td>
+      <td>When the account was created.</td>
+    </tr>
+    <tr>
+      <td>**User_CreatedAtString**</td>
+      <td>String</td>
+      <td>When the account was created, as text.</td>
+    </tr>
+    <tr>
+      <td>**User_Time_zone**</td>
+      <td>String</td>
+      <td>The time zone of the user.</td>
+    </tr>
+    <tr>
+      <td>**User_Profile_image_url**</td>
+      <td>String</td>
+      <td>The profile image.</td>
+    </tr>
+    <tr>
+      <td>**User_Profile_background_image_url**</td>
+      <td>String</td>
+      <td>The background image of the profile.</td>
+    </tr>
+    <tr>
+      <td>**User_Favourites_count**</td>
+      <td>Integer</td>
+      <td>The number of favorites of the user.</td>
+    </tr>
+    <tr>
+      <td>**User_Followers_count**</td>
+      <td>Integer</td>
+      <td>The number of followers.</td>
+    </tr>
+    <tr>
+      <td>**User_Friends_count**</td>
+      <td>Integer</td>
+      <td>The number of friends.</td>
+    </tr>
+  </tbody>
+</table>

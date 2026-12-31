@@ -1,59 +1,56 @@
 ---
 title: "Connecter un dossier FTP"
-description: "Connectez PADS4 à un serveur FTP distant pour utiliser ses fichiers dans vos présentations."
+sidebarTitle: "Dossier FTP"
+description: "Connectez PADS4 à un dossier d'un serveur FTP et utilisez ses fichiers dans votre présentation, avec des filtres et un ordre de tri."
 ---
 
-Le **FTP folder provider** dans **PADS4** vous permet de vous connecter à un **serveur FTP distant** et d'accéder à ses fichiers pour les utiliser dans vos **présentations d'affichage dynamique**.
+Utilisez le type de fournisseur FTP Folder Content pour récupérer tous les fichiers d'un dossier sur un serveur FTP, ou une sélection. Le serveur doit accepter un accès anonyme ou un accès avec mot de passe.
 
-***
+## Saisir les paramètres de connexion
 
-## **Étapes pour ajouter/modifier une connexion à un dossier FTP dans PADS4**
+<Steps>
+  <Step title="Sélectionner le type de fournisseur">
+    Démarrez l'assistant **Data Provider Wizard**, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **FTP Folder Content**, puis **Next**.
+  </Step>
+  <Step title="Saisir les paramètres généraux">
+    Saisissez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Next**.
+  </Step>
+  <Step title="Saisir le lien">
+    Dans **Link**, saisissez l'adresse du dossier FTP, par exemple `ftp://yourdestination.com`.
 
-### **1. Démarrer l'Assistant de fournisseur de données**
+    <Frame>
+      <img
+        src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-FTPFolder-01.png"
+        alt="La page du lien FTP et des options de connexion"
+      />
+    </Frame>
+  </Step>
+  <Step title="Saisir l'autorisation">
+    Si la source est sécurisée, sélectionnez **Authorization required** et saisissez le **User ID**, le **Password** et, si nécessaire, le **Domain**.
+  </Step>
+  <Step title="Définir le serveur proxy">
+    Si la connexion passe par un serveur proxy, sélectionnez **Use a Proxy Server** et saisissez le **Server**, le **Port Number** et, si nécessaire, le **User ID** et le **Password**.
+  </Step>
+  <Step title="Sélectionner les options">
+    Sélectionnez **Use SSL (Secure Sockets Layer)** si le serveur exige une connexion sécurisée. Sélectionnez **Passive mode** si le client doit utiliser un port supérieur à 1024 lorsqu'il se connecte au port de commande 21 du serveur. Sélectionnez ensuite **Next**.
+  </Step>
+  <Step title="Sélectionner et trier les fichiers">
+    Sélectionnez **Include Subfolders** pour récupérer aussi les fichiers des sous-dossiers. Utilisez **Search Extension Restriction** pour filtrer les fichiers par type et **Sorting File List** pour les trier.
 
-* Ouvrez l'**Assistant de fournisseur de données** en suivant les étapes dans **Ajout d'un fournisseur de données** ou **Modification d'un fournisseur de données**.
-* Sélectionnez **FTP Folder** comme **type de fournisseur**.
+    <Frame>
+      <img
+        src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-FTPFolder-02.png"
+        alt="La page pour filtrer et trier les fichiers du dossier FTP"
+      />
+    </Frame>
+  </Step>
+  <Step title="Terminer l'assistant">
+    Sélectionnez **Next** et effectuez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+  </Step>
+</Steps>
 
-### **2. Spécifier les paramètres du serveur FTP et de connexion**
+Si vous [triez aussi les données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/filter-and-sort-data) plus loin dans l'assistant, cet ordre de tri remplace l'ordre de tri des fichiers.
 
-* **Saisissez l'URL FTP** (par exemple, `ftp://yourserver.com/folder/`).
-* **Authentification (si nécessaire) :**
-  * Saisissez le **nom d'utilisateur** et le **mot de passe** si le serveur FTP nécessite des identifiants de connexion.
-* **Paramètres du proxy (si nécessaire) :**
-  * Configurez un serveur proxy si nécessaire pour l'accès à Internet.
-* **Options de sécurité :**
-  * Activez **Use SSL** pour les connexions FTP sécurisées (**FTPS**).
-  * Activez **Passive Mode** si le client doit utiliser un port supérieur à **1024** lors de la connexion au port **21**.
+## Rendre la source accessible
 
-Cliquez sur **Next** pour continuer.
-
-***
-
-### **3. Configurer les paramètres de récupération des dossiers et fichiers**
-
-* **Include Subfolders** si vous souhaitez récupérer des fichiers à partir des sous-répertoires.
-* **Filtrage de fichiers :**
-  * Utilisez **Search Extension Restriction** pour filtrer les fichiers par type (par exemple, `.jpg`, `.pdf`).
-* **Options de tri :**
-  * Choisissez les préférences de tri pour **l'ordre de récupération des fichiers**.
-
-Cliquez sur **Next** pour continuer.
-
-***
-
-### **4. Terminer l'Assistant**
-
-* Cliquez sur **Finish** pour finaliser la connexion FTP.
-* Le **PADS4 Viewer** récupérera désormais les **fichiers** du dossier FTP en temps réel.
-
-***
-
-## **Considérations importantes**
-
-* **Accès au PADS4 Data Server :**
-  * Si vous utilisez un **PADS4 Data Server**, le dossier FTP **doit être accessible** depuis **l'emplacement du serveur**.
-  * Si **vous n'utilisez pas de Data Server**, assurez-vous que chaque **PADS4 Designer et Viewer** a **accès à Internet** pour le **dossier FTP**.
-* **Comportement de tri :**
-  * Les **options de tri génériques** dans les **dernières étapes** de l'assistant **remplaceront** les paramètres de tri spécifiques au dossier.
-
-En suivant ces étapes, vous pouvez **intégrer avec succès le contenu d'un dossier FTP** dans vos **présentations d'affichage dynamique PADS4**.
+Si vous utilisez le [Data Server](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), le PADS4 Server doit pouvoir accéder au dossier FTP. Si vous ne l'utilisez pas, PADS4 Designer (pour l'aperçu) et chaque Viewer doivent pouvoir y accéder.
