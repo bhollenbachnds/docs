@@ -1,229 +1,279 @@
 ---
 title: "IAdea WRP-1000 (Android 9)"
-description: "Install and configure the PADS4 Viewer on the IAdea WRP-1000 Android 9 signage panel and connect the device to your PADS4 Server host."
+description: "Install and configure PADS4 Viewer on the IAdea WRP-1000 Android 9 display, including the firmware update, app installation, and server connection."
+sidebarTitle: "WRP-1000 (Android 9)"
 ---
 
-This guide provides step-by-step instructions for **installing and configuring PADS4 Viewer** on the **IAdea WRP-1000 (Android 9)** device.
+The IAdea WRP-1000 is a 10-inch touch display for rooms that runs Android 9. You install the PADS4IAdea app on the display to show PADS4 presentations. This page explains how to prepare the display, install the app, and connect it to your PADS4 Server.
 
----
+## Before you begin
 
-## **1. First-time use**
+### Supported devices
 
-Before installation, ensure that the **PADS4 Server is set up and configured properly**.
+- IAdea WRP-1000 (Android 9)
 
-<Note>
-   The minimum **PADS4 Server version** required is **PADS4 Foundation 2023.1**.
-</Note>
+For the other Android version, see [IAdea WRP-1000 v2 (Android 12)](/certified-devices/iadea/WRP-1000-v2).
 
----
+### Minimum requirements
 
-### **1.1 Resetting the device**
+<table>
+  <colgroup>
+    <col width="240" />
+    <col width="479" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Requirement</th>
+      <th>Minimum</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>PADS4 Server</td>
+      <td>PADS4 2023.1 or later</td>
+    </tr>
+    <tr>
+      <td>Device firmware</td>
+      <td>`3.4.1` or later</td>
+    </tr>
+    <tr>
+      <td>Android version</td>
+      <td>Android 9</td>
+    </tr>
+  </tbody>
+</table>
 
-If the device was used previously, perform a **factory reset** to clear storage and prevent software conflicts.
+### Other prerequisites
 
-<Steps>
-  <Step title="Step One">
-    Open **IAdea Basic Settings**.
-  </Step>
-  <Step title="Step Two">
-    Click on **Advanced**.
-  </Step>
-  <Step title="Step Three">
-    Select **System → Factory Default**.
-  </Step>
-  <Step title="Step Four">
-    Click **OK** to confirm the factory reset.
-  </Step>
-</Steps>
+- A PADS4 Server that is installed and running.
+- A USB flash drive. You use it to install the app.
+- Network access from the display to the PADS4 Server.
+- Internet access from the display, if you need to update the firmware.
 
-After resetting, the **Basic Settings screen** will appear.
+## Prepare the device
 
----
+### Reset the device
 
-### **1.2 Checking device firmware**
+Reset the display if it was used before. This clears the storage and prevents software conflicts.
 
-To ensure full **PADS4 Viewer compatibility**, verify that the device is running firmware version **3.4.1 or higher**.
+<Warning>
+  A factory reset removes all data and settings from the display. Back up important information first.
+</Warning>
 
-<Steps>
-  <Step title="Step One">
-    Open **IAdea Basic Settings**.
-  </Step>
-  <Step title="Step Two">
-    Click on **Advanced**.
-  </Step>
-  <Step title="Step Three">
-    Select **Information**.
-  </Step>
-  <Step title="Step Four">
-    The **Firmware Version** is displayed on the right-hand side of the screen.
-  </Step>
-</Steps>
+1. Open **IAdea Basic Settings**.
+2. Select **Advanced**.
+3. Select **System** > **Factory Default**.
+4. Select **OK** to confirm.
 
----
+After the reset, the display shows the **Basic Settings** screen.
 
-### **1.3 Updating firmware**
+## Check the firmware version
 
-If the firmware is outdated, update it by following these steps:
+PADS4 Viewer needs firmware version `3.4.1` or later to work fully.
 
-<Steps>
-  <Step title="Step One">
-    Open **IAdea Basic Settings**.
-  </Step>
-  <Step title="Step Two">
-    Click on **Advanced**.
-  </Step>
-  <Step title="Step Three">
-    Select **System → Firmware Update**.
-  </Step>
-  <Step title="Step Four">
-    Click on **Check Latest Firmware from Internet**.
-  </Step>
-  <Step title="Step Five">
-    If a new firmware version is available, select **Update from Internet**.
-  </Step>
-</Steps>
+1. Open **IAdea Basic Settings**.
+2. Select **Advanced**.
+3. Select **Information**.
+4. On the right side of the screen, compare the **Firmware Version** with `3.4.1`.
 
----
+If the version is lower, [update the firmware](#update-the-firmware).
 
-## **2. Installing PADS4 Viewer**
+## Update the firmware
 
-Follow the steps below to install and configure **PADS4 Viewer on the IAdea WRP-1000**.
+The update can take some time.
 
----
+<Warning>
+  Do not turn off the display during the update. You cannot go back to an earlier firmware version after the update.
+</Warning>
 
-### **2.1 Installing PADS4IAdea from USB stick**
+1. Open **IAdea Basic Settings**.
+2. Select **Advanced**.
+3. Select **System** > **Firmware Update**.
+4. Select **Check Latest Firmware from Internet**.
+5. If a new version is available, select **Update from Internet**.
 
-The **PADS4IAdea.apk** file is available on the **PADS4 Server** at:
+## Install PADS4 Viewer
 
-```
-https://[yourPADS4Server]/[domain]/apps  
-```
+Install the `PADS4IAdea.apk` file from a USB flash drive. You find the file on your PADS4 Server in `http(s)://<server>/<domain>/apps`.
 
-Alternatively, download the latest version from [**here**](https://github.com/PADS4/PADS4-Viewer-IAdea/releases/latest) and place it in the **PADS4 Server apps directory**.
+You can also download the latest version from [GitHub](https://github.com/PADS4/PADS4-Viewer-IAdea/releases/latest). If you download the file, also copy it to the `Apps` folder on the PADS4 Server, because the display installs the version that is on the server.
 
-#### **Installation steps**
+1. Copy `PADS4IAdea.apk` to a USB flash drive.
+2. Insert the USB flash drive into the display.
+3. Open **IAdea Basic Settings**.
+4. Select **Advanced**.
+5. Select the lower-right corner of the screen three times. The Android home screen opens.
+6. Open the **Files** app.
+7. Select **USB Disk**, and then select `PADS4IAdea.apk`.
+8. In the confirmation dialog, select **CONTINUE**.
+9. Select **INSTALL**.
+10. When the installation is complete, select **DONE**.
 
-<Steps>
-  <Step title="Step One">
-    Copy the **PADS4IAdea.apk** onto a **USB stick**.
-  </Step>
-  <Step title="Step Two">
-    Insert the **USB stick** into the **IAdea WRP-1000** device.
-  </Step>
-  <Step title="Step Three">
-    Open **IAdea Basic Settings**.
-  </Step>
-  <Step title="Step Four">
-    Click on **Advanced**.
-  </Step>
-  <Step title="Step Five">
-    Click **three times** in the **lower right corner** of the **Advanced menu** to access Android.
-  </Step>
-  <Step title="Step Six">
-    The **Android Home Screen** will now be visible.
-  </Step>
-  <Step title="Step Seven">
-    Open the **Files app**.
-  </Step>
-  <Step title="Step Eight">
-    Select **USB Disk** and click on **PADS4IAdea.apk**.
-  </Step>
-  <Step title="Step Nine">
-    Click **CONTINUE** in the confirmation dialog.
-  </Step>
-  <Step title="Step Ten">
-    Click **INSTALL** when prompted.
-  </Step>
-  <Step title="Step Eleven">
-    Once installed, click **DONE**.
-  </Step>
-</Steps>
+## Start the Viewer automatically
 
----
+Set PADS4IAdea as the app that starts when the display starts. Do this before you connect the Viewer to the PADS4 Server.
 
-## **3. Configuring PADS4 Viewer**
+1. Open **IAdea Basic Settings**.
+2. Select **Advanced**.
+3. Select **Content** > **AppStart**.
+4. Select **(+)Advanced**.
+5. In **Package Name**, enter `com.pads4.viewer.iadea`.
+6. Select **Set** to save the setting.
 
-### **3.1 Setting automatic start**
+## Connect the Viewer to the PADS4 Server
 
-<Steps>
-  <Step title="Step One">
-    Open **IAdea Basic Settings**.
-  </Step>
-  <Step title="Step Two">
-    Click on **Advanced**.
-  </Step>
-  <Step title="Step Three">
-    Select **Content → AppStart**.
-  </Step>
-  <Step title="Step Four">
-    Click **(\+)Advanced**.
-  </Step>
-  <Step title="Step Five">
-    In **Package Name**, enter:
+The server location has this format: `http(s)://<server>:<port>/<domain>`.
 
-    ```
-    com.pads4.viewer.iadea  
-    ```
-  </Step>
-  <Step title="Step Six">
-    Click **Set** to save the setting.
-  </Step>
-</Steps>
+- `http` or `https`: use `https` if your PADS4 Server has an SSL certificate.
+- `<server>`: the DNS name or IP address of your PADS4 Server.
+- `<port>`: only necessary if your PADS4 Server does not use the default port.
+- `<domain>`: your PADS4 domain, as set in PADS4 System Management. The default domain is `PADS4`.
 
----
+1. Open the PADS4IAdea app, if it is not open yet.
+2. Enter the PADS4 Server location.
+3. (Optional) Enter a name for the Viewer. If you leave the field empty, the PADS4 Server generates a name.
+4. Select **Start**.
+5. When the app asks for access to media and files, allow it.
 
-### **3.2 Connecting to PADS4 Server**
+The display downloads and installs PADS4 Viewer.
 
-**PADS4 Server Address Format:**
+<Check>
+  The Viewer appears in PADS4 CTRL Center under **Viewers**. This means that the connection works.
+</Check>
 
-```
-protocol://host:port/hostpath/  
-```
+## Update PADS4 Viewer
 
-- **Protocol:** `http` or `https` (depends on SSL certificate).
-- **Host:** DNS name or **IP address** of **PADS4 Server**.
-- **Port:** _(Optional - specify only if using non-default ports)._
-- **Host Path:** Configured in **System Management** _`(default: PADS4)`_.
+PADS4 Viewer updates automatically when the PADS4 Server updates.
 
-#### **Connection steps**
+## Supported features and limitations
 
-<Steps>
-  <Step title="Step One">
-    Enter the **PADS4 Server Location**.
-  </Step>
-  <Step title="Step Two - *Optional*">
-    Specify a **Viewer Name** (if left blank, PADS4 will generate one).
-  </Step>
-  <Step title="Step Three">
-    Press **Start**.
-  </Step>
-  <Step title="Step Four">
-    Grant **permission to access media and files** when prompted.
-  </Step>
-  <Step title="Step Five">
-    The **PADS4 Viewer** will be **downloaded and installed**.
-  </Step>
-</Steps>
+### General
 
----
+<table>
+  <colgroup>
+    <col width="330" />
+    <col width="130" />
+    <col width="259" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Feature</th>
+      <th>Support</th>
+      <th>Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Automatic Viewer updates</td>
+      <td>Yes</td>
+      <td>When the PADS4 Server updates.</td>
+    </tr>
+    <tr>
+      <td>Offline mode</td>
+      <td>Yes</td>
+      <td>The Viewer continues to play for 7 days.</td>
+    </tr>
+    <tr>
+      <td>HTTP and HTTPS</td>
+      <td>Yes</td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
 
-## **4. Updating PADS4 Viewer**
+### Video and images
 
-The **PADS4 Viewer** will **automatically update** when the **PADS4 Server** is updated.
+<table>
+  <colgroup>
+    <col width="330" />
+    <col width="130" />
+    <col width="259" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Feature</th>
+      <th>Support</th>
+      <th>Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Videos on one page</td>
+      <td>Yes</td>
+      <td>Up to 2 Full HD videos at the same time.</td>
+    </tr>
+    <tr>
+      <td>Video streaming</td>
+      <td>Yes</td>
+      <td>HTTPS and HLS.</td>
+    </tr>
+  </tbody>
+</table>
 
----
+### Content and data
 
-## **5. Supported features & capabilities**
+<table>
+  <colgroup>
+    <col width="330" />
+    <col width="130" />
+    <col width="259" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Feature</th>
+      <th>Support</th>
+      <th>Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>PowerPoint and PDF</td>
+      <td>Yes</td>
+      <td>PowerPoint must be installed on the PADS4 Server.</td>
+    </tr>
+  </tbody>
+</table>
 
-| Feature | Description                                                                                 |
-| :-----: | ------------------------------------------------------------------------------------------- |
-| ✅       | **Automatic Software Updates** – Updates when the **PADS4 Server** updates.                 |
-| ✅       | **Offline Mode** – The device continues running presentations for **7 days** while offline. |
-| ✅       | **HTTP & HTTPS Support**                                                                    |
-| ✅       | **Streaming Video** – HTTPS & HLS supported.                                                |
-| ✅       | **Maximum 2 FHD Videos Simultaneously**                                                     |
-| ✅       | **PowerPoint & PDF Elements** – _(PowerPoint requires installation on PADS4 Server)_.       |
-| ✅       | **Device Management** – Remote control via **PADS4 CTRL Center & PADS4 Agent**.             |
-| ✅       | **Reboot & Restart Viewer** – Supported.                                                    |
-| ❌       | **Wake-on-LAN** – Not supported.                                                            |
-| ✅       | **Proof of Play Tracking** – Monitors content playback history.                             |
+### Device management
+
+<table>
+  <colgroup>
+    <col width="330" />
+    <col width="130" />
+    <col width="259" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Feature</th>
+      <th>Support</th>
+      <th>Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Remote management in PADS4 CTRL Center</td>
+      <td>Yes</td>
+      <td>Also available in PADS4 Agent.</td>
+    </tr>
+    <tr>
+      <td>Restart Viewer</td>
+      <td>Yes</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Reboot device</td>
+      <td>Yes</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Wake-on-LAN</td>
+      <td>No</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Proof of play</td>
+      <td>Yes</td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>

@@ -1,253 +1,310 @@
 ---
 title: "IAdea XDS-1078 (Android 12)"
-description: "Installez et configurez le PADS4 Viewer sur le lecteur multimédia d'affichage IAdea XDS-1078 sous Android 12 et connectez l'appareil à votre PADS4 Server."
+description: "Installez et configurez le PADS4 Viewer sur l'écran IAdea XDS-1078 sous Android 12 : firmware, installation de l'application et connexion au serveur."
+sidebarTitle: "XDS-1078 (Android 12)"
 ---
 
-Ce guide fournit des instructions pas à pas pour **installer et configurer le PADS4 Viewer** sur l'appareil **IAdea XDS-1078 (Android 12)**.
+L'IAdea XDS-1078 est un écran tactile de 10 pouces pour les salles, qui fonctionne sous Android 12. Vous installez l'application PADS4IAdea sur l'écran pour afficher les présentations PADS4. Cette page explique comment préparer l'écran, installer l'application et la connecter à votre PADS4 Server.
 
----
+## Avant de commencer {#before-you-begin}
 
-## **1. Première utilisation** {#1-first-time-use}
+### Appareils pris en charge {#supported-devices}
 
-Avant l'installation, assurez-vous que le **PADS4 Server est installé et correctement configuré**.
+- IAdea XDS-1078 (Android 12)
 
-<Note>
-   La **version minimale du PADS4 Server** requise est **2023.1**.
-</Note>
+Pour l'autre version d'Android, consultez [IAdea XDS Series (Android 7.1)](/fr/certified-devices/iadea/XDS-Series).
 
----
+### Configuration minimale requise {#minimum-requirements}
 
-### **1.1 Réinitialiser l'appareil** {#1-1-resetting-the-device}
+<table>
+  <colgroup>
+    <col width="240" />
+    <col width="479" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Exigence</th>
+      <th>Minimum</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>PADS4 Server</td>
+      <td>PADS4 2023.1 ou version ultérieure</td>
+    </tr>
+    <tr>
+      <td>Firmware de l'appareil</td>
+      <td>`4.0.3` ou version ultérieure</td>
+    </tr>
+    <tr>
+      <td>Version d'Android</td>
+      <td>Android 12</td>
+    </tr>
+  </tbody>
+</table>
 
-Si l'appareil a déjà été utilisé, effectuez une **réinitialisation d'usine** pour vider le stockage et éviter les conflits logiciels.
+### Autres prérequis {#other-prerequisites}
 
-<Steps>
-  <Step title="Étape 1">
-    Ouvrez **IAdea Basic Settings**.
-  </Step>
-  <Step title="Étape 2">
-    Cliquez sur **Advanced**.
-  </Step>
-  <Step title="Étape 3">
-    Sélectionnez **System**.
-  </Step>
-  <Step title="Étape 4">
-    Cliquez sur **Factory Default**.
-  </Step>
-  <Step title="Étape 5">
-    Cliquez sur **OK** pour confirmer.
-  </Step>
-</Steps>
+- Un PADS4 Server installé et en fonctionnement.
+- Une clé USB. Vous l'utilisez pour installer l'application.
+- Un accès réseau de l'écran vers le PADS4 Server.
+- Un accès Internet depuis l'écran, si vous devez mettre à jour le firmware.
+
+## Préparer l'appareil {#prepare-the-device}
+
+### Réinitialiser l'appareil {#reset-the-device}
+
+Réinitialisez l'écran s'il a déjà été utilisé. Cela vide le stockage et évite les conflits logiciels.
 
 <Warning>
-   **La réinitialisation d'usine efface toutes les données**. Sauvegardez toute information importante avant de continuer.
+  La réinitialisation d'usine supprime toutes les données et tous les paramètres de l'écran. Sauvegardez d'abord les informations importantes.
 </Warning>
 
----
+1. Ouvrez **IAdea Basic Settings**.
+2. Sélectionnez **Advanced**.
+3. Sélectionnez **System** > **Factory Default**.
+4. Sélectionnez **OK** pour confirmer.
 
-### **1.2 Vérifier le firmware de l'appareil** {#1-2-checking-device-firmware}
+Après la réinitialisation, l'écran affiche **Basic Settings**.
 
-Assurez-vous que le **firmware est à jour**, au minimum en **version 4.0.3 ou ultérieure**, avant d'installer PADS4.
+### Régler la date et l'heure {#set-the-date-and-time}
 
-<Steps>
-  <Step title="Étape 1">
-    Ouvrez **IAdea Basic Settings**.
-  </Step>
-  <Step title="Étape 2">
-    Cliquez sur **Advanced**.
-  </Step>
-  <Step title="Étape 3">
-    Sélectionnez **Information**.
-  </Step>
-  <Step title="Étape 4">
-    Vérifiez la **version du firmware** affichée sur le côté droit.
-  </Step>
-</Steps>
+Une date et une heure correctes évitent les erreurs de certificat et les problèmes de connexion.
 
-<Note>
-   Version du firmware requise : **4.0.3 ou ultérieure**.
-</Note>
+1. Ouvrez **IAdea Basic Settings**.
+2. Sélectionnez **Time Zone**.
+3. Vérifiez la date et l'heure, et corrigez-les si nécessaire.
+4. Sélectionnez le bouton **Back** pour enregistrer les modifications.
 
----
+## Vérifier la version du firmware {#check-the-firmware-version}
 
-### **1.3 Mettre à jour le firmware** {#1-3-updating-firmware}
+Le PADS4 Viewer nécessite la version `4.0.3` du firmware, ou une version ultérieure, pour fonctionner pleinement.
 
-Si votre version du firmware est obsolète, suivez ces étapes pour la mettre à jour :
+1. Ouvrez **IAdea Basic Settings**.
+2. Sélectionnez **Advanced**.
+3. Sélectionnez **Information**.
+4. Sur le côté droit de l'écran, comparez la **Firmware Version** avec `4.0.3`.
 
-<Steps>
-  <Step title="Étape 1">
-    Ouvrez **IAdea Basic Settings**.
-  </Step>
-  <Step title="Étape 2">
-    Cliquez sur **Advanced**.
-  </Step>
-  <Step title="Étape 3">
-    Sélectionnez **System**.
-  </Step>
-  <Step title="Étape 4">
-    Cliquez sur **Firmware Update**.
-  </Step>
-  <Step title="Étape 5">
-    Cliquez sur **Check Latest Firmware from Internet**.
-  </Step>
-  <Step title="Étape 6">
-    Si une mise à jour est disponible, sélectionnez **Update from Internet**.
-  </Step>
-</Steps>
+Si la version est inférieure, [mettez à jour le firmware](#update-the-firmware).
 
-<Note>
-   **Les mises à jour du firmware peuvent prendre un certain temps.**
-</Note>
+## Mettre à jour le firmware {#update-the-firmware}
 
----
-
-### **1.4 Configurer la date et l'heure** {#1-4-setting-date-&-time-configuration}
-
-Des paramètres de date et d'heure incorrects peuvent provoquer des **erreurs de certificat et des problèmes de connexion**.
-
-<Steps>
-  <Step title="Étape 1">
-    Ouvrez **IAdea Basic Settings**.
-  </Step>
-  <Step title="Étape 2">
-    Cliquez sur **Time Zone**.
-  </Step>
-  <Step title="Étape 3">
-    Ajustez les paramètres **Date & Time** si nécessaire.
-  </Step>
-  <Step title="Étape 4">
-    Cliquez sur le **bouton Back** pour enregistrer les modifications.
-  </Step>
-</Steps>
-
----
-
-## **2. Installer le PADS4 Viewer** {#2-installing-pads4-viewer}
-
-Suivez les étapes ci-dessous pour installer et configurer le **PADS4 Viewer sur l'IAdea XDS-1078 (Android 12)**.
-
----
-
-### **2.1 Télécharger le PADS4 Viewer** {#2-1-downloading-pads4-viewer}
-
-Le fichier **PADS4IAdea.apk** peut être téléchargé depuis :
-
-- **PADS4 Server** :
-
-  ```
-  https://[yourPADS4Server]/[domain]/apps  
-  ```
-
-  _``(Remplacez [yourPADS4Server] par l'adresse IP ou le nom de domaine de votre serveur. Le domaine par défaut est PADS4.)``_
-- **GitHub** : téléchargez la dernière version depuis [**ce lien**](https://github.com/PADS4/PADS4-Viewer-IAdea/releases/latest).
+La mise à jour peut prendre un certain temps.
 
 <Warning>
-   Si vous téléchargez la dernière version, placez-la aussi dans le **répertoire apps du PADS4 Server**, car l'appareil installe la version disponible sur le serveur.
+  N'éteignez pas l'écran pendant la mise à jour. Après la mise à jour, vous ne pouvez pas revenir à une version antérieure du firmware.
 </Warning>
 
----
+1. Ouvrez **IAdea Basic Settings**.
+2. Sélectionnez **Advanced**.
+3. Sélectionnez **System** > **Firmware Update**.
+4. Sélectionnez **Check Latest Firmware from Internet**.
+5. Si une nouvelle version est disponible, sélectionnez **Update from Internet**.
 
-### **2.2 Installer le PADS4 Viewer** {#2-2-installing-pads4-viewer}
+## Installer le PADS4 Viewer {#install-pads4-viewer}
 
-#### **Accéder à l'écran d'accueil Android** {#accessing-the-android-home-screen}
+Installez le fichier `PADS4IAdea.apk` depuis une clé USB. Vous trouvez le fichier sur votre PADS4 Server dans `http(s)://<server>/<domain>/apps`.
 
-<Steps>
-  <Step title="Étape 1">
-    Ouvrez **IAdea Basic Settings**.
-  </Step>
-  <Step title="Étape 2">
-    Cliquez sur **Advanced**.
-  </Step>
-  <Step title="Étape 3">
-    Appuyez **trois fois** dans le **coin inférieur droit** de l'écran.
-  </Step>
-  <Step title="Étape 4">
-    L'**écran d'accueil Android** est maintenant accessible.
-  </Step>
-</Steps>
+Vous pouvez aussi télécharger la dernière version depuis [GitHub](https://github.com/PADS4/PADS4-Viewer-IAdea/releases/latest). Dans ce cas, copiez aussi le fichier dans le dossier `Apps` du PADS4 Server, car l'écran installe la version présente sur le serveur.
 
-#### **Étapes d'installation** {#installation-steps}
+1. Copiez `PADS4IAdea.apk` sur une clé USB.
+2. Insérez la clé USB dans l'écran.
+3. Ouvrez **IAdea Basic Settings**.
+4. Sélectionnez **Advanced**.
+5. Sélectionnez trois fois le coin inférieur droit de l'écran. L'écran d'accueil Android s'ouvre.
+6. Ouvrez l'application **Files**.
+7. Sélectionnez **USB Disk**, puis `PADS4IAdea.apk`.
+8. Dans la boîte de dialogue de confirmation, sélectionnez **Continue**.
+9. Sélectionnez **Install**.
+10. Lorsque l'installation est terminée, sélectionnez **Done**.
 
-<Steps>
-  <Step title="Étape 1">
-    Copiez **PADS4IAdea.apk** sur une **clé USB**.
-  </Step>
-  <Step title="Étape 2">
-    Insérez la **clé USB** dans l'appareil **IAdea XDS-1078**.
-  </Step>
-  <Step title="Étape 3">
-    Ouvrez l'**application Files** sur l'appareil.
-  </Step>
-  <Step title="Étape 4">
-    Cliquez sur **USB Disk**.
-  </Step>
-  <Step title="Étape 5">
-    Sélectionnez **PADS4IAdea.apk** et cliquez sur **Continue** dans la boîte de dialogue qui s'affiche.
-  </Step>
-  <Step title="Étape 6">
-    Cliquez sur **Install** lorsque vous y êtes invité.
-  </Step>
-  <Step title="Étape 7">
-    Attendez la fin de l'installation et cliquez sur **Done**.
-  </Step>
-</Steps>
+## Démarrer le Viewer automatiquement {#start-the-viewer-automatically}
 
----
+Définissez PADS4IAdea comme application à lancer au démarrage de l'écran. Faites-le avant de connecter le Viewer au PADS4 Server.
 
-### **2.3 Configurer le démarrage automatique du PADS4 Viewer** {#2-3-setting-pads4-viewer-to-start-automatically}
+1. Ouvrez **IAdea Basic Settings**.
+2. Sélectionnez **Advanced**.
+3. Sélectionnez **Content** > **AppStart**.
+4. Sélectionnez **(+) Advanced**.
+5. Dans **Package Name**, saisissez `com.pads4.viewer.iadea`.
+6. Sélectionnez **Set** pour enregistrer le paramètre.
+7. Sélectionnez **Play** ou redémarrez l'écran. Le PADS4 Viewer démarre.
 
-<Steps>
-  <Step title="Étape 1">
-    Ouvrez **IAdea Basic Settings**.
-  </Step>
-  <Step title="Étape 2">
-    Cliquez sur **Advanced** → **Content**.
-  </Step>
-  <Step title="Étape 3">
-    Cliquez sur **AppStart**.
-  </Step>
-  <Step title="Étape 4">
-    Cliquez sur **(\+) Advanced**.
-  </Step>
-  <Step title="Étape 5">
-    Dans **Package Name**, saisissez :
+## Connecter le Viewer au PADS4 Server {#connect-the-viewer-to-the-pads4-server}
 
-    ```
-    com.pads4.viewer.iadea  
-    ```
-  </Step>
-  <Step title="Étape 6">
-    Cliquez sur **Set** pour enregistrer le paramètre.
-  </Step>
-  <Step title="Étape 7">
-    Redémarrez l'appareil ou cliquez sur **Play** pour démarrer le **PADS4 Viewer**.
-  </Step>
-</Steps>
+L'emplacement du serveur a ce format : `http(s)://<server>:<port>/<domain>`.
 
----
+- `http` ou `https` : utilisez `https` si votre PADS4 Server dispose d'un certificat SSL.
+- `<server>` : le nom DNS ou l'adresse IP de votre PADS4 Server.
+- `<port>` : nécessaire uniquement si votre PADS4 Server n'utilise pas le port par défaut.
+- `<domain>` : votre domaine PADS4, défini dans PADS4 System Management. Le domaine par défaut est `PADS4`.
 
-## **3. Fonctionnalités et capacités prises en charge** {#3-supported-features-&-capabilities}
+1. Ouvrez l'application PADS4IAdea, si elle n'est pas encore ouverte.
+2. Saisissez l'emplacement du PADS4 Server.
+3. (Facultatif) Saisissez un nom pour le Viewer. Si vous laissez le champ vide, le PADS4 Server génère un nom.
+4. Sélectionnez **Start**.
+5. Si l'application demande l'accès aux médias et aux fichiers, accordez-le.
 
-### **Prise en charge des éléments PADS4** {#pads4-element-support}
+L'écran télécharge et installe le PADS4 Viewer.
 
-| Fonctionnalité | Description |
-| :-----: | ---------------------------------------------------------------------------------------------- |
-| ✅ | **Texte, texte formaté, images** _(JPG, PNG, BMP, GIF jusqu'à 1920x1080)_ |
-| ✅ | **Lecture vidéo** _(H264, H265, WebM VP8 jusqu'à 1920x1080, jusqu'à 2 vidéos FHD simultanées)_ |
-| ✅ | **Streaming vidéo** _(streaming HTTPS et HLS pris en charge)_ |
-| ✅ | **Éléments web, tableau, PowerPoint, PDF** |
+<Check>
+  Le Viewer apparaît dans PADS4 CTRL Center sous **Viewers**. Cela signifie que la connexion fonctionne.
+</Check>
 
----
+## Fonctionnalités prises en charge et limitations {#supported-features-and-limitations}
 
-### **Fonctionnalités de gestion de l'appareil** {#device-management-features}
+### Général {#general}
 
-| Fonctionnalité | Description |
-| :-----: | ---------------------------------------------------------------- |
-| ✅ | **Gestion à distance de l'appareil** : gérée via **PADS4 CTRL Center** |
-| ✅ | **Redémarrer le Viewer et l'appareil** |
-| ❌ | **Éteindre l'appareil** : non pris en charge |
-| ✅ | **Prise en charge de TLS HTTPS** |
-| ❌ | **Wake-on-LAN** : non pris en charge |
-| ✅ | **Suivi de la preuve de diffusion** |
-| ✅ | **Mise en cache du contenu et plannings hors ligne** |
-| ❌ | **NFC/RFID** : non pris en charge |
+<table>
+  <colgroup>
+    <col width="330" />
+    <col width="130" />
+    <col width="259" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Fonctionnalité</th>
+      <th>Prise en charge</th>
+      <th>Remarques</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Mode hors ligne</td>
+      <td>Oui</td>
+      <td>Le contenu et les plannings sont stockés sur l'écran.</td>
+    </tr>
+    <tr>
+      <td>HTTP et HTTPS</td>
+      <td>Oui</td>
+      <td>HTTPS utilise TLS.</td>
+    </tr>
+  </tbody>
+</table>
+
+### Vidéo et images {#video-and-images}
+
+<table>
+  <colgroup>
+    <col width="330" />
+    <col width="130" />
+    <col width="259" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Fonctionnalité</th>
+      <th>Prise en charge</th>
+      <th>Remarques</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Vidéos sur une page</td>
+      <td>Oui</td>
+      <td>Jusqu'à 2 vidéos Full HD simultanées.</td>
+    </tr>
+    <tr>
+      <td>Formats vidéo</td>
+      <td>Oui</td>
+      <td>H.264, H.265 et WebM (VP8), jusqu'à 1920 × 1080 pixels.</td>
+    </tr>
+    <tr>
+      <td>Streaming vidéo</td>
+      <td>Oui</td>
+      <td>HTTPS et HLS.</td>
+    </tr>
+    <tr>
+      <td>Formats d'image</td>
+      <td>Oui</td>
+      <td>JPG, PNG, BMP et GIF, jusqu'à 1920 × 1080 pixels.</td>
+    </tr>
+  </tbody>
+</table>
+
+### Contenu et données {#content-and-data}
+
+<table>
+  <colgroup>
+    <col width="330" />
+    <col width="130" />
+    <col width="259" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Fonctionnalité</th>
+      <th>Prise en charge</th>
+      <th>Remarques</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Texte, texte formaté et tableaux</td>
+      <td>Oui</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Élément web</td>
+      <td>Oui</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>PowerPoint et PDF</td>
+      <td>Oui</td>
+      <td>PowerPoint doit être installé sur le PADS4 Server.</td>
+    </tr>
+  </tbody>
+</table>
+
+### Gestion de l'appareil {#device-management}
+
+<table>
+  <colgroup>
+    <col width="330" />
+    <col width="130" />
+    <col width="259" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Fonctionnalité</th>
+      <th>Prise en charge</th>
+      <th>Remarques</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Gestion à distance dans PADS4 CTRL Center</td>
+      <td>Oui</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Redémarrer le Viewer</td>
+      <td>Oui</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Redémarrer l'appareil</td>
+      <td>Oui</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Éteindre l'appareil</td>
+      <td>Non</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Wake-on-LAN</td>
+      <td>Non</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>NFC et RFID</td>
+      <td>Non</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Preuve de diffusion</td>
+      <td>Oui</td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>

@@ -1,233 +1,297 @@
 ---
 title: "IAdea XMP-8550 et XMP-8552"
-description: "Installez et configurez le PADS4 Viewer sur les lecteurs multimédias d'affichage 4K IAdea XMP-8550 et XMP-8552 sous Android 12 connectés à un PADS4 Server."
+description: "Installez et configurez le PADS4 Viewer sur les lecteurs IAdea XMP-8550 et XMP-8552 sous Android 12 : installation de l'application et connexion au serveur."
+sidebarTitle: "XMP-8550 et XMP-8552"
 ---
 
-Ce guide fournit des instructions pas à pas pour **installer et configurer le PADS4 Viewer** sur l'appareil **IAdea XMP-8550 / XMP-8552 (Android 12)**.
+Les IAdea XMP-8550 et XMP-8552 sont des lecteurs multimédias qui fonctionnent sous Android 12. Vous installez l'application PADS4IAdea sur le lecteur pour afficher les présentations PADS4. Cette page explique comment préparer le lecteur, installer l'application et la connecter à votre PADS4 Server.
 
----
+## Avant de commencer {#before-you-begin}
 
-## **1. Première utilisation** {#1-first-time-use}
+### Appareils pris en charge {#supported-devices}
 
-Avant l'installation, assurez-vous que le **PADS4 Server est installé et correctement configuré**.
+- IAdea XMP-8550 (Android 12)
+- IAdea XMP-8552 (Android 12)
 
-<Note>
-   La **version minimale du PADS4 Server** requise est **PADS4 Foundation 2023.1**.
-</Note>
+### Configuration minimale requise {#minimum-requirements}
 
-Lorsque vous allumez l'appareil pour la première fois, il affiche l'écran **Basic Settings**. **_(Sinon, réinitialisez l'appareil comme décrit dans la section 1.2 Réinitialiser l'appareil.)_**
+<table>
+  <colgroup>
+    <col width="240" />
+    <col width="479" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Exigence</th>
+      <th>Minimum</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>PADS4 Server</td>
+      <td>PADS4 2023.1 ou version ultérieure</td>
+    </tr>
+    <tr>
+      <td>Firmware de l'appareil</td>
+      <td>`4.0.2-48` ou version ultérieure</td>
+    </tr>
+    <tr>
+      <td>Version d'Android</td>
+      <td>Android 12</td>
+    </tr>
+  </tbody>
+</table>
 
----
+### Autres prérequis {#other-prerequisites}
 
-### **1.1 Prérequis** {#1-1-prerequisites}
+- Un PADS4 Server installé et en fonctionnement.
+- Une clé USB. Vous l'utilisez pour installer l'application.
+- Un accès réseau du lecteur vers le PADS4 Server.
+- Une souris USB, si vous devez mettre à jour le firmware.
 
-Avant d'installer **PADS4IAdea** sur l'**IAdea XMP-8550 / XMP-8552**, vérifiez que les conditions suivantes sont remplies :
+## Préparer l'appareil {#prepare-the-device}
 
-- **OS :** Android 12
-- **Version du firmware :** `4.0.2-48`
-- **Connectivité réseau :** l'appareil doit être connecté à un réseau
+Lorsque vous allumez le lecteur pour la première fois, il affiche l'écran **Basic Settings**. Si un autre écran s'affiche, réinitialisez le lecteur.
 
----
+### Réinitialiser l'appareil {#reset-the-device}
 
-### **1.2 Réinitialiser l'appareil** {#1-2-resetting-the-device}
+Réinitialisez le lecteur s'il a déjà été utilisé. Cela vide le stockage et évite les conflits logiciels.
 
-Si l'appareil a déjà été utilisé, effectuez une **réinitialisation d'usine** pour vider le stockage et éviter les conflits logiciels.
+<Warning>
+  La réinitialisation d'usine supprime toutes les données et tous les paramètres du lecteur. Sauvegardez d'abord les informations importantes.
+</Warning>
 
-<Steps>
-  <Step title="Étape 1">
-    Ouvrez les **Basic Settings** de l'IAdea.
-  </Step>
-  <Step title="Étape 2">
-    Cliquez sur **Advanced**.
-  </Step>
-  <Step title="Étape 3">
-    Sélectionnez **System → Factory Default**.
-  </Step>
-  <Step title="Étape 4">
-    Appuyez sur **OK** pour lancer la réinitialisation d'usine.
-  </Step>
-</Steps>
+1. Ouvrez **IAdea Basic Settings**.
+2. Sélectionnez **Advanced**.
+3. Sélectionnez **System** > **Factory Default**.
+4. Sélectionnez **OK** pour confirmer.
 
-Après la réinitialisation, l'**écran Basic Settings** s'affiche.
+Après la réinitialisation, le lecteur affiche **Basic Settings**.
 
----
+## Vérifier la version du firmware {#check-the-firmware-version}
 
-### **1.3 Vérifier le firmware de l'appareil** {#1-3-checking-device-firmware}
+Le PADS4 Viewer nécessite la version `4.0.2-48` du firmware, ou une version ultérieure, pour fonctionner pleinement.
 
-Pour garantir une **compatibilité totale avec le PADS4 Viewer**, vérifiez que l'appareil utilise le firmware **4.0.2-48**.
+1. Ouvrez **IAdea Basic Settings**.
+2. Sélectionnez **Advanced**.
+3. Sélectionnez **Information**.
+4. Sur le côté droit de l'écran, comparez la **Firmware Version** avec `4.0.2-48`.
 
-<Steps>
-  <Step title="Étape 1">
-    Ouvrez le menu **Basic Settings**.
-  </Step>
-  <Step title="Étape 2">
-    Cliquez sur **Advanced**.
-  </Step>
-  <Step title="Étape 3">
-    Sélectionnez **Information**.
-  </Step>
-  <Step title="Étape 4">
-    La **Firmware Version** s'affiche sur le côté droit de l'écran.
-  </Step>
-</Steps>
+Si la version est inférieure, [mettez à jour le firmware](#update-the-firmware).
 
----
+## Mettre à jour le firmware {#update-the-firmware}
 
-### **1.4 Mettre à jour le firmware de l'appareil** {#1-4-updating-device-firmware}
+Téléchargez le fichier de firmware de votre modèle depuis le [support IAdea](https://support.iadea.com/).
 
-Si le firmware est obsolète, mettez-le à jour en suivant les **instructions officielles d'IAdea**.
+<Warning>
+  N'éteignez pas le lecteur pendant la mise à jour. Après la mise à jour, vous ne pouvez pas revenir à une version antérieure du firmware.
+</Warning>
 
-Les mises à jour du firmware sont disponibles sur la [**page d'assistance IAdea**](https://support.iadea.com/).
+1. Copiez le fichier de firmware dans le dossier racine d'une clé USB.
+2. Allumez le lecteur et connectez une souris USB.
+3. Ouvrez **IAdea Basic Settings**.
+4. Sélectionnez **Advanced**.
+5. Sélectionnez **System** > **Firmware Update**.
+6. Insérez la clé USB dans le lecteur. Ne la retirez pas avant que le lecteur redémarre et affiche **Basic Settings**.
 
----
+## Installer le PADS4 Viewer {#install-pads4-viewer}
 
-## **2. Installer le PADS4 Viewer** {#2-installing-pads4-viewer}
+Installez le fichier `PADS4IAdea.apk` depuis une clé USB. Vous trouvez le fichier sur votre PADS4 Server dans `http(s)://<server>/<domain>/apps`.
 
-Suivez les étapes ci-dessous pour installer et configurer le **PADS4 Viewer sur l'IAdea XMP-8550 / XMP-8552**.
+Vous pouvez aussi télécharger la dernière version depuis [GitHub](https://github.com/PADS4/PADS4-Viewer-IAdea/releases/latest). Dans ce cas, copiez aussi le fichier dans le dossier `Apps` du PADS4 Server, car le lecteur installe la version présente sur le serveur.
 
----
+1. Copiez `PADS4IAdea.apk` sur une clé USB.
+2. Insérez la clé USB dans le lecteur.
+3. Ouvrez **IAdea Basic Settings**.
+4. Sélectionnez **Advanced**.
+5. Sélectionnez trois fois le coin inférieur droit de l'écran. L'écran d'accueil Android s'ouvre.
+6. Ouvrez l'application **File Manager**. Si l'application demande les autorisations de stockage et USB, accordez-les.
+7. Dans le coin supérieur gauche, sélectionnez **Internal Storage**, puis **USB Storage**.
+8. Sélectionnez `PADS4IAdea.apk`.
+9. Sélectionnez **Install**.
+10. Lorsque l'installation est terminée, sélectionnez **Open**.
 
-### **2.1 Installer PADS4IAdea depuis une clé USB** {#2-1-installing-pads4iadea-from-usb-stick}
+## Démarrer le Viewer automatiquement {#start-the-viewer-automatically}
 
-Le fichier **PADS4IAdea.apk** est disponible sur le **PADS4 Server** à l'emplacement suivant :
+Définissez PADS4IAdea comme application à lancer au démarrage du lecteur. Faites-le avant de connecter le Viewer au PADS4 Server.
 
-```
-https://[YourPADS4Server]/PADS4/apps  
-```
+1. Dans l'application PADS4IAdea, sélectionnez **System Settings**.
+2. Sélectionnez **Advanced**.
+3. Sélectionnez **Content** > **AppStart**.
+4. Ouvrez le sous-menu **Advanced**.
+5. Dans **Package Name**, saisissez `com.pads4.viewer.iadea`.
+6. Sélectionnez **Set** pour enregistrer le paramètre.
+7. Sélectionnez le bouton **Back** pour revenir à **Basic Settings**.
 
-Vous pouvez aussi télécharger la dernière version depuis [**ce lien**](https://github.com/PADS4/PADS4-Viewer-IAdea/releases/latest) et la placer dans le **répertoire apps du PADS4 Server**.
+## Connecter le Viewer au PADS4 Server {#connect-the-viewer-to-the-pads4-server}
 
-#### **Étapes d'installation** {#installation-steps}
+L'emplacement du serveur a ce format : `http(s)://<server>:<port>/<domain>`.
 
-<Steps>
-  <Step title="Étape 1">
-    Copiez **PADS4IAdea.apk** sur une **clé USB**.
-  </Step>
-  <Step title="Étape 2">
-    Insérez la **clé USB** dans l'appareil **IAdea XMP-8550 / XMP-8552**.
-  </Step>
-  <Step title="Étape 3">
-    Ouvrez **Basic Settings**.
-  </Step>
-  <Step title="Étape 4">
-    Cliquez sur **Advanced**.
-  </Step>
-  <Step title="Étape 5">
-    Cliquez **trois fois** dans le **coin inférieur droit** du **menu Advanced** pour accéder à Android.
-  </Step>
-  <Step title="Étape 6">
-    L'**écran d'accueil Android** est maintenant visible.
-  </Step>
-  <Step title="Étape 7">
-    Ouvrez l'**application File Manager**.
-  </Step>
-  <Step title="Étape 8">
-    Accordez les **autorisations de stockage et USB** si vous y êtes invité.
-  </Step>
-  <Step title="Étape 9">
-    Cliquez sur **Internal Storage** (en haut à gauche), puis sélectionnez **USB Storage**.
-  </Step>
-  <Step title="Étape 10">
-    Sélectionnez **PADS4IAdea.apk** et cliquez sur **Install**.
-  </Step>
-  <Step title="Étape 11">
-    Une fois l'installation terminée, appuyez sur **Open**.
-  </Step>
-</Steps>
+- `http` ou `https` : utilisez `https` si votre PADS4 Server dispose d'un certificat SSL.
+- `<server>` : le nom DNS ou l'adresse IP de votre PADS4 Server.
+- `<port>` : nécessaire uniquement si votre PADS4 Server n'utilise pas le port par défaut.
+- `<domain>` : votre domaine PADS4, défini dans PADS4 System Management. Le domaine par défaut est `PADS4`.
 
----
+1. Ouvrez l'application PADS4IAdea, si elle n'est pas encore ouverte.
+2. Saisissez l'emplacement du PADS4 Server.
+3. (Facultatif) Saisissez un nom pour le Viewer. Si vous laissez le champ vide, le PADS4 Server génère un nom.
+4. Sélectionnez **Start**.
+5. Lorsque l'application demande l'autorisation de stocker durablement le contenu, accordez-la.
 
-## **3. Configurer l'appareil pour PADS4IAdea** {#3-configuring-the-device-for-pads4iadea}
+Chrome se met à jour en arrière-plan, puis l'application redémarre.
 
-Pour que le **PADS4 Viewer démarre automatiquement**, mettez à jour les paramètres de l'appareil.
+<Check>
+  Le Viewer apparaît dans PADS4 CTRL Center sous **Viewers**. Cela signifie que la connexion fonctionne.
+</Check>
 
----
+## Mettre à jour le PADS4 Viewer {#update-pads4-viewer}
 
-### **3.1 Définir le démarrage automatique** {#3-1-setting-automatic-start}
+Le PADS4 Viewer et l'application PADS4IAdea se mettent à jour automatiquement lorsque le PADS4 Server est mis à jour.
 
-<Steps>
-  <Step title="Étape 1">
-    Ouvrez l'**application PADS4IAdea** et cliquez sur **System Settings**.
-  </Step>
-  <Step title="Étape 2">
-    Cliquez sur **Advanced**.
-  </Step>
-  <Step title="Étape 3">
-    Sélectionnez **Content → AppStart**.
-  </Step>
-  <Step title="Étape 4">
-    Ouvrez le **sous-menu Advanced**.
-  </Step>
-  <Step title="Étape 5">
-    Dans **Package Name**, saisissez :
+## Fonctionnalités prises en charge et limitations {#supported-features-and-limitations}
 
-    ```
-    com.pads4.viewer.iadea  
-    ```
-  </Step>
-  <Step title="Étape 6">
-    Cliquez sur **Set** pour enregistrer le paramètre.
-  </Step>
-  <Step title="Étape 7">
-    Cliquez sur le **bouton Back** pour revenir à **Basic Settings**.
-  </Step>
-</Steps>
+### Général {#general}
 
----
+<table>
+  <colgroup>
+    <col width="330" />
+    <col width="130" />
+    <col width="259" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Fonctionnalité</th>
+      <th>Prise en charge</th>
+      <th>Remarques</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Mises à jour automatiques du Viewer</td>
+      <td>Oui</td>
+      <td>Lorsque le PADS4 Server est mis à jour.</td>
+    </tr>
+    <tr>
+      <td>Mode hors ligne</td>
+      <td>Oui</td>
+      <td>Le Viewer continue la lecture pendant 7 jours.</td>
+    </tr>
+    <tr>
+      <td>HTTP et HTTPS</td>
+      <td>Oui</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Cluster Viewer</td>
+      <td>Oui</td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
 
-### **3.2 Se connecter au PADS4 Server** {#3-2-connecting-to-pads4-server}
+### Vidéo et images {#video-and-images}
 
-**Format de l'adresse du PADS4 Server :**
+<table>
+  <colgroup>
+    <col width="330" />
+    <col width="130" />
+    <col width="259" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Fonctionnalité</th>
+      <th>Prise en charge</th>
+      <th>Remarques</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Vidéos sur une page</td>
+      <td>Oui</td>
+      <td>Jusqu'à 2 vidéos.</td>
+    </tr>
+    <tr>
+      <td>Streaming vidéo</td>
+      <td>Non</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Lecture vidéo continue</td>
+      <td>Oui</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Rotation, réflexion, inclinaison et retournement vidéo</td>
+      <td>Oui</td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
 
-```
-protocol://host:port/hostpath/  
-```
+### Contenu et données {#content-and-data}
 
-- **Protocole :** `http` ou `https` (selon le certificat SSL).
-- **Hôte :** nom DNS ou **adresse IP** du **PADS4 Server**.
-- **Port :** _(facultatif, à indiquer uniquement si vous utilisez des ports autres que ceux par défaut)._
-- **Host Path :** configuré dans **System Management** _`(par défaut : PADS4)`_.
+<table>
+  <colgroup>
+    <col width="330" />
+    <col width="130" />
+    <col width="259" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Fonctionnalité</th>
+      <th>Prise en charge</th>
+      <th>Remarques</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>PowerPoint et PDF</td>
+      <td>Oui</td>
+      <td>PowerPoint doit être installé sur le PADS4 Server.</td>
+    </tr>
+  </tbody>
+</table>
 
-#### **Étapes de connexion** {#connection-steps}
+### Gestion de l'appareil {#device-management}
 
-<Steps>
-  <Step title="Étape 1">
-    Saisissez l'**emplacement du PADS4 Server**.
-  </Step>
-  <Step title="Étape 2 - *Facultatif*">
-    Indiquez un **nom de Viewer** (si vous le laissez vide, PADS4 en génère un).
-  </Step>
-  <Step title="Étape 3">
-    Appuyez sur **Start**.
-  </Step>
-  <Step title="Étape 4">
-    Accordez l'**autorisation de stocker durablement le contenu** lorsque vous y êtes invité.
-  </Step>
-  <Step title="Étape 5">
-    **Chrome se met à jour** en arrière-plan, puis l'application redémarre.
-  </Step>
-</Steps>
-
----
-
-## **4. Mettre à jour le PADS4 Viewer et l'application PADS4IAdea** {#4-updating-pads4-viewer-&-pads4iadea-app}
-
-Le **PADS4 Viewer et l'application PADS4IAdea** se **mettent à jour automatiquement** lorsque le **PADS4 Server** est mis à jour.
-
----
-
-## **5. Fonctionnalités et capacités prises en charge** {#5-supported-features-&-capabilities}
-
-| Fonctionnalité | Description |
-| :-----: | ---------------------------------------------------------------------------------------------- |
-| ✅ | **Mises à jour logicielles automatiques** : mise à jour lors de la mise à jour du **PADS4 Server**. |
-| ✅ | **Mode hors ligne** : l'appareil continue de diffuser les présentations pendant **7 jours** hors ligne. |
-| ✅ | **Prise en charge de HTTP et HTTPS** |
-| ✅ | **Prise en charge du Cluster Viewer** |
-| ✅ | **2 vidéos par page au maximum** : prend en charge la **vidéo continue, la rotation, la réflexion, l'inclinaison et le retournement**. |
-| ❌ | **Streaming vidéo** : non pris en charge. |
-| ✅ | **Éléments PowerPoint et PDF** : _(PowerPoint doit être installé sur le PADS4 Server)_. |
-| ✅ | **Gestion de l'appareil** : contrôle à distance via **PADS4 CTRL Center et PADS4 Agent**. |
-| ✅ | **Redémarrage de l'appareil et du Viewer** : pris en charge. |
-| ❌ | **Wake-on-LAN** : non pris en charge. |
-| ✅ | **Suivi de la preuve de diffusion** : surveille l'historique de lecture du contenu. |
+<table>
+  <colgroup>
+    <col width="330" />
+    <col width="130" />
+    <col width="259" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Fonctionnalité</th>
+      <th>Prise en charge</th>
+      <th>Remarques</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Gestion à distance dans PADS4 CTRL Center</td>
+      <td>Oui</td>
+      <td>Également disponible dans PADS4 Agent.</td>
+    </tr>
+    <tr>
+      <td>Redémarrer le Viewer</td>
+      <td>Oui</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Redémarrer l'appareil</td>
+      <td>Oui</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Wake-on-LAN</td>
+      <td>Non</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Preuve de diffusion</td>
+      <td>Oui</td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
