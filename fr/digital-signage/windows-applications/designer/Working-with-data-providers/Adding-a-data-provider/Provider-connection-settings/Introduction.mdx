@@ -1,0 +1,125 @@
+---
+title: "Introduction aux fournisseurs de données"
+sidebarTitle: "Introduction"
+description: "Découvrez ce qu'est un fournisseur de données, à quoi il sert et quelles sources vous pouvez connecter à une présentation PADS4."
+---
+
+Un *fournisseur de données* connecte votre présentation à une source de données, par exemple une base de données, un flux XML ou un fichier Microsoft Excel. Votre présentation affiche alors les données actuelles de cette source. Lorsque les données changent, le contenu de vos écrans change aussi. Vous n'avez pas à modifier ni à republier la présentation.
+
+Cette section décrit les paramètres de connexion de chaque type de fournisseur de données.
+
+## À quoi servent les fournisseurs de données
+
+Utilisez un fournisseur de données pour les informations qui changent souvent ou qui sont déjà gérées dans un autre système. Par exemple :
+
+<table>
+  <colgroup>
+    <col width="300" />
+    <col width="419" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Ce que vous voulez afficher</th>
+      <th>Source de données possible</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Les réunions du jour à côté d'une salle de réunion</td>
+      <td>[Microsoft Office 365 Exchange](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-to-Office-365-Exchange) ou [Google Workspace Calendar](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-to-Google-Workspace-Calendar)</td>
+    </tr>
+    <tr>
+      <td>Les arrivées et les départs d'un aéroport</td>
+      <td>[PADS4 FIDS](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-to-PADS4FIDS)</td>
+    </tr>
+    <tr>
+      <td>Des prix, des menus ou des listes de produits</td>
+      <td>[Microsoft Excel](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-a-Micorsoft-Excel-Sheet) ou [Google Sheets](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-to-Google-Workspace-Sheets)</td>
+    </tr>
+    <tr>
+      <td>Des chiffres de production ou d'autres données d'entreprise</td>
+      <td>[Microsoft SQL Server](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-a-Microsoft-SQL-Server-Database) ou une autre base de données</td>
+    </tr>
+    <tr>
+      <td>Des titres d'actualité</td>
+      <td>[Flux RSS](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/connect-an-rss-feed)</td>
+    </tr>
+    <tr>
+      <td>Des informations de caméras et de capteurs</td>
+      <td>[PADS4 Sensors](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Provider-connection-settings/Connecting-to-PADS4-Sensors)</td>
+    </tr>
+  </tbody>
+</table>
+
+## Fonctionnement des fournisseurs de données
+
+Un fournisseur de données fournit ses données sous forme de table avec des lignes et des colonnes, quelle que soit la source. Dans une liste de réunions, par exemple, chaque ligne est une réunion, et les colonnes contiennent la salle, l'heure de début et le sujet. Vous sélectionnez ensuite la colonne et la ligne qu'un élément de page affiche.
+
+PADS4 récupère à nouveau les données à intervalle fixe. Vous définissez cet intervalle dans les [paramètres avancés du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/advanced-provider-settings).
+
+## Sources de données que vous pouvez connecter
+
+Les pages de cette section sont regroupées par type de source de données :
+
+<table>
+  <colgroup>
+    <col width="300" />
+    <col width="419" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Groupe</th>
+      <th>Sources de données</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>**En ligne**</td>
+      <td>Flux et services Web : RSS, XML, texte, JSON, OData, SOAP, WSDL et dossiers FTP</td>
+    </tr>
+    <tr>
+      <td>**Fichiers locaux**</td>
+      <td>Fichiers texte, RSS, Media RSS et XML, et dossiers contenant des fichiers</td>
+    </tr>
+    <tr>
+      <td>**PADS4**</td>
+      <td>Données de PADS4 : connexions des Viewers, PADS4 Sensors et PADS4 FIDS</td>
+    </tr>
+    <tr>
+      <td>**Microsoft**</td>
+      <td>Produits Microsoft : Office 365, Exchange Server, Excel, Teams, SharePoint et Dynamics CRM</td>
+    </tr>
+    <tr>
+      <td>**Google**</td>
+      <td>Google Workspace Calendar et Google Workspace Sheets</td>
+    </tr>
+    <tr>
+      <td>**Réseaux sociaux**</td>
+      <td>Messages, photos et vidéos de réseaux sociaux, comme LinkedIn, Facebook et YouTube</td>
+    </tr>
+    <tr>
+      <td>**Bases de données**</td>
+      <td>Microsoft SQL Server, PostgreSQL, Microsoft Access, connexions ODBC et OLEDB, et tables statiques</td>
+    </tr>
+    <tr>
+      <td>**Contenu**</td>
+      <td>Systèmes d'autres fournisseurs, comme Genesys, Zendesk et Quividi</td>
+    </tr>
+    <tr>
+      <td>**Autres**</td>
+      <td>Sources qui n'entrent dans aucun autre groupe, comme un port RS232, les heures de prière ou la combinaison de deux fournisseurs de données</td>
+    </tr>
+  </tbody>
+</table>
+
+Pour la liste complète avec une description de chaque type, consultez [Choisir un type de fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Choosing-a-provider-type).
+
+## Connecter une source de données
+
+Vous ajoutez tous les fournisseurs de données de la même façon. Seuls les paramètres de connexion diffèrent selon le type.
+
+1. Démarrez l'assistant Data Provider Wizard et sélectionnez un type de fournisseur. Consultez [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider).
+2. Saisissez un nom pour le fournisseur de données et renseignez les autres [paramètres généraux](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings).
+3. Saisissez les paramètres de connexion. Utilisez la page de votre type de fournisseur dans cette section.
+
+Si plusieurs présentations ont besoin des mêmes données, ou si les concepteurs ne doivent pas voir les identifiants, utilisez plutôt un [Data Vault Provider](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/use-data-vault-providers).
