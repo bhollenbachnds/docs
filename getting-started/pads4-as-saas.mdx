@@ -1,0 +1,189 @@
+---
+title: "PADS4 as a SaaS solution"
+sidebarTitle: "PADS4 as SaaS"
+description: "Compare PADS4 as SaaS with an installation on your own server, see who manages what, and check what you need on your network before you start."
+---
+
+With PADS4 as software as a service (SaaS), PADS4 hosts and maintains the PADS4 Server for you. You don't install a server. You open PADS4 CTRL Center in your web browser, and your Viewers connect to the hosted server over the internet.
+
+This page explains how SaaS differs from an installation on your own server, and what you still set up yourself.
+
+## How PADS4 as SaaS works
+
+A PADS4 environment has a server, applications to manage it, and Viewers that show the content. With SaaS, only the place of the server changes:
+
+- **PADS4 Server** runs in an environment that PADS4 hosts. It stores your content, schedules, and settings.
+- **PADS4 CTRL Center** opens in Google Chrome or Microsoft Edge, at the address of your SaaS environment.
+- **PADS4 web applications**, such as Designer, Scheduler, Workspace, and FIDS, also open in your web browser. You don't install them.
+- **PADS4 Windows applications** are available too, for example for Designer and Scheduler. If you use them, you install them on your own computer and connect them to the hosted server.
+- **Viewers** run on the media players and displays at your locations and connect to the hosted server.
+
+## SaaS models
+
+PADS4 offers three SaaS models:
+
+<table>
+  <colgroup>
+    <col width="150" />
+    <col width="300" />
+    <col width="269" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Model</th>
+      <th>Where PADS4 Server runs</th>
+      <th>When to use it</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Shared</td>
+      <td>On a hosted environment that more than one customer uses. Each customer has a separate PADS4 environment.</td>
+      <td>You want to use PADS4 without managing a server.</td>
+    </tr>
+    <tr>
+      <td>Private</td>
+      <td>On a hosted environment that only your organization uses.</td>
+      <td>You want a hosted server, but your organization needs more separation from other customers.</td>
+    </tr>
+    <tr>
+      <td>Hybrid</td>
+      <td>Partly on a hosted environment and partly on your own infrastructure.</td>
+      <td>Some locations, integrations, or data must stay on your own infrastructure.</td>
+    </tr>
+  </tbody>
+</table>
+
+To install PADS4 completely on your own server instead, see [Install PADS4: quick start](/getting-started/install-pads4-quick-start).
+
+## Hosting location and uptime
+
+- **Hosting location**: PADS4 hosts the SaaS environments in the European Union (EU).
+- **Uptime**: PADS4 offers 99% uptime for the SaaS environments.
+
+## Who manages what
+
+With SaaS, PADS4 manages the server. You manage your own users, content, and Viewers, the same as with an installation on your own server. With the hybrid model, you also manage the parts that run on your own infrastructure.
+
+<table>
+  <colgroup>
+    <col width="359" />
+    <col width="180" />
+    <col width="180" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Task</th>
+      <th>SaaS</th>
+      <th>Your own server</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Server hardware and Windows</td>
+      <td>PADS4</td>
+      <td>You</td>
+    </tr>
+    <tr>
+      <td>Installation and updates of PADS4 Server</td>
+      <td>PADS4</td>
+      <td>You</td>
+    </tr>
+    <tr>
+      <td>Backups of PADS4 Server</td>
+      <td>PADS4</td>
+      <td>You</td>
+    </tr>
+    <tr>
+      <td>License activation</td>
+      <td>PADS4</td>
+      <td>You</td>
+    </tr>
+    <tr>
+      <td>Server-level settings, such as Domains</td>
+      <td>PADS4</td>
+      <td>You</td>
+    </tr>
+    <tr>
+      <td>Users, roles, and single sign-on (SSO)</td>
+      <td>You</td>
+      <td>You</td>
+    </tr>
+    <tr>
+      <td>Content, schedules, and bookings</td>
+      <td>You</td>
+      <td>You</td>
+    </tr>
+    <tr>
+      <td>Viewers, displays, and your own network</td>
+      <td>You</td>
+      <td>You</td>
+    </tr>
+  </tbody>
+</table>
+
+## What you need on your side
+
+The [system requirements for PADS4 Server](/getting-started/system-requirements) don't apply to SaaS, because you don't run the server. You need:
+
+- **Browser**: Google Chrome or Microsoft Edge, to open PADS4 CTRL Center and the web applications.
+- **Viewers**: media players or displays that can run the PADS4 Viewer. See [Certified devices](/certified-devices/introduction).
+- **Internet connection**: at every location with Viewers or users.
+- **Firewall rules**: outbound access from your network to your SaaS environment, as listed in the next table.
+
+<table>
+  <colgroup>
+    <col width="120" />
+    <col width="120" />
+    <col width="479" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Port</th>
+      <th>Protocol</th>
+      <th>Used by</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>443</td>
+      <td>HTTPS</td>
+      <td>PADS4 CTRL Center, the web applications, and HTML5 Viewers</td>
+    </tr>
+    <tr>
+      <td>7237</td>
+      <td>TCP</td>
+      <td>Windows Viewers and PADS4 Windows applications</td>
+    </tr>
+  </tbody>
+</table>
+
+For the ports of a PADS4 Server on your own infrastructure, for example with the hybrid model, see [Network and firewall requirements](/getting-started/network-requirements).
+
+## Connect to systems on your own network
+
+A hosted server is outside your local network. Check this for each system that you want to connect:
+
+- **Data sources**: if a data provider uses the Data Server, the hosted PADS4 Server must be able to reach the data source. If the source is available only on your local network, clear the Data Server option. PADS4 Designer and every Viewer then retrieve the data themselves, so they must be able to reach the source. See [General data provider settings](/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings).
+- **Device gateways for PADS4 Workspace**: some gateways, such as the Philips Hue Bridge, accept only connections from the local network. Install the PADS4 Gateway Proxy on a Windows computer in the same network as the gateway. You need PADS4 2025.2 or later. See [Gateway Proxy](/ctrl-centre/sensors/gateway/gateway-proxy).
+- **Automatic server detection**: Viewers and applications can't find a hosted server automatically, because detection works only on the local network. Enter the address of your SaaS environment instead.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Open PADS4 CTRL Center" icon="gauge" href="/ctrl-centre/introduction">
+    Sign in and see what you can manage from the web console.
+  </Card>
+
+  <Card title="Add users and roles" icon="users" href="/ctrl-centre/administration/user-management/Roles">
+    Give people access and control what they can do.
+  </Card>
+
+  <Card title="Set up single sign-on" icon="key" href="/ctrl-centre/administration/microsoft-entra-id">
+    Let users sign in with their Microsoft Entra ID account.
+  </Card>
+
+  <Card title="Choose a certified device" icon="tv" href="/certified-devices/introduction">
+    Find a media player or display that is certified for PADS4.
+  </Card>
+</CardGroup>
