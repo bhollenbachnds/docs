@@ -1,29 +1,34 @@
 ---
-title: "Connecter un fournisseur de données .NET framework"
-sidebarTitle: ".NET framework"
-description: "Connectez PADS4 à MySQL, Oracle, SQL Server et d'autres bases de données avec un fournisseur .NET framework et une instruction SQL."
+- title: Connecter un fournisseur de données .NET framework
+- sidebarTitle: .NET framework
+- description: Connectez PADS4 à MySQL, Oracle, SQL Server et d'autres bases de
+    données avec un fournisseur de données .NET framework et une instruction
+    SQL.
 ---
 
-Utilisez le type de fournisseur .NET framework pour vous connecter à des bases de données comme MySQL, Oracle et Microsoft SQL Server.
+Utilisez le type de fournisseur .NET framework pour vous connecter à des bases de données telles que MySQL, Oracle et Microsoft SQL Server.
 
 ## Avant de commencer
 
-Installez le pilote .NET pour votre type de base de données. Consultez [Installer le pilote](#installer-le-pilote).
+Installez le pilote .NET pour votre type de base de données. Voir [Installer le pilote](#install-the-driver).
 
-## Saisir les paramètres de connexion
+## Entrez les paramètres de connexion
 
 <Steps>
-  <Step title="Sélectionner le type de fournisseur">
-    Démarrez l'assistant **Data Provider Wizard**, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **.NET framework**, puis **Next**.
+  <Step title="Sélectionnez le type de fournisseur">
+    Démarrez l'assistant Fournisseur de données, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **.NET framework**, puis sélectionnez **Suivant**.
   </Step>
-  <Step title="Saisir les paramètres généraux">
-    Saisissez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Next**.
+
+  <Step title="Entrez les paramètres généraux">
+    Entrez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Suivant**.
   </Step>
-  <Step title="Sélectionner le fournisseur de données .NET">
-    Dans **Provider**, sélectionnez un fournisseur de données .NET framework installé. Si votre fournisseur ne figure pas dans la liste, son pilote n'est pas installé correctement.
+
+  <Step title="Sélectionnez le fournisseur de données .NET">
+    Dans **Fournisseur**, sélectionnez un fournisseur de données .NET framework installé. Si votre fournisseur ne figure pas dans la liste, son pilote n'est pas installé correctement.
   </Step>
-  <Step title="Saisir la chaîne de connexion">
-    Dans **Connection String**, saisissez la chaîne de connexion à la base de données. Le format dépend du fournisseur de données .NET. Consultez la documentation du fournisseur ou [connectionstrings.com](https://www.connectionstrings.com).
+
+  <Step title="Entrez la chaîne de connexion">
+    Dans **Chaîne de connexion**, entrez la chaîne pour vous connecter à la base de données. Le format dépend du fournisseur de données .NET. Consultez la documentation du fournisseur ou [connectionstrings.com](https://www.connectionstrings.com).
 
     Par exemple, pour une base de données MySQL :
 
@@ -31,21 +36,25 @@ Installez le pilote .NET pour votre type de base de données. Consultez [Install
     Server=192.168.1.10;Port=3306;Database=mysampledb;Uid=myuser;Pwd=mypassword;pooling=false;
     ```
   </Step>
+
   <Step title="Masquer la chaîne de connexion">
-    (Facultatif) Dans **Optional Password**, saisissez un mot de passe. La prochaine fois qu'une personne modifie le fournisseur de données, la chaîne de connexion n'est visible qu'après la saisie de ce mot de passe.
+    (Facultatif) Dans **Mot de passe facultatif**, entrez un mot de passe. La prochaine fois que quelqu'un modifiera le fournisseur de données, la chaîne de connexion ne sera visible qu'après avoir saisi ce mot de passe.
   </Step>
-  <Step title="Saisir l'instruction SQL">
-    Dans **SQL Statement**, saisissez l'instruction qui récupère les données. Par exemple :
+
+  <Step title="Entrez l'instruction SQL">
+    Dans **Instruction SQL**, entrez l'instruction qui récupère les données. Par exemple :
 
     ```sql
     SELECT * FROM MyTable
     ```
   </Step>
-  <Step title="Tester la connexion">
-    Sélectionnez **Test**.
+
+  <Step title="Testez la connexion">
+    Sélectionnez **Tester**.
   </Step>
-  <Step title="Terminer l'assistant">
-    Sélectionnez **Next** et effectuez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+
+  <Step title="Terminez l'assistant">
+    Sélectionnez **Suivant** et complétez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
   </Step>
 </Steps>
 
@@ -53,5 +62,5 @@ Installez le pilote .NET pour votre type de base de données. Consultez [Install
 
 L'ordinateur qui récupère les données a besoin du pilote .NET et d'un accès à la base de données :
 
-- **Avec le [Data Server](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings)** : le PADS4 Server.
-- **Sans le Data Server** : l'ordinateur avec PADS4 Designer (pour l'aperçu) et chaque Viewer.
+* **Avec le [Data Server](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings)** : le PADS4 Server.
+* **Sans le Data Server** : l'ordinateur avec PADS4 Designer (pour l'aperçu) et chaque Viewer.

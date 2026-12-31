@@ -1,108 +1,125 @@
 ---
-title: "Connecter un flux Newmarket Delphi"
-sidebarTitle: "Newmarket Delphi"
-description: "Affichez des données hôtelières de Newmarket Delphi dans PADS4, comme les lieux, les réservations et les fonctions des salles."
+- title: Connecter un flux Newmarket Delphi
+- sidebarTitle: Newmarket Delphi
+- description: Affichez les données d'hospitalité de Newmarket Delphi dans PADS4,
+    telles que les emplacements, les événements de réservation et les fonctions
+    des salles.
 ---
 
-Utilisez le type de fournisseur Newmarket Delphi pour afficher des données hôtelières, comme les réservations et les fonctions des salles. Les paramètres dépendent de la version de votre serveur Delphi.
+Utilisez le type de fournisseur Newmarket Delphi pour afficher des données d'hospitalité, telles que les réservations et les fonctions de salle. Les paramètres dépendent de la version de votre serveur Delphi.
 
-## Saisir les paramètres de connexion
+## Entrez les paramètres de connexion
 
 <Steps>
-  <Step title="Sélectionner le type de fournisseur">
-    Démarrez l'assistant **Data Provider Wizard**, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **Newmarket Delphi**, puis **Next**.
+  <Step title="Sélectionnez le type de fournisseur">
+    Démarrez l'assistant de fournisseur de données, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **Newmarket Delphi**, puis sélectionnez **Suivant**.
   </Step>
-  <Step title="Saisir les paramètres généraux">
-    Saisissez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Next**.
+
+  <Step title="Entrez les paramètres généraux">
+    Entrez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Suivant**.
   </Step>
-  <Step title="Sélectionner la version">
-    Sous **Version**, sélectionnez **NewMarket Delphi NWS** ou **NewMarket Delphi Server (until version 9.6)**.
+
+  <Step title="Sélectionnez la version">
+    Sous **Version**, sélectionnez **NewMarket Delphi NWS** ou **NewMarket Delphi Server (jusqu'à la version 9.6)**.
   </Step>
-  <Step title="Saisir les paramètres de votre version">
-    Consultez [Paramètres de Delphi NWS](#settings-for-delphi-nws) ou [Paramètres des anciens serveurs Delphi](#settings-for-older-delphi-servers). Sélectionnez ensuite **Next**.
+
+  <Step title="Entrez les paramètres de votre version">
+    Consultez [Paramètres pour Delphi NWS](#settings-for-delphi-nws) ou [Paramètres pour les anciens serveurs Delphi](#settings-for-older-delphi-servers). Puis sélectionnez **Suivant**.
   </Step>
-  <Step title="Sélectionner la période">
-    Définissez le début sous **From** et la fin sous **Until**. Consultez [Période](#period).
+
+  <Step title="Sélectionnez la période">
+    Définissez le début sous **De** et la fin sous **Jusqu'à**. Consultez [Période](#period).
   </Step>
-  <Step title="Terminer l'assistant">
-    Sélectionnez **Next** et effectuez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+
+  <Step title="Terminez l'assistant">
+    Sélectionnez **Suivant** et complétez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
   </Step>
 </Steps>
 
-## Paramètres de Delphi NWS {#settings-for-delphi-nws}
+## Paramètres pour Delphi NWS
 
-Saisissez les identifiants et sélectionnez **Connect**. Si le fournisseur de données a déjà des identifiants, PADS4 se connecte automatiquement. Sélectionnez ensuite le type de données dans **Request** :
+Entrez les identifiants et sélectionnez **Connexion**. Si le fournisseur de données possède déjà des identifiants, PADS4 se connecte automatiquement. Sélectionnez ensuite le type de données dans **Requête** :
 
 <table>
   <colgroup>
     <col width="230" />
+
     <col width="489" />
   </colgroup>
+
   <thead>
     <tr>
-      <th>Request</th>
+      <th>Requête</th>
       <th>Paramètres</th>
     </tr>
   </thead>
+
   <tbody>
     <tr>
-      <td>**Location**</td>
-      <td>Sélectionnez l'ID du lieu.</td>
+      <td>**Emplacement**</td>
+      <td>Sélectionnez l'ID d'emplacement.</td>
     </tr>
+
     <tr>
-      <td>**Booking Events**</td>
-      <td>Sélectionnez l'ID du lieu et la période. Sélectionnez **Only show posted events** pour masquer les événements qui ne sont pas publiés.</td>
+      <td>**Événements de réservation**</td>
+      <td>Sélectionnez l'ID d'emplacement et la période. Sélectionnez **Afficher uniquement les événements publiés** pour masquer les événements qui ne sont pas publiés.</td>
     </tr>
+
     <tr>
-      <td>**Room Functions** et **Room Group Functions**</td>
-      <td>Sélectionnez un ou plusieurs lieux. Sélectionnez **External ID** si les ID des lieux sont externes.</td>
+      <td>**Fonctions de salle** et **Fonctions de groupe de salles**</td>
+      <td>Sélectionnez un ou plusieurs emplacements. Sélectionnez **External ID** si les ID d'emplacement sont externes.</td>
     </tr>
   </tbody>
 </table>
 
 Pour ajouter des colonnes avec plus d'informations, sélectionnez **Include location data** ou **Include room data**. Ces options peuvent ralentir le fournisseur de données.
 
-## Paramètres des anciens serveurs Delphi {#settings-for-older-delphi-servers}
+## Paramètres pour les anciens serveurs Delphi
 
 <Frame>
-  <img
-    src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-newmarketdelphi.png"
-    alt="Les paramètres de Newmarket Delphi Server jusqu'à la version 9.6"
-  />
+  <img src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviderWizard-newmarketdelphi.png" alt="The settings for Newmarket Delphi Server until version 9.6" />
 </Frame>
 
 <table>
   <colgroup>
     <col width="230" />
+
     <col width="489" />
   </colgroup>
+
   <thead>
     <tr>
       <th>Paramètre</th>
       <th>Description</th>
     </tr>
   </thead>
+
   <tbody>
     <tr>
       <td>**Delphi service url**</td>
       <td>L'adresse du serveur Delphi dans votre réseau, par exemple `http://<ip-address>/MeetingSpaceServices/Request.asmx`.</td>
     </tr>
+
     <tr>
       <td>**Property Key**</td>
       <td>L'ID (numéro) du bâtiment.</td>
     </tr>
+
     <tr>
-      <td>**Username**</td>
-      <td>Le nom d'utilisateur, aussi appelé vendor system.</td>
+      <td>**Nom d'utilisateur**</td>
+      <td>Le nom d'utilisateur, également appelé le système fournisseur.</td>
     </tr>
+
     <tr>
-      <td>**Password**</td>
-      <td>Le mot de passe, aussi appelé clé de licence.</td>
+      <td>**Mot de passe**</td>
+      <td>Le mot de passe, également appelé la clé de licence.</td>
     </tr>
+
     <tr>
       <td>**Get room characteristics**</td>
-      <td>Récupère les propriétés de toutes les salles, comme le nom, l'étage et la description.</td>
+      <td>Récupère les propriétés de toutes les salles, telles que le nom, l'étage et la description.</td>
     </tr>
+
     <tr>
       <td>**Get room information**</td>
       <td>Récupère des informations sur l'utilisation des salles, par exemple si une salle est disponible. Sélectionnez **Include characteristics** pour ajouter les propriétés des salles.</td>
@@ -115,31 +132,38 @@ Vous pouvez limiter les données avec ces filtres :
 <table>
   <colgroup>
     <col width="230" />
+
     <col width="489" />
   </colgroup>
+
   <thead>
     <tr>
       <th>Filtre</th>
       <th>Description</th>
     </tr>
   </thead>
+
   <tbody>
     <tr>
       <td>**Event key**</td>
       <td>Filtre sur le nom de l'événement.</td>
     </tr>
+
     <tr>
       <td>**Room group**</td>
-      <td>Filtre sur le groupe de salles. Ce filtre respecte la casse.</td>
+      <td>Filtre sur le groupe de salles. Ce filtre est sensible à la casse.</td>
     </tr>
+
     <tr>
       <td>**Exhibit**</td>
       <td>Affiche uniquement les salles avec des expositions.</td>
     </tr>
+
     <tr>
       <td>**Postable**</td>
-      <td>Filtre sur les événements qui peuvent être publiés.</td>
+      <td>Filtre sur les événements pouvant être publiés.</td>
     </tr>
+
     <tr>
       <td>**Alternate language**</td>
       <td>Utilise un autre modèle de langue.</td>
@@ -147,35 +171,41 @@ Vous pouvez limiter les données avec ces filtres :
   </tbody>
 </table>
 
-## Période {#period}
+## Période
 
 <table>
   <colgroup>
     <col width="200" />
+
     <col width="519" />
   </colgroup>
+
   <thead>
     <tr>
       <th>Option</th>
       <th>Description</th>
     </tr>
   </thead>
+
   <tbody>
     <tr>
-      <td>**Today**</td>
-      <td>Commence ou se termine aujourd'hui à l'heure que vous définissez. Vous pouvez déplacer la période avec un décalage en jours.</td>
+      <td>**Aujourd'hui**</td>
+      <td>Commence ou se termine aujourd'hui à l'heure que vous avez définie. Vous pouvez déplacer la période avec un décalage en jours.</td>
     </tr>
+
     <tr>
-      <td>**Now**</td>
+      <td>**Maintenant**</td>
       <td>Commence ou se termine à la date et à l'heure actuelles. Vous pouvez définir un décalage avant ou après.</td>
     </tr>
+
     <tr>
-      <td>**Date and Time**</td>
+      <td>**Date et heure**</td>
       <td>Une date et une heure fixes.</td>
     </tr>
+
     <tr>
-      <td>**Predefined**</td>
-      <td>Une période prédéfinie, par exemple cette semaine, la semaine prochaine ou un mois.</td>
+      <td>**Prédéfini**</td>
+      <td>Une période prédéfinie, telle que cette semaine, la semaine prochaine ou un mois.</td>
     </tr>
   </tbody>
 </table>

@@ -1,48 +1,56 @@
 ---
-title: "Connecter un service Web WSDL"
-sidebarTitle: "Service Web WSDL"
-description: "Connectez PADS4 à un service Web WSDL, sélectionnez une opération et ses paramètres, et utilisez les données dans votre présentation."
+- title: Connecter un service web WSDL
+- sidebarTitle: Service web WSDL
+- description: Connectez PADS4 à un service web WSDL, sélectionnez une opération
+    et ses paramètres, et utilisez les données dans votre présentation.
 ---
 
-Utilisez le type de fournisseur WSDL pour vous connecter à un service Web décrit avec le Web Services Description Language (WSDL). PADS4 trouve automatiquement les services et les opérations disponibles.
+Utilisez le type de fournisseur WSDL pour vous connecter à un service web qui se décrit lui-même avec le Web Services Description Language (WSDL). PADS4 trouve automatiquement les services et opérations disponibles.
 
 ## Saisir les paramètres de connexion
 
 <Steps>
   <Step title="Sélectionner le type de fournisseur">
-    Démarrez l'assistant **Data Provider Wizard**, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **WSDL**, puis **Next**.
+    Démarrez l'assistant Data Provider, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **WSDL**, puis sélectionnez **Suivant**.
   </Step>
+
   <Step title="Saisir les paramètres généraux">
-    Saisissez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Next**.
+    Saisissez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Suivant**.
   </Step>
-  <Step title="Saisir le service Web">
-    Dans **Webservice URI**, saisissez l'adresse du service Web.
+
+  <Step title="Saisir le service web">
+    Dans **Webservice URI**, saisissez l'adresse du service web.
 
     <Frame>
-      <img src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviders-wsdl1.png" alt="La page de l'adresse du service Web WSDL" />
+      <img src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviders-wsdl1.png" alt="The page for the address of the WSDL web service" />
     </Frame>
   </Step>
+
   <Step title="Saisir l'autorisation">
-    Si la source est sécurisée, sélectionnez **Authorization required** et saisissez le **User ID**, le **Password** et, si nécessaire, le **Domain**.
+    Si la source est sécurisée, sélectionnez **Autorisation requise** et saisissez le **Identifiant utilisateur**, le **Mot de passe**, et, si nécessaire, le **Domaine**.
   </Step>
-  <Step title="Définir le serveur proxy">
-    Si la connexion passe par un serveur proxy, sélectionnez **Use a Proxy Server** et saisissez le **Server**, le **Port Number** et, si nécessaire, le **User ID** et le **Password**. Sélectionnez ensuite **Next**.
+
+  <Step title="Configurer le serveur proxy">
+    Si la connexion passe par un serveur proxy, sélectionnez **Utiliser un serveur proxy** et saisissez le **Serveur**, le **Numéro de port**, et, si nécessaire, le **Identifiant utilisateur** et le **Mot de passe**. Puis sélectionnez **Suivant**.
   </Step>
+
   <Step title="Sélectionner l'opération">
-    Sélectionnez le service, le protocole et l'**Operation** dans les listes.
+    Sélectionnez le service, le protocole et l'**Opération** dans les listes.
 
     <Frame>
-      <img src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviders-wsdl2.png" alt="La page pour sélectionner le service, le protocole et l'opération" />
+      <img src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviders-wsdl2.png" alt="The page to select the service, the protocol, and the operation" />
     </Frame>
   </Step>
+
   <Step title="Saisir les paramètres">
-    Si l'opération a des **Parameters**, saisissez les valeurs. Si un paramètre est une combinaison de valeurs, sélectionnez **...** pour saisir la liste. Sélectionnez **Preview** pour vérifier les données.
+    Si l'opération a des **Paramètres**, saisissez les valeurs. Si un paramètre est une combinaison de valeurs, sélectionnez **...** pour saisir la liste. Sélectionnez **Aperçu** pour vérifier les données.
   </Step>
+
   <Step title="Terminer l'assistant">
-    Sélectionnez **Next** et effectuez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+    Sélectionnez **Suivant** et complétez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
   </Step>
 </Steps>
 
 ## Rendre la source accessible
 
-Si vous utilisez le [Data Server](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), le PADS4 Server doit pouvoir accéder au service Web. Si vous ne l'utilisez pas, PADS4 Designer (pour l'aperçu) et chaque Viewer doivent pouvoir y accéder.
+Si vous utilisez le [Data Server](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), le PADS4 Server doit pouvoir accéder au service web. Si vous ne l'utilisez pas, PADS4 Designer (pour l'aperçu) et chaque Viewer doivent pouvoir y accéder.

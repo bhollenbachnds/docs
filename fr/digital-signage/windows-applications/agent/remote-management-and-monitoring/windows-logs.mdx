@@ -1,0 +1,65 @@
+---
+- title: Journaux Windows dans PADS4 Agent
+- description: Consultez les journaux d'événements Windows de votre PADS4 Server
+    ou d'un Viewer dans PADS4 Agent, et effacez les journaux à distance.
+- sidebarTitle: Windows logs
+---
+
+Avec les journaux Windows, vous voyez les journaux d'événements Windows de votre PADS4 Server ou d'un Viewer. Si vous avez un problème, ces journaux peuvent vous aider à en trouver la cause. Vous pouvez également effacer un journal à distance.
+
+## Ouvrir les journaux Windows
+
+<Tabs>
+  <Tab title="Depuis le PADS4 Server">
+    1. Dans le volet de navigation, sélectionnez l'onglet **Server**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Servertab.png" alt="Server tab in the navigation pane of PADS4 Agent" />
+    2. Si votre installation comporte des Sub Servers, sélectionnez le serveur.
+    3. Sélectionnez **Windows Logs**.
+  </Tab>
+
+  <Tab title="Depuis un Viewer">
+    1. Dans le volet de navigation, sélectionnez l'onglet **Viewer**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Viewertab.png" alt="Viewer tab in the navigation pane of PADS4 Agent" />
+    2. Sélectionnez un Viewer dans la liste.
+    3. Sélectionnez **Windows Logs**.
+
+    PADS4 Agent n'obtient les informations qu'après avoir sélectionné à la fois un Viewer et une catégorie.
+  </Tab>
+</Tabs>
+
+## Fenêtre des journaux Windows
+
+![Windows logs window with the log messages](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Windowslogs.png)
+
+| Colonne           | Description                                                                                         |
+| :---------------- | :-------------------------------------------------------------------------------------------------- |
+| **Level**         | Indique si l'élément est un message d'information, un avertissement ou une erreur.                  |
+| **Date and Time** | Date et heure d'enregistrement de l'élément dans le journal.                                        |
+| **Source**        | Le processus qui a enregistré l'élément. Pour le PADS4 Viewer, la colonne affiche le nom du Viewer. |
+| **Event ID**      | Un identifiant facultatif qui identifie le message.                                                 |
+| **Task Category** | Une catégorie facultative qui identifie la tâche ayant créé le message.                             |
+
+Lorsque vous sélectionnez un élément, le bas de la fenêtre affiche plus de détails.
+
+## Changer le journal
+
+Par défaut, la fenêtre affiche uniquement les messages PADS4 du journal d'application Windows. Pour voir un autre journal, dans l'onglet **Home**, sélectionnez l'un de ces boutons dans le groupe **View**.
+
+| Bouton              | Affiche                                                         |
+| :------------------ | :-------------------------------------------------------------- |
+| **PADS log**        | Uniquement les messages PADS4 du journal d'application Windows. |
+| **Application log** | Tous les messages du journal d'application Windows.             |
+| **Security log**    | Tous les messages du journal de sécurité Windows.               |
+| **System log**      | Tous les messages du journal système Windows.                   |
+
+## Effacer un journal
+
+Effacez un journal pour redémarrer la journalisation sur votre PADS4 Server ou Viewer.
+
+1. Dans l'onglet **Home**, sélectionnez le journal que vous souhaitez effacer.
+2. Dans l'onglet **Home**, sélectionnez **Clear Log**.
+3. Sélectionnez **Yes** pour confirmer.
+
+PADS4 supprime tous les messages du journal sélectionné sur le PADS4 Server ou l'ordinateur Viewer.
+
+<Note>
+  Si vous avez sélectionné la vue PADS4, PADS4 efface l'intégralité du journal d'application Windows, et pas seulement les messages PADS4.
+</Note>

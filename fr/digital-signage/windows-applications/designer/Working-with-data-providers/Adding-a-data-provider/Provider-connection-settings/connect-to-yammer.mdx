@@ -1,103 +1,122 @@
 ---
-title: "Se connecter à Yammer"
-sidebarTitle: "Yammer"
-description: "Affichez des messages Yammer (Viva Engage) dans une présentation PADS4 : tous les messages, les principaux ou ceux d'un groupe."
+- title: Se connecter à Yammer
+- sidebarTitle: Yammer
+- description: Afficher les messages de Yammer (Viva Engage) dans une présentation
+    PADS4, à partir de tous les messages, des meilleurs messages ou d'un groupe.
 ---
 
-Yammer est un réseau social d'entreprise. Microsoft l'appelle désormais Viva Engage. Utilisez le type de fournisseur Yammer pour afficher ses messages dans votre présentation.
+Yammer est un réseau social pour les entreprises. Microsoft l'appelle désormais Viva Engage. Utilisez le type de fournisseur Yammer pour afficher ses messages dans votre présentation.
 
 <Tip>
   La connexion à Yammer est lente. Nous vous recommandons de créer ce fournisseur de données en tant que [Data Vault Provider](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/use-data-vault-providers).
 </Tip>
 
-## Saisir les paramètres de connexion
+## Entrer les paramètres de connexion
 
 <Steps>
   <Step title="Sélectionner le type de fournisseur">
-    Démarrez l'assistant **Data Provider Wizard**, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **Yammer**, puis **Next**.
+    Démarrez l'Assistant Fournisseur de données, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **Yammer**, puis sélectionnez **Next**.
   </Step>
-  <Step title="Saisir les paramètres généraux">
-    Saisissez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Next**.
+
+  <Step title="Entrer les paramètres généraux">
+    Entrez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Next**.
   </Step>
+
   <Step title="Se connecter à Yammer">
     Authentifiez-vous avec vos identifiants Yammer, puis sélectionnez **Next**.
   </Step>
+
   <Step title="Sélectionner les messages">
     Sous **Message Type**, choisissez l'une de ces options :
 
-    - **Messages** : les 100 derniers messages.
-    - **Top messages** : les 100 principaux messages, triés par Yammer.
-    - **Group messages** : les 100 derniers messages du groupe que vous sélectionnez.
+    * **Messages** : les 100 derniers messages.
+    * **Top messages** : les 100 meilleurs messages, triés par Yammer.
+    * **Group messages** : les 100 derniers messages du groupe que vous sélectionnez.
 
     <Frame>
-      <img src="/images/digital-signage/windows-applications/designer/data-providers/en-dataprovider_yammer.png" alt="La page pour sélectionner le type de messages Yammer" />
+      <img src="/images/digital-signage/windows-applications/designer/data-providers/en-dataprovider_yammer.png" alt="The page to select the type of Yammer messages" />
     </Frame>
   </Step>
+
   <Step title="Inclure les messages système">
     (Facultatif) Sélectionnez **Show system messages** pour inclure les messages créés par Yammer.
   </Step>
+
   <Step title="Vérifier les données">
     Sélectionnez **Preview**.
   </Step>
+
   <Step title="Terminer l'assistant">
-    Sélectionnez **Next** et effectuez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+    Sélectionnez **Next** et complétez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
   </Step>
 </Steps>
 
-Vous pouvez limiter le nombre de messages sur la [page des filtres](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/filter-and-sort-data) de l'assistant.
+Vous pouvez limiter le nombre de messages sur la [page de filtrage](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/filter-and-sort-data) de l'assistant.
 
-## Colonnes des données
+## Colonnes dans les données
 
 Voici les colonnes les plus importantes :
 
 <table>
   <colgroup>
     <col width="230" />
+
     <col width="489" />
   </colgroup>
+
   <thead>
     <tr>
       <th>Colonne</th>
       <th>Description</th>
     </tr>
   </thead>
+
   <tbody>
     <tr>
       <td>**Created_at**</td>
-      <td>La date de création du message.</td>
+      <td>Quand le message a été créé.</td>
     </tr>
+
     <tr>
       <td>**url**</td>
       <td>Le lien vers le message.</td>
     </tr>
+
     <tr>
       <td>**language**</td>
       <td>La langue, en deux caractères.</td>
     </tr>
+
     <tr>
       <td>**message_excerpt**</td>
-      <td>Un extrait du message.</td>
+      <td>Une partie du message.</td>
     </tr>
+
     <tr>
       <td>**message_parsed**</td>
       <td>Le message.</td>
     </tr>
+
     <tr>
       <td>**message_plain**</td>
       <td>Le message en texte brut.</td>
     </tr>
+
     <tr>
       <td>**message_richtext**</td>
       <td>Le message en texte enrichi.</td>
     </tr>
+
     <tr>
       <td>**liked_by_count**</td>
       <td>Le nombre de personnes qui aiment le message.</td>
     </tr>
+
     <tr>
       <td>**sender_full_name**</td>
       <td>Le nom de l'expéditeur.</td>
     </tr>
+
     <tr>
       <td>**sender_email**</td>
       <td>L'adresse e-mail de l'expéditeur.</td>

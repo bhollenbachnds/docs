@@ -1,42 +1,49 @@
 ---
-title: "Connecter une base de données PostgreSQL"
-sidebarTitle: "PostgreSQL"
-description: "Connectez PADS4 à une base de données PostgreSQL et sélectionnez une table, une vue, une fonction ou une instruction SQL."
+- title: Connecter une base de données PostgreSQL
+- sidebarTitle: PostgreSQL
+- description: Connectez PADS4 à une base de données PostgreSQL et sélectionnez
+    une table, une vue, une fonction ou une instruction SQL pour votre
+    présentation.
 ---
 
-Utilisez le type de fournisseur PostgreSQL pour vous connecter à une table, une vue ou une fonction d'une base de données PostgreSQL.
+Utilisez le type de fournisseur PostgreSQL pour vous connecter à une table, une vue ou une fonction dans une base de données PostgreSQL.
 
 ## Saisir les paramètres de connexion
 
 <Steps>
   <Step title="Sélectionner le type de fournisseur">
-    Démarrez l'assistant **Data Provider Wizard**, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **PostgreSQL**, puis **Next**.
+    Démarrez l'assistant Fournisseur de données, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **PostgreSQL**, puis sélectionnez **Suivant**.
   </Step>
+
   <Step title="Saisir les paramètres généraux">
-    Saisissez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Next**.
+    Saisissez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Suivant**.
   </Step>
+
   <Step title="Saisir le serveur">
-    Saisissez les paramètres de connexion à votre serveur PostgreSQL, puis sélectionnez **Next**.
+    Saisissez les paramètres pour vous connecter à votre serveur PostgreSQL, puis sélectionnez **Suivant**.
 
     <Frame>
-      <img src="/images/digital-signage/windows-applications/designer/data-providers/en_designer_dataprovider_postgresql.png" alt="Les paramètres de connexion du fournisseur PostgreSQL" />
+      <img src="/images/digital-signage/windows-applications/designer/data-providers/en_designer_dataprovider_postgresql.png" alt="The connection settings of the PostgreSQL provider" />
     </Frame>
   </Step>
+
   <Step title="Sélectionner la base de données">
-    Dans **Database**, sélectionnez la base de données.
+    Dans **Base de données**, sélectionnez la base de données.
   </Step>
+
   <Step title="Sélectionner les données">
-    Choisissez **Tables**, **Views** ou **PostgreSQL functions**, puis sélectionnez un élément dans la liste. Si les données nécessaires ne figurent pas dans les listes, choisissez **SQL Statement** et saisissez une instruction.
+    Choisissez **Tables**, **Vues** ou **Fonctions PostgreSQL**, et sélectionnez un élément dans la liste. Si les données dont vous avez besoin ne figurent pas dans les listes, choisissez **Instruction SQL** et saisissez une instruction.
   </Step>
+
   <Step title="Terminer l'assistant">
-    Sélectionnez **Next** et effectuez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+    Sélectionnez **Suivant** et complétez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
   </Step>
 </Steps>
 
 <Tip>
-  Utilisez une instruction SQL uniquement si vous ne pouvez pas utiliser l'une des listes. PADS4 valide les instructions SQL à chaque fois, ce qui peut être plus lent.
+  N'utilisez une instruction SQL que si vous ne pouvez pas utiliser l'une des listes. PADS4 valide les instructions SQL à chaque fois, ce qui peut être plus lent.
 </Tip>
 
-## Rendre la source accessible
+## Rendre la source disponible
 
-Si vous utilisez le [Data Server](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), le PADS4 Server doit pouvoir accéder au serveur PostgreSQL. Si vous ne l'utilisez pas, PADS4 Designer (pour l'aperçu) et chaque Viewer doivent pouvoir y accéder.
+Si vous utilisez le [Data Server](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), le serveur PADS4 doit pouvoir accéder au serveur PostgreSQL. Si vous ne l'utilisez pas, PADS4 Designer (pour l'aperçu) et chaque Viewer doivent pouvoir l'atteindre.

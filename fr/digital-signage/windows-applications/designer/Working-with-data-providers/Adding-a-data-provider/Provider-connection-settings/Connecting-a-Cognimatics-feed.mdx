@@ -1,10 +1,12 @@
 ---
-title: "Connecter un flux Cognimatics"
-sidebarTitle: "Cognimatics"
-description: "Connectez PADS4 à un appareil Cognimatics pour utiliser le comptage de personnes, les files d'attente et les données démographiques."
+- title: Connecter un flux Cognimatics
+- sidebarTitle: Cognimatics
+- description: Connectez PADS4 à un appareil Cognimatics pour utiliser les données
+    de comptage de personnes, de file d'attente, d'occupation et de démographie
+    dans votre présentation.
 ---
 
-Utilisez le type de fournisseur Cognimatics pour récupérer les données de mesure d'audience d'un appareil Cognimatics.
+Utilisez le type de fournisseur Cognimatics pour récupérer des données de mesure d'audience depuis un appareil Cognimatics.
 
 ## Avant de commencer
 
@@ -14,53 +16,59 @@ Vérifiez quelle source est active sur l'appareil. Une seule source peut fonctio
 
 <Steps>
   <Step title="Sélectionner le type de fournisseur">
-    Démarrez l'assistant **Data Provider Wizard**, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **Cognimatics**, puis **Next**.
+    Démarrez l'assistant Data Provider, comme décrit dans [Ajouter un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider) ou [Modifier un fournisseur de données](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/edit-a-data-provider). Sélectionnez **Cognimatics**, puis sélectionnez **Next**.
   </Step>
+
   <Step title="Saisir les paramètres généraux">
     Saisissez les [paramètres généraux du fournisseur](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), puis sélectionnez **Next**.
   </Step>
+
   <Step title="Saisir l'adresse">
     Choisissez l'une de ces options :
 
-    - **IP Address** : saisissez l'adresse de l'appareil qui exécute l'application Cognimatics.
-    - **Url** : saisissez une URL complète avec toutes les options en paramètres.
+    * **IP Address** : saisissez l'adresse de l'appareil qui exécute l'application Cognimatics.
+    * **Url** : saisissez une URL complète avec toutes les options en tant que paramètres.
 
     <Frame>
-      <img
-        src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviders-cognimatics.png"
-        alt="Les paramètres Cognimatics dans l'assistant Data Provider Wizard"
-      />
+      <img src="/images/digital-signage/windows-applications/designer/data-providers/EN-Designer-DataProviders-cognimatics.png" alt="The Cognimatics settings in the Data Provider Wizard" />
     </Frame>
   </Step>
+
   <Step title="Sélectionner la source">
-    Dans **Source**, sélectionnez la source active sur l'appareil. Si vous sélectionnez une source inactive, **Preview** affiche une erreur 404 (introuvable).
+    Dans **Source**, sélectionnez la source active sur l'appareil. Si vous sélectionnez une source inactive, **Preview** affiche une erreur 404 (non trouvé).
   </Step>
+
   <Step title="Sélectionner le type de données">
     Choisissez l'une de ces options :
 
-    - **Realtime Data** : le nombre de personnes entrées ou sorties jusqu'à maintenant.
-    - **Period** : des statistiques pour une période. Sélectionnez l'intervalle **Summary**, puis **None**, **Today**, **Yesterday** ou **Manual**.
+    * **Realtime Data** : le nombre de personnes qui sont entrées ou sorties jusqu'à présent.
+    * **Period** : statistiques pour une période. Sélectionnez l'intervalle **Summary**, puis sélectionnez **None**, **Today**, **Yesterday**, ou **Manual**.
   </Step>
-  <Step title="Saisir l'autorisation">
-    Si la source est sécurisée, sélectionnez **Authorization required** et saisissez le **User ID**, le **Password** et, si nécessaire, le **Domain**.
+
+  <Step title="Saisir les informations d'autorisation">
+    Si la source est sécurisée, sélectionnez **Authorization required** et saisissez le **User ID**, le **Password**, et, si nécessaire, le **Domain**.
   </Step>
+
   <Step title="Terminer l'assistant">
-    Sélectionnez **Next** et effectuez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
+    Sélectionnez **Next** et complétez les autres [étapes de l'assistant](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/Adding-a-Data-Provider#steps-of-the-wizard).
   </Step>
 </Steps>
 
-## Colonnes des données
+## Colonnes dans les données
 
 Les colonnes dépendent de la source. Pour plus d'informations, consultez la documentation Cognimatics.
 
-### People counter, one-way et occupancy
+### Compteur de personnes, sens unique et occupation
 
 <table>
   <colgroup>
     <col width="200" />
+
     <col width="130" />
+
     <col width="389" />
   </colgroup>
+
   <thead>
     <tr>
       <th>Colonne</th>
@@ -68,35 +76,41 @@ Les colonnes dépendent de la source. Pour plus d'informations, consultez la doc
       <th>Description</th>
     </tr>
   </thead>
+
   <tbody>
     <tr>
       <td>**Name**</td>
       <td>String</td>
       <td>Le nom du lecteur.</td>
     </tr>
+
     <tr>
       <td>**Serial**</td>
       <td>String</td>
       <td>Le numéro de série du logiciel.</td>
     </tr>
+
     <tr>
       <td>**in**</td>
       <td>Integer</td>
-      <td>Le nombre de personnes entrées.</td>
+      <td>Le nombre de personnes qui sont entrées.</td>
     </tr>
+
     <tr>
       <td>**out**</td>
       <td>Integer</td>
-      <td>Le nombre de personnes sorties.</td>
+      <td>Le nombre de personnes qui sont sorties.</td>
     </tr>
+
     <tr>
       <td>**people_inside**</td>
       <td>Integer</td>
       <td>La différence entre **in** et **out**.</td>
     </tr>
+
     <tr>
       <td>**timestamp**</td>
-      <td>Date/time</td>
+      <td>Date/heure</td>
       <td>L'heure de la mesure.</td>
     </tr>
   </tbody>
@@ -107,9 +121,12 @@ Les colonnes dépendent de la source. Pour plus d'informations, consultez la doc
 <table>
   <colgroup>
     <col width="200" />
+
     <col width="130" />
+
     <col width="389" />
   </colgroup>
+
   <thead>
     <tr>
       <th>Colonne</th>
@@ -117,35 +134,41 @@ Les colonnes dépendent de la source. Pour plus d'informations, consultez la doc
       <th>Description</th>
     </tr>
   </thead>
+
   <tbody>
     <tr>
       <td>**Serial**</td>
       <td>String</td>
       <td>Le numéro de série du logiciel.</td>
     </tr>
+
     <tr>
       <td>**Name**</td>
       <td>String</td>
       <td>Le nom de l'appareil.</td>
     </tr>
+
     <tr>
       <td>**region1name**, **region2name**, **region3name**</td>
       <td>String</td>
       <td>Le nom de la région.</td>
     </tr>
+
     <tr>
       <td>**region1people**, **region2people**, **region3people**</td>
       <td>Integer</td>
       <td>Le nombre de personnes dans la région.</td>
     </tr>
+
     <tr>
       <td>**people_inside**</td>
       <td>Integer</td>
       <td>Le nombre total de personnes dans toutes les régions.</td>
     </tr>
+
     <tr>
       <td>**time_stamp**</td>
-      <td>Date/time</td>
+      <td>Date/heure</td>
       <td>L'heure de la mesure.</td>
     </tr>
   </tbody>
@@ -156,9 +179,12 @@ Les colonnes dépendent de la source. Pour plus d'informations, consultez la doc
 <table>
   <colgroup>
     <col width="200" />
+
     <col width="130" />
+
     <col width="389" />
   </colgroup>
+
   <thead>
     <tr>
       <th>Colonne</th>
@@ -166,50 +192,58 @@ Les colonnes dépendent de la source. Pour plus d'informations, consultez la doc
       <th>Description</th>
     </tr>
   </thead>
+
   <tbody>
     <tr>
       <td>**Time_start**</td>
-      <td>Date/time</td>
-      <td>La première détection du visage.</td>
+      <td>Date/heure</td>
+      <td>La première fois que le visage a été détecté.</td>
     </tr>
+
     <tr>
       <td>**Time_end**</td>
-      <td>Date/time</td>
-      <td>La dernière détection du visage.</td>
+      <td>Date/heure</td>
+      <td>La dernière fois que le visage a été détecté.</td>
     </tr>
+
     <tr>
       <td>**Gender_average**</td>
       <td>Integer</td>
-      <td>-1 = femme, 1 = homme.</td>
+      <td>-1 = féminin, 1 = masculin.</td>
     </tr>
+
     <tr>
       <td>**Age_average**</td>
       <td>Integer</td>
-      <td>L'âge estimé, d'après toutes les observations.</td>
+      <td>L'âge estimé, basé sur toutes les observations.</td>
     </tr>
+
     <tr>
       <td>**Boxsize_average**</td>
       <td>Integer</td>
-      <td>La taille de cadre estimée, d'après toutes les observations.</td>
+      <td>La taille de boîte estimée, basée sur toutes les observations.</td>
     </tr>
+
     <tr>
       <td>**Gender_last**</td>
       <td>Integer</td>
-      <td>Le sexe lors de la dernière observation.</td>
+      <td>Le genre lors de la dernière observation.</td>
     </tr>
+
     <tr>
       <td>**Age_last**</td>
       <td>Integer</td>
       <td>L'âge lors de la dernière observation.</td>
     </tr>
+
     <tr>
       <td>**Boxsize_last**</td>
       <td>Integer</td>
-      <td>La taille de cadre lors de la dernière observation.</td>
+      <td>La taille de boîte lors de la dernière observation.</td>
     </tr>
   </tbody>
 </table>
 
-## Rendre la source accessible
+## Rendre la source disponible
 
-Si vous utilisez le [Data Server](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), le PADS4 Server doit pouvoir accéder à l'appareil Cognimatics. Si vous ne l'utilisez pas, PADS4 Designer (pour l'aperçu) et chaque Viewer doivent pouvoir y accéder.
+Si vous utilisez le [Data Server](/fr/digital-signage/windows-applications/designer/Working-with-data-providers/Adding-a-data-provider/General-provider-settings), le serveur PADS4 doit pouvoir atteindre l'appareil Cognimatics. Si vous ne l'utilisez pas, PADS4 Designer (pour l'aperçu) et chaque Viewer doivent pouvoir l'atteindre.

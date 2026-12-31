@@ -1,0 +1,76 @@
+---
+- title: Journaux d'audit dans PADS4 Agent
+- description: Consultez les journaux d'audit de votre PADS4 Server dans PADS4
+    Agent, par exemple pour voir quand les utilisateurs se connectent et qui a
+    planifié une présentation.
+- sidebarTitle: Journaux d'audit
+---
+
+Avec les journaux d'audit, vous voyez quelles actions les utilisateurs ont effectuées dans PADS4. Par exemple, vous voyez quand les utilisateurs se sont connectés ou déconnectés, qui a planifié une présentation et qui a modifié un paramètre. Si un utilisateur tente d'utiliser une application qu'il n'est pas autorisé à utiliser, PADS4 l'enregistre également.
+
+<Warning>
+  PADS4 désactive les journaux d'audit par défaut. Pour enregistrer les journaux d'audit, modifiez les paramètres du serveur dans PADS4 System Management.
+</Warning>
+
+## Ouvrir les journaux d'audit
+
+1. Dans le volet de navigation, sélectionnez l'onglet **Server**.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-Navigationpane-Servertab.png" alt="Server tab in the navigation pane of PADS4 Agent" />
+2. Sélectionnez **Audit Logs**.
+
+PADS4 Agent obtient les informations du PADS4 Server et affiche la fenêtre des journaux d'audit. Par défaut, la fenêtre affiche le mois en cours, à partir du premier jour du mois.
+
+## Fenêtre des journaux d'audit
+
+![Audit logs window with the audit log entries of the PADS4 Server](/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-AuditWindow.png)
+
+La fenêtre affiche toutes les entrées du journal d'audit que le PADS4 Server a enregistrées au cours de la période sélectionnée. Pour modifier la période, entrez une date de début et une date de fin. S'il n'y a pas de données pour la période, PADS4 Agent affiche un message. Pour filtrer les données, sélectionnez l'icône de filtre dans un en-tête de colonne.
+
+| Colonne          | Description                                                                                                                                                                      |
+| :--------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Timestamp**    | La date et l'heure de l'action.                                                                                                                                                  |
+| **Username**     | L'utilisateur qui a effectué l'action.                                                                                                                                           |
+| **Application**  | L'application que l'utilisateur a utilisée.                                                                                                                                      |
+| **Description**  | Une description de l'action, par exemple `Updated Schedule x` ou `Created new Schedule y`.                                                                                       |
+| **Details**      | Si l'action a modifié une ou plusieurs propriétés, la propriété et sa nouvelle valeur, par exemple `Priority to High`. Chaque paire propriété/valeur est sur une nouvelle ligne. |
+| **Usertype**     | Un utilisateur PADS4 ou un utilisateur LDAP d'Active Directory.                                                                                                                  |
+| **Displayname**  | Le nom d'utilisateur que vous avez saisi dans PADS4 System Management, ou que PADS4 a obtenu depuis LDAP.                                                                        |
+| **EventType**    | Le type d'action. Voir le tableau ci-dessous.                                                                                                                                    |
+| **IPAddress**    | L'adresse IP de l'ordinateur où l'utilisateur a démarré l'application. La colonne affiche `[local]` si l'application s'exécute sur le même ordinateur que le PADS4 Server.       |
+| **Computername** | Le nom de l'ordinateur sur lequel l'application s'exécute.                                                                                                                       |
+| **HistoricalID** | Un identifiant interne. Utilisez-le pour regrouper les actions pour la même destination, par exemple pour examiner les modifications apportées à un planning.                    |
+| **Servername**   | Le serveur sur lequel l'action a eu lieu.                                                                                                                                        |
+
+| Type d'événement | Description                                                   |
+| :--------------- | :------------------------------------------------------------ |
+| **Logon**        | Un utilisateur tente de se connecter.                         |
+| **Logoff**       | Un utilisateur tente de se déconnecter.                       |
+| **Create**       | Un utilisateur crée un élément. L'élément dépend de l'action. |
+| **Update**       | Un utilisateur modifie un élément.                            |
+| **Delete**       | Un utilisateur supprime un élément.                           |
+| **Execute**      | Un utilisateur exécute une tâche PADS4 Agent.                 |
+
+## Exporter les journaux d'audit
+
+Exportez les journaux d'audit pour les utiliser dans une autre application, par exemple Microsoft Excel. Vous pouvez exporter au format XML ou Excel.
+
+1. Dans l'onglet **Home**, sélectionnez **Export**.
+2. Entrez le **Start** et la **End** de la période que vous souhaitez exporter.<br /> <img src="/images/digital-signage/windows-applications/agent/remote-management-and-monitoring/EN-Agent-AuditExport.png" alt="Export dialog for the audit logs" />
+3. Sélectionnez le type de sortie, **XML** ou **Excel**.
+4. Sélectionnez **Browse**, entrez un nom de fichier et sélectionnez **Save**.
+5. Sélectionnez **Export**.
+
+L'export comporte deux colonnes supplémentaires, **EventTypeID** et **ApplicationID**, avec les valeurs numériques de **EventType** et **Application**. Le fichier contient également l'utilisateur, la période, la date de génération et le filtre que vous avez utilisé.
+
+## Ce que PADS4 enregistre
+
+PADS4 enregistre ces actions.
+
+| Application                                  | Actions enregistrées                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| :------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Toutes les applications PADS4                | Tentatives de connexion et de déconnexion.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| PADS4 Scheduler                              | Actions de création, lecture, mise à jour et suppression pour les présentations planifiées. PADS4 enregistre les modifications en détail, au niveau des propriétés.                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| PADS4 Agent, informations sur le serveur     | Obtention d'informations depuis le PADS4 Server dans ces fenêtres : Connexions des visionneuses, Connexions des utilisateurs, Tâches planifiées, Surveillance et alertes, File de synchronisation, Bibliothèque de contenu, Data Server, Logiciel PADS4, Informations système, Processus, Services, Journaux Windows et Variables des visionneuses.                                                                                                                                                                                                                                                                                    |
+| PADS4 Agent, informations sur la visionneuse | Obtention d'informations depuis une visionneuse dans ces fenêtres : Capture d'écran, Journal de la visionneuse, Utilisation de la mémoire, Bibliothèque de contenu, Journal de synchronisation, Présentations planifiées, Fournisseurs de données, Paramètres de la visionneuse, Logiciel PADS4, Modules complémentaires, Tâches planifiées, Surveillance et alertes, Informations système, Processus, Services, Journaux Windows, Polices et Preuve de diffusion.                                                                                                                                                                     |
+| PADS4 Agent, actions sur le serveur          | Connexions des visionneuses : redémarrer, réinitialiser, éteindre et Wake-on-LAN. Connexions des utilisateurs : fermer la connexion. Tâches planifiées : nouvelle, modifier, dupliquer, supprimer, activer et désactiver. Surveillance et alertes : ajouter, modifier, dupliquer, supprimer, activer, désactiver, en attente et résolu. Logiciel PADS4 : mettre à jour. Processus : démarrer, arrêter et redémarrer. Services : démarrer, mettre en pause et redémarrer. Journaux Windows : effacer le journal. Journaux d'audit et preuve de diffusion : exporter. Variables des visionneuses : modifier, réinitialiser et dupliquer. |
+| PADS4 Agent, actions sur la visionneuse      | Journal de la visionneuse, Utilisation de la mémoire et Journal de synchronisation : effacer le journal et enregistrer la boîte noire. Paramètres de la visionneuse : modifier. Logiciel PADS4 : mettre à jour. Modules complémentaires : assistant d'installation. Processus : démarrer, redémarrer et arrêter. Services : démarrer, mettre en pause et redémarrer. Journaux Windows : effacer le journal. Polices : installer, installer depuis un fichier et désinstaller.                                                                                                                                                          |
+| PADS4 System Management                      | Destinations: add, edit, delete, and Viewer reactivation. Users: add, edit, delete, and reset password. User groups, permissions, and content categories: new, edit, and delete. Priorities: add, edit, delete, increase level, and decrease level. Servers: new Sub Server, new Backup Server, edit, and delete. Licenses: assign license and withdraw license wizard. Server settings: edit. Viewer variables: add, edit, and delete.                                                                                                                                                                                                |
