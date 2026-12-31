@@ -1,51 +1,45 @@
----
-title: "Élément de communication RS-232"
-sidebarTitle: "Introduction"
-description: "Envoyez des commandes RS-232 depuis une présentation PADS4 pour contrôler des appareils externes."
----
+The **RS-232 communication element** allows you to send **RS-232 commands** from your presentation to control external devices, such as displays, projectors, or other serially controlled equipment. These commands can adjust brightness, change input channels, or toggle power states.
 
-L'**élément de communication RS-232** vous permet d'envoyer des **commandes RS-232** depuis votre présentation pour contrôler des périphériques externes, tels que des écrans, des projecteurs ou d'autres équipements contrôlés en série. Ces commandes peuvent ajuster la luminosité, changer les canaux d'entrée ou basculer les états d'alimentation.
+For proper usage, consult the **RS-232 documentation** of your external device to determine supported commands and configurations.
 
-Pour une utilisation correcte, consultez la **documentation RS-232** de votre périphérique externe pour déterminer les commandes et configurations prises en charge.
-
-Comme l'élément de communication RS-232 **ne nécessite pas de présence visuelle**, il est généralement défini comme **invisible** dans les présentations. Cependant, il peut être connecté à une **source de données externe** pour déterminer, en temps réel, quelles commandes doivent être envoyées.
+Since the RS-232 communication element **does not require a visual presence**, it is usually set to **invisible** in presentations. However, it can be connected to an **external data source** to determine, in real-time, which commands should be sent.
 
 ***
 
-## **Aperçu des propriétés**
+## **Properties overview**
 
-| **Section de propriété**           | **Description**                                                                                                                      |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| **Options alternatives**           | Définit comment l'élément basculera entre les éléments de la liste de lecture.                                                       |
-| **Couleur d'arrière-plan**         | Définit la couleur d'arrière-plan de l'élément.                                                                                      |
-| **Bordure**                        | Ajuste la couleur, la largeur et le style de la bordure de l'élément.                                                                |
-| **Fournisseur de données**         | Connecte l'élément à une **source de données** externe pour les mises à jour de commandes en temps réel.                             |
-| **Défilement des données**         | Détermine si et comment l'élément fait défiler les données en temps réel.                                                            |
-| **Durée par défaut**               | Spécifie la durée par défaut pour les éléments de la **liste de lecture**.                                                           |
-| **Effet de transition par défaut** | Définit l'**effet de transition** lors de la mise à jour du contenu.                                                                 |
-| **Retournement**                   | Permet le **retournement horizontal ou vertical** du contenu.                                                                        |
-| **Police**                         | Définit les paramètres de police pour les affichages de commandes RS-232 **basés sur du texte**.                                     |
-| **Identification**                 | Attribue un nom unique pour identifier l'élément dans la page.                                                                       |
-| **Liste de lecture**               | Définit une **séquence de commandes RS-232** à envoyer.                                                                              |
-| **Options de liste de lecture**    | Détermine comment les éléments de la liste de lecture sont exécutés.                                                                 |
-| **Paramètres du port**             | Définit les **paramètres du port RS-232**, y compris la vitesse de transmission, la parité, les bits de données et les bits d'arrêt. |
-| **Position**                       | Détermine la position de l'élément dans la page.                                                                                     |
-| **Preuve de lecture**              | Enregistre les données de lecture à des fins de **rapport et de vérification**.                                                      |
-| **Liaisons de propriétés**         | Lie des propriétés spécifiques de l'élément à une source de données externe.                                                         |
-| **Réflexion**                      | Active un **effet de réflexion** sur l'élément.                                                                                      |
-| **Rotation**                       | Vous permet de **faire pivoter** l'élément selon un certain angle.                                                                   |
-| **Règles**                         | Définit les **règles d'élément** pour un comportement dynamique.                                                                     |
-| **Ombre**                          | Ajoute un effet d'ombre à l'élément.                                                                                                 |
-| **Taille**                         | Définit la largeur et la hauteur de l'élément.                                                                                       |
-| **Alignement du texte**            | Ajuste l'alignement **horizontal et vertical** des commandes basées sur du texte.                                                    |
-| **Transparence**                   | Définit le niveau de transparence de l'élément.                                                                                      |
-| **Visibilité**                     | Contrôle si l'élément est visible pendant la lecture.                                                                                |
+| **Property Section**          | **Description**                                                                              |
+| ----------------------------- | -------------------------------------------------------------------------------------------- |
+| **Alternate Options**         | Defines how the element will switch between play list items.                                 |
+| **Background Color**          | Sets the background color of the element.                                                    |
+| **Border**                    | Adjusts the border color, width, and style of the element.                                   |
+| **Data Provider**             | Connects the element to an external **data source** for real-time command updates.           |
+| **Data Scrolling**            | Determines whether and how the element scrolls through real-time data.                       |
+| **Default Duration**          | Specifies the default duration for **play list** items.                                      |
+| **Default Transition Effect** | Sets the **transition effect** when content updates.                                         |
+| **Flip**                      | Allows **horizontal or vertical flipping** of content.                                       |
+| **Font**                      | Defines the font settings for **text-based** RS-232 command displays.                        |
+| **Identification**            | Assigns a unique name to identify the element within the page.                               |
+| **Play List**                 | Defines a **sequence of RS-232 commands** to be sent.                                        |
+| **Play List Options**         | Determines how the items in the play list are executed.                                      |
+| **Port Settings**             | Defines the **RS-232 port settings**, including baud rate, parity, data bits, and stop bits. |
+| **Position**                  | Determines the position of the element within the page.                                      |
+| **Proof of Play**             | Logs playback data for **reporting and verification** purposes.                              |
+| **Property Bindings**         | Binds specific element properties to an external data source.                                |
+| **Reflection**                | Enables a **reflection effect** on the element.                                              |
+| **Rotation**                  | Allows you to **rotate** the element at a certain angle.                                     |
+| **Rules**                     | Defines **element rules** for dynamic behavior.                                              |
+| **Shadow**                    | Adds a shadow effect to the element.                                                         |
+| **Size**                      | Sets the width and height of the element.                                                    |
+| **Text Alignment**            | Adjusts the **horizontal and vertical** alignment of text-based commands.                    |
+| **Transparency**              | Defines the transparency level of the element.                                               |
+| **Visibility**                | Controls whether the element is visible during playback.                                     |
 
 ***
 
-### **Remarques**
+### **Remarks**
 
-* **Assurez-vous que les paramètres RS-232 corrects** (vitesse de transmission, parité, bits de données, bits d'arrêt) correspondent aux spécifications de votre **périphérique externe**.
-* **Les éléments RS-232 restent généralement invisibles**, car ils jouent un rôle fonctionnel plutôt que visuel.
-* Si connecté à une **source de données externe**, les commandes peuvent changer dynamiquement en temps réel.
-* **L'enregistrement de preuve de lecture** peut être utile pour surveiller quand et où les commandes RS-232 ont été exécutées.
+* **Ensure the correct RS-232 settings** (baud rate, parity, data bits, stop bits) match the specifications of your **external device**.
+* **RS-232 elements typically remain invisible**, as they serve a functional role rather than a visual one.
+* If connected to an **external data source**, the commands can change dynamically in real time.
+* **Proof of Play logging** can be useful for monitoring when and where RS-232 commands were executed.
